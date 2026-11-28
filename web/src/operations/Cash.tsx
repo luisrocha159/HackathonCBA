@@ -254,7 +254,7 @@ export function Cash({
           <BellRing size={22} aria-hidden="true" />
           <div role="alert" aria-atomic="true">
             <strong>{labels.readyForDelivery}</strong>
-            <p>{t.order} #{readyAlert.shiftNumber ?? readyAlert.id} · {destination(t, readyAlert)}</p>
+            <p>{t.order} #{readyAlert.id} · {destination(t, readyAlert)}</p>
           </div>
           <button type="button" className="ui-button ui-primary" onClick={acknowledgeReady}>
             {labels.acknowledgeReady}
