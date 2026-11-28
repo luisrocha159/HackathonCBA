@@ -108,27 +108,73 @@ export interface RecommendationLine {
   urgency: string;
   explanation: string;
 }
-export interface Recommendation {
-  type: "compras" | "demanda" | "anomalías" | "precios";
+export interface PurchaseProposal {
+  snapshot: [string, number, number][];
+  purchaseSnapshot: number[];
+  businessDay: string;
+  model: string;
+  horizon: number;
+  total: number;
+  forecast: { products: { id: string }[] };
+  items: {
+    id: string;
+    name: string;
+    recommended: number;
+    traditional: number;
+    estimatedCost: number;
+    unit: string;
+  }[];
+}
+interface DecisionRecord {
   id: number;
   businessDay: string;
   status: string;
   createdAt: string;
   reviewNote: string | null;
-  data: {
-    snapshot: [string, number, number][];
-    purchaseSnapshot: number[];
-    takeawayShare: number;
-    businessDay: string;
-    model: string;
-    horizon: number;
-    total: number;
-    warning: string;
-    method: string;
-    traditionalMethod: string;
-    forecast: Forecast;
-    items: RecommendationLine[];
-  };
+}
+export type Recommendation = DecisionRecord &
+  (
+    | { type: "compras"; data: PurchaseProposal }
+    | {
+        type: "demanda" | "precios" | "anomalías";
+        data: {
+          productId?: string;
+          newPrice?: number;
+          countId?: number;
+          wasteId?: string;
+        };
+      }
+  );
+export interface Assumption {
+  key: string;
+  value: number;
+  unit: string;
+  justification: string;
+  origin: "supuesto" | "paquete";
+  min: number;
+  max: number;
+  changedAt: string;
+}
+export interface InventoryCount {
+  id: number;
+  ingredientId: string;
+  physical: number;
+  theoretical: number;
+  difference: number;
+  unitCost: number;
+  businessDay: string;
+  createdAt: string;
+  status: "Pendiente" | "Aprobada" | "Rechazada";
+}
+export interface CopilotUsage {
+  id: string;
+  createdAt: string;
+  model: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  cost: number | null;
+  latencyMs: number | null;
+  validation: string;
 }
 export interface PurchaseLine {
   ingredientId: string;
@@ -159,6 +205,7 @@ export interface State {
     note: string;
   }[];
   wastes: {
+    businessDay?: string;
     id: string;
     ingredientId: string;
     name: string;
@@ -190,6 +237,19 @@ export interface State {
     sourceId: number | null;
   }[];
   recommendations: Recommendation[];
+  assumptions: Assumption[];
+  closedDays: string[];
+  counts: InventoryCount[];
+  salePrices: {
+    exactCost?: number;
+    id: number;
+    productId: string;
+    oldPrice: number;
+    newPrice: number;
+    recommendationId: number;
+    createdAt: string;
+  }[];
+  copilotUsage: CopilotUsage[];
   audit: {
     id: number;
     action: string;

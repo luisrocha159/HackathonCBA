@@ -1,6 +1,6 @@
 import type { Database, Json } from "./database.types";
 import { supabase } from "./client";
-import type { Recommendation, Role, State } from "../types";
+import type { PurchaseProposal, Role, State } from "../types";
 export type StationState = State & { role: Role };
 export type OrderLine = { productId: string; quantity: number };
 export type OrderInput = {
@@ -95,9 +95,32 @@ export const guardarRecomendacion = ({
   version,
 }: {
   horizon: number;
-  proposal: Recommendation["data"];
+  proposal: PurchaseProposal;
   version: number;
 }) => rpc<AdminReceipt>("guardar_recomendacion", { ...proposal, version });
+export type PlanRecommendation = {
+  version: number;
+  type: "demanda" | "precios" | "anomalías";
+  productId?: string;
+  newPrice?: number;
+  countId?: number;
+  wasteId?: string;
+  analysis: object;
+};
+export const guardarDecision = (payload: PlanRecommendation) =>
+  rpc<{ id: number }>("guardar_recomendacion", payload);
+export const editarSupuesto = (payload: {
+  key: string;
+  value: number;
+  version: number;
+}) => rpc<AdminReceipt>("editar_supuesto", payload);
+export const registrarConteo = (payload: {
+  ingredientId: string;
+  physical: number;
+  version: number;
+}) => rpc<{ id: number }>("registrar_conteo", payload);
+export const cambiarPrecioVenta = (payload: { id: number; reason: string }) =>
+  rpc<AdminReceipt>("cambiar_precio_venta", payload);
 export const revisarRecomendacion = (payload: {
   id: number;
   decision: string;
@@ -120,6 +143,10 @@ export const onlineWrites = {
   crearCompra,
   recibirCompra,
   guardarRecomendacion,
+  guardarDecision,
+  editarSupuesto,
+  registrarConteo,
+  cambiarPrecioVenta,
   revisarRecomendacion,
   cerrarJornada,
   aplicarAlzaDemo,
