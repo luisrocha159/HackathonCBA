@@ -1,0 +1,48 @@
+{
+  "fecha": "2026-11-28T10:36:46.108Z",
+  "dominio": "https://el-valle-cba.vercel.app",
+  "cuentaVercel": "luisrocha159",
+  "equipoVercel": "Luis Rocha’s projects",
+  "proyecto": "el-valle-cba",
+  "despliegueVerificadoEnLaPruebaDePuestos": "dpl_2PtKQmLg4Ur2mz4uBfg3yRDu9Sbd",
+  "despliegueConEntregables": "dpl_D5bitqHQizNQ2RTdzrWNQaMzuMe7",
+  "variablesDeProduccion": [
+    "VITE_SUPABASE_URL",
+    "VITE_SUPABASE_PUBLISHABLE_KEY"
+  ],
+  "supabase": "mwubilvziwyuvlnpvred",
+  "origenCopiloto": "https://el-valle-cba.vercel.app",
+  "estadoVercel": "READY",
+  "accesoChromePrivado": {
+    "http": 200,
+    "puestos": 4
+  },
+  "archivosDeLaAppCotejadosPorSha256": 35,
+  "archivosDeLaAppConDiferencias": 0,
+  "entregables": [
+    {
+      "archivo": "output/pdf/El-Valle-presentacion.pdf",
+      "url": "https://el-valle-cba.vercel.app/entregables/El-Valle-presentacion.pdf",
+      "http": 200,
+      "tipo": "application/pdf",
+      "bytes": 468119,
+      "sha256": "395d5723bcb10a65dd398fa5a2a8868af14aa6b0119e01ddbffe1e901e36dc25"
+    },
+    {
+      "archivo": "docs/evidence/El-Valle-demo.webm",
+      "url": "https://el-valle-cba.vercel.app/entregables/El-Valle-demo.webm",
+      "http": 200,
+      "tipo": "video/webm",
+      "bytes": 4882638,
+      "sha256": "a5a69640c4dab8727bc8b27fa52ffa856153d1f46025eee7341fa75591c66bd7"
+    },
+    {
+      "archivo": "docs/DECLARACION_IA.md",
+      "url": "https://el-valle-cba.vercel.app/entregables/DECLARACION_IA.md",
+      "http": 200,
+      "tipo": "text/markdown; charset=utf-8",
+      "bytes": 4149,
+      "sha256": "3755582bd162e210b4ea7f1ec750ef8d53667eda7c5d50b121d195fef923ff1b"
+    }
+  ]
+}
