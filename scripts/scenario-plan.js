@@ -1,0 +1,123 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { expect } from "playwright/test";
+export async function verifyPlan({ admin, cash, readState, capture }) {
+  const heading = admin.getByTestId("plan-day");
+  await expect(heading).toBeVisible();
+  for (const m of ["demand", "purchases", "prices", "anomalies"])
+    await expect(admin.getByTestId("ai-card-" + m)).toBeVisible();
+  const evidence = JSON.parse(
+    await readFile(
+      new URL("../docs/evidence/evaluacion-ia.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  await admin.getByTestId("ai-tab-comparison").click();
+  const report = admin
+    .getByRole("region", { name: "IA vs tradicional", exact: true })
+    .getByRole("table");
+  await expect(report.locator("tbody tr")).toHaveCount(evidence.rows.length);
+  const numbers = new Intl.NumberFormat("es-BO", { maximumFractionDigits: 15 });
+  for (const [i, row] of evidence.rows.entries()) {
+    const entries = report.locator("tbody tr").nth(i).locator("td");
+    await expect(entries.nth(2)).toContainText(numbers.format(row.cases));
+    await expect(entries.nth(3)).toContainText(numbers.format(row.model));
+    if (row.traditional !== null)
+      await expect(entries.nth(4)).toContainText(
+        numbers.format(row.traditional),
+      );
+  }
+  await capture(admin, "ia-vs-tradicional");
+  await admin.getByTestId("ai-tab-assumptions").click();
+  await admin.getByTestId("ai-assumption-base.PROD-01").click();
+  const simulation = admin.getByRole("dialog");
+  await simulation.getByTestId("ai-assumption-value").fill("20");
+  await expect(simulation.getByRole("table")).toBeVisible();
+  await capture(admin, "supuestos");
+  await admin.keyboard.press("Escape");
+  await admin.getByTestId("ai-tab-plan").click();
+  const before = await readState();
+  assert.equal(before.summary.sales, 504);
+  const priceText = await admin.getByTestId("ai-headline-prices").innerText();
+  const newPrice = Number(priceText.match(/([\d.]+),\d+/)?.[1]);
+  assert.ok(newPrice > 28);
+  await admin.getByTestId("ai-approve-prices").click();
+  async function confirm(reason) {
+    const d = admin.getByRole("dialog");
+    await d.locator('[name="reason"]').fill(reason);
+    await d.locator("[type=submit]").click();
+    await expect(d).toHaveCount(0);
+  }
+  await confirm("Se revisaron costo, demanda y sensibilidad.");
+  await expect
+    .poll(async () => (await readState()).products[0].price)
+    .toBe(newPrice);
+  await admin.getByTestId("ai-register-count").click();
+  const count = admin.getByRole("dialog");
+  await count.locator('[name="ingredientId"]').selectOption("INS-01");
+  await count.locator('[name="quantity"]').fill("300");
+  await count.locator("[type=submit]").click();
+  await expect(count).toHaveCount(0);
+  const row = admin.getByTestId("ai-card-anomalies");
+  const detail = admin.getByTestId("ai-detail-anomalies");
+  if ((await detail.getAttribute("open")) === null)
+    await detail.locator("summary").click();
+  await expect(row).toContainText("140");
+  await row.scrollIntoViewIfNeeded();
+  await capture(admin, "anomalia");
+  const counted = await readState();
+  assert.equal(counted.ingredients[0].stock, 440);
+  assert.equal(counted.counts[0].difference, -140);
+  await admin.getByTestId("ai-approve-anomalies").click();
+  await confirm("Conteo físico comprobado otra vez.");
+  await expect
+    .poll(async () => (await readState()).ingredients[0].stock)
+    .toBe(300);
+  await admin.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(
+    admin.getByRole("heading", { name: "Daily plan", exact: true }),
+  ).toBeVisible();
+  await expect(admin.getByTestId("copilot-mode")).toHaveText("Local mode");
+  await expect(admin.getByTestId("copilot-summary")).toContainText(
+    "Shift sales",
+  );
+  await admin.getByRole("button", { name: "ES", exact: true }).click();
+  await expect(admin.getByTestId("copilot-summary")).toContainText(
+    "La jornada",
+  );
+  if (process.env.TEST_COPILOT_LIVE === "1") {
+    await admin.getByTestId("copilot-question").fill("¿Qué debo revisar hoy?");
+    await admin.getByTestId("copilot-ask").click();
+    await expect(admin.getByTestId("copilot-mode")).toContainText(
+      "Cifras verificadas",
+      { timeout: 45000 },
+    );
+  }
+  await admin.evaluate(() => window.scrollTo(0, 0));
+  await capture(admin, "plan-del-dia");
+  await cash.getByTestId("cash-new").click();
+  await cash.getByTestId("add-PROD-01").click();
+  await expect(cash.getByTestId("cart-total")).toContainText(
+    "Bs " + newPrice + ",00",
+  );
+  await cash.getByTestId("confirm-order").click();
+  await expect
+    .poll(async () => (await readState()).summary.sales)
+    .toBe(504 + newPrice);
+  const final = await readState();
+  assert.equal(final.orders.find((o) => o.id === 104).items[0].price, newPrice);
+  assert.equal(
+    final.orders
+      .find((o) => o.id === 101)
+      .items.find((i) => i.productId === "PROD-01").price,
+    28,
+  );
+  return {
+    precio_aprobado: newPrice,
+    precio_historico: 28,
+    conteo_fisico: 300,
+    ajuste_aprobado: -140,
+    filas_evaluacion: evidence.rows.length,
+    idiomas: ["es", "en"],
+  };
+}

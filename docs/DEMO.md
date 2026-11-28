@@ -16,7 +16,7 @@
 | 1:15–1:40 | En Cocina y Barra, comenzar una comanda y marcarla lista. Mostrar el estado en Caja | Ambos puestos trabajan sobre el mismo pedido. El contador parte de su llegada real. El descuento de ingredientes ya se confirmó con el pedido. |
 | 1:40–2:05 | Mostrar la lista de comprobación del centro y abrir **Costos y márgenes** | Ventas Bs 504,00. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. Carne y naranja están bajo el mínimo. |
 | 2:05–2:25 | Abrir **Plan del día**. Desplegar Precios, comparar el clásico con el traslado del alza y aprobar con motivo | El precio cambia para los pedidos futuros. El pedido #101 conserva Bs 28,00 por clásico. |
-| 2:25–2:45 | Generar la propuesta de Compras y comparar la carne con la reposición al mínimo. Aprobar con un motivo | Se crea una compra pendiente. El stock cambia al recibirla. |
+| 2:25–2:45 | Generar y guardar la propuesta de Compras. Comparar la carne con la reposición al mínimo y aprobar con un motivo | Se crea una compra pendiente. El stock cambia al recibirla. |
 | 2:45–3:00 | Registrar un conteo de carne de 300 g frente a 440 g teóricos. Abrir la anomalía y sus hipótesis | Faltan 140 g, el gramaje de un clásico, equivalentes a Bs 7,84 al costo vigente. El conteo queda documentado y el ajuste espera revisión humana. |
 
 | Pedido | Modalidad | Productos | Importe |
@@ -36,7 +36,7 @@ En Caja, las teclas 1–5 añaden productos y Ctrl+Enter confirma. Para comproba
 3. Restablece la conexión y espera el envío. La cola debe quedar vacía y la venta debe aumentar **una vez** en Bs 8,00. Si un pedido perdió su stock, la cola muestra por qué se rechazó y permite que caja decida cómo continuar.
 4. Para mostrar la IA offline, usa la sesión de administración ya sincronizada, corta la red y genera una propuesta. El cálculo local muestra cantidades y costo estimado. Restablece la conexión para guardarla y revisarla.
 
-Los ensayos automatizados remotos restauran el escenario compartido. Para repetirlos, consulta las condiciones y los comandos de verificación en el [README](../README.md). Las capturas y el informe del guion se guardan en [evidencias de fase 2](evidence/fase2/).
+Los ensayos automatizados remotos restauran el escenario compartido. Para repetirlos, consulta las condiciones y los comandos de verificación en el [README](../README.md). Las capturas y el informe del guion se guardan en [evidencias de fase 3](evidence/fase3/).
 
 ## Preguntas del jurado
 

@@ -5,7 +5,8 @@ import { chromium, expect } from "playwright/test";
 import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
-const evidence = new URL("../docs/evidence/fase2/", import.meta.url);
+import { verifyPlan } from "./scenario-plan.js";
+const evidence = new URL("../docs/evidence/fase3/", import.meta.url);
 const api = await apiStation("admin");
 const app = await preview({
   configFile: "web/vite.config.ts",
@@ -22,7 +23,9 @@ async function capture(page, name) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: new URL(name + ".png", evidence).pathname,
-    fullPage: name === "centro-de-mando",
+    fullPage: ["centro-de-mando", "plan-del-dia", "ia-vs-tradicional"].includes(
+      name,
+    ),
   });
 }
 async function station(role, pin) {
@@ -163,6 +166,7 @@ async function online() {
   await expect(admin.locator(".scenario-strip [data-met=true]")).toHaveCount(4);
   await expect(admin.getByTestId("admin-sales")).toHaveText("Bs 504,00");
   await expect(admin.locator(".cmd-grid")).toContainText("−4,6 pp");
+  await expect(admin.getByTestId("ai-command-strip")).toBeVisible();
   await capture(admin, "centro-de-mando");
   await admin.goto(origin + "/#inventory");
   for (const [id, balance] of [
@@ -224,6 +228,33 @@ async function online() {
   }
   await admin.goto(origin + "/#intelligence");
   await admin.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const snapshotVersion = (await state(api)).version;
+  // El corte representa un puesto al día. La última entrega de caja puede seguir en tránsito.
+  await admin.waitForFunction(
+    async ({ host, version }) => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open("el-valle:" + host);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        const rows = await new Promise((resolve, reject) => {
+          const request = db
+            .transaction("snapshots")
+            .objectStore("snapshots")
+            .getAll();
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        return rows.some(
+          (r) => r.state.role === "admin" && r.state.version === version,
+        );
+      } finally {
+        db.close();
+      }
+    },
+    { host: supabaseHost, version: snapshotVersion },
+  );
   disconnected = admin;
   await admin.context().setOffline(true);
   try {
@@ -233,9 +264,7 @@ async function online() {
     await expect(
       admin.getByRole("heading", { name: "Borrador de compra local" }),
     ).toBeVisible();
-    await expect(
-      admin.getByText("2.970 g", { exact: true }).first(),
-    ).toBeVisible();
+    await expect(admin.getByTestId("ai-draft-beef")).toBeVisible();
     await expect(
       admin.getByRole("button", { name: "Guardar propuesta" }),
     ).toBeDisabled();
@@ -245,7 +274,7 @@ async function online() {
   }
   await admin.getByRole("button", { name: "Guardar propuesta" }).click();
   disconnected = null;
-  await admin.getByRole("button", { name: "Aprobar", exact: true }).click();
+  await admin.getByTestId("ai-approve-purchases").click();
   const approval = admin.getByRole("dialog");
   await approval
     .locator("[name=reason]")
@@ -260,6 +289,12 @@ async function online() {
     "Cocina y barra deben recibir mensajes de Realtime",
   );
   return {
+    plan: await verifyPlan({
+      admin,
+      cash,
+      readState: () => state(api),
+      capture,
+    }),
     latencies,
     confirmacion_en_ingles: true,
     propuesta_generada_sin_red: true,
@@ -283,11 +318,11 @@ async function offline() {
     await expect(cash.getByTestId("offline-notice")).toContainText(
       /\d{2}:\d{2}/,
     );
-    await capture(cash, "sin-conexion");
+
     await cash.getByTestId("add-PROD-05").click();
     await cash.getByTestId("confirm-order").click();
     await expect(cash.getByTestId("queued-order")).toHaveCount(1);
-    await capture(cash, "cola-pendiente");
+
     await cash.reload();
     await expect(cash.getByTestId("queued-order")).toHaveCount(1);
     assert.equal((await state(api)).summary.orders, before.summary.orders);
