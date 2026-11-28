@@ -1,4 +1,11 @@
-import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  lazy,
+  Suspense,
+} from "react";
 import {
   LayoutDashboard,
   ChefHat,
@@ -61,20 +68,30 @@ export default function App() {
     [hash, setHash] = useState(location.hash.slice(1)),
     [menu, setMenu] = useState(false),
     [error, setError] = useState("");
-  const rail = useRef<HTMLElement>(null),
-    menuButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!menu) return;
-    rail.current?.querySelector<HTMLElement>("a[aria-current]")?.focus();
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenu(false);
-        menuButton.current?.focus();
-      }
+  const rail = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  useLayoutEffect(() => {
+    if (menu) {
+      const nav = rail.current?.querySelector("nav");
+      nav?.scrollTo(0, 0);
+      nav?.querySelector("a")?.focus({ preventScroll: true });
+    } else if (opener.current) {
+      // Si cambió el tamaño con el menú abierto, devolver el foco al control visible.
+      const target = opener.current.getClientRects().length
+        ? opener.current
+        : document.querySelector<HTMLButtonElement>(
+            window.matchMedia("(max-width: 760px)").matches
+              ? ".show-menu"
+              : ".rail-toggle",
+          );
+      target?.focus({ preventScroll: true });
+      opener.current = null;
     }
-    window.addEventListener("keydown", escape);
-    return () => window.removeEventListener("keydown", escape);
   }, [menu]);
+  function toggleMenu(button: HTMLButtonElement) {
+    if (!menu) opener.current = button;
+    setMenu(!menu);
+  }
   const m = messages[lang],
     role = api.user?.role,
     allowed = role ? pages[role] : [],
@@ -153,6 +170,7 @@ export default function App() {
     >
       <a
         className="skip"
+        inert={menu}
         href="#work"
         onClick={(e) => {
           e.preventDefault();
@@ -162,17 +180,60 @@ export default function App() {
         {m.skip}
       </a>
       {menu && (
-        <button
-          aria-label={m.close}
+        <div
+          aria-hidden="true"
           className="nav-shade"
-          onClick={() => {
-            setMenu(false);
-            menuButton.current?.focus();
-          }}
+          onClick={() => setMenu(false)}
         />
       )}
-      <aside ref={rail} className={"rail" + (menu ? " opened" : "")}>
-        <Brand lang={lang} />
+      <aside
+        id="side-menu"
+        ref={rail}
+        className={"rail" + (menu ? " opened" : "")}
+        role={menu ? "dialog" : undefined}
+        aria-modal={menu || undefined}
+        aria-label={m.menu}
+        onKeyDown={(event) => {
+          if (!menu) return;
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setMenu(false);
+          } else if (event.key === "Tab") {
+            const buttons =
+              event.currentTarget.querySelectorAll<HTMLElement>(
+                "button, a[href]",
+              );
+            const first = buttons[0],
+              last = buttons[buttons.length - 1];
+            if (event.shiftKey && event.target === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }}
+      >
+        <div className="rail-head">
+          <div role="img" aria-label="El Valle">
+            <Brand lang={lang} />
+          </div>
+          <button
+            className="rail-control rail-toggle"
+            aria-controls="side-menu"
+            aria-expanded={menu}
+            aria-label={menu ? m.closeMenu : m.openMenu}
+            onClick={(e) => toggleMenu(e.currentTarget)}
+          >
+            {menu ? <X /> : <Menu />}
+            {!menu && (
+              <span className="rail-label" aria-hidden="true">
+                {m.openMenu}
+              </span>
+            )}
+          </button>
+        </div>
         <nav aria-label={m.menu}>
           {allowed.map((id) => {
             const Icon = icons[id];
@@ -183,10 +244,10 @@ export default function App() {
                 data-nav={id}
                 aria-current={view === id ? "page" : undefined}
                 onClick={() => setMenu(false)}
-                title={m[id]}
+                aria-label={m[id]}
               >
                 <Icon size={21} />
-                <span>{m[id]}</span>
+                <span className="rail-label">{m[id]}</span>
               </a>
             );
           })}
@@ -195,22 +256,28 @@ export default function App() {
           <div className="user-badge">{role.slice(0, 2).toUpperCase()}</div>
           <strong>{m[role]}</strong>
           <button
-            title={m.logout}
+            className="rail-control"
             aria-label={m.logout}
-            onClick={() => void api.logout().catch(() => setError(m.failed))}
+            onClick={() =>
+              void api
+                .logout()
+                .then(() => setMenu(false))
+                .catch(() => setError(m.failed))
+            }
           >
             <LogOut size={19} />
+            <span className="rail-label">{m.logout}</span>
           </button>
         </div>
       </aside>
-      <div className="workspace-body">
+      <div className="workspace-body" inert={menu}>
         <header className="topline">
           <button
-            ref={menuButton}
             className="show-menu"
-            aria-label={m.menu}
+            aria-label={menu ? m.closeMenu : m.openMenu}
+            aria-controls="side-menu"
             aria-expanded={menu}
-            onClick={() => setMenu(!menu)}
+            onClick={(e) => toggleMenu(e.currentTarget)}
           >
             {menu ? <X /> : <Menu />}
           </button>

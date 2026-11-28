@@ -35,6 +35,8 @@ export default {
     "retry": "Reconectar",
     "logout": "Salir",
     "menu": "Navegación",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
     "panel": "Panel",
     "cash": "Caja",
     "kitchen": "Cocina",
