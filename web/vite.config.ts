@@ -9,6 +9,7 @@ const security = JSON.parse(readFileSync(resolve("../vercel.json"), "utf8"))
   .headers[0].headers;
 export default defineConfig({
   root: resolve("."),
+  define: { "import.meta.env.LOCAL_DESIGN_PREVIEW": !process.env.VERCEL },
   envDir: resolve(".."),
   publicDir: resolve("../public"),
   build: {
