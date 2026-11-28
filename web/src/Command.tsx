@@ -3,13 +3,9 @@ import { Check, Circle, Maximize2, Minimize2, TrendingUp } from "lucide-react";
 import { Admin } from "./admin";
 import { Cash, Kitchen } from "./operations";
 import { messages } from "./messages";
-import type { State, Lang } from "./types";
-export function Command(props: {
-  state: State;
-  lang: Lang;
-  mutate: (path: string, body?: object) => Promise<any>;
-}) {
-  const { state, lang, mutate } = props,
+import type { OperationProps } from "./operations/shared";
+export function Command(props: OperationProps) {
+  const { state, lang, actions, offline } = props,
     m = messages[lang],
     [full, setFull] = useState(false),
     [error, setError] = useState(""),
@@ -35,7 +31,11 @@ export function Command(props: {
       "92",
       state.ingredients.find((i) => i.id === "INS-13")?.stock === 92,
     ],
-    [m.sales, lang === "es" ? "Bs 504,00" : "Bs 504.00", state.summary.sales === 504],
+    [
+      m.sales,
+      lang === "es" ? "Bs 504,00" : "Bs 504.00",
+      state.summary.sales === 504,
+    ],
   ] as const;
   const raised =
     state.ingredients.find((i) => i.id === "INS-01")?.unitCost === 0.056;
@@ -68,11 +68,11 @@ export function Command(props: {
         <button
           className="primary-btn"
           data-testid="command-price"
-          disabled={raised || busy}
+          disabled={raised || busy || offline}
           onClick={async () => {
             setBusy(true);
             try {
-              await mutate("/api/demo/price");
+              await actions.aplicarAlzaDemo();
             } catch (e) {
               setError(e instanceof Error ? e.message : m.failed);
             } finally {

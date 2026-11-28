@@ -17,6 +17,11 @@ import {
   X,
 } from "lucide-react";
 import { Brand, Languages, Login } from "./Login";
+import { UpdateNotice } from "./UpdateNotice";
+import { OfflineQueue } from "./OfflineQueue";
+import { dateLabel } from "./i18n";
+import { apiMessage } from "./errors";
+import "./data/connection.css";
 import { messages } from "./messages";
 import { useRestaurant } from "./useRestaurant";
 import type { Lang, Role } from "./types";
@@ -96,9 +101,20 @@ export default function App() {
     </p>
   );
   const notice = api.offline ? (
-    <div className="network" role="alert">
+    <div className="network" role="alert" data-testid="offline-notice">
       <WifiOff size={20} />
-      {m.offline}
+      <span className="network-message grid min-w-0 gap-1">
+        <strong>
+          {m.offline}
+          {api.savedAt
+            ? " · " +
+              m.offlineTime +
+              " " +
+              dateLabel(lang, new Date(api.savedAt).toISOString(), true)
+            : ""}
+        </strong>
+        <small>{api.state ? m.offlineInfo : m.queueMissing}</small>
+      </span>
       <button onClick={() => void api.retry().catch(() => {})}>
         {m.retry}
       </button>
@@ -108,11 +124,23 @@ export default function App() {
   if (!role)
     return (
       <>
+        <UpdateNotice lang={lang} />
         {notice}
-        <Login {...{ lang, setLang }} login={api.login} />
+        {api.problem && (
+          <p role="alert">
+            {apiMessage(api.problem, lang)}{" "}
+            <button onClick={() => void api.retry()}>{m.retry}</button>
+          </p>
+        )}
+        <Login {...{ lang, setLang }} login={api.login} offline={api.offline} />
       </>
     );
-  const content = api.state && { state: api.state, lang, mutate: api.mutate };
+  const content = api.state && {
+    state: api.state,
+    lang,
+    actions: api.actions,
+    offline: api.offline,
+  };
   const expanded = view === "command";
   const dark = view === "kitchen" || view === "bar";
   return (
@@ -204,13 +232,23 @@ export default function App() {
             )}
             <span className="connection">
               <Radio size={15} />
-              {api.offline ? m.retry : m.live}
+              {api.offline ? m.offline : m.live}
             </span>
             <Languages {...{ lang, setLang }} />
           </div>
         </header>
+        <UpdateNotice lang={lang} />
         {notice}
-        {error && <p role="alert">{error}</p>}
+        {(role === "admin" || role === "caja") && (
+          <OfflineQueue
+            queue={api.queue}
+            lang={lang}
+            offline={api.offline}
+            decide={api.decide}
+          />
+        )}
+        {api.problem && <p role="alert">{apiMessage(api.problem, lang)}</p>}
+        {error && <p role="alert">{m.failed}</p>}
         <main id="work" tabIndex={-1}>
           <Suspense fallback={loading}>
             {!content ? (

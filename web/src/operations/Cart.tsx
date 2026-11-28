@@ -2,6 +2,7 @@ import { Check, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
 import { useId } from "react";
 import { copy, money, productName, type Language } from "./copy";
 import type { Draft, Mode } from "./draft";
+import type { Quote } from "../data/api";
 import type { Product } from "./shared";
 
 export function Cart({
@@ -13,6 +14,8 @@ export function Cart({
   busy,
   confirm,
   compact,
+  quote,
+  totalText,
 }: {
   draft: Draft;
   products: Product[];
@@ -22,12 +25,14 @@ export function Cart({
   busy: boolean;
   confirm: () => void;
   compact: boolean;
+  quote: Quote | null;
+  totalText: string;
 }) {
   const t = copy[lang],
     heading = useId();
   const lines = products.filter((p) => draft.cart[p.id] > 0);
   const count = lines.reduce((n, p) => n + draft.cart[p.id], 0);
-  const total = lines.reduce((n, p) => n + draft.cart[p.id] * p.price, 0);
+
   const tables = (
     <div className="ops-tables">
       <span>{t.chooseTable}</span>
@@ -115,7 +120,15 @@ export function Cart({
               <div className="ops-cart-line" key={p.id}>
                 <span className="ops-line-qty">{draft.cart[p.id]}×</span>
                 <span>{productName(t, p)}</span>
-                <b>{money(draft.cart[p.id] * p.price, lang)}</b>
+                <b>
+                  {quote
+                    ? money(
+                        quote.lines.find((line) => line.productId === p.id)!
+                          .subtotal,
+                        lang,
+                      )
+                    : "—"}
+                </b>
               </div>
             ))
           ) : (
@@ -127,7 +140,7 @@ export function Cart({
         </div>
         <div className="ops-cart-total">
           <span>{t.total}</span>
-          <strong data-testid="cart-total">{money(total, lang)}</strong>
+          <strong data-testid="cart-total">{totalText}</strong>
         </div>
         <button
           type="button"

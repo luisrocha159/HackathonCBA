@@ -221,7 +221,8 @@ function KitchenTicket({
 export function Kitchen({
   state,
   lang,
-  mutate,
+  actions,
+  offline,
   compact = false,
   area,
 }: OperationProps & { area: "Cocina" | "Barra" }) {
@@ -257,7 +258,7 @@ export function Kitchen({
   useEffect(() => {
     setSelected("all");
     setMessage("");
-  }, [area]);
+  }, [area, lang]);
   useEffect(() => {
     if (message) {
       const id = window.setTimeout(() => setMessage(""), 5500);
@@ -265,11 +266,12 @@ export function Kitchen({
     }
   }, [message]);
   async function advance(ticket: Ticket) {
-    if (lock.current.has(ticket.id)) return;
+    if (offline || lock.current.has(ticket.id)) return;
     lock.current.add(ticket.id);
     setBusy(Array.from(lock.current));
     try {
-      const result = await mutate("/tickets/" + ticket.id, {
+      const result = await actions.avanzarComanda({
+        id: ticket.id,
         status: ticket.status === "Pendiente" ? "En preparación" : "Listo",
       });
       if (result) setMessage(t.readyAlert + " #" + ticket.orderId);
@@ -376,7 +378,7 @@ export function Kitchen({
                   now={now}
                   lang={lang}
                   fresh={recent.includes(ticket.id)}
-                  busy={busy.includes(ticket.id)}
+                  busy={offline || busy.includes(ticket.id)}
                   advance={() => void advance(ticket)}
                 />
               ))}

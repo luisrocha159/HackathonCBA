@@ -1,11 +1,13 @@
 import type { State } from "../types";
 import type { Language } from "./copy";
 
+import type { RestaurantActions } from "../data/api";
 export interface OperationProps {
   state: State;
   lang: Language;
   compact?: boolean;
-  mutate: (path: string, body?: object) => Promise<any>;
+  actions: RestaurantActions;
+  offline: boolean;
 }
 export type Product = State["products"][number];
 export type Ticket = State["tickets"][number];

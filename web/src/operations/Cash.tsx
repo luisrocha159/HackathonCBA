@@ -1,32 +1,80 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ClipboardList, Plus, ShoppingBasket } from "lucide-react";
-import { copy, money } from "./copy";
+import { copy, money, type Labels } from "./copy";
 import { newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu } from "./Menu";
 import { Cart } from "./Cart";
 import { Orders } from "./Orders";
 import type { OperationProps } from "./shared";
 
-export function Cash({ state, lang, mutate, compact = false }: OperationProps) {
+import type { Quote } from "../data/api";
+import { apiMessage } from "../errors";
+export type Notice = { key: keyof Labels; id?: number } | { error: string };
+export function Cash({
+  state,
+  lang,
+  actions,
+  offline,
+  compact = false,
+}: OperationProps) {
   const t = copy[lang],
     root = useRef<HTMLElement>(null),
     lock = useRef(false);
   const [draft, setDraft] = useState(readDraft),
     [busy, setBusy] = useState(false);
   const [tab, setTab] = useState<"new" | "orders">("new"),
-    [message, notify] = useState("");
-  const active = state.orders.filter(
-    (o) => !o.historical && !["Entregado", "Cancelado"].includes(o.status),
-  ).length;
-  const subtotal = state.products.reduce(
-    (sum, p) => sum + p.price * (draft.cart[p.id] ?? 0),
-    0,
+    [message, notify] = useState<Notice | null>(null);
+  const active = state.summary.active;
+  const items = useMemo(
+    () =>
+      Object.entries(draft.cart).map(([productId, quantity]) => ({
+        productId,
+        quantity,
+      })),
+    [draft.cart],
   );
-  const quantity = Object.values(draft.cart).reduce((n, v) => n + v, 0);
+  const quantity = items.reduce((n, line) => n + line.quantity, 0);
+  const [quote, setQuote] = useState<{
+    items: typeof items;
+    quote: Quote;
+    version: number;
+  } | null>(null);
+  const [quoteFailed, setQuoteFailed] = useState(false);
+  useEffect(() => {
+    let current = true;
+    setQuoteFailed(false);
+    if (offline || !items.length) return;
+    const timer = window.setTimeout(() => {
+      actions
+        .cotizarPedido({ items })
+        .then((value) => {
+          if (current)
+            setQuote({ items, quote: value, version: state.version });
+        })
+        .catch(() => {
+          if (current) setQuoteFailed(true);
+        });
+    }, 100);
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [items, actions.cotizarPedido, offline, state.version]);
+  const exact =
+    quote?.items === items && quote.version === state.version
+      ? quote.quote
+      : null;
+  const totalText = !quantity
+    ? money(0, lang)
+    : exact
+      ? money(exact.total, lang)
+      : offline || quoteFailed
+        ? t.quotePending
+        : t.checkingTotal;
   useEffect(() => saveDraft(draft), [draft]);
   useEffect(() => {
     if (message) {
-      const timer = window.setTimeout(() => notify(""), 6500);
+      const timer = window.setTimeout(() => notify(null), 6500);
       return () => window.clearTimeout(timer);
     }
   }, [message]);
@@ -45,22 +93,25 @@ export function Cash({ state, lang, mutate, compact = false }: OperationProps) {
     lock.current = true;
     setBusy(true);
     try {
-      const result = await mutate("/orders", {
+      const result = await actions.crearPedido({
         key: draft.orderKey,
         mode: draft.mode,
         table: draft.table,
-        items: Object.entries(draft.cart).map(([productId, quantity]) => ({
-          productId,
-          quantity,
-        })),
+        items,
       });
       if (!result) return;
       const next = newDraft();
       saveDraft(next);
       setDraft(next);
-      notify(t.confirmed + " #" + result.id);
+      notify(
+        result.kind === "confirmed"
+          ? { key: "confirmed", id: result.id }
+          : { key: result.kind === "rejected" ? "queueRejected" : "queued" },
+      );
     } catch (err) {
-      notify(err instanceof Error ? err.message : t.loadingError);
+      notify(
+        err instanceof Error ? { error: err.message } : { key: "loadingError" },
+      );
     } finally {
       lock.current = false;
       setBusy(false);
@@ -136,16 +187,25 @@ export function Cash({ state, lang, mutate, compact = false }: OperationProps) {
         </div>
       </header>
       <div className="ops-feedback" role="status">
-        {message}
+        {message &&
+          ("error" in message
+            ? apiMessage(message.error, lang)
+            : String(t[message.key]) + (message.id ? " #" + message.id : ""))}
       </div>
       {tab === "orders" ? (
-        <Orders state={state} lang={lang} mutate={mutate} notify={notify} />
+        <Orders
+          state={state}
+          lang={lang}
+          actions={actions}
+          offline={offline}
+          notify={notify}
+        />
       ) : (
         <div className="ops-pos">
           {quantity > 0 && (
             <button className="ops-jump ops-primary" onClick={jump}>
               <ShoppingBasket size={17} />
-              {t.review} <b>{money(subtotal, lang)}</b>
+              {t.review} <b>{totalText}</b>
             </button>
           )}
           <Menu
@@ -157,6 +217,8 @@ export function Cash({ state, lang, mutate, compact = false }: OperationProps) {
             compact={compact}
           />
           <Cart
+            quote={exact}
+            totalText={totalText}
             draft={draft}
             products={state.products}
             lang={lang}

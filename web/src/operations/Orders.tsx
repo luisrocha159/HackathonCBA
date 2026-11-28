@@ -18,6 +18,7 @@ import {
 } from "./copy";
 import type { OperationProps, Order } from "./shared";
 
+import type { Notice } from "./Cash";
 type Action = { order: Order; kind: "pay" | "cancel" };
 function OrderDialog({
   action,
@@ -32,7 +33,7 @@ function OrderDialog({
   busy: boolean;
   error: string;
   close: () => void;
-  submit: (body: object) => void;
+  submit: (body: { method?: string; reason?: string }) => void;
 }) {
   const t = copy[lang],
     heading = useId();
@@ -132,10 +133,11 @@ function OrderDialog({
 export function Orders({
   state,
   lang,
-  mutate,
+  actions,
+  offline,
   notify,
-}: Pick<OperationProps, "state" | "lang" | "mutate"> & {
-  notify: (msg: string) => void;
+}: Pick<OperationProps, "state" | "lang" | "actions" | "offline"> & {
+  notify: (msg: Notice) => void;
 }) {
   const t = copy[lang];
   const [filter, setFilter] = useState<"active" | "unpaid" | "closed">(
@@ -156,29 +158,33 @@ export function Orders({
   async function run(
     order: Order,
     kind: "pay" | "deliver" | "cancel",
-    body: object = {},
+    body: { method?: string; reason?: string } = {},
   ) {
     if (lock.current) return;
     lock.current = true;
     setBusy(true);
     setDialogError("");
     try {
-      const result = await mutate("/orders/" + order.id + "/" + kind, body);
-      if (!result) return;
+      if (kind === "deliver") await actions.entregarPedido({ id: order.id });
+      if (kind === "pay")
+        await actions.cobrarPedido({ id: order.id, method: body.method! });
+      if (kind === "cancel")
+        await actions.cancelarPedido({ id: order.id, reason: body.reason! });
+
       setAction(null);
-      notify(
-        (kind === "deliver"
-          ? t.delivered
-          : kind === "pay"
-            ? t.paymentSaved
-            : t.cancelled) +
-          " #" +
-          order.id,
-      );
+      notify({
+        key:
+          kind === "deliver"
+            ? "delivered"
+            : kind === "pay"
+              ? "paymentSaved"
+              : "cancelled",
+        id: order.id,
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : t.loadingError;
       if (action) setDialogError(message);
-      else notify(message);
+      else notify({ error: message });
     } finally {
       lock.current = false;
       setBusy(false);
@@ -255,7 +261,7 @@ export function Orders({
               {!o.paid && (
                 <button
                   className="ops-primary"
-                  disabled={busy}
+                  disabled={busy || offline}
                   onClick={() => setAction({ order: o, kind: "pay" })}
                 >
                   <Banknote size={16} />
@@ -265,7 +271,7 @@ export function Orders({
               {o.status === "Listo" && o.paid && (
                 <button
                   className="ops-primary"
-                  disabled={busy}
+                  disabled={busy || offline}
                   onClick={() => run(o, "deliver")}
                 >
                   <Check size={16} />
@@ -275,7 +281,7 @@ export function Orders({
               {o.status === "Pendiente" && !o.paid && (
                 <button
                   className="ops-outline"
-                  disabled={busy}
+                  disabled={busy || offline}
                   onClick={() => setAction({ order: o, kind: "cancel" })}
                 >
                   {t.cancel}
@@ -302,7 +308,7 @@ export function Orders({
         <OrderDialog
           action={action}
           lang={lang}
-          busy={busy}
+          busy={busy || offline}
           error={dialogError}
           close={() => {
             setAction(null);

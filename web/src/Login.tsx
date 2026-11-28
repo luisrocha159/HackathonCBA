@@ -55,15 +55,17 @@ export function Login({
   lang,
   setLang,
   login,
+  offline,
 }: {
   lang: Lang;
   setLang: (v: Lang) => void;
+  offline: boolean;
   login: (r: Role, p: string) => Promise<void>;
 }) {
   const m = messages[lang],
     [role, setRole] = useState<Role | null>(null),
     [pin, setPin] = useState(""),
-    [error, setError] = useState(""),
+    [error, setError] = useState<"badPin" | "offline" | "">(""),
     [busy, setBusy] = useState(false);
   async function submit() {
     if (!role || busy || !pin) return;
@@ -72,11 +74,9 @@ export function Login({
       await login(role, pin);
     } catch (e) {
       setError(
-        e instanceof TypeError
-          ? m.offline
-          : e instanceof Error
-            ? e.message
-            : m.badPin,
+        offline || !navigator.onLine || e instanceof TypeError
+          ? "offline"
+          : "badPin",
       );
       setPin("");
     } finally {
@@ -191,11 +191,11 @@ export function Login({
                       <Delete />
                     </button>
                   </div>
-                  {error && <p role="alert">{error}</p>}
+                  {error && <p role="alert">{m[error]}</p>}
                   <button
                     className="primary-btn"
                     type="submit"
-                    disabled={!pin || busy}
+                    disabled={!pin || busy || offline}
                   >
                     {m.enter}
                   </button>
