@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { actionConfirmation, followConfirmation, purchaseCard, verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../tmp/verificacion-integracion-local/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-cierre-local/", import.meta.url);
 const expect = playwrightExpect.configure({ timeout: 18_000 });
 const api = await apiStation("admin");
 const app = await preview({
@@ -136,6 +136,27 @@ async function place(cash, cook, bar, id, table, items, total) {
 }
 async function online() {
   const admin = await station("admin", "1234");
+  await admin.goto(origin + "/#inventory/moves");
+  const history = admin.locator(".inventory-history");
+  for (const [id, mode, total] of [
+    ["098", "Mesa 2", "76,00"],
+    ["099", "Para llevar", "70,00"],
+    ["100", "Mesa 4", "66,00"],
+  ]) {
+    const record = history.locator(".inventory-history-orders > li").filter({
+      hasText: "#" + id,
+    });
+    await expect(record).toContainText(mode + " · Entregado");
+    await expect(record).toContainText("Total Bs " + total);
+  }
+  for (const id of ["MER-01", "MER-02", "MER-03", "MER-04", "MER-05", "MER-06"])
+    await expect(history.getByText(id, { exact: true })).toBeVisible();
+  const officialPrice = history.locator(".inventory-price-feature");
+  await expect(officialPrice).toContainText("PH-04");
+  await expect(officialPrice.locator("time")).toHaveAttribute("datetime", /^2026-11-27/);
+  await expect(officialPrice).toContainText("Bs 48,00/kg");
+  await expect(officialPrice).toContainText("Bs 56,00/kg");
+  await capture(admin, "historial-paquete-oficial");
   await updateBeefPrice(admin);
   await admin.goto(origin + "/#command");
   const [cash, cook, bar] = await Promise.all([

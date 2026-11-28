@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { localDateTime } from "../ai/model-state";
+import { strings } from "../i18n";
 import type { Ingredient, State } from "../types";
 import {
   auditDetail,
@@ -530,6 +531,7 @@ function WasteRecords({
             <li key={w.id}>
               <div>
                 <b>{itemName(lang, w.ingredientId, w.name)}</b>
+                {w.historical && <small>{w.id}</small>}
                 <p className="inventory-record-note">
                   {w.historical ? term(lang, w.reason) : w.reason}
                 </p>
@@ -553,7 +555,8 @@ function WasteRecords({
 
 function OfficialOrders({ state, lang }: { state: State; lang: Language }) {
   const t = translator(lang),
-    labels = inventoryText(lang);
+    labels = inventoryText(lang),
+    ops = strings(lang).ops;
   const historical = state.orders.filter((o) => o.historical);
   return (
     <div className="inventory-record-group">
@@ -568,12 +571,18 @@ function OfficialOrders({ state, lang }: { state: State; lang: Language }) {
                   {dateLabel(lang, order.createdAt)} ·{" "}
                   {dateLabel(lang, order.createdAt, true)}
                 </time>
+                <small>
+                  {order.mode === "mesa" ? `${ops.table} ${order.table}` : ops.takeaway}
+                  {" · "}{term(lang, order.status)}
+                </small>
+                <strong>{t("total")} {cash(lang, order.total)}</strong>
               </div>
               <ul>
                 {order.items.map((item) => (
                   <li key={item.productId}>
                     {number(lang, item.quantity)} ×{" "}
                     {itemName(lang, item.productId, item.name)}
+                    {" · "}{cash(lang, item.price)}/{t("unit")}
                   </li>
                 ))}
               </ul>
@@ -644,6 +653,7 @@ function SupplierPrices({
                     >
                       <div>
                         {highlight && <b>{labels("beefIncrease")}</b>}
+                        {p.origin === "paquete" && <small>{p.id}</small>}
                         <span>{supplierName(state, p.supplierId)}</span>
                         <time dateTime={p.date}>
                           {dateLabel(lang, p.date)} ·{" "}

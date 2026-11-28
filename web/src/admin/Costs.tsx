@@ -563,6 +563,7 @@ function PriceHistory({
                               )}
                             </b>
                           )}
+                          {price.origin === "paquete" && <small>{price.id}</small>}
                           <span>{supplier}</span>
                           <time dateTime={price.date}>
                             {dateLabel(lang, price.date)}
