@@ -4,6 +4,7 @@ env.local
 data/
 docs/evidence/*
 !docs/evidence/evaluacion-ia.json
+!docs/evidence/copiloto-modelos.json
 tmp/
 node_modules/
 web/dist/

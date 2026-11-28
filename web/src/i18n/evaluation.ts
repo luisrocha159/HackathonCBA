@@ -1,4 +1,5 @@
 import type { Lang } from "../types";
+import { planText } from "./plan";
 const metrics: Record<string, [string, string]> = {
   mae: ["Error absoluto medio", "Mean absolute error"],
   coverage: ["Cobertura P10–P90", "P10–P90 coverage"],
@@ -23,3 +24,16 @@ const metrics: Record<string, [string, string]> = {
 };
 export const metricName = (lang: Lang, id: string) =>
   metrics[id]?.[lang === "es" ? 0 : 1] ?? id;
+
+export function evaluationSource(
+  lang: Lang,
+  module: string,
+  source: "official" | "synthetic",
+) {
+  if (source === "synthetic") return planText(lang)("synthetic");
+  if (module === "prices")
+    return lang === "es"
+      ? "Caso oficial + supuestos"
+      : "Official case + assumptions";
+  return planText(lang)("official");
+}
