@@ -12,6 +12,8 @@ En el ensayo fijo, GLM validó 4/10 respuestas. OpenRouter informó el costo com
 
 GLM quedó por debajo del objetivo del 90 %. Tras el reintento persistieron dos rechazos de esquema y cuatro por cifras no permitidas. En DeepSeek persistieron un rechazo de esquema y una justificación o resumen sin referencia. Ninguno de los dos modelos tuvo una respuesta truncada en este ensayo. El registro conserva la clasificación de cada intento; la categoría de esquema agrupa varias comprobaciones estructurales. La prueba fija cada modelo para atribuirle el resultado y la factura. La medición del flujo combinado se registra por separado en `combinedFlow` con sus costos, rechazos y normalizaciones.
 
+En fase 4B, las diez consultas combinadas costaron **USD 0,010457636** (media USD 0,0010457636 con los reintentos). Seis obtuvieron respuesta validada de DeepSeek y una de GLM. En las otras tres el proveedor agotó el plazo. Para cinco intentos cancelados, la Edge conservó el costo como desconocido y se recuperó el cargo exacto del registro de generaciones de OpenRouter. La tabla mensual usa la media histórica de DeepSeek indicada arriba. [Medición combinada](evidence/copiloto-modelos.json)
+
 | Locales | Consultas (5 × 30 × locales) | OpenRouter (media × consultas) | Supabase Pro | Vercel Pro | Total mensual USD |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 150 | 0,1977 | 25,00 | 20,00 | **45,20** |

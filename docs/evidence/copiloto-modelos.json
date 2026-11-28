@@ -881,5 +881,468 @@
         }
       ]
     }
-  ]
+  ],
+  "combinedFlow": {
+    "asOf": "2026-11-28T12:25:00-04:00",
+    "startedAt": "2026-11-28T09:34:57.908Z",
+    "measuredAt": "2026-11-28T09:38:10.536Z",
+    "factsSha256": "1b00bbaaf5bf2bb51c6566a858a2ddaee0fd62991aac568941c375976ed9cbe4",
+    "methodology": "Diez preguntas de fase 4 desde el navegador. Ruta desplegada sin fijar modelo; solo se añade el límite de gasto restante. Mediana de los dos tiempos centrales y p90 por rango más próximo sobre las diez consultas. browserMs incluye el envío por clic y la recepción en la interfaz. edgeMs incluye los intentos al proveedor y la validación.",
+    "models": [
+      "deepseek/deepseek-v4.1-flash",
+      "z-ai/glm-5.3-flash"
+    ],
+    "budgetUsd": 0.03,
+    "totalUsd": 0.010457636,
+    "billingSource": "usage.cost en la respuesta. Si el cuerpo venció, billing.usd corresponde a usage en el detalle de la generación de OpenRouter. usd conserva el dato original de la Edge y billedUsd el total conciliado.",
+    "conservativeSpendUsd": 0.010457635999999998,
+    "verified": 7,
+    "verifiedRate": 0.7,
+    "servedBy": {
+      "local": 3,
+      "z-ai/glm-5.3-flash": 1,
+      "deepseek/deepseek-v4.1-flash": 6
+    },
+    "attemptReasons": {
+      "unknown_reference": 5,
+      "timeout": 5,
+      "disallowed_number": 2,
+      "verified": 7,
+      "truncated": 1,
+      "schema_sin_recomendaciones": 1
+    },
+    "normalizations": {},
+    "edge": {
+      "medianMs": 5946,
+      "p90Ms": 12004
+    },
+    "browser": {
+      "medianMs": 6611.5,
+      "p90Ms": 12384
+    },
+    "screenshotCase": "order-time",
+    "runs": [
+      {
+        "case": "prioridades",
+        "lang": "es",
+        "question": "¿Qué debo priorizar durante el servicio y qué dato lo justifica?",
+        "usageId": "b88f7993-2978-4f7b-bff1-a999b854f980",
+        "verified": false,
+        "servedBy": "local",
+        "lastModel": null,
+        "result": "timeout",
+        "edgeMs": 12004,
+        "browserMs": 13911,
+        "usd": null,
+        "conservativeSpendUsd": 0.00148555,
+        "attempts": [
+          {
+            "cost": 0.000898,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 5564,
+            "inputTokens": 1945,
+            "finishReason": "stop",
+            "outputTokens": 813,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": null,
+            "model": null,
+            "reason": "timeout",
+            "status": null,
+            "latencyMs": 2919,
+            "inputTokens": null,
+            "finishReason": null,
+            "outputTokens": null,
+            "requestedModel": "deepseek/deepseek-v4.1-flash",
+            "billing": {
+              "usd": 0.00039086,
+              "generationId": "gen-1795858506-xg1LgIzbvCKVS2nYPiLh"
+            }
+          },
+          {
+            "cost": null,
+            "model": null,
+            "reason": "timeout",
+            "status": 200,
+            "latencyMs": 3500,
+            "inputTokens": null,
+            "finishReason": null,
+            "outputTokens": null,
+            "requestedModel": "z-ai/glm-5.3-flash",
+            "billing": {
+              "usd": 0.00019669,
+              "generationId": "gen-1795858509-0hoLbetfEykyJ4eqaIbk"
+            }
+          }
+        ],
+        "billedUsd": 0.00148555
+      },
+      {
+        "case": "compras",
+        "lang": "es",
+        "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?",
+        "usageId": "762c602b-694c-4e6a-b20c-3b32b624ffae",
+        "verified": false,
+        "servedBy": "local",
+        "lastModel": null,
+        "result": "timeout",
+        "edgeMs": 12009,
+        "browserMs": 12384,
+        "usd": null,
+        "conservativeSpendUsd": 0.00162068,
+        "attempts": [
+          {
+            "cost": 0.00061417,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 2992,
+            "inputTokens": 1953,
+            "finishReason": "stop",
+            "outputTokens": 374,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00069191,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 3598,
+            "inputTokens": 1979,
+            "finishReason": "stop",
+            "outputTokens": 486,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": null,
+            "model": null,
+            "reason": "timeout",
+            "status": 200,
+            "latencyMs": 5417,
+            "inputTokens": null,
+            "finishReason": null,
+            "outputTokens": null,
+            "requestedModel": "z-ai/glm-5.3-flash",
+            "billing": {
+              "usd": 0.0003146,
+              "generationId": "gen-1795858520-bCEdhCT5lSk1cbWGAkvc"
+            }
+          }
+        ],
+        "billedUsd": 0.00162068
+      },
+      {
+        "case": "pedido-mesa",
+        "lang": "es",
+        "question": "¿Cuánto sumó el pedido #101 de la mesa 3?",
+        "usageId": "3e405d1a-96e9-42b6-8529-c627e9a959f4",
+        "verified": true,
+        "servedBy": "z-ai/glm-5.3-flash",
+        "lastModel": "z-ai/glm-5.3-flash",
+        "result": "verified",
+        "edgeMs": 7766,
+        "browserMs": 8362,
+        "usd": 0.0012772699999999998,
+        "conservativeSpendUsd": 0.0012772699999999998,
+        "attempts": [
+          {
+            "cost": 0.00036336,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 1718,
+            "inputTokens": 1649,
+            "finishReason": "stop",
+            "outputTokens": 77,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.0003826,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "disallowed_number",
+            "status": 200,
+            "latencyMs": 1933,
+            "inputTokens": 1675,
+            "finishReason": "stop",
+            "outputTokens": 99,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00028418,
+            "model": "z-ai/glm-5.3-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 1843,
+            "inputTokens": 1521,
+            "finishReason": "stop",
+            "outputTokens": 133,
+            "requestedModel": "z-ai/glm-5.3-flash"
+          },
+          {
+            "cost": 0.00024713,
+            "model": "z-ai/glm-5.3-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2270,
+            "inputTokens": 1546,
+            "finishReason": "stop",
+            "outputTokens": 71,
+            "requestedModel": "z-ai/glm-5.3-flash"
+          }
+        ],
+        "billedUsd": 0.0012772699999999998
+      },
+      {
+        "case": "bebidas",
+        "lang": "es",
+        "question": "¿Qué stock queda de Soda botella 500 ml y qué se puede comprobar antes de reponerla?",
+        "usageId": "6fdb64e0-10c0-45fc-a035-1295e77024ac",
+        "verified": false,
+        "servedBy": "local",
+        "lastModel": null,
+        "result": "timeout",
+        "edgeMs": 12002,
+        "browserMs": 12383,
+        "usd": null,
+        "conservativeSpendUsd": 0.00174523,
+        "attempts": [
+          {
+            "cost": 0.00115126,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "truncated",
+            "status": 200,
+            "latencyMs": 6449,
+            "inputTokens": 1954,
+            "finishReason": "length",
+            "outputTokens": 1200,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": null,
+            "model": null,
+            "reason": "timeout",
+            "status": null,
+            "latencyMs": 2051,
+            "inputTokens": null,
+            "finishReason": null,
+            "outputTokens": null,
+            "requestedModel": "deepseek/deepseek-v4.1-flash",
+            "billing": {
+              "usd": 0.00029653,
+              "generationId": "gen-1795858542-rEilzDETllUCeZwr5Mm7"
+            }
+          },
+          {
+            "cost": null,
+            "model": null,
+            "reason": "timeout",
+            "status": 200,
+            "latencyMs": 3500,
+            "inputTokens": null,
+            "finishReason": null,
+            "outputTokens": null,
+            "requestedModel": "z-ai/glm-5.3-flash",
+            "billing": {
+              "usd": 0.00029744,
+              "generationId": "gen-1795858544-lveYo25XlHztayyzDXKZ"
+            }
+          }
+        ],
+        "billedUsd": 0.00174523
+      },
+      {
+        "case": "intervalo",
+        "lang": "es",
+        "question": "¿Qué significan P10 y P90 para la demanda del clásico en la próxima jornada?",
+        "usageId": "059bf18a-0023-487b-8239-0a5dc589f24a",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 2141,
+        "browserMs": 2840,
+        "usd": 0.000383162,
+        "conservativeSpendUsd": 0.000383162,
+        "attempts": [
+          {
+            "cost": 0.000383162,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2138,
+            "inputTokens": 1952,
+            "finishReason": "stop",
+            "outputTokens": 89,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.000383162
+      },
+      {
+        "case": "precios",
+        "lang": "es",
+        "question": "¿Qué precio sugiere el plan para PROD-01 y quién debe aprobarlo?",
+        "usageId": "3cb4fd12-22ec-4014-a7cf-9902916094c9",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 5655,
+        "browserMs": 6364,
+        "usd": 0.0011256500000000002,
+        "conservativeSpendUsd": 0.0011256500000000002,
+        "attempts": [
+          {
+            "cost": 0.0005707,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "schema_sin_recomendaciones",
+            "status": 200,
+            "latencyMs": 2902,
+            "inputTokens": 1950,
+            "finishReason": "stop",
+            "outputTokens": 308,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00055495,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2749,
+            "inputTokens": 1980,
+            "finishReason": "stop",
+            "outputTokens": 275,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.0011256500000000002
+      },
+      {
+        "case": "uncertainty",
+        "lang": "en",
+        "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price.",
+        "usageId": "2ba07978-0e5e-4a56-9174-2e284c5a6428",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 4799,
+        "browserMs": 5348,
+        "usd": 0.00085249,
+        "conservativeSpendUsd": 0.00085249,
+        "attempts": [
+          {
+            "cost": 0.00085249,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 4797,
+            "inputTokens": 1856,
+            "finishReason": "stop",
+            "outputTokens": 769,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.00085249
+      },
+      {
+        "case": "order-time",
+        "lang": "en",
+        "question": "At what time was takeaway order #102 placed and what was its total?",
+        "usageId": "4950fe5e-1701-444b-b477-6ae64f5ab7d9",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 2016,
+        "browserMs": 2832,
+        "usd": 0.00034575,
+        "conservativeSpendUsd": 0.00034575,
+        "attempts": [
+          {
+            "cost": 0.00034575,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2014,
+            "inputTokens": 1570,
+            "finishReason": "stop",
+            "outputTokens": 73,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.00034575
+      },
+      {
+        "case": "table",
+        "lang": "en",
+        "question": "What was sold at table 1 in order #103?",
+        "usageId": "ddacac03-7c54-47d2-9347-c6ee75b65dc1",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 1988,
+        "browserMs": 2833,
+        "usd": 0.000362722,
+        "conservativeSpendUsd": 0.000362722,
+        "attempts": [
+          {
+            "cost": 0.000362722,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 1986,
+            "inputTokens": 1581,
+            "finishReason": "stop",
+            "outputTokens": 166,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.000362722
+      },
+      {
+        "case": "buy-or-wait",
+        "lang": "en",
+        "question": "Should I approve the beef purchase now? Explain the stock and the risk of waiting.",
+        "usageId": "bef7fecc-ec89-4777-9cf6-cf51a9f35697",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 6237,
+        "browserMs": 6859,
+        "usd": 0.001259132,
+        "conservativeSpendUsd": 0.001259132,
+        "attempts": [
+          {
+            "cost": 0.00062063,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "disallowed_number",
+            "status": 200,
+            "latencyMs": 3484,
+            "inputTokens": 1857,
+            "finishReason": "stop",
+            "outputTokens": 412,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.000638502,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2750,
+            "inputTokens": 1883,
+            "finishReason": "stop",
+            "outputTokens": 502,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "billedUsd": 0.001259132
+      }
+    ]
+  }
 }
