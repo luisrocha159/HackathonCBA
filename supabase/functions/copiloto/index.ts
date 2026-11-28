@@ -126,6 +126,7 @@ Deno.serve(async (req) => {
         })
       : {
           reason: "no_key",
+          attempts: [],
           usage: {
             model: null,
             inputTokens: null,
@@ -137,7 +138,13 @@ Deno.serve(async (req) => {
     const log = await rpc(
       "finalizar_consulta_copiloto",
       {
-        payload: { id, ...result.usage, latencyMs, validation: result.reason },
+        payload: {
+          id,
+          ...result.usage,
+          latencyMs,
+          validation: result.reason,
+          attempts: result.attempts,
+        },
       },
       true,
     );
@@ -145,7 +152,8 @@ Deno.serve(async (req) => {
     return reply({
       mode: result.plan ? "llm" : "local",
       reason: result.reason,
-      plan: result.plan || localPlan(input.lang, input.question),
+      attempts: result.attempts,
+      plan: result.plan || localPlan(input.lang, input.question, facts),
       ...result.usage,
       latencyMs,
     });

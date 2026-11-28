@@ -97,12 +97,17 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
     "La jornada",
   );
   if (process.env.TEST_COPILOT_LIVE === "1") {
-    await admin.getByTestId("copilot-question").fill("¿Qué debo revisar hoy?");
+    await admin
+      .getByTestId("copilot-question")
+      .fill(
+        "¿Cuánto suman las ventas de la jornada y cuánta carne de res queda?",
+      );
     await admin.getByTestId("copilot-ask").click();
     await expect(admin.getByTestId("copilot-mode")).toContainText(
       "Cifras verificadas",
       { timeout: 45000 },
     );
+    await expect(admin.getByTestId("copilot-summary")).toContainText("504");
     await capture(admin, "plan-del-dia");
   }
   await cash.getByTestId("cash-new").click();

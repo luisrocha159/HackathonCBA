@@ -3,12 +3,15 @@ import {
   type Language,
   type Plan,
   planSchema,
-  validPlan,
+  planFailure,
+  identifiersFor,
+  ordersForQuestion,
+  formatFact,
 } from "./contract.ts";
 import { systemPrompt } from "./prompt.ts";
 export const defaultModels = [
-  "deepseek/deepseek-v4.1-flash",
   "z-ai/glm-5.3-flash",
+  "deepseek/deepseek-v4.1-flash",
 ] as const;
 type Model = (typeof defaultModels)[number];
 export function allowedModel(value: unknown): value is Model {
@@ -36,7 +39,15 @@ export interface Usage {
   outputTokens: number | null;
   cost: number | null;
 }
+export interface Attempt extends Usage {
+  requestedModel: Model;
+  reason: string;
+  status: number | null;
+  finishReason: string | null;
+  latencyMs: number;
+}
 export interface Outcome {
+  attempts: Attempt[];
   plan?: Plan;
   reason: string;
   usage: Usage;
@@ -61,18 +72,17 @@ export async function askProvider(
 ): Promise<Outcome> {
   const { key, model, referer, facts, lang, question } = options;
   const models = model === undefined ? defaultModels : [model];
-  const deadline = Date.now() + 25000;
-  let repaired = false,
-    retried = false;
-  const attempts: Usage[] = [];
+  const deadline = Date.now() + 20_000;
+  const attempts: Attempt[] = [];
   const finish = (reason: string, plan?: Plan): Outcome => {
-    const sum = (key: "inputTokens" | "outputTokens" | "cost") =>
-      attempts.length && attempts.every((a) => a[key] !== null)
-        ? attempts.reduce((s, a) => s + a[key]!, 0)
+    const sum = (field: "inputTokens" | "outputTokens" | "cost") =>
+      attempts.length && attempts.every((a) => a[field] !== null)
+        ? attempts.reduce((total, a) => total + a[field]!, 0)
         : null;
     return {
       reason,
       plan,
+      attempts,
       usage: {
         model: attempts.at(-1)?.model ?? null,
         inputTokens: sum("inputTokens"),
@@ -82,96 +92,150 @@ export async function askProvider(
     };
   };
   if (!models.every(allowedModel)) return finish("provider_error");
-  try {
-    while (Date.now() < deadline) {
+  const matching = ordersForQuestion(facts, question);
+  const orders = matching.length
+    ? matching
+    : facts.filter((f) => f.key.startsWith("PED-") && f.key.endsWith(".total"));
+  const selected = new Set(orders.slice(0, 3).map((o) => o.key.split(".")[0]));
+  const supplied = facts.filter(
+    (f) => !f.key.startsWith("PED-") || selected.has(f.key.split(".")[0]),
+  );
+  const context = JSON.stringify({
+    language: lang,
+    question,
+    allowedIdentifiers: identifiersFor(supplied),
+    facts: supplied.map((f) => [f.id, f.label, formatFact(f, lang), f.source]),
+  });
+  for (const requestedModel of models) {
+    let feedback = "";
+    for (let i = 0; i < 2; i++) {
       const remaining = deadline - Date.now();
-      const response = await send(
-        "https://openrouter.ai/api/v1/chat/completions",
-        {
-          method: "POST",
-          signal: AbortSignal.timeout(Math.max(1, remaining)),
-          headers: {
-            Authorization: "Bearer " + key,
-            "Content-Type": "application/json",
-            "HTTP-Referer": referer,
-            "X-OpenRouter-Title": "El Valle",
-            "X-OpenRouter-App-Visibility": "hidden",
-          },
-          body: JSON.stringify({
-            models,
-            provider: {
-              require_parameters: true,
-              data_collection: "deny",
-              zdr: true,
-              max_price: { prompt: 0.3, completion: 1.2 },
-              sort: { by: "throughput", partition: "model" },
-            },
-            reasoning: { effort: "low" },
-            response_format: {
-              type: "json_schema",
-              json_schema: {
-                name: "el_valle_plan",
-                strict: true,
-                schema: planSchema,
-              },
-            },
-            max_tokens: 3000,
-            messages: [
-              {
-                role: "system",
-                content:
-                  systemPrompt +
-                  (repaired
-                    ? " Your previous answer failed validation. Rewrite with existing references only; use no other numbers."
-                    : ""),
-              },
-              {
-                role: "user",
-                content: JSON.stringify({ language: lang, question, facts }),
-              },
-            ],
-          }),
+      if (remaining <= 0) return finish("timeout");
+      const body = JSON.stringify({
+        model: requestedModel,
+        provider: {
+          require_parameters: true,
+          data_collection: "deny",
+          zdr: true,
+          max_price: { prompt: 0.3, completion: 1.2 },
+          sort: { by: "throughput", partition: "model" },
         },
-      );
-      const json = await response.json().catch(() => null);
-      const status = Number(json?.error?.code) || response.status;
-      if (status === 429) {
-        if (retried) return finish("rate_limit");
-        retried = true;
-        const delay = retryDelay(response.headers.get("Retry-After"));
-        if (Date.now() + delay >= deadline) return finish("rate_limit");
-        await new Promise((resolve) => setTimeout(resolve, delay));
-        continue;
-      }
-      if (status === 402) return finish("credits");
-      if (!response.ok || !json || json.error) return finish("provider_error");
-      const n = (v: unknown) =>
-        typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
-      attempts.push({
-        model: typeof json.model === "string" ? json.model : null,
-        inputTokens: n(json.usage?.prompt_tokens),
-        outputTokens: n(json.usage?.completion_tokens),
-        cost: n(json.usage?.cost),
+        reasoning: {
+          effort: requestedModel === defaultModels[0] ? "low" : "none",
+        },
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name: "el_valle_plan",
+            strict: true,
+            schema: planSchema,
+          },
+        },
+        max_tokens: 1200,
+        messages: [
+          { role: "system", content: systemPrompt + feedback },
+          { role: "user", content: context },
+        ],
       });
-      if (!models.some((sent) => sent === json.model))
-        return finish("provider_error");
-      let output;
+      // El banco fija como techo de entrada los bytes completos más margen de plantilla.
+      if (new TextEncoder().encode(body).length + 512 > 12_000)
+        return finish("context_limit");
+      const attempt: Attempt = {
+        requestedModel,
+        model: null,
+        finishReason: null,
+        status: null,
+        inputTokens: null,
+        outputTokens: null,
+        cost: null,
+        latencyMs: 0,
+        reason: "provider_error",
+      };
+      attempts.push(attempt);
+      const start = performance.now();
+      let plan: Plan | undefined;
+      let delay = 0;
       try {
-        output = JSON.parse(json.choices?.[0]?.message?.content);
-      } catch {
-        /* La respuesta se somete al mismo validador. */
+        const response = await send(
+          "https://openrouter.ai/api/v1/chat/completions",
+          {
+            method: "POST",
+            signal: AbortSignal.timeout(remaining),
+            headers: {
+              Authorization: "Bearer " + key,
+              "Content-Type": "application/json",
+              "HTTP-Referer": referer,
+              "X-OpenRouter-Title": "El Valle",
+              "X-OpenRouter-App-Visibility": "hidden",
+            },
+            body,
+          },
+        );
+        attempt.status = response.status;
+        const raw = await response.text();
+        let json;
+        try {
+          json = JSON.parse(raw);
+        } catch {
+          /* El estado HTTP sigue disponible. */
+        }
+        attempt.status = Number(json?.error?.code) || response.status;
+        attempt.model = typeof json?.model === "string" ? json.model : null;
+        const n = (v: unknown) =>
+          typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+        attempt.inputTokens = n(json?.usage?.prompt_tokens);
+        attempt.outputTokens = n(json?.usage?.completion_tokens);
+        attempt.cost = n(json?.usage?.cost);
+        const choice = json?.choices?.[0];
+        attempt.finishReason =
+          typeof choice?.finish_reason === "string"
+            ? choice.finish_reason
+            : null;
+        if (attempt.status === 402) attempt.reason = "credits";
+        else if (attempt.status === 429) {
+          attempt.reason = "rate_limit";
+          delay = retryDelay(response.headers.get("Retry-After"));
+        } else if (response.ok && !json?.error) {
+          if (!json) attempt.reason = "invalid_json";
+          else if (attempt.model !== requestedModel)
+            attempt.reason = "provider_error";
+          else if (attempt.finishReason === "length")
+            attempt.reason = "truncated";
+          else if (attempt.finishReason && attempt.finishReason !== "stop")
+            attempt.reason = "provider_error";
+          else {
+            try {
+              const candidate = JSON.parse(choice?.message?.content);
+              attempt.reason = planFailure(candidate, supplied) ?? "verified";
+              if (attempt.reason === "verified") plan = candidate;
+            } catch {
+              attempt.reason = "invalid_json";
+            }
+          }
+        }
+      } catch (error) {
+        if (
+          error instanceof Error &&
+          ["TimeoutError", "AbortError"].includes(error.name)
+        )
+          attempt.reason = "timeout";
+      } finally {
+        attempt.latencyMs = Math.round(performance.now() - start);
       }
-      if (validPlan(output, facts)) return finish("verified", output);
-      if (repaired) return finish("invalid_output");
-      repaired = true;
+      if (Date.now() >= deadline) return finish("timeout");
+      if (plan) return finish("verified", plan);
+      if (attempt.reason === "credits" || attempt.reason === "timeout")
+        return finish(attempt.reason);
+      if (attempt.reason === "provider_error") break;
+      if (i === 0 && delay > 0) {
+        if (Date.now() + delay >= deadline) break;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+      feedback =
+        " Previous attempt: " +
+        attempt.reason +
+        ". Use one short recommendation and cite only existing references. Express each amount with its reference alone.";
     }
-    return finish("timeout");
-  } catch (error) {
-    return finish(
-      error instanceof Error &&
-        ["TimeoutError", "AbortError"].includes(error.name)
-        ? "timeout"
-        : "provider_error",
-    );
   }
+  return finish(attempts.at(-1)?.reason ?? "provider_error");
 }
