@@ -10,6 +10,8 @@ Se utilizó **OpenAI Codex** como asistente para leer y analizar el PDF, consult
 
 El Plan del día combina Gamma–Poisson, compras newsvendor, escenarios con elasticidad y un detector robusto de discrepancias. Los cuatro módulos se ejecutan en TypeScript en el dispositivo. El copiloto usa OpenRouter desde una Edge Function de Supabase y se limita a redactar recomendaciones con referencias verificadas. El prompt que utiliza, las pruebas de rechazo y el uso real del proveedor están versionados. [Prompt](../supabase/functions/copiloto/prompt.ts) · [Pruebas del validador](../tests/copiloto.test.ts) · [Costos observados](evidence/copiloto-modelos.json)
 
+Para la demo de fase 4B, la Edge consulta primero DeepSeek V4.1 Flash (razonamiento `none`) y usa GLM 5.3 Flash (`low`) de respaldo. En las diez preguntas fijas de fase 4, DeepSeek validó 8 con una latencia mediana de 1,692 s. GLM validó 4 con una mediana de 2,832 s. Las pruebas automatizadas miden conformidad con el contrato de hechos y aprobación. El dueño evalúa la pertinencia de las explicaciones antes de actuar. [Evidencia por pregunta e intento](evidence/copiloto-modelos.json)
+
 ## Aportaciones del equipo
 
 En la revisión del paquete, Codex cotejó las siete tablas con los registros operativos, preparó las pruebas adicionales y automatizó la grabación del navegador con los datos del caso. El video muestra una ejecución del prototipo.
