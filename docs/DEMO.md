@@ -29,6 +29,14 @@ En Caja, las teclas 1–5 añaden productos y Ctrl+Enter confirma. Para comproba
 
 **Respaldo de demostración.** Desde el escenario inicial, **Ingresar los tres pedidos** carga las cantidades oficiales para avanzar las seis comandas. **Usar estados del paquete** reproduce el corte de los tres pedidos publicado en el reto. Escoge uno de esos recorridos o registra los pedidos manualmente. La recepción de compras y las mermas modifican los saldos, así que muéstralas después de cotejar el escenario.
 
+## Recorrido de IA, impacto y costo de la fase 4
+
+1. Después del alza y de los pedidos 101–103, abre **Inteligencia → Plan del día**. Consulta qué pedidos y mesas requieren atención. Lee el estado de validación junto a la respuesta. Si el servicio vuelve al modo local, muestra la causa y abre el registro de intentos.
+2. Antes de aprobar un cambio, selecciona el clásico en **Precios**. Compara el tope de Bs 2 con el precio que sugeriría el modelo sin tope. Lee el margen proyectado junto al de referencia y al de la regla tradicional.
+3. En **Impacto**, muestra la proyección de ventas, el origen sintético de los costos de compras y el valor del conteo de carne. Prueba la sensibilidad de los supuestos. El campo de tiempo de registro se completa al cronometrar a una persona. [Fórmulas y límites](IMPACTO.md)
+4. En **Uso del copiloto → Costo de operar**, señala el costo medio medido, las consultas diarias supuestas y los presupuestos de un local y cinco. Despliega los límites de los planes. En el historial, abre una consulta para mostrar el modelo, el costo y el motivo de cada intento disponible. [Costos y operación propuesta](VIABILIDAD.md)
+5. Al terminar, espera que se sincronicen las cajas y usa **Demo del jurado → Restaurar escenario** en la ventana acordada. Verifica que vuelva la jornada inicial sin los tres pedidos de prueba.
+
 ## Probar un corte de red
 
 1. En el puesto de caja ya sincronizado, corta la red de ese dispositivo y recarga la página del build. Comprueba **Sin conexión** y la hora de los datos guardados.
