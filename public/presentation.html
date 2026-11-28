@@ -162,17 +162,17 @@
         aria-label="Diapositiva 5 de 5"
       >
         <h2>¿Cuánto cuesta consultar al copiloto?</h2>
-        <p class="subtitle">Tres preguntas idénticas por modelo. Las nueve respuestas pasaron el validador de cifras.</p>
-        <table aria-label="Consultas reales a OpenRouter">
-          <thead><tr><th>Modelo</th><th>Latencia mediana</th><th>Costo medio por consulta</th></tr></thead>
+        <p class="subtitle">Las mismas tres preguntas en ES y EN. El costo incluye los intentos rechazados y los reintentos facturados.</p>
+        <table aria-label="Comparación del copiloto">
+          <thead><tr><th>Modelo</th><th>Validadas</th><th>Latencia mediana</th><th>Costo por consulta</th></tr></thead>
           <tbody>
-            <tr><td>Claude Opus 5.5</td><td>10,40 s</td><td>0,03205 USD</td></tr>
-            <tr><td>Claude Sonnet 5.5</td><td>7,58 s</td><td>0,01498 USD</td></tr>
-            <tr><td>Gemini 3.8 Flash</td><td>4,82 s</td><td>0,00342 USD</td></tr>
+            <tr><td>DeepSeek V4.1 Flash</td><td>1/3</td><td>12,748 s</td><td>0,008037 USD</td></tr>
+            <tr><td>GLM 5.3 Flash</td><td>2/3</td><td>4,576 s</td><td>0,000948 USD</td></tr>
+            <tr><td>Plantilla local</td><td>3/3</td><td>&lt; 1 ms en Node</td><td>0 USD</td></tr>
           </tbody>
         </table>
-        <p class="small-note">Cada cifra del resumen remite a un hecho del plan. Si falla la verificación tras el reintento
-          o se pierde la conexión, la aplicación explica los mismos hechos en modo local.</p>
+        <p class="small-note">GLM logró más respuestas válidas con menor costo y latencia en esta muestra.
+          El modo local usa plantillas y funciona sin conexión.</p>
         <div class="closing">
           <span>El administrador decide qué comprar,<br />qué precio cambiar y qué conteo ajustar.</span>
           <a href="/#demo">Abrir demostración →</a>

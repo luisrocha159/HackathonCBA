@@ -4,7 +4,7 @@
 
 La PWA ejecuta los cuatro modelos locales en el navegador. Postgres y Auth se ejecutan en Supabase. El copiloto consume tokens únicamente cuando el administrador hace una consulta remota. Cada registro conserva modelo, tokens, latencia, resultado del validador y costo declarado por OpenRouter en USD.
 
-Sobre tres preguntas iguales por modelo, Opus promedió USD 0,032047 por consulta, Sonnet USD 0,014983 y Flash USD 0,003419. Son observaciones de esta demo; el costo de otra jornada depende del proveedor, del contexto y de los reintentos. El modo local funciona con la última lectura guardada. [Mediciones por caso](evidence/copiloto-modelos.json)
+En las mismas tres preguntas, DeepSeek V4.1 Flash validó 1/3 respuestas, con 12,748 s de latencia mediana y USD 0,008037 por consulta. GLM 5.3 Flash validó 2/3, tardó 4,576 s y costó USD 0,000948 por consulta. Los costos medios incluyen intentos rechazados y reintentos facturados. El modo local validó 3/3 por USD 0, con menos de 1 ms de generación y validación de plantillas en Node. La muestra favorece usar GLM como principal por su tasa de validación, latencia y costo. La configuración acordada sigue dando prioridad a DeepSeek. [Mediciones por caso](evidence/copiloto-modelos.json)
 
 ## Modelo de adopción
 
