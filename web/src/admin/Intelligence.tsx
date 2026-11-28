@@ -65,6 +65,21 @@ const moduleName = {
 } as const;
 const tabs: Tab[] = ["plan", "assumptions", "comparison", "impact", "usage"];
 
+const tabLabels = {
+  plan: "plan",
+  assumptions: "businessSettings",
+  comparison: "comparison",
+  impact: "impact",
+  usage: "chefcitoUsage",
+} as const;
+const tabDescriptions = {
+  plan: "tabToday",
+  assumptions: "tabSettings",
+  comparison: "tabCompare",
+  impact: "tabSavings",
+  usage: "tabUsage",
+} as const;
+
 function DecisionForm({
   review,
   lang,
@@ -493,10 +508,11 @@ export function Intelligence(props: PageProps) {
             data-testid={"ai-tab-" + v}
             onClick={() => setTab(v)}
           >
-            {t(v)}
+            {t(tabLabels[v])}
           </button>
         ))}
       </nav>
+      <p className="plan-tab-purpose">{t(tabDescriptions[tab])}</p>
       {tab === "assumptions" && <Assumptions {...props} plan={plan} />}
       {tab === "impact" && (
         <Impact {...props} asOf={plan.asOf} onAssumptions={edit} />

@@ -52,6 +52,33 @@ const copy = {
   likelyFrom: ["Rango probable entre", "Likely range from"],
   likelyTo: ["y", "to"],
 
+  businessSettings: ["Ajustes del negocio", "Business settings"],
+  chefcitoUsage: ["Uso y costo de Chefcito", "Chefcito usage and cost"],
+  tabToday: ["Qué hacer hoy", "What to do today"],
+  tabSettings: [
+    "Los valores que usa Chefcito, editables por el dueño.",
+    "The values Chefcito uses, editable by the owner.",
+  ],
+  tabCompare: [
+    "¿Chefcito decide mejor que la regla de siempre?",
+    "Does Chefcito make better decisions than the usual rule?",
+  ],
+  tabSavings: [
+    "Cuánto podría ahorrar el local",
+    "How much the restaurant could save",
+  ],
+  tabUsage: [
+    "Cuántas consultas hace Chefcito y cuánto cuesta operarlo.",
+    "How many queries Chefcito handles and what it costs to run.",
+  ],
+  searchSettings: ["Buscar un ajuste", "Search settings"],
+  noMatchingSettings: [
+    "No hay ajustes que coincidan con la búsqueda.",
+    "No settings match the search.",
+  ],
+  usageLog: ["Registro de consultas", "Query log"],
+  showUsageLog: ["Ver consultas e intentos", "See queries and attempts"],
+  registeredQueries: ["Consultas registradas", "Recorded queries"],
   intro: [
     "Decide qué preparar, qué comprar y qué revisar en esta jornada.",
     "Decide what to prepare, what to buy and what to check this shift.",

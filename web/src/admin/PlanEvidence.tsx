@@ -64,7 +64,16 @@ export function PlanEvidence({ lang }: { lang: Lang }) {
           ]}
         >
           {rows.map((r, i) => (
-            <tr key={[r.module, r.metric, r.source, i].join("-")}>
+            <tr
+              key={[r.module, r.metric, r.source, i].join("-")}
+              className={
+                r.module === "prices" &&
+                r.difference !== null &&
+                r.difference < 0
+                  ? "plan-loss"
+                  : undefined
+              }
+            >
               <th scope="row">{t(r.module)}</th>
               <td>{metricName(lang, r.metric)}</td>
               <td>
@@ -136,99 +145,109 @@ export function UsageLog({
   return (
     <>
       <OperatingCost state={state} lang={lang} />
-      <Section title={t("usage")}>
-        {rows.length ? (
-          <DataTable
-            label={t("usage")}
-            columns={[
-              t("date"),
-              t("model"),
-              t("tokensIn"),
-              t("tokensOut"),
-              t("cost"),
-              t("latency"),
-              t("validator"),
-              text("attempts"),
-            ]}
-          >
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <th scope="row">
-                  {dateLabel(lang, r.createdAt)}
-                  <small>{dateLabel(lang, r.createdAt, true)}</small>
-                </th>
-                <td>{r.model ?? "—"}</td>
-                <td>
-                  {r.inputTokens === null ? "—" : number(lang, r.inputTokens)}
-                </td>
-                <td>
-                  {r.outputTokens === null ? "—" : number(lang, r.outputTokens)}
-                </td>
-                <td>{reportedUsd(lang, r.cost)}</td>
-                <td>
-                  {r.latencyMs === null ? "—" : number(lang, r.latencyMs)}
-                </td>
-                <td>{validationLabel(lang, r.validation)}</td>
-                <td>
-                  {r.attempts?.length ? (
-                    <details className="plan-line">
-                      <summary>
-                        {text("audit")} ({number(lang, r.attempts.length)})
-                      </summary>
-                      <ol>
-                        {r.attempts.map((attempt, i) => (
-                          <li key={i}>
-                            <b>{validationLabel(lang, attempt.reason)}</b>
-                            <small>
-                              {text("requested")} · {attempt.requestedModel}
-                            </small>
-                            <small>
-                              {text("reported")} · {attempt.model ?? "—"}
-                            </small>
-                            <small>
-                              {t("cost")} · {reportedUsd(lang, attempt.cost)}
-                            </small>
-                            <small>
-                              {t("latency")} · {number(lang, attempt.latencyMs)}
-                            </small>
-                            <small>
-                              {t("tokensIn")} ·{" "}
-                              {attempt.inputTokens == null
-                                ? "—"
-                                : number(lang, attempt.inputTokens)}
-                            </small>
-                            <small>
-                              {t("tokensOut")} ·{" "}
-                              {attempt.outputTokens == null
-                                ? "—"
-                                : number(lang, attempt.outputTokens)}
-                            </small>
-                            {attempt.normalizations?.map((code) => (
-                              <small key={code}>
-                                {text("normalized")} ·{" "}
-                                {normalizationLabel(lang, code)}
-                              </small>
-                            ))}
-                            {attempt.finishReason && (
+      <Section title={t("usageLog")}>
+        <div className="plan-result">
+          <strong>{number(lang, rows.length)}</strong>
+          <span>{t("registeredQueries")}</span>
+        </div>
+        <details className="plan-disclosure">
+          <summary>{t("showUsageLog")}</summary>
+          {rows.length ? (
+            <DataTable
+              label={t("usage")}
+              columns={[
+                t("date"),
+                t("model"),
+                t("tokensIn"),
+                t("tokensOut"),
+                t("cost"),
+                t("latency"),
+                t("validator"),
+                text("attempts"),
+              ]}
+            >
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <th scope="row">
+                    {dateLabel(lang, r.createdAt)}
+                    <small>{dateLabel(lang, r.createdAt, true)}</small>
+                  </th>
+                  <td>{r.model ?? "—"}</td>
+                  <td>
+                    {r.inputTokens === null ? "—" : number(lang, r.inputTokens)}
+                  </td>
+                  <td>
+                    {r.outputTokens === null
+                      ? "—"
+                      : number(lang, r.outputTokens)}
+                  </td>
+                  <td>{reportedUsd(lang, r.cost)}</td>
+                  <td>
+                    {r.latencyMs === null ? "—" : number(lang, r.latencyMs)}
+                  </td>
+                  <td>{validationLabel(lang, r.validation)}</td>
+                  <td>
+                    {r.attempts?.length ? (
+                      <details className="plan-line">
+                        <summary>
+                          {text("audit")} ({number(lang, r.attempts.length)})
+                        </summary>
+                        <ol>
+                          {r.attempts.map((attempt, i) => (
+                            <li key={i}>
+                              <b>{validationLabel(lang, attempt.reason)}</b>
                               <small>
-                                {text("finish")} · {attempt.finishReason}
+                                {text("requested")} · {attempt.requestedModel}
                               </small>
-                            )}
-                          </li>
-                        ))}
-                      </ol>
-                    </details>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-              </tr>
-            ))}
-          </DataTable>
-        ) : (
-          <Empty>{t("emptyUsage")}</Empty>
-        )}
-        {rows.length > 0 && <p className="adm-note">{text("unknown")}</p>}
+                              <small>
+                                {text("reported")} · {attempt.model ?? "—"}
+                              </small>
+                              <small>
+                                {t("cost")} · {reportedUsd(lang, attempt.cost)}
+                              </small>
+                              <small>
+                                {t("latency")} ·{" "}
+                                {number(lang, attempt.latencyMs)}
+                              </small>
+                              <small>
+                                {t("tokensIn")} ·{" "}
+                                {attempt.inputTokens == null
+                                  ? "—"
+                                  : number(lang, attempt.inputTokens)}
+                              </small>
+                              <small>
+                                {t("tokensOut")} ·{" "}
+                                {attempt.outputTokens == null
+                                  ? "—"
+                                  : number(lang, attempt.outputTokens)}
+                              </small>
+                              {attempt.normalizations?.map((code) => (
+                                <small key={code}>
+                                  {text("normalized")} ·{" "}
+                                  {normalizationLabel(lang, code)}
+                                </small>
+                              ))}
+                              {attempt.finishReason && (
+                                <small>
+                                  {text("finish")} · {attempt.finishReason}
+                                </small>
+                              )}
+                            </li>
+                          ))}
+                        </ol>
+                      </details>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </DataTable>
+          ) : (
+            <Empty>{t("emptyUsage")}</Empty>
+          )}
+          {rows.length > 0 && <p className="adm-note">{text("unknown")}</p>}
+        </details>
       </Section>
     </>
   );
