@@ -1,4 +1,4 @@
-import { Check, ReceiptText, ShoppingBag, Trash2, Utensils } from "lucide-react";
+import { Check, Ellipsis, ReceiptText, ShoppingBag, Utensils, X } from "lucide-react";
 import { useId } from "react";
 import { cashCopy, copy, money, productName, quantityText, type Language } from "./copy";
 import { QuantityInput } from "./Menu";
@@ -14,6 +14,7 @@ export function Cart({
   setTable,
   setQuantity,
   clearItems,
+  discardDraft,
   busy,
   confirm,
   compact,
@@ -27,6 +28,7 @@ export function Cart({
   setTable: (n: number) => void;
   setQuantity: (id: string, quantity: number) => void;
   clearItems: () => void;
+  discardDraft: () => void;
   busy: boolean;
   confirm: () => void;
   compact: boolean;
@@ -66,6 +68,32 @@ export function Cart({
         <ReceiptText size={21} />
         <h2 id={heading}>{t.ticket}</h2>
         <span>{quantityText(count, lang)}</span>
+        {count > 0 && (
+          <details className="ops-draft-actions"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && event.currentTarget.open) {
+                event.preventDefault();
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+          >
+            <summary className="ui-button ui-icon ui-text" aria-label={labels.draftActions} title={labels.draftActions}>
+              <Ellipsis size={18} />
+            </summary>
+            <div className="ops-draft-options">
+              <button type="button" className="ui-button ui-text ui-full" disabled={busy} onClick={clearItems}>
+                {labels.clearItems}
+              </button>
+              <button type="button" className="ui-button ui-text ui-full" disabled={busy} onClick={discardDraft}>
+                {labels.discardDraft}
+              </button>
+            </div>
+          </details>
+        )}
       </div>
       <div className="ops-cart-content">
         <div className="ops-mode" aria-label={t.location} role="group">
@@ -118,30 +146,22 @@ export function Cart({
                       )
                     : "—"}
                 </b>
-                <div className="ops-line-actions">
-                  <QuantityInput value={draft.cart[p.id]} name={productName(t, p)}
-                    lang={lang} busy={busy} save={(value) => setQuantity(p.id, value)} />
-                  <button type="button" className="ui-button ui-icon ui-reject"
-                    aria-label={labels.removeItem + " " + productName(t, p)}
-                    disabled={busy} onClick={() => setQuantity(p.id, 0)}>
-                    <Trash2 size={16} />
-                  </button>
-                </div>
+                <QuantityInput value={draft.cart[p.id]} name={productName(t, p)}
+                  lang={lang} busy={busy} save={(value) => setQuantity(p.id, value)} />
+                <button type="button" className="ui-button ui-icon ui-text ops-remove-line"
+                  aria-label={labels.removeItem + " " + productName(t, p)}
+                  title={labels.removeItem}
+                  disabled={busy} onClick={() => setQuantity(p.id, 0)}>
+                  <X size={16} />
+                </button>
               </div>
             ))
           ) : (
             <p className="ops-cart-empty" id={heading + "-empty"}>
-              <ReceiptText size={22} />
               {t.emptyCart}
             </p>
           )}
         </div>
-        {!!count && (
-          <button type="button" className="ui-button ui-reject ui-full" disabled={busy} onClick={clearItems}>
-            <Trash2 size={16} />
-            {labels.clearItems}
-          </button>
-        )}
         <div className="ops-cart-total">
           <span>{t.total}</span>
           <strong data-testid="cart-total" aria-live="polite">{totalText ?? "—"}</strong>

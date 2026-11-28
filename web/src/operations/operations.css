@@ -1253,7 +1253,7 @@
 }
 .ops-cash-header {
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .ops-cash-meta {
   color: var(--ops-muted);
@@ -1292,13 +1292,124 @@
   align-self: center;
 }
 .ops-cart-line.ops-editable-line {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(60px, auto) 44px;
   align-items: center;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--ops-border);
+  gap: 4px;
+  margin: 0;
+  padding: 2px 0;
+  line-height: 1.25;
 }
-.ops-line-actions {
-  display: flex;
-  gap: 6px;
-  grid-column: 1 / -1;
+.ops-editable-line + .ops-editable-line {
+  border-top: 1px solid var(--line-cart-lines);
+}
+.ops-editable-line > b {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: end;
+}
+.ops-editable-line .ops-quantity-input {
+  grid-column: 2;
+  grid-row: 1;
+  width: 48px;
+}
+.ops-editable-line .ops-remove-line {
+  grid-column: 4;
+  grid-row: 1;
+  justify-self: end;
+  color: var(--ops-muted);
+}
+.ops-cash .ops-cart-title {
+  padding: 4px 12px;
+  min-height: 53px;
+  gap: 7px;
+}
+.ops-cash .ops-cart-content {
+  padding: 10px 12px 12px;
+}
+.ops-cash .ops-menu-tools,
+.ops-cash .ops-tables,
+.ops-cash .ops-cart-total {
+  margin-block: 8px;
+}
+.ops-cash .ops-menu-tools {
+  margin-top: 0;
+}
+.ops-cash .ops-cart-lines {
+  margin-top: 8px;
+  padding-block: 3px;
+}
+.ops-cash .ops-cart-lines .ops-cart-empty {
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: start;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.ops-cash .ops-tables > div {
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+}
+.ops-draft-actions {
+  position: relative;
+}
+.ops-draft-actions summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ops-draft-actions summary::-webkit-details-marker {
+  display: none;
+}
+.ops-draft-options {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 0;
+  top: 100%;
+  width: max-content;
+  min-width: 155px;
+  padding: 4px;
+  background: var(--ops-paper);
+  border: 1px solid var(--control-cart);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+.ops-draft-options button {
+  justify-content: flex-start;
+}
+.ops-cash .ops-cart {
+  container: cash-ticket / inline-size;
+}
+@container cash-ticket (max-width: 355px) {
+  .ops-cash .ops-tables > div {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  }
+}
+@container cash-ticket (max-width: 245px) {
+  .ops-cart-line.ops-editable-line {
+    grid-template-columns: minmax(0, 1fr) 48px 44px;
+  }
+  .ops-editable-line > b {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: start;
+  }
+  .ops-editable-line :is(.ops-quantity-input, .ops-remove-line) {
+    grid-row: 1 / 3;
+  }
+  .ops-editable-line .ops-remove-line {
+    grid-column: 3;
+  }
+}
+@container operations (min-width: 1150px) {
+  .ops-cash:not(.ops-compact) .ops-product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ops-cash:not(.ops-compact) .ops-food-art {
+    height: clamp(105px, 9cqw, 150px);
+  }
+  .ops-cash:not(.ops-compact) .ops-product-body {
+    padding: 10px;
+  }
+  .ops-cash:not(.ops-compact) .ops-product-body h3 {
+    font-size: clamp(17px, 1.55cqw, 22px);
+  }
 }

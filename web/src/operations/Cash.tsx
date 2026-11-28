@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ClipboardList, ShoppingBasket, Trash2, X } from "lucide-react";
+import { ClipboardList, ShoppingBasket, X } from "lucide-react";
 import { boliviaDate, boliviaTime, cashCopy, copy, money, type Labels } from "./copy";
 import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu } from "./Menu";
@@ -185,10 +185,6 @@ export function Cash({
           {lastOrder !== null && <span>{labels.latestTicket} #{lastOrder}</span>}
         </div>
         <div className="ops-cash-actions">
-          <button type="button" className="ui-button ui-reject" disabled={!quantity || busy} onClick={discardDraft}>
-            <Trash2 size={16} />
-            {labels.discardDraft}
-          </button>
           <button
             type="button"
             className="ui-button ui-segment"
@@ -250,6 +246,7 @@ export function Cash({
             setTable={(table) => destinationChoice({ table })}
             setQuantity={setQuantity}
             clearItems={clearItems}
+            discardDraft={discardDraft}
             busy={busy}
             compact={compact}
             confirm={confirm}

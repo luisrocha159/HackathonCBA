@@ -8,6 +8,7 @@ export const cashCopy = {
     latestTicket: "Último pedido",
     discardDraft: "Borrar pedido",
     clearItems: "Quitar todo",
+    draftActions: "Opciones del pedido",
     removeItem: "Quitar",
   },
   en: {
@@ -15,6 +16,7 @@ export const cashCopy = {
     latestTicket: "Last order",
     discardDraft: "Clear draft order",
     clearItems: "Remove all",
+    draftActions: "Order options",
     removeItem: "Remove",
   },
 };
