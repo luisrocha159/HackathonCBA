@@ -21,6 +21,25 @@ export const copilotCopy = {
       rate_limit:
         "Se alcanzó el límite de consultas. Vuelve a intentarlo más tarde.",
       timeout: "El proveedor excedió el tiempo de espera.",
+      budget_limit: "Se alcanzó el presupuesto de consultas.",
+      schema_campos_plan: "La respuesta tiene campos de plan incorrectos.",
+      schema_campos_recomendacion:
+        "Una recomendación tiene campos incorrectos.",
+      schema_tipo_recomendaciones:
+        "El formato de la lista de recomendaciones es incorrecto.",
+      schema_demasiadas_recomendaciones:
+        "La respuesta supera el límite de recomendaciones.",
+      schema_modulo_desconocido: "La recomendación cita un módulo desconocido.",
+      schema_tipo_texto: "Un campo del plan requiere texto.",
+      schema_texto_vacio: "Falta texto en un campo del plan.",
+      schema_texto_largo: "El texto del plan supera el límite de longitud.",
+      schema_marcado: "La respuesta contiene formato no admitido.",
+      schema_sin_recomendaciones: "Esta consulta requiere una recomendación.",
+      schema_aprobacion_incorrecta:
+        "La recomendación incumple la regla de aprobación.",
+      schema_modulo_repetido: "La respuesta repite un módulo.",
+      missing_relevant_reference:
+        "Falta una referencia que responda a la pregunta.",
       invalid_output: "La respuesta del modelo no pasó la verificación.",
       invalid_json: "El modelo devolvió JSON ilegible.",
       truncated: "La respuesta quedó cortada al alcanzar el límite de tokens.",
@@ -32,6 +51,7 @@ export const copilotCopy = {
       disallowed_number: "La respuesta contiene una cifra sin respaldo.",
       context_limit: "El contexto supera el límite de la consulta.",
       provider_error: "El proveedor no entregó una respuesta utilizable.",
+      facts: "Los datos enviados no coinciden con los de la jornada.",
       stale: "La jornada cambió. Consulta el plan actualizado.",
       offline: "Sin conexión. El plan usa los últimos datos de este puesto.",
       unavailable: "El servicio remoto no está disponible.",
@@ -58,6 +78,25 @@ export const copilotCopy = {
       credits: "OpenRouter reports insufficient credit.",
       rate_limit: "Query limit reached. Try again later.",
       timeout: "The provider timed out.",
+      budget_limit: "The query budget has been reached.",
+      schema_campos_plan: "The response contains incorrect plan fields.",
+      schema_campos_recomendacion:
+        "A recommendation contains incorrect fields.",
+      schema_tipo_recomendaciones:
+        "The recommendation list is in the wrong format.",
+      schema_demasiadas_recomendaciones:
+        "The response exceeds the recommendation limit.",
+      schema_modulo_desconocido: "The recommendation names an unknown module.",
+      schema_tipo_texto: "A plan field requires text.",
+      schema_texto_vacio: "A plan text field is empty.",
+      schema_texto_largo: "The plan text exceeds the length limit.",
+      schema_marcado: "The response contains unsupported formatting.",
+      schema_sin_recomendaciones: "This question requires a recommendation.",
+      schema_aprobacion_incorrecta:
+        "The recommendation fails the approval check.",
+      schema_modulo_repetido: "The response repeats a module.",
+      missing_relevant_reference:
+        "A fact reference needed to answer the question is missing.",
       invalid_output: "The model response did not pass validation.",
       invalid_json: "The model returned unreadable JSON.",
       truncated: "The output reached the token limit and was cut short.",
@@ -68,6 +107,7 @@ export const copilotCopy = {
       disallowed_number: "The response contains an unsupported figure.",
       context_limit: "The context exceeds the request limit.",
       provider_error: "The provider could not return a usable response.",
+      facts: "The submitted facts do not match the shift data.",
       stale: "The shift changed. Ask about the updated plan.",
       offline: "Offline. This plan uses the last state saved for this station.",
       unavailable: "The remote service is unavailable.",

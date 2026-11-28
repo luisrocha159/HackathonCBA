@@ -11,6 +11,15 @@ import {
 } from "../../../supabase/functions/copiloto/contract";
 import { copilotCopy as copy } from "../i18n/copilot";
 import "./copilot.css";
+interface Turn {
+  version: number;
+  lang: Lang;
+  offline: boolean;
+  question: string;
+  result: CopilotReply;
+  pending: boolean;
+  facts: Fact[];
+}
 export function Copilot({
   state,
   lang,
@@ -22,48 +31,69 @@ export function Copilot({
   offline: boolean;
   headlines: Headlines;
 }) {
-  const t = copy[lang],
-    facts = factsFor(state, headlines, lang),
-    stamp = JSON.stringify([state.version, lang, offline]);
-  const [answer, setAnswer] = useState<{
-      stamp: string;
-      result: CopilotReply;
-      facts: Fact[];
-    } | null>(null),
-    [question, setQuestion] = useState(""),
-    [busy, setBusy] = useState(false);
-  const current = answer?.stamp === stamp ? answer.result : null;
-  const response = current ?? {
-    plan: localPlan(lang),
-    mode: "local",
-    model: null,
-    reason: offline ? "offline" : "",
-  };
-  const format = (s: string) =>
-    renderFacts(s, current && answer ? answer.facts : facts, lang);
+  const t = copy[lang];
+  const [turn, setTurn] = useState<Turn | null>(null);
+  const [question, setQuestion] = useState("");
+  const facts = factsFor(state, headlines, lang);
+  function localTurn(submitted: string, reason: string, pending = false): Turn {
+    return {
+      version: state.version,
+      lang,
+      offline,
+      question: submitted,
+      result: {
+        mode: "local",
+        reason,
+        model: null,
+        plan: localPlan(lang, submitted, facts),
+      },
+      pending,
+      facts,
+    };
+  }
+  // Un cambio de contexto invalida también la identidad del turno pendiente,
+  // incluso si el operador vuelve al idioma original antes de recibirlo.
+  if (
+    turn &&
+    (turn.version !== state.version ||
+      turn.lang !== lang ||
+      turn.offline !== offline)
+  ) {
+    setTurn(
+      localTurn(
+        turn.question,
+        offline ? "offline" : turn.version !== state.version ? "stale" : "",
+      ),
+    );
+  }
+  const current = turn ?? localTurn("", offline ? "offline" : "");
+  const response = current.result;
+  const format = (s: string) => renderFacts(s, current.facts, lang);
+
   async function ask() {
-    if (busy) return;
-    setBusy(true);
+    if (current.pending) return;
+    const submitted = question.trim();
+    const connected = !offline && navigator.onLine;
+    const preview = localTurn(submitted, connected ? "" : "offline", connected);
+    setTurn(preview);
+    if (!connected) return;
     let result: CopilotReply;
     try {
-      if (offline || !navigator.onLine) throw Error("offline");
       result = await consultCopilot(
         state.version,
         lang,
-        question.trim(),
-        facts,
+        submitted,
+        preview.facts,
       );
-    } catch (e) {
+    } catch (error) {
       result = {
-        mode: "local",
-        reason: e instanceof Error ? e.message : "unavailable",
-        model: null,
-        plan: localPlan(lang, question, facts),
+        ...preview.result,
+        reason: error instanceof Error ? error.message : "unavailable",
       };
-    } finally {
-      setBusy(false);
     }
-    setAnswer({ stamp, result, facts });
+    setTurn((active) =>
+      active === preview ? { ...preview, result, pending: false } : active,
+    );
   }
   const reason =
     t.reasons[response.reason as keyof typeof t.reasons] ??
@@ -86,22 +116,24 @@ export function Copilot({
       {!!response.reason && response.mode === "local" && (
         <small role="status">{reason}</small>
       )}
-      <details>
-        <summary>{t.more}</summary>
-        <ol>
-          {response.plan.recommendations.map((r) => (
-            <li key={r.module}>
-              <strong>
-                {t.modules[r.module]} · {format(r.action)}
-              </strong>
-              <p>
-                {format(r.justification)} {t.risk}: {format(r.risks)}
-              </p>
-              {r.requiresApproval && <small>{t.approve}</small>}
-            </li>
-          ))}
-        </ol>
-      </details>
+      {response.plan.recommendations.length > 0 && (
+        <details>
+          <summary>{t.more}</summary>
+          <ol>
+            {response.plan.recommendations.map((r) => (
+              <li key={r.module}>
+                <strong>
+                  {t.modules[r.module]} · {format(r.action)}
+                </strong>
+                <p>
+                  {format(r.justification)} {t.risk}: {format(r.risks)}
+                </p>
+                {r.requiresApproval && <small>{t.approve}</small>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -122,9 +154,9 @@ export function Copilot({
           className="adm-btn"
           type="submit"
           data-testid="copilot-ask"
-          disabled={busy}
+          disabled={current.pending}
         >
-          {busy ? t.wait : t.send}
+          {current.pending ? t.wait : t.send}
         </button>
       </form>
     </section>

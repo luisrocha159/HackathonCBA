@@ -1,6 +1,6 @@
 import { supabase } from "./client";
 import {
-  validPlan,
+  planFailure,
   type Fact,
   type Language,
   type Plan,
@@ -20,12 +20,21 @@ export async function consultCopilot(
   facts: Fact[],
 ): Promise<CopilotReply> {
   // Incluye el viaje de red y un margen breve para registrar el último intento.
-  const deadline = AbortSignal.timeout(22000);
-  const { data, error } = await supabase.functions.invoke("copiloto", {
-    body: { version, lang, question, facts },
-    signal: deadline,
+  const controller = new AbortController();
+  let timer: number;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = window.setTimeout(() => {
+      reject(Error("timeout"));
+      controller.abort();
+    }, 14_000);
   });
-  if (deadline.aborted) throw Error("timeout");
+  const request = supabase.functions.invoke("copiloto", {
+    body: { version, lang, question, facts },
+    signal: controller.signal,
+  });
+  const { data, error } = await Promise.race([request, timeout]).finally(() =>
+    window.clearTimeout(timer),
+  );
   if (error) {
     const status = error.context instanceof Response ? error.context.status : 0;
     throw Error(
@@ -38,12 +47,19 @@ export async function consultCopilot(
             : "unavailable",
     );
   }
+  // Los rechazos de la Edge conservan el plan que ya mostró el dispositivo.
+  if (data?.mode === "local")
+    throw Error(
+      (typeof data.reason === "string" && data.reason) || "unavailable",
+    );
   if (
-    !data ||
-    !["local", "llm"].includes(data.mode) ||
-    !validPlan(data.plan, facts) ||
-    (data.mode === "llm" && typeof data.model !== "string")
+    data?.mode !== "llm" ||
+    data.reason !== "verified" ||
+    !data.model ||
+    typeof data.model !== "string"
   )
     throw Error("invalid_output");
+  const failure = planFailure(data.plan, facts, question);
+  if (failure) throw Error(failure);
   return data;
 }
