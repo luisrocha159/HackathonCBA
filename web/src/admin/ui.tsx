@@ -1,3 +1,5 @@
+import { apiMessage } from "../errors";
+import { useAdminStatus } from "./settings";
 import {
   useEffect,
   useRef,
@@ -104,6 +106,7 @@ export function Modal({
   danger?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { offline, saved } = useAdminStatus();
   const lock = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -115,13 +118,14 @@ export function Modal({
   }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (lock.current) return;
+    if (offline || lock.current) return;
     const data = new FormData(e.currentTarget);
     lock.current = true;
     setBusy(true);
     setError("");
     try {
       await onSubmit(data);
+      saved();
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : t("failure"));
@@ -155,10 +159,11 @@ export function Modal({
         </div>
         <p>{help}</p>
         {children}
+        {offline && <p className="adm-info">{t("offlineWrite")}</p>}
         {error && (
           <p className="adm-error" role="alert">
             <CircleAlert size={16} />
-            {error}
+            {apiMessage(error, lang)}
           </p>
         )}
         <div className="adm-dialog-actions">
@@ -172,7 +177,7 @@ export function Modal({
           </button>
           <button
             className={"adm-btn " + (danger ? "adm-danger" : "adm-primary")}
-            disabled={busy}
+            disabled={offline || busy}
             type="submit"
           >
             {busy ? t("load") : submitLabel}

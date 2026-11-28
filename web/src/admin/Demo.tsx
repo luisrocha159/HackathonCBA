@@ -1,3 +1,5 @@
+import { apiMessage } from "../errors";
+import type { State } from "../types";
 import { useState } from "react";
 import {
   ArrowDownToLine,
@@ -12,14 +14,30 @@ import {
   RotateCcw,
   TrendingUp,
 } from "lucide-react";
-import type { PageProps } from "./settings";
+import { useAdminStatus, type PageProps } from "./settings";
 import { cash, itemName, quantity } from "./localize";
 import { translator } from "./messages";
 import { Audit } from "./Panel";
 import { Heading, Modal, Notice, Section } from "./ui";
 import { MarketArt } from "./MarketArt";
 
-export function Demo({ state, lang, mutate }: PageProps) {
+function downloadBackup(state: State) {
+  const data = JSON.stringify(
+    { exportedAt: new Date().toISOString(), ...state },
+    null,
+    2,
+  );
+  const url = URL.createObjectURL(
+    new Blob([data], { type: "application/json" }),
+  );
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "el-valle-respaldo-" + state.businessDay + ".json";
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export function Demo({ state, lang, actions, offline }: PageProps) {
+  const { saved } = useAdminStatus();
   const t = translator(lang),
     [resetting, setResetting] = useState(false),
     [busy, setBusy] = useState(false),
@@ -27,11 +45,12 @@ export function Demo({ state, lang, mutate }: PageProps) {
   const hasOrders = state.orders.some((o) => !o.historical);
   const beef = state.ingredients.find((i) => i.id === "INS-01")!;
   const increased = beef.unitCost === 0.056;
-  async function action(path: string, body: object = {}) {
+  async function action(operation: () => Promise<unknown>) {
     setBusy(true);
     setError("");
     try {
-      await mutate(path, body);
+      await operation();
+      saved();
     } catch (err) {
       setError(err instanceof Error ? err.message : t("failure"));
     } finally {
@@ -74,7 +93,7 @@ export function Demo({ state, lang, mutate }: PageProps) {
         </div>
         <MarketArt />
       </section>
-      {error && <Notice text={error} error />}
+      {error && <Notice text={apiMessage(error, lang)} error />}
       <div className="adm-two">
         <Section
           title={t("market")}
@@ -84,15 +103,15 @@ export function Demo({ state, lang, mutate }: PageProps) {
           <div className="adm-demo-price">
             <small>{t("priced")}</small>
             <strong>
-              {cash(lang, beef.unitCost * 1000)}
+              {cash(lang, beef.purchaseUnitCost)}
               <small> / kg</small>
             </strong>
           </div>
           <button
             className="adm-btn adm-primary"
             data-testid="demo-price"
-            disabled={increased || busy}
-            onClick={() => action("/api/demo/price")}
+            disabled={increased || busy || offline}
+            onClick={() => action(actions.aplicarAlzaDemo)}
           >
             {increased ? <Check /> : <TrendingUp />}
             {t(increased ? "raised" : "raise")}
@@ -132,17 +151,19 @@ export function Demo({ state, lang, mutate }: PageProps) {
             <button
               className="adm-btn"
               data-testid="demo-orders"
-              disabled={busy || hasOrders}
-              onClick={() => action("/api/demo/orders")}
+              disabled={busy || hasOrders || offline}
+              onClick={() => action(() => actions.cargarPedidosDemo({}))}
             >
               <Play />
               {t("quickLoad")}
             </button>
             <button
               className="adm-link"
-              disabled={busy || hasOrders}
+              disabled={busy || hasOrders || offline}
               onClick={() =>
-                action("/api/demo/orders", { referenceStates: true })
+                action(() =>
+                  actions.cargarPedidosDemo({ referenceStates: true }),
+                )
               }
             >
               {t("snapshot")}
@@ -192,11 +213,15 @@ export function Demo({ state, lang, mutate }: PageProps) {
             {t("slides")}
             <ArrowUpRight />
           </a>
-          <a className="adm-btn" href="/api/export" download>
+          <button className="adm-btn" onClick={() => downloadBackup(state)}>
             <ArrowDownToLine />
             {t("backup")}
-          </a>
-          <button className="adm-btn" onClick={() => setResetting(true)}>
+          </button>
+          <button
+            className="adm-btn"
+            disabled={offline}
+            onClick={() => setResetting(true)}
+          >
             <RotateCcw />
             {t("reset")}
           </button>
@@ -214,7 +239,7 @@ export function Demo({ state, lang, mutate }: PageProps) {
           danger
           onClose={() => setResetting(false)}
           onSubmit={async (data) => {
-            await mutate("/api/demo/reset", {
+            await actions.restaurarEscenario({
               confirm: String(data.get("confirm")),
             });
           }}

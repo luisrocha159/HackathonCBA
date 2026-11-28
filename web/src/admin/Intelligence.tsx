@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { apiMessage } from "../errors";
+import { useMemo, useState } from "react";
 import {
   BadgeCheck,
   Check,
@@ -40,109 +41,46 @@ import {
   ReasonField,
   Section,
 } from "./ui";
-import type { PageProps } from "./settings";
+import { forecast, recommend } from "../ai/purchases";
+import { evaluateLab } from "../ai/lab";
+import { useAdminStatus, type PageProps } from "./settings";
 
-async function read<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(path, { cache: "no-store", signal });
-  if (!res.ok) throw Error(String(res.status));
-  return res.json();
-}
-function ForecastView({
-  lang,
-  businessDay,
-}: {
-  lang: Language;
-  businessDay: string;
-}) {
-  const [data, setData] = useState<Forecast | null>(null),
-    [error, setError] = useState(false),
-    [retry, setRetry] = useState(0),
-    t = translator(lang);
-  useEffect(() => {
-    const abort = new AbortController();
-    setError(false);
-    setData(null);
-    read<Forecast>("/api/forecast", abort.signal)
-      .then((v) => {
-        if (!abort.signal.aborted) setData(v);
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) setError(true);
-      });
-    return () => abort.abort();
-  }, [businessDay, retry]);
+function ForecastView({ lang, data }: { lang: Language; data: Forecast }) {
+  const t = translator(lang);
   return (
     <Section
       title={t("forecast")}
       subtitle={t("sampleNote")}
       tools={<Sprout size={21} />}
     >
-      {error ? (
-        <div>
-          <Notice text={t("fetchError")} error />
-          <button className="adm-btn" onClick={() => setRetry((n) => n + 1)}>
-            {t("retry")}
-          </button>
-        </div>
-      ) : !data ? (
-        <Empty>{t("load")}</Empty>
-      ) : (
-        <>
-          <div className="adm-forecast-meta">
-            <span>
-              {t("days")} <b>{data.days}</b>
-            </span>
-            <span className="adm-chip is-amber">
-              {t("confidence")} · {term(lang, data.confidence)}
-            </span>
-          </div>
-          <DataTable
-            label={t("forecast")}
-            columns={[t("product"), t("observed"), t("predicted")]}
-          >
-            {data.products.map((p) => (
-              <tr key={p.id}>
-                <th scope="row">{itemName(lang, p.id, p.name)}</th>
-                <td>{p.observed}</td>
-                <td>
-                  <strong>{number(lang, p.mean, 1)}</strong>
-                </td>
-              </tr>
-            ))}
-          </DataTable>
-        </>
-      )}
+      <div className="adm-forecast-meta">
+        <span>
+          {t("days")} <b>{data.days}</b>
+        </span>
+        <span className="adm-chip is-amber">
+          {t("confidence")} · {term(lang, data.confidence)}
+        </span>
+      </div>
+      <DataTable
+        label={t("forecast")}
+        columns={[t("product"), t("observed"), t("predicted")]}
+      >
+        {data.products.map((p) => (
+          <tr key={p.id}>
+            <th scope="row">{itemName(lang, p.id, p.name)}</th>
+            <td>{number(lang, p.observed)}</td>
+            <td>
+              <strong>{number(lang, p.mean, 1)}</strong>
+            </td>
+          </tr>
+        ))}
+      </DataTable>
     </Section>
   );
 }
-interface Lab {
-  seed: number;
-  modelMae: number;
-  baselineMae: number;
-  improvement: number;
-  points: {
-    product: string;
-    dayIndex: number;
-    actual: number;
-    predicted: number;
-  }[];
-}
 function LabView({ lang }: { lang: Language }) {
-  const t = translator(lang),
-    [data, setData] = useState<Lab | null>(null),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState(false);
-  async function run() {
-    setBusy(true);
-    setError(false);
-    try {
-      setData(await read<Lab>("/api/lab"));
-    } catch {
-      setError(true);
-    } finally {
-      setBusy(false);
-    }
-  }
+  const t = translator(lang);
+  const [data, setData] = useState<ReturnType<typeof evaluateLab> | null>(null);
   return (
     <Section
       title={t("lab")}
@@ -154,7 +92,6 @@ function LabView({ lang }: { lang: Language }) {
         </span>
       }
     >
-      {error && <Notice text={t("fetchError")} error />}
       {data ? (
         <>
           <div className="adm-lab-stats">
@@ -230,9 +167,9 @@ function LabView({ lang }: { lang: Language }) {
           <p className="adm-note">{t("syntheticNote")}</p>
         </>
       ) : (
-        <button className="adm-btn" disabled={busy} onClick={run}>
+        <button className="adm-btn" onClick={() => setData(evaluateLab())}>
           <Play />
-          {busy ? t("load") : t("run")}
+          {t("run")}
         </button>
       )}
     </Section>
@@ -242,27 +179,36 @@ type Decision = "Aprobada" | "Rechazada";
 type Review = (id: number, decision: Decision) => void;
 function Proposal({
   r,
+  data,
   lang,
   onReview,
+  offline,
+  onSave,
 }: {
-  r: Recommendation;
+  r?: Recommendation;
+  data: Recommendation["data"];
   lang: Language;
   onReview: Review;
+  offline: boolean;
+  onSave?: () => void;
 }) {
   const t = translator(lang),
-    data = r.data,
     lines = data.items.filter((i) => i.recommended || i.traditional);
   return (
     <Section
-      title={t("proposal") + " #" + r.id}
+      title={r ? t("proposal") + " #" + r.id : t("localProposal")}
       subtitle={
-        dateLabel(lang, data.businessDay || r.createdAt) +
+        dateLabel(lang, data.businessDay) +
         " · " +
         t("horizon") +
         " " +
         data.horizon
       }
-      tools={<span className="adm-chip is-green">{term(lang, r.status)}</span>}
+      tools={
+        <span className="adm-chip is-green">
+          {r ? term(lang, r.status) : t("draftStatus")}
+        </span>
+      }
     >
       <p className="adm-info">
         <TriangleAlert size={18} />
@@ -288,8 +234,9 @@ function Proposal({
                   <summary>{t("explain")}</summary>
                   <p>
                     {t("demand")} {quantity(lang, i.demand, i.unit)} +{" "}
-                    {t("reserve")} {i.minStock} − {t("onHand")} {i.stock} −{" "}
-                    {t("incoming")} {i.incoming}
+                    {t("reserve")} {number(lang, i.minStock)} − {t("onHand")}{" "}
+                    {number(lang, i.stock)} − {t("incoming")}{" "}
+                    {number(lang, i.incoming)}
                   </p>
                   {i.priceChange > 0.01 && (
                     <p>
@@ -317,10 +264,22 @@ function Proposal({
           <small>{t("estimate")}</small>
           <strong>{cash(lang, data.total)}</strong>
         </div>
-        {r.status === "Pendiente" ? (
+        {!r ? (
+          <div>
+            <p>{t("draftHelp")}</p>
+            <button
+              className="adm-btn adm-primary"
+              disabled={offline || !onSave}
+              onClick={onSave}
+            >
+              {t("saveProposal")}
+            </button>
+          </div>
+        ) : r.status === "Pendiente" ? (
           <div className="adm-buttons">
             <button
               className="adm-btn"
+              disabled={offline}
               onClick={() => onReview(r.id, "Rechazada")}
             >
               <X />
@@ -328,7 +287,7 @@ function Proposal({
             </button>
             <button
               className="adm-btn adm-primary"
-              disabled={!data.items.some((i) => i.recommended > 0)}
+              disabled={offline || !data.items.some((i) => i.recommended > 0)}
               onClick={() => onReview(r.id, "Aprobada")}
             >
               <Check />
@@ -349,27 +308,86 @@ function Proposal({
     </Section>
   );
 }
-function PurchasePlanning({ state, lang, mutate }: PageProps) {
+type Draft = { version: number; proposal: ReturnType<typeof recommend> };
+const draftKey = "valle-purchase-preview";
+function readDraft(state: PageProps["state"]): Draft | null {
+  try {
+    const record = JSON.parse(sessionStorage.getItem(draftKey) || "null");
+    if (
+      record?.version === state.version &&
+      record.day === state.businessDay &&
+      Number.isInteger(record.horizon)
+    ) {
+      return {
+        version: state.version,
+        proposal: recommend(state, record.horizon),
+      };
+    }
+  } catch {
+    /* Storage may be unavailable in private browsing. */
+  }
+  return null;
+}
+function PurchasePlanning({ state, lang, actions, offline }: PageProps) {
   const t = translator(lang),
-    [horizon, setHorizon] = useState(1),
-    [busy, setBusy] = useState(false),
+    { saved } = useAdminStatus();
+  const [draft, setDraft] = useState<Draft | null>(() => readDraft(state));
+  const [horizon, setHorizon] = useState(draft?.proposal.horizon ?? 1);
+  const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const [review, setReview] = useState<{
     id: number;
     decision: Decision;
   } | null>(null);
   const onReview: Review = (id, decision) => setReview({ id, decision });
-  const [proposal, ...history] = state.recommendations;
-  async function generate() {
+  const purchases = state.recommendations.filter(
+    (row) => row.type === "compras",
+  );
+  const proposal = purchases[0];
+  const history = draft ? purchases : purchases.slice(1);
+  const prediction = useMemo(() => forecast(state), [state]);
+  function keepDraft(next: Draft | null) {
+    setDraft(next);
+    try {
+      if (next)
+        sessionStorage.setItem(
+          draftKey,
+          JSON.stringify({
+            version: next.version,
+            day: next.proposal.businessDay,
+            horizon: next.proposal.horizon,
+          }),
+        );
+      else sessionStorage.removeItem(draftKey);
+    } catch {
+      /* The draft still works in memory. */
+    }
+  }
+  async function saveProposal(next: Draft) {
     setBusy(true);
     setError("");
     try {
-      await mutate("/api/recommendations", { horizon });
+      await actions.guardarRecomendacion({
+        horizon: next.proposal.horizon,
+        proposal: next.proposal,
+        version: next.version,
+      });
+      keepDraft(null);
+      saved();
     } catch (err) {
       setError(err instanceof Error ? err.message : t("failure"));
     } finally {
       setBusy(false);
     }
+  }
+  function generate() {
+    const next = {
+      version: state.version,
+      proposal: recommend(state, horizon),
+    };
+    setError("");
+    keepDraft(next);
+    if (!offline) void saveProposal(next);
   }
   return (
     <>
@@ -409,9 +427,16 @@ function PurchasePlanning({ state, lang, mutate }: PageProps) {
           </button>
         </div>
       </section>
-      {error && <Notice text={error} error />}
-      {proposal ? (
-        <Proposal r={proposal} lang={lang} onReview={onReview} />
+      {error && <Notice text={apiMessage(error, lang)} error />}
+      {draft || proposal ? (
+        <Proposal
+          r={draft ? undefined : proposal}
+          data={draft?.proposal ?? proposal.data}
+          lang={lang}
+          onReview={onReview}
+          offline={offline}
+          onSave={draft && !busy ? () => void saveProposal(draft) : undefined}
+        />
       ) : (
         <Section title={t("moduleIntro")}>
           <div className="adm-compare">
@@ -433,7 +458,7 @@ function PurchasePlanning({ state, lang, mutate }: PageProps) {
         </Section>
       )}
       <div className="adm-two">
-        <ForecastView lang={lang} businessDay={state.businessDay} />
+        <ForecastView lang={lang} data={prediction} />
         <LabView lang={lang} />
       </div>
       {history.length > 0 && (
@@ -452,6 +477,7 @@ function PurchasePlanning({ state, lang, mutate }: PageProps) {
               {r.status === "Pendiente" && (
                 <button
                   className="adm-btn"
+                  disabled={offline}
                   onClick={() => onReview(r.id, "Rechazada")}
                 >
                   {t("reject")}
@@ -477,7 +503,8 @@ function PurchasePlanning({ state, lang, mutate }: PageProps) {
           )}
           onClose={() => setReview(null)}
           onSubmit={async (form) => {
-            await mutate("/api/recommendations/" + review.id + "/review", {
+            await actions.revisarRecomendacion({
+              id: review.id,
               decision: review.decision,
               reason: String(form.get("reason")),
             });

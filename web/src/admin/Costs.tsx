@@ -12,10 +12,10 @@ import {
 import type { PageProps } from "./settings";
 import type { State } from "../types";
 import {
+  percentagePoints,
   cash,
   dateLabel,
   itemName,
-  number,
   pct,
   priceNote,
   quantity,
@@ -145,7 +145,7 @@ function Recipes({ state, lang }: { state: State; lang: Language }) {
               ))}
               <div className="adm-exact">
                 <strong>{t("exact")}</strong>
-                <b>{cash(lang, p.costUnits / 10000, 4)}</b>
+                <b>{cash(lang, p.exactCost, 4)}</b>
               </div>
             </div>
           </details>
@@ -157,7 +157,7 @@ function Recipes({ state, lang }: { state: State; lang: Language }) {
 function PriceForm({
   state,
   lang,
-  mutate,
+  actions,
   onClose,
 }: PageProps & { onClose: () => void }) {
   const t = translator(lang),
@@ -173,7 +173,7 @@ function PriceForm({
       lang={lang}
       onClose={onClose}
       onSubmit={async (data) => {
-        await mutate("/api/prices", {
+        await actions.cambiarPrecio({
           ingredientId: id,
           supplierId: i.supplierId,
           unitCost: Number(data.get("price")) / divisor,
@@ -196,7 +196,7 @@ function PriceForm({
           key={id}
           name="price"
           type="number"
-          defaultValue={Number((i.unitCost * divisor).toFixed(4))}
+          defaultValue={i.purchaseUnitCost}
           min={divisor / 10000}
           step={divisor / 10000}
           required
@@ -212,7 +212,11 @@ export function Costs(props: PageProps) {
   return (
     <>
       <Heading title={t("costs")} description={t("costsIntro")}>
-        <button className="adm-btn adm-primary" onClick={() => setOpen(true)}>
+        <button
+          className="adm-btn adm-primary"
+          disabled={props.offline}
+          onClick={() => setOpen(true)}
+        >
           <PencilLine />
           {t("updatePrice")}
         </button>
@@ -235,7 +239,7 @@ export function Costs(props: PageProps) {
           ]}
         >
           {state.products.map((p) => {
-            const delta = p.margin - p.baseMargin;
+            const delta = p.marginDelta;
             return (
               <tr key={p.id} data-testid={"cost-" + p.id}>
                 <th scope="row">
@@ -253,9 +257,9 @@ export function Costs(props: PageProps) {
                 </td>
                 <td>
                   <span className={"adm-chip " + (delta < 0 ? "is-amber" : "")}>
-                    {p.baseCostUnits === p.costUnits
+                    {p.exactBaseCost === p.exactCost
                       ? t("noChange")
-                      : (delta > 0 ? "+" : "") + number(lang, delta, 1) + " pp"}
+                      : percentagePoints(lang, delta)}
                   </span>
                 </td>
               </tr>
@@ -293,7 +297,7 @@ export function Costs(props: PageProps) {
                       "adm-chip " + (p.referenceOnly ? "is-amber" : "")
                     }
                   >
-                    {t(p.referenceOnly ? "defaultPrice" : "registered")}
+                    {t(p.origin === "paquete" ? "reference" : "registered")}
                   </span>
                   {p.note && <small>{priceNote(lang, p.id, p.note)}</small>}
                 </td>

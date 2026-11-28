@@ -913,10 +913,8 @@
   border-color: #dbb7a9;
 }
 .adm-toast {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  z-index: 15;
+  min-width: 0;
+  pointer-events: none;
 }
 .adm-mini {
   padding: 8px 15px 14px;
@@ -1156,4 +1154,11 @@
   .adm-tabs .selected::after {
     display: none;
   }
+}
+
+.adm-mini-margins .adm-margin-delta {
+  display: block;
+  font-weight: 600;
+  color: #774a14;
+  font-size: 12px;
 }

@@ -57,7 +57,7 @@ function StockTable({ state, lang }: { state: State; lang: Language }) {
       .replace(/[\u0300-\u036f]/g, "");
   const filtered = state.ingredients.filter(
     (i) =>
-      (!onlyLow || i.stock < i.minStock) &&
+      (!onlyLow || i.belowMinimum) &&
       normalized(
         itemName(lang, i.id, i.name) + " " + i.id + " " + i.supplier,
       ).includes(normalized(search.trim())),
@@ -102,8 +102,7 @@ function StockTable({ state, lang }: { state: State; lang: Language }) {
           ]}
         >
           {filtered.map((i) => {
-            const low = i.stock < i.minStock,
-              capacity = Math.max(i.initialStock, i.stock, i.minStock, 1);
+            const low = i.belowMinimum;
             return (
               <tr key={i.id} data-testid={"stock-" + i.id}>
                 <th scope="row">
@@ -121,8 +120,8 @@ function StockTable({ state, lang }: { state: State; lang: Language }) {
                     className={"adm-stock-rail" + (low ? " is-low" : "")}
                     aria-label={t("level")}
                   >
-                    <i style={{ width: (100 * i.stock) / capacity + "%" }} />
-                    <b style={{ left: (100 * i.minStock) / capacity + "%" }} />
+                    <i style={{ width: i.stockPercent + "%" }} />
+                    <b style={{ left: i.minimumPercent + "%" }} />
                   </div>
                   <small>{t(low ? "low" : "enough")}</small>
                 </td>
@@ -223,10 +222,12 @@ function PurchaseList({
   state,
   lang,
   onReceive,
+  offline,
 }: {
   state: State;
   lang: Language;
   onReceive: (id: number) => void;
+  offline: boolean;
 }) {
   const t = translator(lang);
   return (
@@ -273,17 +274,13 @@ function PurchaseList({
             </div>
             <footer>
               <div>
-                <strong>
-                  {cash(
-                    lang,
-                    p.items.reduce((sum, i) => sum + i.cost, 0),
-                  )}
-                </strong>
+                <strong>{cash(lang, p.total)}</strong>
                 <p>{p.reason}</p>
               </div>
               {p.status === "Pendiente" && (
                 <button
                   className="adm-btn adm-primary"
+                  disabled={offline}
                   onClick={() => onReceive(p.id)}
                 >
                   <PackageCheck />
@@ -301,7 +298,7 @@ function StockForm({
   kind,
   lang,
   state,
-  mutate,
+  actions,
   onClose,
 }: { kind: "waste" | "purchase"; onClose: () => void } & PageProps) {
   const [id, setId] = useState(state.ingredients[0].id),
@@ -320,9 +317,9 @@ function StockForm({
         const quantity = Number(data.get("quantity")),
           reason = String(data.get("reason"));
         if (waste)
-          await mutate("/api/wastes", { ingredientId: id, quantity, reason });
+          await actions.registrarMerma({ ingredientId: id, quantity, reason });
         else
-          await mutate("/api/purchases", {
+          await actions.crearCompra({
             items: [{ ingredientId: id, quantity }],
             reason,
           });
@@ -350,7 +347,7 @@ function StockForm({
   );
 }
 export function Inventory(props: PageProps) {
-  const { state, lang, mutate } = props,
+  const { state, lang, actions, offline } = props,
     t = translator(lang);
   const [tab, setTab] = useState<Tab>("stock"),
     [form, setForm] = useState<"waste" | "purchase" | null>(null),
@@ -364,12 +361,17 @@ export function Inventory(props: PageProps) {
   return (
     <>
       <Heading title={t("inventory")} description={t("inventoryIntro")}>
-        <button className="adm-btn" onClick={() => setForm("waste")}>
+        <button
+          className="adm-btn"
+          disabled={offline}
+          onClick={() => setForm("waste")}
+        >
           <Minus />
           {t("logWaste")}
         </button>
         <button
           className="adm-btn adm-primary"
+          disabled={offline}
           onClick={() => setForm("purchase")}
         >
           <Plus />
@@ -402,7 +404,12 @@ export function Inventory(props: PageProps) {
       {tab === "moves" && <MovementTable state={state} lang={lang} />}
       {tab === "waste" && <WasteTable state={state} lang={lang} />}
       {tab === "purchases" && (
-        <PurchaseList state={state} lang={lang} onReceive={setReceiving} />
+        <PurchaseList
+          state={state}
+          lang={lang}
+          onReceive={setReceiving}
+          offline={offline}
+        />
       )}
       {form && (
         <StockForm {...props} kind={form} onClose={() => setForm(null)} />
@@ -415,7 +422,7 @@ export function Inventory(props: PageProps) {
           submitLabel={t("receive")}
           onClose={() => setReceiving(null)}
           onSubmit={async () => {
-            await mutate("/api/purchases/" + receiving + "/receive", {});
+            await actions.recibirCompra({ id: receiving });
           }}
         >
           <span className="adm-chip is-amber">

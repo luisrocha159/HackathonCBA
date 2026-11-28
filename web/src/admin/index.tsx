@@ -6,7 +6,7 @@ import { Intelligence } from "./Intelligence";
 import { Demo } from "./Demo";
 import { translator } from "./messages";
 import { Notice } from "./ui";
-import type { AdminProps } from "./settings";
+import { AdminStatus, type AdminProps } from "./settings";
 import "./admin.css";
 
 const pages = {
@@ -21,31 +21,41 @@ export function Admin({
   view,
   state,
   lang,
-  mutate,
+  actions,
+  offline,
   compact = false,
 }: AdminProps) {
   const [saved, setSaved] = useState(false),
     timer = useRef<number | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  async function save(path: string, body?: object) {
-    const value = await mutate(path, body);
+  function notifySaved() {
     setSaved(true);
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setSaved(false), 3200);
-    return value;
   }
   const Page = pages[view];
   return (
-    <div
-      className={"adm" + (compact ? " adm-compact" : "")}
-      data-testid={"admin-" + view}
-    >
-      <Page state={state} lang={lang} mutate={save} compact={compact} />
-      {saved && (
-        <div className="adm-toast">
-          <Notice text={translator(lang)("saved")} />
-        </div>
-      )}
-    </div>
+    <AdminStatus.Provider value={{ offline, saved: notifySaved }}>
+      <div
+        className={"adm" + (compact ? " adm-compact" : "")}
+        data-testid={"admin-" + view}
+      >
+        {offline && !compact && (
+          <p className="adm-info">{translator(lang)("offlineWrite")}</p>
+        )}
+        {saved && (
+          <div className="adm-toast">
+            <Notice text={translator(lang)("saved")} />
+          </div>
+        )}
+        <Page
+          state={state}
+          lang={lang}
+          actions={actions}
+          offline={offline}
+          compact={compact}
+        />
+      </div>
+    </AdminStatus.Provider>
   );
 }

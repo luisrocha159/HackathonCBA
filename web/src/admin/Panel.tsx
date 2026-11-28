@@ -20,6 +20,7 @@ import type { State } from "../types";
 import type { PageProps } from "./settings";
 import { translator, type Language } from "./messages";
 import {
+  percentagePoints,
   auditDetail,
   cash,
   dateLabel,
@@ -108,21 +109,8 @@ function Levels({ state, lang }: { state: State; lang: Language }) {
   );
 }
 function Sold({ state, lang }: DataProps) {
-  const t = translator(lang),
-    live = state.orders.filter(
-      (o) =>
-        !o.historical &&
-        o.businessDay === state.businessDay &&
-        o.status !== "Cancelado",
-    );
-  const totals = new Map<string, number>();
-  for (const o of live)
-    for (const item of o.items)
-      totals.set(
-        item.productId,
-        (totals.get(item.productId) || 0) + item.quantity,
-      );
-  const max = Math.max(1, ...totals.values());
+  const t = translator(lang);
+  const max = Math.max(1, ...state.products.map((p) => p.unitsSold));
   return (
     <Section
       title={t("unitsSold")}
@@ -134,11 +122,9 @@ function Sold({ state, lang }: DataProps) {
           <div className="adm-sale" key={p.id}>
             <span>{itemName(lang, p.id, p.name)}</span>
             <div className="adm-rail">
-              <i
-                style={{ width: ((totals.get(p.id) || 0) / max) * 100 + "%" }}
-              />
+              <i style={{ width: (p.unitsSold / max) * 100 + "%" }} />
             </div>
-            <b>{totals.get(p.id) || 0}</b>
+            <b>{number(lang, p.unitsSold)}</b>
           </div>
         ))}
       </div>
@@ -167,27 +153,35 @@ function CompactPanel({ state, lang }: DataProps) {
             ["INS-01", "INS-11", "INS-12", "INS-13"].includes(i.id),
           )
           .map((i) => (
-            <div key={i.id} className={i.stock < i.minStock ? "is-low" : ""}>
+            <div key={i.id} className={i.belowMinimum ? "is-low" : ""}>
               <span>{itemName(lang, i.id, i.name)}</span>
               <b>{quantity(lang, i.stock, i.unit)}</b>
             </div>
           ))}
       </div>
       <div className="adm-mini-margins">
-        <strong>{t("grossMargin")}</strong>
+        <strong>{t("marginChange")}</strong>
         {state.products
           .filter((p) => p.area === "Cocina")
           .map((p) => (
             <div key={p.id}>
               <span>{itemName(lang, p.id, p.name)}</span>
-              <b>{pct(lang, p.margin)}</b>
+              <b>
+                {pct(lang, p.baseMargin)} → {pct(lang, p.margin)}
+              </b>
+              <span
+                className="adm-margin-delta"
+                data-testid={"margin-delta-" + p.id}
+              >
+                {percentagePoints(lang, p.marginDelta)}
+              </span>
             </div>
           ))}
       </div>
     </div>
   );
 }
-export function Panel({ state, lang, mutate, compact }: PageProps) {
+export function Panel({ state, lang, actions, offline, compact }: PageProps) {
   const [closing, setClosing] = useState(false),
     t = translator(lang);
   if (compact) return <CompactPanel state={state} lang={lang} />;
@@ -219,7 +213,11 @@ export function Panel({ state, lang, mutate, compact }: PageProps) {
   return (
     <>
       <Heading title={t("panel")} description={t("panelIntro")}>
-        <button className="adm-btn" onClick={() => setClosing(true)}>
+        <button
+          className="adm-btn"
+          disabled={offline}
+          onClick={() => setClosing(true)}
+        >
           <Clock3 />
           {t("closeDay")}
         </button>
@@ -325,7 +323,7 @@ export function Panel({ state, lang, mutate, compact }: PageProps) {
           danger
           onClose={() => setClosing(false)}
           onSubmit={async () => {
-            await mutate("/api/day/close", {});
+            await actions.cerrarJornada();
           }}
         />
       )}
