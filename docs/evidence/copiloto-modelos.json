@@ -1,12 +1,13 @@
 {
-  "source": "Escenario oficial inicial. Cada opción usa las mismas tres preguntas y hechos. Latencia remota medida en la Edge durante la consulta al proveedor, incluida la validación y posibles reintentos. Costo remoto en USD según usage.cost. Un costo desconocido se conserva como null. El modo local mide generación y validación de plantillas en Node, sin red ni tokens.",
+  "source": "Mismos hechos del escenario oficial con alza y pedidos 101–103. Cada modelo se fija individualmente. Latencia de la Edge durante el proveedor y su validación, incluido el reintento. Las plantillas se miden en Node. El costo en USD proviene de usage.cost; null indica costo desconocido.",
   "asOf": "2026-11-28T12:25:00-04:00",
-  "measuredAt": "2026-11-28T05:14:29.419Z",
+  "startedAt": "2026-11-28T05:28:43.497Z",
+  "measuredAt": "2026-11-28T06:28:40.309Z",
   "cases": [
     {
       "id": "prioridades",
       "lang": "es",
-      "question": "¿Qué debo priorizar durante el servicio?"
+      "question": "¿Qué debo priorizar durante el servicio y qué dato lo justifica?"
     },
     {
       "id": "compras",
@@ -14,109 +15,749 @@
       "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?"
     },
     {
+      "id": "pedido-mesa",
+      "lang": "es",
+      "question": "¿Cuánto sumó el pedido #101 de la mesa 3?"
+    },
+    {
+      "id": "bebidas",
+      "lang": "es",
+      "question": "¿Qué stock queda de Soda botella 500 ml y qué se puede comprobar antes de reponerla?"
+    },
+    {
+      "id": "intervalo",
+      "lang": "es",
+      "question": "¿Qué significan P10 y P90 para la demanda del clásico en la próxima jornada?"
+    },
+    {
+      "id": "precios",
+      "lang": "es",
+      "question": "¿Qué precio sugiere el plan para PROD-01 y quién debe aprobarlo?"
+    },
+    {
       "id": "uncertainty",
       "lang": "en",
       "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price."
+    },
+    {
+      "id": "order-time",
+      "lang": "en",
+      "question": "At what time was takeaway order #102 placed and what was its total?"
+    },
+    {
+      "id": "table",
+      "lang": "en",
+      "question": "What was sold at table 1 in order #103?"
+    },
+    {
+      "id": "buy-or-wait",
+      "lang": "en",
+      "question": "Should I approve the beef purchase now? Explain the stock and the risk of waiting."
     }
   ],
+  "factsSha256": "a1badccc56cc6412af907132fc331fadc7bcc07c1eea59787c8262e248f01a42",
+  "budgetUsd": 0.1,
+  "totalUsd": 0.019493418,
+  "conservativeSpendUsd": 0.019493418,
   "recommendation": {
-    "model": "z-ai/glm-5.3-flash",
-    "criterion": "Mayor tasa de validación; en caso de empate, menor latencia mediana para la demo y luego menor costo medio."
+    "model": "deepseek/deepseek-v4.1-flash",
+    "criterion": "Tasa de validación; a igualdad, menor latencia y luego menor costo."
   },
   "models": [
     {
-      "model": "deepseek/deepseek-v4.1-flash",
-      "cases": 3,
-      "verified": 1,
-      "verifiedRate": 0.3333333333333333,
-      "medianMs": 12748,
-      "meanUsd": 0.0080366,
+      "model": "z-ai/glm-5.3-flash",
+      "cases": 10,
+      "verified": 4,
+      "verifiedRate": 0.4,
+      "medianMs": 2832,
+      "meanUsd": 0.000631611,
+      "rejections": {
+        "schema": 7,
+        "disallowed_number": 6,
+        "unknown_reference": 1
+      },
       "runs": [
         {
           "case": "prioridades",
-          "requested": "deepseek/deepseek-v4.1-flash",
-          "responded": "deepseek/deepseek-v4.1-flash",
-          "verified": false,
-          "result": "invalid_output",
-          "ms": 13662,
-          "usd": 0.008440199999999998,
-          "inputTokens": 4134,
-          "outputTokens": 6000
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 2133,
+          "usd": 0.00041054,
+          "inputTokens": 1743,
+          "outputTokens": 283,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1743,
+              "outputTokens": 283,
+              "cost": 0.00041054,
+              "latencyMs": 2131,
+              "reason": "verified"
+            }
+          ]
         },
         {
           "case": "compras",
-          "requested": "deepseek/deepseek-v4.1-flash",
-          "responded": "deepseek/deepseek-v4.1-flash",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
           "verified": true,
           "result": "verified",
-          "ms": 11832,
-          "usd": 0.007833,
-          "inputTokens": 4162,
-          "outputTokens": 5487
+          "ms": 3506,
+          "usd": 0.0009029800000000001,
+          "inputTokens": 3521,
+          "outputTokens": 685,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1749,
+              "outputTokens": 338,
+              "cost": 0.00044707,
+              "latencyMs": 1964,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1772,
+              "outputTokens": 347,
+              "cost": 0.00045591,
+              "latencyMs": 1539,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "pedido-mesa",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "schema",
+          "ms": 2204,
+          "usd": 0.00048555,
+          "inputTokens": 2995,
+          "outputTokens": 148,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1486,
+              "outputTokens": 71,
+              "cost": 0.00023933,
+              "latencyMs": 1092,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1509,
+              "outputTokens": 77,
+              "cost": 0.00024622,
+              "latencyMs": 1111,
+              "reason": "schema"
+            }
+          ]
+        },
+        {
+          "case": "bebidas",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 7566,
+          "usd": 0.00040235,
+          "inputTokens": 1750,
+          "outputTokens": 269,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1750,
+              "outputTokens": 269,
+              "cost": 0.00040235,
+              "latencyMs": 7563,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "intervalo",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "disallowed_number",
+          "ms": 2912,
+          "usd": 0.00074022,
+          "inputTokens": 3519,
+          "outputTokens": 435,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1747,
+              "outputTokens": 204,
+              "cost": 0.00035971,
+              "latencyMs": 1291,
+              "reason": "disallowed_number"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1772,
+              "outputTokens": 231,
+              "cost": 0.00038051,
+              "latencyMs": 1618,
+              "reason": "disallowed_number"
+            }
+          ]
+        },
+        {
+          "case": "precios",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 2440,
+          "usd": 0.0006578,
+          "inputTokens": 3515,
+          "outputTokens": 309,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1746,
+              "outputTokens": 169,
+              "cost": 0.00033683,
+              "latencyMs": 1157,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1769,
+              "outputTokens": 140,
+              "cost": 0.00032097,
+              "latencyMs": 1281,
+              "reason": "verified"
+            }
+          ]
         },
         {
           "case": "uncertainty",
-          "requested": "deepseek/deepseek-v4.1-flash",
-          "responded": "deepseek/deepseek-v4.1-flash",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
           "verified": false,
-          "result": "invalid_output",
-          "ms": 12748,
-          "usd": 0.007836599999999999,
-          "inputTokens": 4018,
-          "outputTokens": 5526
+          "result": "disallowed_number",
+          "ms": 3129,
+          "usd": 0.00082537,
+          "inputTokens": 3399,
+          "outputTokens": 590,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1687,
+              "outputTokens": 313,
+              "cost": 0.00042276,
+              "latencyMs": 1796,
+              "reason": "disallowed_number"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1712,
+              "outputTokens": 277,
+              "cost": 0.00040261,
+              "latencyMs": 1330,
+              "reason": "disallowed_number"
+            }
+          ]
+        },
+        {
+          "case": "order-time",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "schema",
+          "ms": 1383,
+          "usd": 0.00043630000000000003,
+          "inputTokens": 2887,
+          "outputTokens": 147,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1432,
+              "outputTokens": 59,
+              "cost": 0.00020723,
+              "latencyMs": 666,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1455,
+              "outputTokens": 88,
+              "cost": 0.00022907,
+              "latencyMs": 715,
+              "reason": "schema"
+            }
+          ]
+        },
+        {
+          "case": "table",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "disallowed_number",
+          "ms": 2752,
+          "usd": 0.00065587,
+          "inputTokens": 2911,
+          "outputTokens": 480,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1444,
+              "outputTokens": 82,
+              "cost": 0.00022374,
+              "latencyMs": 721,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1467,
+              "outputTokens": 398,
+              "cost": 0.00043213,
+              "latencyMs": 2028,
+              "reason": "disallowed_number"
+            }
+          ]
+        },
+        {
+          "case": "buy-or-wait",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "disallowed_number",
+          "ms": 4907,
+          "usd": 0.00079913,
+          "inputTokens": 3398,
+          "outputTokens": 603,
+          "attempts": [
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1687,
+              "outputTokens": 322,
+              "cost": 0.00041133,
+              "latencyMs": 2911,
+              "reason": "unknown_reference"
+            },
+            {
+              "requestedModel": "z-ai/glm-5.3-flash",
+              "model": "z-ai/glm-5.3-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1711,
+              "outputTokens": 281,
+              "cost": 0.0003878,
+              "latencyMs": 1993,
+              "reason": "disallowed_number"
+            }
+          ]
         }
       ]
     },
     {
-      "model": "z-ai/glm-5.3-flash",
-      "cases": 3,
-      "verified": 2,
-      "verifiedRate": 0.6666666666666666,
-      "medianMs": 4576,
-      "meanUsd": 0.0009477866666666667,
+      "model": "deepseek/deepseek-v4.1-flash",
+      "cases": 10,
+      "verified": 8,
+      "verifiedRate": 0.8,
+      "medianMs": 1691.5,
+      "meanUsd": 0.0013177307999999999,
+      "rejections": {
+        "schema": 7,
+        "missing_reference": 1,
+        "disallowed_number": 2
+      },
       "runs": [
         {
           "case": "prioridades",
-          "requested": "z-ai/glm-5.3-flash",
-          "responded": "z-ai/glm-5.3-flash",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
           "verified": true,
           "result": "verified",
-          "ms": 2338,
-          "usd": 0.00055861,
-          "inputTokens": 1907,
-          "outputTokens": 478
+          "ms": 2281,
+          "usd": 0.0015152999999999998,
+          "inputTokens": 3847,
+          "outputTokens": 301,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1912,
+              "outputTokens": 104,
+              "cost": 0.0006984,
+              "latencyMs": 1254,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1935,
+              "outputTokens": 197,
+              "cost": 0.0008169,
+              "latencyMs": 1023,
+              "reason": "verified"
+            }
+          ]
         },
         {
           "case": "compras",
-          "requested": "z-ai/glm-5.3-flash",
-          "responded": "z-ai/glm-5.3-flash",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 1292,
+          "usd": 0.0010284,
+          "inputTokens": 1920,
+          "outputTokens": 377,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1920,
+              "outputTokens": 377,
+              "cost": 0.0010284,
+              "latencyMs": 1289,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "pedido-mesa",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
           "verified": false,
-          "result": "invalid_output",
-          "ms": 5485,
-          "usd": 0.0011895,
-          "inputTokens": 3855,
-          "outputTokens": 1059
+          "result": "missing_reference",
+          "ms": 1253,
+          "usd": 0.0011432999999999999,
+          "inputTokens": 3255,
+          "outputTokens": 139,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1616,
+              "outputTokens": 39,
+              "cost": 0.0005316,
+              "latencyMs": 455,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1639,
+              "outputTokens": 100,
+              "cost": 0.0006117,
+              "latencyMs": 796,
+              "reason": "missing_reference"
+            }
+          ]
+        },
+        {
+          "case": "bebidas",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 1280,
+          "usd": 0.0009639,
+          "inputTokens": 1921,
+          "outputTokens": 323,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1921,
+              "outputTokens": 323,
+              "cost": 0.0009639,
+              "latencyMs": 1278,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "intervalo",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 2069,
+          "usd": 0.0018465,
+          "inputTokens": 3863,
+          "outputTokens": 573,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1919,
+              "outputTokens": 308,
+              "cost": 0.0009453,
+              "latencyMs": 995,
+              "reason": "disallowed_number"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1944,
+              "outputTokens": 265,
+              "cost": 0.0009012,
+              "latencyMs": 1072,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "precios",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 2554,
+          "usd": 0.001417836,
+          "inputTokens": 3857,
+          "outputTokens": 280,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1917,
+              "outputTokens": 56,
+              "cost": 0.0006423,
+              "latencyMs": 1485,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1940,
+              "outputTokens": 224,
+              "cost": 0.000775536,
+              "latencyMs": 1065,
+              "reason": "verified"
+            }
+          ]
         },
         {
           "case": "uncertainty",
-          "requested": "z-ai/glm-5.3-flash",
-          "responded": "z-ai/glm-5.3-flash",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
           "verified": true,
           "result": "verified",
-          "ms": 4576,
-          "usd": 0.00109525,
-          "inputTokens": 3755,
-          "outputTokens": 934
+          "ms": 2469,
+          "usd": 0.001687236,
+          "inputTokens": 3671,
+          "outputTokens": 551,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1823,
+              "outputTokens": 333,
+              "cost": 0.0009465,
+              "latencyMs": 1366,
+              "reason": "disallowed_number"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1848,
+              "outputTokens": 218,
+              "cost": 0.000740736,
+              "latencyMs": 1101,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "order-time",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": false,
+          "result": "schema",
+          "ms": 1180,
+          "usd": 0.0010119,
+          "inputTokens": 3097,
+          "outputTokens": 69,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1537,
+              "outputTokens": 37,
+              "cost": 0.0005055,
+              "latencyMs": 713,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1560,
+              "outputTokens": 32,
+              "cost": 0.0005064,
+              "latencyMs": 465,
+              "reason": "schema"
+            }
+          ]
+        },
+        {
+          "case": "table",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 1314,
+          "usd": 0.001083636,
+          "inputTokens": 3119,
+          "outputTokens": 186,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1548,
+              "outputTokens": 72,
+              "cost": 0.0005508,
+              "latencyMs": 586,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1571,
+              "outputTokens": 114,
+              "cost": 0.000532836,
+              "latencyMs": 725,
+              "reason": "verified"
+            }
+          ]
+        },
+        {
+          "case": "buy-or-wait",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 2124,
+          "usd": 0.0014792999999999998,
+          "inputTokens": 3671,
+          "outputTokens": 315,
+          "attempts": [
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1824,
+              "outputTokens": 141,
+              "cost": 0.0007164,
+              "latencyMs": 1108,
+              "reason": "schema"
+            },
+            {
+              "requestedModel": "deepseek/deepseek-v4.1-flash",
+              "model": "deepseek/deepseek-v4.1-flash",
+              "finishReason": "stop",
+              "status": 200,
+              "inputTokens": 1847,
+              "outputTokens": 174,
+              "cost": 0.0007629,
+              "latencyMs": 1013,
+              "reason": "verified"
+            }
+          ]
         }
       ]
     },
     {
       "model": "local",
-      "cases": 3,
-      "verified": 3,
+      "cases": 10,
+      "verified": 10,
       "verifiedRate": 1,
-      "medianMs": 0.09016700000006495,
+      "medianMs": 0.3026044999714941,
       "meanUsd": 0,
+      "rejections": {},
       "runs": [
         {
           "case": "prioridades",
@@ -124,10 +765,11 @@
           "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 0.9638330000000224,
+          "ms": 0.8940000000875443,
           "usd": 0,
           "inputTokens": 0,
-          "outputTokens": 0
+          "outputTokens": 0,
+          "attempts": []
         },
         {
           "case": "compras",
@@ -135,10 +777,59 @@
           "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 0.09016700000006495,
+          "ms": 0.5423329998739064,
           "usd": 0,
           "inputTokens": 0,
-          "outputTokens": 0
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "pedido-mesa",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.6734579997137189,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "bebidas",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.21516699995845556,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "intervalo",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.24158399971202016,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "precios",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.2425420000217855,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
         },
         {
           "case": "uncertainty",
@@ -146,10 +837,47 @@
           "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 0.04808300000001964,
+          "ms": 0.2777499998919666,
           "usd": 0,
           "inputTokens": 0,
-          "outputTokens": 0
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "order-time",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.3274590000510216,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "table",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.34837500005960464,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
+        },
+        {
+          "case": "buy-or-wait",
+          "requested": "local",
+          "responded": "local",
+          "verified": true,
+          "result": "verified",
+          "ms": 0.26445799972862005,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "attempts": []
         }
       ]
     }
