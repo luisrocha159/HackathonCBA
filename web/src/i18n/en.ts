@@ -322,6 +322,7 @@ export default {
     "market": "Beef price",
     "raise": "Apply beef price increase",
     "raised": "Increase applied",
+    "firstTwo": "Load #101 and #102 only",
     "quickLoad": "Load all three orders",
     "snapshot": "Use reference statuses",
     "officialOrders": "Official orders",

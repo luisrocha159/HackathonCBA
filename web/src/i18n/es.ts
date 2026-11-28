@@ -322,6 +322,7 @@ export default {
     "market": "Precio de la carne",
     "raise": "Aplicar alza de la carne",
     "raised": "Alza aplicada",
+    "firstTwo": "Cargar solo #101 y #102",
     "quickLoad": "Ingresar los tres pedidos",
     "snapshot": "Usar estados del paquete",
     "officialOrders": "Pedidos oficiales",

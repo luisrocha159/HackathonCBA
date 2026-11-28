@@ -131,7 +131,7 @@ export const revisarRecomendacion = (payload: {
 export const cerrarJornada = () => rpc<AdminReceipt>("cerrar_jornada", {});
 export const aplicarAlzaDemo = () => rpc<AdminReceipt>("aplicar_alza_demo", {});
 export const cargarPedidosDemo = (
-  payload: { referenceStates?: boolean } = {},
+  payload: { referenceStates?: boolean; firstTwoOnly?: boolean } = {},
 ) => rpc<AdminReceipt>("cargar_pedidos_demo", payload);
 export const restaurarEscenario = (payload: { confirm: string }) =>
   rpc<AdminReceipt>("restaurar_escenario", payload);

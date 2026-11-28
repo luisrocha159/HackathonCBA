@@ -149,6 +149,22 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
           </ol>
           <div className="adm-buttons">
             <button
+              className="adm-btn adm-primary"
+              data-testid="demo-first-two"
+              disabled={busy || hasOrders || offline}
+              onClick={() =>
+                action(() =>
+                  actions.cargarPedidosDemo({
+                    firstTwoOnly: true,
+                    referenceStates: true,
+                  }),
+                )
+              }
+            >
+              <Play />
+              {t("firstTwo")}
+            </button>
+            <button
               className="adm-btn"
               data-testid="demo-orders"
               disabled={busy || hasOrders || offline}
