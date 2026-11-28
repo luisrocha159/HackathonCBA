@@ -1,0 +1,80 @@
+{
+  "proyecto": "mwubilvziwyuvlnpvred",
+  "tablas": 17,
+  "con_rls": 17,
+  "rpc": [
+    "aplicar_alza_demo",
+    "avanzar_comanda",
+    "cambiar_precio",
+    "cancelar",
+    "cargar_pedidos_demo",
+    "cerrar_jornada",
+    "cobrar",
+    "cotizar_pedido",
+    "crear_compra",
+    "crear_pedido",
+    "entregar",
+    "guardar_recomendacion",
+    "obtener_estado",
+    "recibir_compra",
+    "registrar_merma",
+    "restaurar_escenario",
+    "revisar_recomendacion"
+  ],
+  "rpc_accesibles_anon": 0,
+  "tablas_accesibles_anon": 0,
+  "puestos": [
+    "admin",
+    "barra",
+    "caja",
+    "cocina"
+  ],
+  "realtime": [
+    "sincronizacion"
+  ],
+  "migraciones": [
+    {
+      "nombre": "esquema_del_valle",
+      "version": "20261128043418"
+    },
+    {
+      "nombre": "cargar_paquete_oficial",
+      "version": "20261128043445"
+    },
+    {
+      "nombre": "estado_por_puesto",
+      "version": "20261128043548"
+    },
+    {
+      "nombre": "pedidos_y_comandas",
+      "version": "20261128043705"
+    },
+    {
+      "nombre": "inventario_y_decisiones",
+      "version": "20261128043909"
+    },
+    {
+      "nombre": "api_transaccional",
+      "version": "20261128043926"
+    },
+    {
+      "nombre": "restauracion_compatible_con_safeupdate",
+      "version": "20261128044018"
+    }
+  ],
+  "sesion_sin_personal": "denegadas lectura, mutación y señal Realtime",
+  "advisors": {
+    "security": [
+      {
+        "nombre": "auth_leaked_password_protection",
+        "nivel": "WARN",
+        "cantidad": 1,
+        "url": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+        "objetos": [
+          "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security."
+        ]
+      }
+    ],
+    "performance": []
+  }
+}

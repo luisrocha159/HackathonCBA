@@ -1,0 +1,35 @@
+{
+  "latencies": [
+    {
+      "pedido": 101,
+      "entrada_ms": 1630
+    },
+    {
+      "pedido": 102,
+      "entrada_ms": 1568
+    },
+    {
+      "pedido": 103,
+      "entrada_ms": 1463
+    }
+  ],
+  "confirmacion_en_ingles": true,
+  "propuesta_generada_sin_red": true,
+  "puestos_con_cache": [
+    "admin",
+    "caja",
+    "cocina",
+    "barra"
+  ],
+  "ventas": 504,
+  "cobros": 504,
+  "realtime": {
+    "cocina": 24,
+    "barra": 23
+  },
+  "recarga_offline": true,
+  "cola_persistente": true,
+  "pedidos_sincronizados": 1,
+  "errores": 0,
+  "navegador": "158.0.8127.88"
+}
