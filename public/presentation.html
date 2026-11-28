@@ -1,187 +1,87 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>El Valle · Presentación del reto</title>
-    <link rel="stylesheet" href="/presentation.css" />
-    <link rel="icon" href="/assets/brand.svg" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>El Valle · Pitch del jurado</title>
+    <link rel="icon" href="/assets/brand.svg">
+    <link rel="stylesheet" href="/presentation.css">
     <script type="module" src="/presentation.js"></script>
   </head>
-  <body class="deck">
+  <body>
     <header class="deck-nav">
-      <a href="/#demo"><img src="/assets/brand.svg" alt="" /> El Valle</a
-      ><span>← → para navegar · P para imprimir / PDF</span
-      ><button id="print-deck">Imprimir</button>
+      <a href="/#demo"><img src="/assets/brand.svg" alt=""> El Valle</a>
+      <span>Flechas para navegar · P para imprimir</span>
+      <button id="print-deck">Imprimir / PDF</button>
     </header>
     <main>
-      <section class="slide cover" id="slide-1" aria-label="Diapositiva 1 de 5">
+      <section class="slide cover" id="slide-1" aria-labelledby="titulo-1">
         <div class="cover-copy">
-          <p class="event">Hackathon Cochabamba 2026</p>
-          <h1>Gestión inteligente<br />para El Valle</h1>
-          <p class="lead">
-            Diez clásicos vendidos a las 12:25.<br />¿Cuánta carne hará falta para el resto del día?
-          </p>
-          <p class="cover-context">
-            Una silpanchería necesita saber qué preparar, cuánto queda y cómo
-            cambia su margen cuando suben los insumos.
-          </p>
+          <p class="kicker">Hackathon Cochabamba 2026</p>
+          <h1 id="titulo-1">El Valle en<br>hora pico</h1>
+          <p class="lead">A las 12:25 ya se pidieron diez clásicos. Quedan 440 g de carne. ¿Qué puede seguir ofreciendo caja?</p>
+          <p class="body-copy">En esta silpanchería de Cochabamba, caja necesita saber qué pueden servir cocina y barra. El dueño necesita conocer cuánto gana por plato cuando cambia el precio de la carne.</p>
         </div>
-        <img
-          class="cover-plate"
-          src="/assets/plate.svg"
-          alt="Ilustración de un silpancho"
-        />
-        <footer>El Valle · Prototipo funcional <span>1 / 5</span></footer>
+        <img class="plate" src="/assets/plate.svg" alt="Ilustración de un silpancho">
+        <footer><span>Paquete oficial · Pedidos 101–103 del 28/11/2026</span><span>1 / 5</span></footer>
       </section>
-      <section class="slide" id="slide-2" aria-label="Diapositiva 2 de 5">
-        <h2>Un pedido conecta cuatro puestos</h2>
-        <p class="subtitle">
-          La misma operación conecta al salón, las áreas de preparación y la
-          administración.
-        </p>
-        <div class="flow">
-          <article>
-            <span>Mesero / Caja</span>
-            <h3>Registrar</h3>
-            <p>
-              Mesa o llevar.<br />Menú oficial y total.<br />Cobro y entrega.
-            </p>
-          </article>
-          <b>→</b>
-          <article>
-            <span>Cocina / Barra</span>
-            <h3>Preparar</h3>
-            <p>
-              Comandas separadas.<br />Pendiente, en preparación<br />y listo.
-            </p>
-          </article>
-          <b>→</b>
-          <article>
-            <span>Administrador</span>
-            <h3>Decidir</h3>
-            <p>
-              Ve costos y márgenes.<br />Revisa el Plan del día.<br />Aprueba compras, precios y ajustes.
-            </p>
-          </article>
+      <section class="slide" id="slide-2" aria-labelledby="titulo-2">
+        <p class="kicker">Operación y arquitectura</p>
+        <h2 id="titulo-2">Un pedido conecta cuatro puestos</h2>
+        <div class="flow" aria-label="Recorrido de un pedido">
+          <div><h3>Caja</h3><p>La PWA registra mesa o retiro y envía el pedido con una clave única.</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div><h3>Postgres</h3><p>Una transacción guarda la venta, descuenta las recetas y crea las comandas.</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div><h3>Cocina y barra</h3><p>Cada estación recibe sus líneas, prepara el pedido y avisa a caja.</p></div>
         </div>
-        <div class="architecture">
-          <strong>Puestos → Supabase → PostgreSQL</strong>
-          <p>
-            Transacciones e idempotencia evitan descuentos dobles y stock
-            negativo.<br />Realtime actualiza los puestos. Cuatro modelos trabajan en el navegador y el copiloto explica sus resultados.
-          </p>
-        </div>
-        <footer>
-          5 productos · 13 insumos · Recetas y unidades oficiales
-          <span>2 / 5</span>
-        </footer>
+        <p class="callout"><strong>Administración</strong> compara demanda, compras, precios y anomalías en el dispositivo. Puede pedir al copiloto una explicación antes de aprobar un cambio.</p>
+        <footer><span>React en Vercel · Supabase Auth, RPC y Realtime · Cola de caja en IndexedDB</span><span>2 / 5</span></footer>
       </section>
-      <section class="slide" id="slide-3" aria-label="Diapositiva 3 de 5">
-        <h2>El escenario del jurado, comprobable</h2>
-        <p class="subtitle">
-          La carne subió de 48 a 56 Bs/kg. Los pedidos 101 a 103 sumaron 26 unidades.
-        </p>
-        <div class="demo-values">
-          <div>
-            <strong>440 <small>g</small></strong
-            ><span>carne restante</span>
-          </div>
-          <div>
-            <strong>500 <small>g</small></strong
-            ><span>naranja restante</span>
-          </div>
-          <div><strong>8</strong><span>envases consumidos</span></div>
-          <div>
-            <strong>504 <small>Bs</small></strong
-            ><span>ventas confirmadas</span>
-          </div>
-        </div>
+      <section class="slide" id="slide-3" aria-labelledby="titulo-3">
+        <p class="kicker">Evaluación con los mismos casos y cortes temporales</p>
+        <h2 id="titulo-3">La regla tradicional gana en precios</h2>
         <table>
-          <thead>
-            <tr>
-              <th>Producto afectado</th>
-              <th>Costo antes → después</th>
-              <th>Margen antes → después</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Métrica y muestra</th><th>Modelo local</th><th>Regla tradicional</th></tr></thead>
           <tbody>
-            <tr>
-              <td>Silpancho Clásico</td>
-              <td>11,40 → 12,52 Bs</td>
-              <td>59,3% → 55,3%</td>
-            </tr>
-            <tr>
-              <td>Silpancho Especial</td>
-              <td>15,40 → 17,00 Bs</td>
-              <td>56,0% → 51,4%</td>
-            </tr>
-            <tr>
-              <td>Trancapecho</td>
-              <td>9,55 → 10,43 Bs</td>
-              <td>56,6% → 52,6%</td>
-            </tr>
+            <tr><th>Demanda · error absoluto medio<small>280 pronósticos sintéticos</small></th><td>3,03 unidades</td><td>4,94 unidades</td></tr>
+            <tr><th>Compras · platos sin servir<small>28 jornadas sintéticas</small></th><td>219 platos</td><td>638 platos</td></tr>
+            <tr class="loss"><th>Precios · ganancia bruta esperada<small>3 platos oficiales, elasticidad supuesta de −1,35</small></th><td>Bs 439,78</td><td>Bs 446,45</td></tr>
+            <tr><th>Anomalías · detecciones correctas<small>20 casos sintéticos, 9 con anomalía</small></th><td>6 de 9</td><td>4 de 9</td></tr>
           </tbody>
         </table>
-        <p class="small-note">
-          Valores oficiales redondeados. Los costos se calculan con gramajes
-          exactos. Envases únicamente por platos para llevar.
-        </p>
-        <footer>
-          Paquete de datos oficial de Silpanchería El Valle
-          <span>3 / 5</span>
-        </footer>
+        <p class="caption">El tope comercial de Bs 2 limita el alza propuesta. En el escenario central la regla que conserva el margen base obtiene Bs 6,67 más por jornada.</p>
+        <footer><span>Fuente · docs/evidence/evaluacion-ia.json · Semilla 20261128</span><span>3 / 5</span></footer>
       </section>
-      <section class="slide" id="slide-4" aria-label="Diapositiva 4 de 5">
-        <h2>¿Qué cambia frente a la regla habitual?</h2>
-        <p class="subtitle">Comparamos cada modelo y su regla con los mismos casos. El administrador revisa cada propuesta.</p>
-        <table aria-label="Evaluación del Plan del día">
-          <thead><tr><th>Módulo y medida</th><th>Modelo local</th><th>Regla tradicional</th></tr></thead>
-          <tbody>
-            <tr><td>Demanda · error medio absoluto<br /><small>280 pronósticos sintéticos</small></td>
-              <td>3,03 unidades<br /><small>Gamma-Poisson</small></td>
-              <td>4,94 unidades<br /><small>Repetir el día anterior</small></td></tr>
-            <tr><td>Compras · platos perdidos por faltantes<br /><small>28 jornadas sintéticas</small></td>
-              <td>219 platos<br /><small>Balance entre faltante y caducidad</small></td>
-              <td>638 platos<br /><small>Reponer hasta el mínimo</small></td></tr>
-            <tr><td>Precios · ganancia bruta esperada<br /><small>3 platos oficiales, elasticidad central supuesta</small></td>
-              <td>439,78 Bs<br /><small>Comparar escenarios</small></td>
-              <td>446,45 Bs<br /><small>Conservar el margen base</small></td></tr>
-            <tr><td>Anomalías · detecciones correctas<br /><small>20 casos sintéticos, 9 anomalías</small></td>
-              <td>6 de 9<br /><small>Tolerancia, mediana y MAD</small></td>
-              <td>4 de 9<br /><small>Umbral del 10 %</small></td></tr>
-          </tbody>
-        </table>
-        <p class="small-note">Ambos detectores dieron dos falsas alarmas. Con el tope supuesto de Bs 2, la regla tradicional supera al modelo en Bs 6,67 de ganancia esperada en el escenario central.</p>
-        <footer>Evaluación reproducible · Semilla 20261128 <span>4 / 5</span></footer>
-      </section>
-      <section
-        class="slide final-slide"
-        id="slide-5"
-        aria-label="Diapositiva 5 de 5"
-      >
-        <h2>¿Cuánto cuesta consultar al copiloto?</h2>
-        <p class="subtitle">Las mismas diez preguntas, seis en español y cuatro en inglés. El costo incluye los intentos rechazados y los reintentos facturados.</p>
-        <table aria-label="Comparación del copiloto">
-          <thead><tr><th>Modelo</th><th>Validadas</th><th>Latencia mediana</th><th>Costo por consulta</th></tr></thead>
-          <tbody>
-            <tr><td>GLM 5.3 Flash</td><td>4/10</td><td>2,832 s</td><td>0,000632 USD</td></tr>
-            <tr><td>DeepSeek V4.1 Flash</td><td>8/10</td><td>1,692 s</td><td>0,001318 USD</td></tr>
-            <tr><td>Plantilla local</td><td>10/10</td><td>0,30 ms en Node</td><td>0 USD</td></tr>
-          </tbody>
-        </table>
-        <p class="small-note">DeepSeek es la primera opción de la demo. El registro de uso permite revisar cada intento y el motivo de los rechazos. El modo local usa plantillas sin conexión.</p>
-        <div class="closing">
-          <span>El administrador decide qué comprar,<br />qué precio cambiar y qué conteo ajustar.</span>
-          <a href="/#demo">Abrir demostración →</a>
+      <section class="slide" id="slide-4" aria-labelledby="titulo-4">
+        <p class="kicker">Impacto y costo operativo</p>
+        <h2 id="titulo-4">Qué se observó y qué falta medir</h2>
+        <div class="metrics">
+          <div><span class="type">Dato oficial</span><strong>Bs 504</strong><p>Ventas de los tres pedidos. El alza de la carne lleva el costo del clásico a Bs 12,52.</p></div>
+          <div><span class="type">Proyección con supuestos</span><strong>Bs 336,96</strong><p>Margen que se recuperaría al mes con el ajuste de precios, 24 jornadas y elasticidad de −1,35.</p></div>
+          <div><span class="type">Resultado sintético</span><strong>419 platos</strong><p>Diferencia de faltantes entre dos políticas de compra en las mismas 28 jornadas simuladas.</p></div>
         </div>
-        <footer>Consultas reales al corte oficial de las 12:25 · Costos reportados por OpenRouter <span>5 / 5</span></footer>
+        <p class="callout"><strong>USD 45,20 al mes</strong> es el presupuesto para un local con cinco consultas diarias, Supabase Pro y un asiento Vercel Pro. Excluye impuestos, equipos y horas de personal.</p>
+        <footer><span>Fuentes · docs/IMPACTO.md y docs/VIABILIDAD.md · Precios consultados el 28/11/2026</span><span>4 / 5</span></footer>
+      </section>
+      <section class="slide end" id="slide-5" aria-labelledby="titulo-5">
+        <p class="kicker">Uso responsable</p>
+        <h2 id="titulo-5">El dueño aprueba cada cambio</h2>
+        <div class="end-body">
+          <div>
+            <p class="lead">El copiloto cita hechos del restaurante. Si falla la verificación de una cifra o se corta internet, el plan local sigue disponible.</p>
+            <p class="body-copy">Administración revisa la propuesta, registra un motivo y confirma. Postgres comprueba que el precio y las existencias sigan vigentes.</p>
+            <p class="links"><a href="https://el-valle-cba.vercel.app">el-valle-cba.vercel.app</a><br><a href="https://github.com/luisrocha159/HackatonCBA">github.com/luisrocha159/HackatonCBA</a></p>
+          </div>
+          <figure><img src="/assets/app-qr.svg" alt="Código QR de la aplicación"><figcaption>Abrir El Valle<br>PIN de administración <b>1234</b></figcaption></figure>
+        </div>
+        <footer><span>Supervisión humana · Enrutamiento con retención cero · Datos oficiales y casos sintéticos etiquetados</span><span>5 / 5</span></footer>
       </section>
     </main>
     <nav class="deck-controls" aria-label="Diapositivas">
-      <button id="previous-slide" aria-label="Diapositiva anterior">←</button
-      ><span id="slide-counter">1 / 5</span
-      ><button id="next-slide" aria-label="Diapositiva siguiente">→</button>
+      <button id="previous-slide" aria-label="Diapositiva anterior">←</button>
+      <span id="slide-counter" aria-live="polite">1 / 5</span>
+      <button id="next-slide" aria-label="Diapositiva siguiente">→</button>
     </nav>
   </body>
 </html>
