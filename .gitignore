@@ -9,6 +9,8 @@ playwright-report/
 web/dist/
 
 .env*.local
+env.local
 
 public/generated/
 .vercel/
+supabase/.temp/
