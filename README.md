@@ -1,6 +1,12 @@
 # El Valle · Silpanchería Cochabambina
 
-[Abrir la aplicación](https://el-valle-cba.vercel.app) · [Video de respaldo](https://el-valle-cba.vercel.app/entregables/El-Valle-demo.webm) · [Presentación en PDF](https://el-valle-cba.vercel.app/entregables/El-Valle-presentacion.pdf) · [Declaración de IA en Markdown](https://el-valle-cba.vercel.app/entregables/DECLARACION_IA.md)
+[Abrir la aplicación](https://el-valle-cba.vercel.app)
+
+| Entregable | Ver en el dominio de la demo | Copia en el repositorio |
+| --- | --- | --- |
+| Presentación | [Abrir PDF](https://el-valle-cba.vercel.app/entregables/El-Valle-presentacion.pdf) | [PDF](output/pdf/El-Valle-presentacion.pdf) |
+| Video de respaldo | [Ver MP4](https://el-valle-cba.vercel.app/entregables/El-Valle-demo.mp4) · [Ver WebM](https://el-valle-cba.vercel.app/entregables/El-Valle-demo.webm) | [MP4](docs/evidence/El-Valle-demo.mp4) · [WebM](docs/evidence/El-Valle-demo.webm) |
+| Declaración de IA | [Abrir declaración](https://el-valle-cba.vercel.app/entregables/DECLARACION_IA.md) | [Markdown](docs/DECLARACION_IA.md) |
 
 **PIN públicos de la demo** · Administración `1234` · Mesero / Caja `1111` · Cocina `2222` · Barra `3333`
 
@@ -31,7 +37,7 @@ Ejecuta `npm run dev` y abre la dirección que muestra Vite. Para probar la PWA 
 ## Cómo probar la demo
 
 1. Entra en **Administración → Demo del jurado** con el PIN `1234`. Empieza en la jornada restaurada del 28/11/2026.
-2. Pulsa **Aplicar alza de la carne** y luego **Usar estados del paquete**. En **Centro de mando**, sigue los pedidos 101–103 en caja, cocina y barra.
+2. Pulsa **Aplicar alza de la carne** y luego **Cargar solo #101 y #102**. Abre **Centro de mando** en la laptop. Desde caja en el celular, confirma el #103 para mesa 1 con dos trancapechos, dos jugos y dos sodas por Bs 80. Sigue las comandas en la laptop.
 3. Comprueba **Bs 504,00 en ventas, 440 g de carne, 500 g de naranja, 44 sodas y 92 envases**. En **Costos y márgenes**, el clásico cuesta Bs 12,52 y rinde 55,3 %.
 4. Abre **Inteligencia → Plan del día**. Pregunta por un pedido, compara una sugerencia con la regla tradicional y revisa qué tendría que aprobar el dueño. Al terminar y con las cajas sincronizadas, restaura el escenario compartido desde **Demo del jurado**. [Guion de tres minutos y plan de respaldo](docs/DEMO.md)
 

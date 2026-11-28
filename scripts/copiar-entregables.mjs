@@ -5,6 +5,7 @@ const dest = new URL("web/dist/entregables/", root);
 await mkdir(dest, { recursive: true });
 for (const path of [
   "docs/evidence/El-Valle-demo.webm",
+  "docs/evidence/El-Valle-demo.mp4",
   "output/pdf/El-Valle-presentacion.pdf",
   "docs/DECLARACION_IA.md",
 ]) {
