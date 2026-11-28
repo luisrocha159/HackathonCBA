@@ -1,0 +1,384 @@
+{
+  "businessDay": "2026-11-28",
+  "products": [
+    {
+      "id": "PROD-01",
+      "name": "Silpancho Clásico",
+      "area": "Cocina",
+      "recipe": [
+        {
+          "ingredientId": "INS-01",
+          "quantity": 140
+        },
+        {
+          "ingredientId": "INS-02",
+          "quantity": 120
+        },
+        {
+          "ingredientId": "INS-03",
+          "quantity": 180
+        },
+        {
+          "ingredientId": "INS-04",
+          "quantity": 1
+        },
+        {
+          "ingredientId": "INS-05",
+          "quantity": 30
+        },
+        {
+          "ingredientId": "INS-07",
+          "quantity": 50
+        },
+        {
+          "ingredientId": "INS-08",
+          "quantity": 30
+        },
+        {
+          "ingredientId": "INS-09",
+          "quantity": 10
+        },
+        {
+          "ingredientId": "INS-10",
+          "quantity": 35
+        }
+      ]
+    },
+    {
+      "id": "PROD-02",
+      "name": "Silpancho Especial",
+      "area": "Cocina",
+      "recipe": [
+        {
+          "ingredientId": "INS-01",
+          "quantity": 200
+        },
+        {
+          "ingredientId": "INS-02",
+          "quantity": 120
+        },
+        {
+          "ingredientId": "INS-03",
+          "quantity": 180
+        },
+        {
+          "ingredientId": "INS-04",
+          "quantity": 2
+        },
+        {
+          "ingredientId": "INS-05",
+          "quantity": 40
+        },
+        {
+          "ingredientId": "INS-07",
+          "quantity": 50
+        },
+        {
+          "ingredientId": "INS-08",
+          "quantity": 30
+        },
+        {
+          "ingredientId": "INS-09",
+          "quantity": 10
+        },
+        {
+          "ingredientId": "INS-10",
+          "quantity": 40
+        }
+      ]
+    },
+    {
+      "id": "PROD-03",
+      "name": "Trancapecho",
+      "area": "Cocina",
+      "recipe": [
+        {
+          "ingredientId": "INS-01",
+          "quantity": 110
+        },
+        {
+          "ingredientId": "INS-02",
+          "quantity": 60
+        },
+        {
+          "ingredientId": "INS-03",
+          "quantity": 80
+        },
+        {
+          "ingredientId": "INS-04",
+          "quantity": 1
+        },
+        {
+          "ingredientId": "INS-05",
+          "quantity": 25
+        },
+        {
+          "ingredientId": "INS-06",
+          "quantity": 1
+        },
+        {
+          "ingredientId": "INS-07",
+          "quantity": 30
+        },
+        {
+          "ingredientId": "INS-08",
+          "quantity": 20
+        },
+        {
+          "ingredientId": "INS-09",
+          "quantity": 5
+        },
+        {
+          "ingredientId": "INS-10",
+          "quantity": 25
+        }
+      ]
+    },
+    {
+      "id": "PROD-04",
+      "name": "Jugo de Naranja",
+      "area": "Barra",
+      "recipe": [
+        {
+          "ingredientId": "INS-11",
+          "quantity": 500
+        }
+      ]
+    },
+    {
+      "id": "PROD-05",
+      "name": "Soda Personal",
+      "area": "Barra",
+      "recipe": [
+        {
+          "ingredientId": "INS-12",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "INS-01",
+      "name": "Carne de res",
+      "stock": 440,
+      "minStock": 1500,
+      "baseUnitCost": 0.048,
+      "unitCost": 0.056,
+      "unit": "g"
+    },
+    {
+      "id": "INS-02",
+      "name": "Arroz blanco",
+      "stock": 3440,
+      "minStock": 2000,
+      "baseUnitCost": 0.008,
+      "unitCost": 0.008,
+      "unit": "g"
+    },
+    {
+      "id": "INS-03",
+      "name": "Papa blanca",
+      "stock": 3720,
+      "minStock": 2500,
+      "baseUnitCost": 0.006,
+      "unitCost": 0.006,
+      "unit": "g"
+    },
+    {
+      "id": "INS-04",
+      "name": "Huevo fresco de granja",
+      "stock": 44,
+      "minStock": 24,
+      "baseUnitCost": 0.9,
+      "unitCost": 0.9,
+      "unit": "unid"
+    },
+    {
+      "id": "INS-05",
+      "name": "Pan molido",
+      "stock": 1550,
+      "minStock": 800,
+      "baseUnitCost": 0.014,
+      "unitCost": 0.014,
+      "unit": "g"
+    },
+    {
+      "id": "INS-06",
+      "name": "Pan marraqueta",
+      "stock": 24,
+      "minStock": 12,
+      "baseUnitCost": 1.2,
+      "unitCost": 1.2,
+      "unit": "unid"
+    },
+    {
+      "id": "INS-07",
+      "name": "Tomate fresco",
+      "stock": 1820,
+      "minStock": 1000,
+      "baseUnitCost": 0.008,
+      "unitCost": 0.008,
+      "unit": "g"
+    },
+    {
+      "id": "INS-08",
+      "name": "Cebolla roja",
+      "stock": 1580,
+      "minStock": 800,
+      "baseUnitCost": 0.007,
+      "unitCost": 0.007,
+      "unit": "g"
+    },
+    {
+      "id": "INS-09",
+      "name": "Locoto fresco",
+      "stock": 470,
+      "minStock": 200,
+      "baseUnitCost": 0.015,
+      "unitCost": 0.015,
+      "unit": "g"
+    },
+    {
+      "id": "INS-10",
+      "name": "Aceite vegetal",
+      "stock": 3500,
+      "minStock": 1500,
+      "baseUnitCost": 0.016,
+      "unitCost": 0.016,
+      "unit": "ml"
+    },
+    {
+      "id": "INS-11",
+      "name": "Naranja fresca",
+      "stock": 500,
+      "minStock": 2000,
+      "baseUnitCost": 0.0072,
+      "unitCost": 0.0072,
+      "unit": "g"
+    },
+    {
+      "id": "INS-12",
+      "name": "Soda botella 500 ml",
+      "stock": 44,
+      "minStock": 20,
+      "baseUnitCost": 4.5,
+      "unitCost": 4.5,
+      "unit": "unid"
+    },
+    {
+      "id": "INS-13",
+      "name": "Envase desechable",
+      "stock": 92,
+      "minStock": 30,
+      "baseUnitCost": 0.8,
+      "unitCost": 0.8,
+      "unit": "unid"
+    }
+  ],
+  "orders": [
+    {
+      "businessDay": "2026-11-28",
+      "status": "Pendiente",
+      "mode": "mesa",
+      "items": [
+        {
+          "productId": "PROD-03",
+          "quantity": 2,
+          "area": "Cocina"
+        },
+        {
+          "productId": "PROD-04",
+          "quantity": 2,
+          "area": "Barra"
+        },
+        {
+          "productId": "PROD-05",
+          "quantity": 2,
+          "area": "Barra"
+        }
+      ]
+    },
+    {
+      "businessDay": "2026-11-28",
+      "status": "Pendiente",
+      "mode": "llevar",
+      "items": [
+        {
+          "productId": "PROD-01",
+          "quantity": 4,
+          "area": "Cocina"
+        },
+        {
+          "productId": "PROD-03",
+          "quantity": 4,
+          "area": "Cocina"
+        },
+        {
+          "productId": "PROD-05",
+          "quantity": 2,
+          "area": "Barra"
+        }
+      ]
+    },
+    {
+      "businessDay": "2026-11-28",
+      "status": "Pendiente",
+      "mode": "mesa",
+      "items": [
+        {
+          "productId": "PROD-01",
+          "quantity": 6,
+          "area": "Cocina"
+        },
+        {
+          "productId": "PROD-04",
+          "quantity": 4,
+          "area": "Barra"
+        }
+      ]
+    },
+    {
+      "businessDay": "2026-11-27",
+      "status": "Entregado",
+      "mode": "mesa",
+      "items": [
+        {
+          "productId": "PROD-03",
+          "quantity": 3,
+          "area": "Cocina"
+        }
+      ]
+    },
+    {
+      "businessDay": "2026-11-27",
+      "status": "Entregado",
+      "mode": "llevar",
+      "items": [
+        {
+          "productId": "PROD-02",
+          "quantity": 2,
+          "area": "Cocina"
+        }
+      ]
+    },
+    {
+      "businessDay": "2026-11-27",
+      "status": "Entregado",
+      "mode": "mesa",
+      "items": [
+        {
+          "productId": "PROD-01",
+          "quantity": 2,
+          "area": "Cocina"
+        },
+        {
+          "productId": "PROD-04",
+          "quantity": 2,
+          "area": "Barra"
+        }
+      ]
+    }
+  ],
+  "purchases": []
+}
