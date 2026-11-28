@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { evaluateLab } from "../server/intelligence.js";
+import { evaluateLab } from "../web/src/ai/lab.ts";
 const result = evaluateLab();
 mkdirSync("docs/evidence", { recursive: true });
 writeFileSync(

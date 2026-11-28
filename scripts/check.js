@@ -6,7 +6,7 @@ function files(dir) {
     e.isDirectory() ? files(path.join(dir, e.name)) : [path.join(dir, e.name)],
   );
 }
-const js = ["server", "public", "scripts", "tests"]
+const js = ["public", "scripts", "tests"]
   .flatMap(files)
   .filter((f) => /\.(?:c|m)?js$/.test(f));
 for (const file of js)

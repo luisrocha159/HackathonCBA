@@ -33,7 +33,7 @@
           src="/assets/plate.svg"
           alt="Ilustración de un silpancho"
         />
-        <footer>El Valle · Prototipo funcional local <span>1 / 5</span></footer>
+        <footer>El Valle · Prototipo funcional <span>1 / 5</span></footer>
       </section>
       <section class="slide" id="slide-2" aria-label="Diapositiva 2 de 5">
         <h2>Un flujo completo para tres perfiles</h2>
@@ -68,11 +68,10 @@
           </article>
         </div>
         <div class="architecture">
-          <strong>Navegadores → Servidor Node.js → SQLite</strong>
+          <strong>Puestos → Supabase → PostgreSQL</strong>
           <p>
             Transacciones e idempotencia evitan descuentos dobles y stock
-            negativo.<br />Operación e IA locales, sin conexión a servicios
-            externos.
+            negativo.<br />Realtime actualiza los puestos. La IA se ejecuta en cada navegador.
           </p>
         </div>
         <footer>
@@ -190,15 +189,15 @@
           <article>
             <h3>Operación sin internet</h3>
             <p>
-              Un equipo con Node.js y almacenamiento local. Sin llamadas a APIs
-              ni gasto por tokens. Otros puestos pueden conectarse por red
-              local.
+              La PWA conserva la última lectura. Caja guarda pedidos sin red
+              y los sincroniza al reconectar. Compras puede preparar una
+              propuesta con los datos guardados.
             </p>
           </article>
           <article>
             <h3>Control y trazabilidad</h3>
             <p>
-              Perfiles con permisos, bitácora, costos históricos y respaldo. Las
+              Perfiles con permisos, bitácora, costos históricos y trazabilidad. Las
               compras siempre requieren decisión del administrador.
             </p>
           </article>
