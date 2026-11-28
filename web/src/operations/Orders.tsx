@@ -159,7 +159,7 @@ export function Orders({
     [sending, setSending] = useState<number | null>(null);
   const busy = sending !== null;
   const isActive = (o: Order) =>
-    !o.historical && !["Entregado", "Cancelado"].includes(o.status);
+    !o.historical && o.status !== "Cancelado" && (o.status !== "Entregado" || !o.paid);
   const active = state.orders.filter(isActive);
   const groups = {
     active,
@@ -289,7 +289,7 @@ export function Orders({
                   {t.pay}
                 </button>
               )}
-              {o.status === "Listo" && o.paid && (
+              {o.status === "Listo" && (
                 <button
                   className="ui-button ui-primary"
                   disabled={busy || offline}

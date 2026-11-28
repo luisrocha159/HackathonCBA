@@ -273,6 +273,48 @@ async function retryAndCancel() {
   );
   assert.equal(stock(await state(admin)), 2500);
 }
+async function deliverThenCollect() {
+  const order = await rpc(cash, "crear_pedido", {
+    key: "entregar-antes-del-cobro",
+    mode: "mesa",
+    table: 3,
+    items: [
+      { productId: "PROD-01", quantity: 1 },
+      { productId: "PROD-04", quantity: 1 },
+    ],
+  });
+  for (const station of [cook, bar]) {
+    const ticket = (await state(station)).tickets.find((t) => t.orderId === order.id);
+    assert.ok(ticket);
+    await rpc(station, "avanzar_comanda", { id: ticket.id, status: "En preparación" });
+    await rpc(station, "avanzar_comanda", { id: ticket.id, status: "Listo" });
+    if (station === cook) {
+      await assert.rejects(rpc(cash, "entregar", { id: order.id }), /Todas las áreas/);
+    }
+  }
+  const delivered = await rpc(cash, "entregar", { id: order.id });
+  assert.equal(delivered.status, "Entregado");
+  assert.equal(delivered.paid, false);
+  for (const station of [cash, admin]) {
+    const snapshot = await state(station);
+    assert.equal(snapshot.summary.active, 1);
+    assert.equal(snapshot.summary.collected, 0);
+  }
+  await assert.rejects(rpc(admin, "cerrar_jornada", {}), /Existen pedidos activos/);
+
+  const paid = await rpc(cash, "cobrar", { id: order.id, method: "efectivo" });
+  assert.equal(paid.status, "Entregado");
+  assert.equal(paid.paid, true);
+  const snapshot = await state(cash);
+  assert.equal(snapshot.summary.active, 0);
+  assert.equal(snapshot.summary.collected, order.total);
+  await assert.rejects(
+    rpc(cash, "cobrar", { id: order.id, method: "efectivo" }),
+    /ya fue cobrado/,
+  );
+  const closed = await rpc(admin, "cerrar_jornada", {});
+  assert.notEqual(closed.businessDay, snapshot.businessDay);
+}
 async function purchases() {
   const { id } = await rpc(admin, "crear_compra", {
     items: [{ ingredientId: "INS-01", quantity: 500 }],
@@ -315,6 +357,9 @@ try {
   await reset(admin);
   await retryAndCancel();
   console.log("Idempotencia, costo histórico y cancelación: OK");
+  await reset(admin);
+  await deliverThenCollect();
+  console.log("Entrega antes del cobro y cierre de jornada: OK");
   await reset(admin);
   await purchases();
   console.log("Recepción única y propuesta desactualizada: OK");
