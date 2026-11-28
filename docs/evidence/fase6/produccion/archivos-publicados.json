@@ -1,0 +1,91 @@
+{
+  "despliegue": "dpl_bfJ19xKprucdVsRQumBjYJNgP1FR",
+  "dominio": "https://el-valle-cba.vercel.app",
+  "fuenteGit": "a1a9d65f485ef1091c36a572c9031135a0897ef6",
+  "archivos": [
+    {
+      "archivoGit": "public/assets/app-qr.svg",
+      "rutaPublica": "/assets/app-qr.svg",
+      "bytes": 5907,
+      "sha256": "17b7c1a49a9850343f6f522e1dd51fd64bfe5b8dcdfaccef35b2a0feafb50b76"
+    },
+    {
+      "archivoGit": "public/assets/brand.svg",
+      "rutaPublica": "/assets/brand.svg",
+      "bytes": 313,
+      "sha256": "f4e01980aaa1abe274526c76147cf0f62ee5c1ae10f56e6f6ce44b0c96cec936"
+    },
+    {
+      "archivoGit": "public/assets/plate.svg",
+      "rutaPublica": "/assets/plate.svg",
+      "bytes": 2371,
+      "sha256": "b333b8e697197733b23a51d3dfc74a064198cbc90dce17f565e88d7f0a691d9f"
+    },
+    {
+      "archivoGit": "public/presentation.css",
+      "rutaPublica": "/presentation.css",
+      "bytes": 5770,
+      "sha256": "9037c075875aca79b3dc6781d2a8f81fb14ef1f492a5cb34985054f973902fbc"
+    },
+    {
+      "archivoGit": "public/presentation.html",
+      "rutaPublica": "/presentation.html",
+      "bytes": 6528,
+      "sha256": "c6f4ad00b12fdecfd83975e12cb6f0f3babdb8261700715e9c1c730bfaff938b"
+    },
+    {
+      "archivoGit": "public/presentation.js",
+      "rutaPublica": "/presentation.js",
+      "bytes": 1379,
+      "sha256": "45b2c81b7a4ba8dbcdc89c0a5f4e1d0ec155e008e553d7375bba0463aca93abf"
+    },
+    {
+      "archivoGit": "public/reference.html",
+      "rutaPublica": "/reference.html",
+      "bytes": 874,
+      "sha256": "51d330f57fd5c2365618a6ee27b369a302bb738445df49b73f3463277c24b64a"
+    },
+    {
+      "archivoGit": "public/reference.js",
+      "rutaPublica": "/reference.js",
+      "bytes": 924,
+      "sha256": "4072f128876ce7d2776df74be49bc6d192bf81caf730388a748129dc95fcd3ec"
+    },
+    {
+      "archivoGit": "public/styles.css",
+      "rutaPublica": "/styles.css",
+      "bytes": 1114,
+      "sha256": "f7ca081d4d5e91b1a7d60efd7f602d6441c0ad0cd72339a9da5ac26af053290b"
+    },
+    {
+      "archivoGit": "public/ui.js",
+      "rutaPublica": "/ui.js",
+      "bytes": 185,
+      "sha256": "79ff126bdbf1cd68814273de8786aa16b8bfaf17af306f4867842b6b38bbf5c2"
+    },
+    {
+      "archivoGit": "output/pdf/El-Valle-presentacion.pdf",
+      "rutaPublica": "/entregables/El-Valle-presentacion.pdf",
+      "bytes": 451241,
+      "sha256": "38eaaeb8fd330d7409310e9d773d8a987d942ca72a63dd36600fae9483fa6408"
+    },
+    {
+      "archivoGit": "docs/evidence/El-Valle-demo.webm",
+      "rutaPublica": "/entregables/El-Valle-demo.webm",
+      "bytes": 4882638,
+      "sha256": "a5a69640c4dab8727bc8b27fa52ffa856153d1f46025eee7341fa75591c66bd7"
+    },
+    {
+      "archivoGit": "docs/evidence/El-Valle-demo.mp4",
+      "rutaPublica": "/entregables/El-Valle-demo.mp4",
+      "bytes": 5010595,
+      "sha256": "d3cbe329b666b6584f65c222dd7101e4ecf2a8f9901f003735b3e1e71c21ee28"
+    },
+    {
+      "archivoGit": "docs/DECLARACION_IA.md",
+      "rutaPublica": "/entregables/DECLARACION_IA.md",
+      "bytes": 4096,
+      "sha256": "a7310250d59f9beb658dd0821ea3e7ccc941124ed92515390b5a215aca42dd20"
+    }
+  ]
+}

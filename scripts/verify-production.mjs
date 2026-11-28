@@ -703,4 +703,4 @@ assert.equal(
 );
 assert.deepEqual(report.erroresCsp, []);
 assert.deepEqual(report.erroresPagina, []);
-console.log("Producción comprobada. Evidencia en docs/evidence/produccion.");
+console.log("Producción comprobada. Informe en", reportPath);

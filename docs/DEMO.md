@@ -35,7 +35,7 @@ La fase 5 validó 10/10 consultas en total, nueve con DeepSeek y una con GLM. Hu
 
 ## Plan B
 
-1. **Video.** Si falla el acceso al servicio o se agota el tiempo de preparación, abre la copia local del video y continúa con la explicación. El PDF permite detenerse en los resultados y sus supuestos.
+1. **Video.** Si falla el acceso al servicio o se agota el tiempo de preparación, abre la copia local del video y continúa con la explicación. El video muestra la grabación de fase 5 con los tres pedidos precargados. En la defensa en vivo, caja ingresa el tercero. El PDF permite detenerse en los resultados y sus supuestos.
 2. **Modo sin conexión.** En la sesión de caja previamente sincronizada, corta la red y recarga. Muestra la hora de la última copia. Si el celular pierde la red, encola el mismo pedido de mesa 1 y muestra su estado pendiente. Mantén esa sesión abierta. Administración puede consultar la última vista y calcular propuestas locales.
 3. **Hotspot.** Conecta el celular a un hotspot con salida a internet. Espera a que se vacíe la cola y aparezca el #103 en la laptop. Si la red sigue caída, reproduce el video local y deja el pedido en cola. Evita volver a ingresarlo en otro puesto. Si Postgres rechaza el pedido, enseña el motivo que ve caja antes de reintentar o descartar.
 

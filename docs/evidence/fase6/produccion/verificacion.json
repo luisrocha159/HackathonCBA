@@ -1,0 +1,192 @@
+{
+  "origen": "https://el-valle-cba.vercel.app",
+  "inicio": "2026-11-28T10:49:17.581Z",
+  "roles": [
+    "admin",
+    "caja",
+    "cocina",
+    "barra"
+  ],
+  "erroresCsp": [],
+  "erroresPagina": [],
+  "navegador": "Google Chrome 158.0.8127.88",
+  "ventanaPrivada": {
+    "http": 200,
+    "accesoSinSesionVercel": true
+  },
+  "pwa": {
+    "alcance": "https://el-valle-cba.vercel.app/",
+    "activo": "activated",
+    "script": "https://el-valle-cba.vercel.app/sw.js",
+    "instalabilidadChromium": [],
+    "perfil": "normal nuevo",
+    "manifiesto": "https://el-valle-cba.vercel.app/manifest.webmanifest",
+    "display": "standalone"
+  },
+  "entregables": [
+    {
+      "archivo": "output/pdf/El-Valle-presentacion.pdf",
+      "controlador": "https://el-valle-cba.vercel.app/sw.js",
+      "tipo": "application/pdf",
+      "httpNavegacion": 200,
+      "servidoPorSW": false,
+      "bytes": 451241,
+      "sha256": "38eaaeb8fd330d7409310e9d773d8a987d942ca72a63dd36600fae9483fa6408"
+    },
+    {
+      "archivo": "docs/evidence/El-Valle-demo.webm",
+      "controlador": "https://el-valle-cba.vercel.app/sw.js",
+      "tipo": "video/webm",
+      "httpNavegacion": 200,
+      "servidoPorSW": false,
+      "bytes": 4882638,
+      "sha256": "a5a69640c4dab8727bc8b27fa52ffa856153d1f46025eee7341fa75591c66bd7"
+    },
+    {
+      "archivo": "docs/evidence/El-Valle-demo.mp4",
+      "controlador": "https://el-valle-cba.vercel.app/sw.js",
+      "tipo": "video/mp4",
+      "httpNavegacion": 200,
+      "servidoPorSW": false,
+      "bytes": 5010595,
+      "sha256": "d3cbe329b666b6584f65c222dd7101e4ecf2a8f9901f003735b3e1e71c21ee28"
+    },
+    {
+      "archivo": "docs/DECLARACION_IA.md",
+      "controlador": "https://el-valle-cba.vercel.app/sw.js",
+      "tipo": "text/markdown",
+      "httpNavegacion": 200,
+      "servidoPorSW": false,
+      "bytes": 4096,
+      "sha256": "a7310250d59f9beb658dd0821ea3e7ccc941124ed92515390b5a215aca42dd20"
+    }
+  ],
+  "escenarioOficial": {
+    "saldos": {
+      "INS-01": 440,
+      "INS-11": 500,
+      "INS-12": 44,
+      "INS-13": 92
+    },
+    "ventasBs": 504,
+    "costosBs": [
+      12.52,
+      17,
+      10.43
+    ],
+    "margenesPorcentaje": [
+      55.3,
+      51.4,
+      52.6
+    ],
+    "caidasPp": [
+      -4,
+      -4.6,
+      -4
+    ],
+    "trancapechoExacto": [
+      9.545,
+      10.425
+    ],
+    "comandas": 6
+  },
+  "pedidoEnVivo": {
+    "caja": {
+      "width": 390,
+      "height": 844
+    },
+    "pedidosPrecargados": [
+      101,
+      102
+    ],
+    "mesa": 1,
+    "numero": 103,
+    "importeBs": 80,
+    "registradoEn": "2026-11-28T06:49:41.182835-04:00",
+    "productos": [
+      {
+        "productId": "PROD-03",
+        "quantity": 2
+      },
+      {
+        "productId": "PROD-04",
+        "quantity": 2
+      },
+      {
+        "productId": "PROD-05",
+        "quantity": 2
+      }
+    ],
+    "comandaVisibleEn": [
+      "cocina",
+      "barra",
+      "Centro de mando"
+    ]
+  },
+  "turnosEnLaUltimaHoraAntesDeConsulta": 11,
+  "copiloto": {
+    "pregunta": "What was sold at table 1 in order #103?",
+    "peticionesDesdeLaInterfaz": 1,
+    "http": 200,
+    "origenPermitido": "https://el-valle-cba.vercel.app",
+    "modelo": "deepseek/deepseek-v4.1-flash",
+    "modo": "llm",
+    "causa": "verified",
+    "latenciaMs": 5475,
+    "textoVisible": "At #103 · Table 1 the following were sold: Trancapecho 2 units, Jugo de Naranja 2 units, and Soda Personal 2 units. Order total · #103 · Table 1 was Bs 80.00 and Order time · #103 · Table 1 was 06:49.",
+    "intentos": [
+      {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "reason": "unknown_reference",
+        "cost": 0.000110772
+      },
+      {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "reason": "verified",
+        "cost": 0.000087912
+      }
+    ],
+    "hechosDelPedido": [
+      {
+        "key": "PED-103.total",
+        "value": 80
+      },
+      {
+        "key": "PED-103.time",
+        "value": 1795862981182
+      },
+      {
+        "key": "PED-103.PROD-03",
+        "value": 2
+      },
+      {
+        "key": "PED-103.PROD-04",
+        "value": 2
+      },
+      {
+        "key": "PED-103.PROD-05",
+        "value": 2
+      }
+    ],
+    "cifrasVerificadas": true
+  },
+  "rutasInternas": {
+    "/#costs": 200,
+    "/reference.html": 200,
+    "serviceWorkerOmitido": true
+  },
+  "recargaSinConexion": {
+    "cacheServiceWorker": true,
+    "http": 200,
+    "puesto": "caja"
+  },
+  "restauracion": {
+    "jornada": "2026-11-28",
+    "ventas": 0,
+    "pedidosNuevos": 0,
+    "comandas": 0,
+    "insumosConSaldoInicial": 13,
+    "carneBsKg": 48
+  },
+  "fin": "2026-11-28T10:49:51.039Z"
+}

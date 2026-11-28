@@ -1,6 +1,6 @@
 # El Valle · Silpanchería Cochabambina
 
-[Abrir la aplicación](https://el-valle-cba.vercel.app)
+[Abrir la aplicación](https://el-valle-cba.vercel.app) · [Código de la aplicación](web/)
 
 | Entregable | Ver en el dominio de la demo | Copia en el repositorio |
 | --- | --- | --- |
