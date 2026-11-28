@@ -1,7 +1,18 @@
 export const copilotCopy = {
   es: {
     title: "Chefcito · tu copiloto",
-    local: "Modo local",
+    local: "Respuesta rápida calculada en este dispositivo",
+    localHelp:
+      "Chefcito usa el plan del día y los datos disponibles en este dispositivo. Puedes seguir consultándolos si se corta la conexión.",
+    helpLabel: "Cómo se calcula la respuesta rápida",
+    greeting: "Hola, soy Chefcito. Hoy te recomiendo:",
+    suggested: "Preguntas sugeridas",
+    example: "Ejemplo: ¿Qué se vendió en el pedido #103?",
+    questions: [
+      "¿Qué se vendió en la mesa 1 en el pedido #103?",
+      "¿Qué stock queda de Soda botella 500 ml y qué se puede comprobar antes de reponerla?",
+      "¿Debería aprobar la compra de carne ahora? Explica el stock y el riesgo de esperar.",
+    ],
     verified: "Cifras verificadas",
     ask: "¿Qué quieres revisar del servicio?",
     send: "Consultar",
@@ -59,7 +70,18 @@ export const copilotCopy = {
   },
   en: {
     title: "Chefcito · your copilot",
-    local: "Local mode",
+    local: "Quick answer calculated on this device",
+    localHelp:
+      "Chefcito uses the daily plan and the data available on this device. You can keep checking them if the connection drops.",
+    helpLabel: "How the quick answer is calculated",
+    greeting: "Hi, I’m Chefcito. Here’s what I suggest today:",
+    suggested: "Suggested questions",
+    example: "Example: What was sold in order #103?",
+    questions: [
+      "What was sold at table 1 in order #103?",
+      "How much 500 ml bottled soda is left, and what can I check before restocking?",
+      "Should I approve the beef purchase now? Explain the stock and the risk of waiting.",
+    ],
     verified: "Verified figures",
     ask: "What would you like to review about this shift?",
     send: "Ask",

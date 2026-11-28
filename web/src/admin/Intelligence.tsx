@@ -172,6 +172,12 @@ function CountForm({
     </Modal>
   );
 }
+function goToPlanCard(module: Module) {
+  const card = document.getElementById("plan-card-" + module);
+  card?.focus({ preventScroll: true });
+  card?.scrollIntoView({ block: "start" });
+}
+
 function ModuleCard({
   module,
   lang,
@@ -194,7 +200,12 @@ function ModuleCard({
   const t = planText(lang),
     Icon = icons[module];
   return (
-    <article className="plan-card" data-testid={"ai-card-" + module}>
+    <article
+      className="plan-card"
+      id={"plan-card-" + module}
+      tabIndex={-1}
+      data-testid={"ai-card-" + module}
+    >
       <header>
         <span className="plan-icon">
           <Icon size={22} aria-hidden="true" />
@@ -376,6 +387,7 @@ export function Intelligence(props: PageProps) {
             lang={lang}
             offline={offline}
             headlines={values}
+            onJump={goToPlanCard}
           />
           <p className="plan-cutoff">
             {t("asOf")} · {dateLabel(lang, plan.asOf)} ·{" "}

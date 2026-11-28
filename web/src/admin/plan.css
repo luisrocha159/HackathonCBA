@@ -213,3 +213,6 @@
 .plan-card {
   box-shadow: var(--shadow-card);
 }
+
+.plan-card[id] { scroll-margin-top: 16px; }
+.plan-card[id]:focus { outline: 3px solid var(--focus); outline-offset: 2px; }

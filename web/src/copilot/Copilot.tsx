@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { ArrowRight, Info } from "lucide-react";
+import type { Module as PlanModule } from "../admin/PlanHeadlines";
 import type { Lang, State } from "../types";
 import { consultCopilot, type CopilotReply } from "../data/copilot";
 import {
@@ -11,6 +13,15 @@ import {
 import { copilotCopy as copy } from "../i18n/copilot";
 import { Chefcito, type Expression } from "./Chefcito";
 import "./copilot.css";
+const destination = {
+  demand: "demand",
+  purchase: "purchases",
+  price: "prices",
+  anomaly: "anomalies",
+} satisfies Record<
+  keyof Headlines & ("demand" | "purchase" | "price" | "anomaly"),
+  PlanModule
+>;
 interface Turn {
   version: number;
   lang: Lang;
@@ -25,15 +36,18 @@ export function Copilot({
   lang,
   offline,
   headlines,
+  onJump,
 }: {
   state: State;
   lang: Lang;
   offline: boolean;
   headlines: Headlines;
+  onJump: (module: PlanModule) => void;
 }) {
   const t = copy[lang];
   const [turn, setTurn] = useState<Turn | null>(null);
   const [question, setQuestion] = useState("");
+  const [helpOpen, setHelpOpen] = useState(false);
   const facts = useMemo(
     () => factsFor(state, headlines, lang),
     [state, headlines, lang],
@@ -73,9 +87,18 @@ export function Copilot({
   const response = current.result;
   const format = (s: string) => renderFacts(s, current.facts, lang);
 
-  async function ask() {
+  const opening = localPlan(lang, "", facts).recommendations;
+  const priorities =
+    headlines.anomaly > 0
+      ? [
+          ...opening.filter((r) => r.module === "anomaly"),
+          ...opening.filter((r) => r.module !== "anomaly"),
+        ]
+      : opening;
+
+  async function ask(value = question) {
     if (current.pending) return;
-    const submitted = question.trim();
+    const submitted = value.trim();
     const connected = !offline && navigator.onLine;
     const preview = localTurn(submitted, connected ? "" : "offline", connected);
     setTurn(preview);
@@ -112,41 +135,90 @@ export function Copilot({
     t.reasons.unavailable;
   return (
     <section className="adm-section copilot" data-testid="copilot">
-      <header className="adm-section-head">
-        <div className="chefcito-heading">
-          <Chefcito lang={lang} expression={expression} />
+      <header className="adm-section-head chefcito-heading">
+        <Chefcito lang={lang} expression={expression} />
+        <div className="copilot-welcome">
           <h2>{t.title}</h2>
+          <p>{t.greeting}</p>
         </div>
-        <span className="status-chip" data-testid="copilot-mode">
-          {response.mode === "llm"
-            ? t.verified + " · " + response.model
-            : t.local}
-        </span>
       </header>
-      <p aria-live="polite" data-testid="copilot-summary">
-        {format(response.plan.summary)}
-      </p>
-      {!!response.reason && response.mode === "local" && (
-        <small role="status">{reason}</small>
-      )}
-      {response.plan.recommendations.length > 0 && (
-        <details>
-          <summary>{t.more}</summary>
-          <ol>
-            {response.plan.recommendations.map((r) => (
-              <li key={r.module}>
-                <strong>
-                  {t.modules[r.module]} · {format(r.action)}
-                </strong>
-                <p>
-                  {format(r.justification)} {t.risk}: {format(r.risks)}
-                </p>
-                {r.requiresApproval && <small>{t.approve}</small>}
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
+      <ul className="copilot-priorities">
+        {priorities.slice(0, 3).map((action) => (
+          <li key={action.module}>
+            <button
+              type="button"
+              className="ui-button ui-text"
+              onClick={() => onJump(destination[action.module])}
+            >
+              {renderFacts(action.action, facts, lang)}
+              <ArrowRight aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="copilot-reply" hidden={!turn && !offline}>
+        <Chefcito lang={lang} expression={expression} size={32} />
+        <div className="copilot-bubble">
+          <div className="copilot-mode-row">
+            <span
+              className={
+                "status-chip" + (response.mode === "llm" ? " is-green" : "")
+              }
+              data-testid="copilot-mode"
+            >
+              {response.mode === "llm"
+                ? t.verified + " · " + response.model
+                : t.local}
+            </span>
+            {response.mode === "local" && (
+              <div className="copilot-help" data-open={helpOpen}>
+                <button
+                  type="button"
+                  className="ui-button ui-icon ui-text"
+                  aria-label={t.helpLabel}
+                  aria-describedby="copilot-local-help"
+                  onClick={() => setHelpOpen(!helpOpen)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setHelpOpen(false);
+                      e.currentTarget.blur();
+                    }
+                  }}
+                >
+                  <Info aria-hidden="true" />
+                </button>
+                <span role="tooltip" id="copilot-local-help">
+                  {t.localHelp}
+                </span>
+              </div>
+            )}
+          </div>
+          <p aria-live="polite" data-testid="copilot-summary">
+            {format(response.plan.summary)}
+          </p>
+          {!!response.reason && response.mode === "local" && (
+            <small role="status">{reason}</small>
+          )}
+          {response.plan.recommendations.length > 0 && (
+            <details>
+              <summary>{t.more}</summary>
+              <ol>
+                {response.plan.recommendations.map((r) => (
+                  <li key={r.module}>
+                    <strong>
+                      {t.modules[r.module]} · {format(r.action)}
+                    </strong>
+                    <p>
+                      {format(r.justification)} {t.risk}: {format(r.risks)}
+                    </p>
+                    {r.requiresApproval && <small>{t.approve}</small>}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -158,6 +230,7 @@ export function Copilot({
           <input
             data-testid="copilot-question"
             type="text"
+            placeholder={t.example}
             maxLength={800}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
@@ -173,6 +246,26 @@ export function Copilot({
           {current.pending ? t.wait : t.send}
         </button>
       </form>
+      <div className="copilot-questions">
+        <strong>{t.suggested}</strong>
+        <ul>
+          {t.questions.map((suggestion) => (
+            <li key={suggestion}>
+              <button
+                type="button"
+                className="ui-button"
+                disabled={current.pending}
+                onClick={() => {
+                  setQuestion(suggestion);
+                  void ask(suggestion);
+                }}
+              >
+                {suggestion}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
