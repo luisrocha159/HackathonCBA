@@ -1,0 +1,50 @@
+.copilot {
+  border-inline-start: 4px solid var(--green, #265f47);
+}
+.copilot h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copilot > p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+.copilot > small,
+.copilot li small {
+  color: #52675b;
+}
+.copilot details {
+  margin: 0.6rem 0;
+}
+.copilot summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.copilot li {
+  margin: 0.65rem 0;
+}
+.copilot li p {
+  margin: 0.2rem 0;
+}
+.copilot form {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.copilot label {
+  flex: 1;
+  min-width: min(100%, 15rem);
+  display: grid;
+  gap: 0.25rem;
+}
+.copilot input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #aab8ac;
+  border-radius: 6px;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+}
