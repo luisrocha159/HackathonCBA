@@ -1,23 +1,16 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwind from "@tailwindcss/vite";
-import { fileURLToPath } from "node:url";
-const target = "http://127.0.0.1:" + (process.env.PORT || 3000);
+import {defineConfig} from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwind from '@tailwindcss/vite'
+import {VitePWA} from 'vite-plugin-pwa'
+import {fileURLToPath} from 'node:url'
+import {readFileSync} from 'node:fs'
+const resolve=(name:string)=>fileURLToPath(new URL(name,import.meta.url))
+const security=JSON.parse(readFileSync(resolve('../vercel.json'),'utf8')).headers[0].headers
 export default defineConfig({
-  root: fileURLToPath(new URL(".", import.meta.url)),
-  plugins: [react(), tailwind()],
-  server: {
-    host: "127.0.0.1",
-    proxy: Object.fromEntries(
-      [
-        "/api",
-        "/presentation",
-        "/reference",
-        "/styles.css",
-        "/ui.js",
-        "/assets/brand.svg",
-        "/assets/plate.svg",
-      ].map((path) => [path, { target, changeOrigin: false }]),
-    ),
-  },
-});
+ root:resolve('.'),envDir:resolve('..'),publicDir:resolve('../public'),
+ plugins:[react(),tailwind(),VitePWA({
+  registerType:'prompt',injectRegister:false,
+  manifest:{id:'/',name:'El Valle · Silpanchería',short_name:'El Valle',lang:'es-BO',description:'Caja, cocina, barra y compras de El Valle.',start_url:'/',scope:'/',display:'standalone',background_color:'#faf7ef',theme_color:'#174b39',icons:[{src:'/generated/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/generated/icon-512.png',sizes:'512x512',type:'image/png'},{src:'/generated/maskable.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},
+  workbox:{clientsClaim:true,cleanupOutdatedCaches:true,globPatterns:['**/*.{js,css,html,svg,woff,woff2,png,json,webmanifest}'],navigateFallback:'/index.html',navigateFallbackDenylist:[/^\/(?:reference|presentation)\.html$/]}
+ })],server:{host:'127.0.0.1'},preview:{host:'127.0.0.1',headers:Object.fromEntries(security.map(({key,value}:{key:string;value:string})=>[key,value]))}
+})

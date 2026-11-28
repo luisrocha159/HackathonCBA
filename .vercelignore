@@ -1,0 +1,9 @@
+.env*
+env.local
+.git
+data/
+docs/evidence/
+tmp/
+node_modules/
+web/dist/
+supabase/
