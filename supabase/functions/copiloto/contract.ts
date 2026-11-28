@@ -342,14 +342,15 @@ const englishDate = new RegExp(
   "iu",
 );
 const misplacedIdentifier = new RegExp(
-  `(?:[$€]|\\b(?:bs\\.?|usd))\\s*\u0001|\u0001\\s*(?:[%$€]|${unitWord}(?![\\p{L}\\p{N}]))`,
+  `(?:[$€]|\\b(?:bs\\.?|usd))\\s*\u0001+|\u0001+\\s*(?:[%$€]|${unitWord}(?![\\p{L}\\p{N}]))`,
   "iu",
 );
 
 export type Normalization =
   "schema_aprobacion_incorrecta" | "schema_modulo_repetido";
+type Rejection = { failure: ValidationFailure; literal?: string };
 type CheckedPlan =
-  | { failure: ValidationFailure }
+  | Rejection
   | { plan: Plan; normalizations: Normalization[] };
 
 function inspectPlan(
@@ -380,42 +381,51 @@ function inspectPlan(
           "iu",
         )
       : null;
-  function check(value: unknown, cite = false): ValidationFailure | null {
-    if (typeof value !== "string") return "schema_tipo_texto";
-    if (!value.trim()) return "schema_texto_vacio";
-    if (value.length > textLimit) return "schema_texto_largo";
+  function check(value: unknown, cite = false): Rejection | null {
+    if (typeof value !== "string") return { failure: "schema_tipo_texto" };
+    if (!value.trim()) return { failure: "schema_texto_vacio" };
+    if (value.length > textLimit) return { failure: "schema_texto_largo" };
     if (
-      /[<>`\u0000-\u0008]|\*[^*]+\*|__[^_]+__|\]\(|^\s*(?:#{1,6}\s|[-*]\s)/m.test(
+      /[<>\x60\u0000-\u0008]|\*[^*]+\*|__[^_]+__|\]\(|^\s*(?:#{1,6}\s|[-*]\s)/m.test(
         value,
       )
     )
-      return "schema_marcado";
-    if (reversedRange?.test(value)) return "inverted_interval";
-    let count = 0,
-      unknown = false;
-    let rest = value.replace(reference, (_, id: string) => {
-      if (!known.has(id)) unknown = true;
+      return { failure: "schema_marcado" };
+    if (reversedRange?.test(value)) return { failure: "inverted_interval" };
+    let count = 0;
+    let unknown: string | undefined;
+    // Conservar las posiciones permite recuperar solo el literal rechazado.
+    let rest = value.replace(reference, (token, id: string) => {
+      if (!known.has(id)) unknown ??= token;
       count++;
-      return " ";
+      return " ".repeat(token.length);
     });
-    if (unknown || /[\[\]]/.test(rest)) return "unknown_reference";
-    if (allowed) rest = rest.replace(allowed, "\u0001");
-    if (
-      /\p{N}/u.test(rest) ||
-      wordAmount.test(rest) ||
-      writtenClock.test(rest) ||
-      englishDate.test(rest) ||
-      misplacedIdentifier.test(rest)
-    )
-      return "disallowed_number";
-    return cite && !count ? "missing_reference" : null;
+    unknown ??= rest.match(/\[{1,2}[\p{L}\p{N}_.:-]*\]{0,2}|\]+/u)?.[0];
+    if (unknown)
+      return { failure: "unknown_reference", literal: unknown.slice(0, 48) };
+    if (allowed)
+      rest = rest.replace(allowed, (id) => "\u0001".repeat(id.length));
+    const rejected =
+      rest.match(/[-+−]?\p{N}+(?:[.,:/-]\p{N}+)*/u) ??
+      rest.match(wordAmount) ??
+      rest.match(writtenClock) ??
+      rest.match(englishDate) ??
+      rest.match(misplacedIdentifier);
+    if (rejected) {
+      const index = rejected.index!;
+      return {
+        failure: "disallowed_number",
+        literal: value.slice(index, index + Math.min(rejected[0].length, 48)),
+      };
+    }
+    return cite && !count ? { failure: "missing_reference" } : null;
   }
   if (!Array.isArray(p.recommendations))
     return { failure: "schema_tipo_recomendaciones" };
   if (p.recommendations.length > modules.length)
     return { failure: "schema_demasiadas_recomendaciones" };
   const summaryFailure = check(p.summary, true);
-  if (summaryFailure) return { failure: summaryFailure };
+  if (summaryFailure) return summaryFailure;
   const required = informationalFacts(facts, question);
   if (!p.recommendations.length && !required.length)
     return { failure: "schema_sin_recomendaciones" };
@@ -443,7 +453,7 @@ function inspectPlan(
       return { failure: "schema_modulo_desconocido" };
     const failure =
       check(r.action) ?? check(r.justification, true) ?? check(r.risks);
-    if (failure) return { failure };
+    if (failure) return failure;
     if (typeof r.requiresApproval !== "boolean")
       return { failure: "schema_aprobacion_incorrecta" };
     const forceApproval = r.module !== "demand" && !r.requiresApproval;

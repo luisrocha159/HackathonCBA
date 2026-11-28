@@ -49,8 +49,8 @@ export interface Attempt extends Usage {
   latencyMs: number;
 }
 export const maxAttemptUsd = (12000 * 0.3 + 1200 * 1.2) / 1e6;
-export const providerDeadlineMs = 12_000;
-const fallbackReserveMs = 3_500;
+export const providerDeadlineMs = 20_000;
+const fallbackReserveMs = 7_000;
 export function validSpendLimit(limit: unknown): limit is number {
   return (
     typeof limit === "number" &&
@@ -122,18 +122,18 @@ export async function askProvider(
   const supplied = facts.filter(
     (f) => !f.key.startsWith("PED-") || selected.has(f.key.split(".")[0]),
   );
-  const context = JSON.stringify({
+  const context = {
     language: lang,
     question,
     allowedIdentifiers: identifiersFor(supplied),
     facts: supplied.map((f) => [f.id, f.label, formatFact(f, lang), f.source]),
-  });
+  };
+  let correction: { reason: string; rejectedLiteral?: string; validReferences: string[] } | undefined;
   for (const requestedModel of models) {
     const modelDeadline =
       models.length > 1 && requestedModel === defaultModels[0]
         ? deadline - fallbackReserveMs
         : deadline;
-    let feedback = "";
     for (let i = 0; i < 2; i++) {
       const remaining = modelDeadline - Date.now();
       if (remaining <= 0) break;
@@ -165,8 +165,8 @@ export async function askProvider(
         },
         max_tokens: 1200,
         messages: [
-          { role: "system", content: systemPrompt + feedback },
-          { role: "user", content: context },
+          { role: "system", content: systemPrompt },
+          { role: "user", content: JSON.stringify({ ...context, correction }) },
         ],
       });
       // El banco fija como techo de entrada los bytes completos más margen de plantilla.
@@ -187,6 +187,7 @@ export async function askProvider(
       const start = performance.now();
       let plan: Plan | undefined;
       let delay = 0;
+      let rejectedLiteral: string | undefined;
       try {
         const response = await send(
           "https://openrouter.ai/api/v1/chat/completions",
@@ -239,8 +240,10 @@ export async function askProvider(
             try {
               const candidate = JSON.parse(choice?.message?.content);
               const result = normalizePlan(candidate, supplied, question);
-              if ("failure" in result) attempt.reason = result.failure;
-              else {
+              if ("failure" in result) {
+                attempt.reason = result.failure;
+                rejectedLiteral = result.literal;
+              } else {
                 attempt.reason = "verified";
                 plan = result.plan;
                 if (result.normalizations.length)
@@ -270,10 +273,11 @@ export async function askProvider(
         if (Date.now() + delay >= modelDeadline) break;
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
-      feedback =
-        " Previous attempt: " +
-        attempt.reason +
-        ". Correct that issue. Answer with existing references alone in place of values. Include each requested fact.";
+      correction = {
+        reason: attempt.reason,
+        rejectedLiteral,
+        validReferences: supplied.map((f) => f.id),
+      };
     }
   }
   return finish(attempts.at(-1)?.reason ?? "provider_error");

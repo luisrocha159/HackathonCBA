@@ -89,11 +89,11 @@ export async function verifyCopilotPreview(page) {
     await expect(mode).toHaveText("Modo local");
     const start = performance.now();
     await submit(second);
-    await expect(ask).toBeEnabled({ timeout: 15_500 });
+    await expect(ask).toBeEnabled({ timeout: 24_000 });
     await expect(panel.getByRole("status")).toContainText("tiempo de espera");
     await expect(summary).toHaveText(expected);
     const elapsed = Math.round(performance.now() - start);
-    expect(elapsed).toBeGreaterThanOrEqual(14_000);
+    expect(elapsed).toBeGreaterThanOrEqual(22_000);
     await route.fulfill({ json: good });
     expect(intercepted).toBe(6);
     return {

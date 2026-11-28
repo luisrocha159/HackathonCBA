@@ -27,7 +27,7 @@ export async function consultCopilot(
     timer = window.setTimeout(() => {
       reject(Error("timeout"));
       controller.abort();
-    }, 14_000);
+    }, 22_000);
   });
   const request = supabase.functions.invoke("copiloto", {
     body: { version, lang, question, facts },

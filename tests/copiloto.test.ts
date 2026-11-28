@@ -305,6 +305,40 @@ test("prueba el modelo de respaldo solo después de agotar la reparación del pr
   assert.equal(result.usage.model, defaultModels[1]);
   assert.equal(result.usage.cost, 0.012);
 });
+test("la corrección identifica el literal y enumera únicamente las referencias enviadas", async () => {
+  const total = facts.find((f) => f.key === "PED-102.total")!;
+  const other = facts.find((f) => f.key === "PED-101.total")!;
+  for (const [summary, literal] of [
+    [`[[${other.id}]]`, `[[${other.id}]]`],
+    ["[[H999]]", "[[H999]]"],
+    ["[H1]", "[H1]"],
+    ["[[H1]] 12:15", "12:15"],
+    ["[[H1]] 25,50 Bs", "25,50"],
+    ["[[H1]] dos sodas", "dos sodas"],
+    ["[[H1]] P90%", "P90%"],
+  ]) {
+    let requests = 0;
+    const outcome = await askProvider(
+      { ...options, question: "¿Cuánto sumó el pedido #102?" },
+      async (_, init) => {
+        const { messages } = JSON.parse(String(init?.body));
+        const context = JSON.parse(messages[1].content);
+        requests++;
+        if (requests === 1) {
+          assert.equal(context.correction, undefined);
+          return answer(JSON.stringify({ summary, recommendations: [] }));
+        }
+        assert.equal(context.correction.rejectedLiteral, literal);
+        assert.deepEqual(context.correction.validReferences, context.facts.map(([id]: string[]) => id));
+        assert.ok(!context.correction.validReferences.includes(other.id));
+        return answer(JSON.stringify({ summary: `[[${total.id}]]`, recommendations: [] }));
+      },
+    );
+    assert.equal(outcome.reason, "verified");
+    assert.equal(requests, 2);
+  }
+});
+
 test("las salidas locales conservan el motivo, el modelo solicitado y las métricas desconocidas", async () => {
   const cases: [string, () => Response, number][] = [
     ["credits", () => Response.json({ error: { code: 402 } }), 1],
@@ -474,7 +508,7 @@ test("el servidor conserva la primera recomendación, exige aprobación y regist
       const unsafe = { ...second, [field]: "[[H1]] dos sodas" };
       assert.deepEqual(
         normalizePlan({ ...plan, recommendations: [first, unsafe] }, facts, ""),
-        { failure: "disallowed_number" },
+        { failure: "disallowed_number", literal: "dos sodas" },
       );
     }
   }
@@ -519,16 +553,26 @@ test("distingue defectos estructurales y declara los límites de texto y recomen
   assert.match(recommendations.description, /one recommendation per module/);
 });
 
-test("el plazo de doce segundos reserva tiempo para GLM tras un timeout de DeepSeek", async () => {
-  assert.equal(providerDeadlineMs, 12000);
+test("el plazo común de veinte segundos reserva los últimos siete para GLM", async (t) => {
+  assert.equal(providerDeadlineMs, 20000);
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  const timeouts: number[] = [];
+  t.mock.method(AbortSignal, "timeout", (ms: number) => {
+    timeouts.push(ms);
+    return new AbortController().signal;
+  });
   const requested: string[] = [];
   const result = await askProvider(options, async (_, init) => {
     const { model } = JSON.parse(String(init?.body));
     requested.push(model);
-    if (model === defaultModels[0])
+    if (model === defaultModels[0]) {
+      now += timeouts[0];
       throw new DOMException("test", "TimeoutError");
+    }
     return answer(JSON.stringify(plan), model);
   });
+  assert.deepEqual(timeouts, [13_000, 7_000]);
   assert.deepEqual(requested, defaultModels);
   assert.equal(result.reason, "verified");
   assert.deepEqual(
