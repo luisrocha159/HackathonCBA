@@ -74,7 +74,7 @@ Para un local, el presupuesto comercial es **USD 45,20 al mes** bajo el supuesto
 
 ## Datos y prompts utilizados
 
-La organización suministró menú, recetas, proveedores, precios, stock, pedidos y mermas. Las jornadas de simulación y los casos de anomalía están identificados como sintéticos. El prompt, los límites del proveedor y las preguntas de evaluación se conservan junto al código. [Paquete oficial](docs/sources/datos-oficiales.txt) · [Reglamento](docs/sources/reglamento.txt) · [Casos y preguntas](tests/fixtures/casos-ia/) · [Prompt del copiloto](supabase/functions/copiloto/prompt.ts) · [Configuración](supabase/functions/copiloto/provider.ts)
+La organización suministró menú, recetas, proveedores, precios, stock, pedidos y mermas. Las jornadas de simulación y los casos de anomalía están identificados como sintéticos. El prompt, los límites del proveedor y las preguntas de evaluación se conservan junto al código. [Paquete oficial en PDF](docs/sources/paquete-datos-hackathon-cochabamba.pdf) · [Transcripción del paquete](docs/sources/datos-oficiales.txt) · [Reglamento](docs/sources/reglamento.txt) · [Casos y preguntas](tests/fixtures/casos-ia/) · [Prompt del copiloto](supabase/functions/copiloto/prompt.ts) · [Configuración](supabase/functions/copiloto/provider.ts)
 
 ## Estructura
 

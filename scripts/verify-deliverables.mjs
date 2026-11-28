@@ -7,6 +7,7 @@ const files = [
   ["docs/evidence/El-Valle-demo.webm", "video/webm"],
   ["docs/evidence/El-Valle-demo.mp4", "video/mp4"],
   ["docs/DECLARACION_IA.md", "text/markdown"],
+  ["docs/sources/paquete-datos-hackathon-cochabamba.pdf", "application/pdf"],
 ];
 
 export async function verifyDeliverables(browser, origin) {
