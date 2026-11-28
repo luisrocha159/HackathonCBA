@@ -49,6 +49,8 @@ function OrderCard({
 }) {
   const m = messages[lang];
   const ops = strings(lang).ops;
+  const delivered = order.status === "Entregado";
+  const canDeliver = order.status === "Listo" || delivered;
   const steps: {
     area: string;
     status: string;
@@ -82,10 +84,13 @@ function OrderCard({
     }),
     {
       area: m.commandDelivery,
-      status:
-        order.status === "Listo" ? m.commandReadyDelivery : m.commandAwaiting,
-      icon: order.status === "Listo" ? PackageCheck : Clock3,
-      tone: order.status === "Listo" ? "done" : "waiting",
+      status: delivered
+        ? `${ops.deliveredState} · ${ops.unpaid}`
+        : canDeliver
+          ? m.commandReadyDelivery
+          : m.commandAwaiting,
+      icon: canDeliver ? PackageCheck : Clock3,
+      tone: canDeliver ? "done" : "waiting",
     },
   ];
 
@@ -338,7 +343,9 @@ export function Command(props: OperationProps) {
   );
   const active = dayOrders
     .filter(
-      (order) => order.status !== "Entregado" && order.status !== "Cancelado",
+      (order) =>
+        order.status !== "Cancelado" &&
+        (order.status !== "Entregado" || !order.paid),
     )
     .sort(newestFirst);
   const activeIds = new Set(active.map((order) => order.id));
