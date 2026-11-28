@@ -95,7 +95,7 @@ export function Cash({
     try {
       await actions.entregarPedido({ id: order.id });
       setDeliveredHere((previous) => [...previous, readyKey(order)]);
-      notify({ key: "delivered", id: order.shiftNumber ?? order.id });
+      notify({ key: "delivered", id: order.id });
     } catch (error) {
       setDeliveryError({
         id: order.id,
