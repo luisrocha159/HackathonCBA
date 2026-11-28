@@ -1,9 +1,17 @@
 import { useMemo } from "react";
-import { ChartNoAxesCombined, ClipboardList, Scale, Tags } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  ClipboardList,
+  Scale,
+  Tags,
+} from "lucide-react";
 import { buildPlan } from "../ai/plan";
-import { cash, number, quantity } from "../i18n";
+import { Chefcito } from "../copilot/Chefcito";
+import { cash, number, quantity, strings } from "../i18n";
 import { planText } from "../i18n/plan";
 import type { Lang, State } from "../types";
+import "./plan.css";
 
 export const modules = ["demand", "purchases", "prices", "anomalies"] as const;
 export type Module = (typeof modules)[number];
@@ -54,14 +62,23 @@ export function CommandPlan({ state, lang }: { state: State; lang: Lang }) {
     [state, lang],
   );
   const t = planText(lang);
+  const link = strings(lang).app.commandViewPlan;
   return (
     <a
       href="#intelligence"
       className="plan-strip"
       data-testid="ai-command-strip"
-      aria-label={t("plan")}
+      aria-label={`${t("plan")} · ${link}`}
     >
-      <strong>{t("plan")}</strong>
+      <strong className="cmd-plan-heading">
+        <Chefcito lang={lang} expression="calm" size={32} />
+        <span>
+          {t("plan")}
+          <small className="cmd-plan-link">
+            {link} <ArrowUpRight aria-hidden="true" />
+          </small>
+        </span>
+      </strong>
       {modules.map((m) => {
         const Icon = icons[m];
         return (

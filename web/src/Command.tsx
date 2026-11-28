@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -9,7 +9,9 @@ import {
   Flame,
   Maximize2,
   Minimize2,
+  Plus,
   TrendingUp,
+  X,
 } from "lucide-react";
 import { CommandPlan } from "./admin/PlanHeadlines";
 import {
@@ -23,6 +25,7 @@ import {
   strings,
 } from "./i18n";
 import { messages } from "./messages";
+import { Cash } from "./operations/Cash";
 import { destination, statusName } from "./operations/copy";
 import type { OperationProps } from "./operations/shared";
 import type { Area, Lang, Order, State, Ticket } from "./types";
@@ -276,12 +279,53 @@ function CommandTargets({ state, lang }: { state: State; lang: Lang }) {
   );
 }
 
+function CashDrawer({
+  onClose,
+  ...props
+}: OperationProps & { onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { app, ops } = strings(props.lang);
+  useEffect(() => {
+    const drawer = dialog.current;
+    drawer?.showModal();
+    return () => drawer?.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="cmd-drawer"
+      aria-labelledby="command-drawer-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="cmd-drawer-body">
+        <header className="cmd-drawer-header">
+          <h2 id="command-drawer-title">{ops.newOrder}</h2>
+          <button
+            className="ui-button ui-icon"
+            type="button"
+            aria-label={app.close}
+            onClick={() => dialog.current?.close()}
+          >
+            <X aria-hidden="true" />
+          </button>
+        </header>
+        <Cash {...props} />
+      </div>
+    </dialog>
+  );
+}
+
 export function Command(props: OperationProps) {
   const { state, lang, actions, offline } = props;
   const m = messages[lang];
   const [full, setFull] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [cashOpen, setCashOpen] = useState(false);
   useEffect(() => {
     const change = () => setFull(!!document.fullscreenElement);
     change();
@@ -319,6 +363,14 @@ export function Command(props: OperationProps) {
           <p>{m.commandSubtitle}</p>
         </div>
         <div className="cmd-actions">
+          <button
+            className="ui-button ui-primary"
+            type="button"
+            onClick={() => setCashOpen(true)}
+          >
+            <Plus aria-hidden="true" />
+            {strings(lang).ops.newOrder}
+          </button>
           <button
             className="ui-button"
             onClick={async () => {
@@ -420,6 +472,7 @@ export function Command(props: OperationProps) {
       {dayOrders.some((order) => order.officialDemo) && (
         <CommandTargets state={state} lang={lang} />
       )}
+      {cashOpen && <CashDrawer {...props} onClose={() => setCashOpen(false)} />}
     </section>
   );
 }

@@ -340,3 +340,72 @@
     gap: 8px 6px;
   }
 }
+
+.command .plan-strip {
+  margin: 0;
+}
+.cmd-plan-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.1;
+}
+.cmd-plan-heading > svg {
+  flex: none;
+}
+.plan-strip .cmd-plan-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--primary);
+  font: 700 13px/1.3 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cmd-plan-link svg {
+  width: 14px;
+  height: 14px;
+}
+.cmd-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(720px, calc(100% - 24px));
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid var(--line-command);
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: var(--shadow-dialog);
+}
+.cmd-drawer::backdrop {
+  background: var(--veil-order);
+}
+body:has(.cmd-drawer[open]) {
+  overflow: hidden;
+}
+.cmd-drawer-body {
+  min-height: 100%;
+}
+.cmd-drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 13px;
+  border-bottom: 1px solid var(--line-command);
+  background: var(--surface-card);
+}
+.cmd-drawer-header h2 {
+  margin: 0;
+  font: 700 22px/1.1 var(--font-display);
+}

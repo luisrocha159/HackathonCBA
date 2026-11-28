@@ -69,6 +69,7 @@ export default {
     "commandStock": "Inventario en vivo",
     "commandMovements": "Últimos movimientos",
     "commandMovementsEmpty": "Aquí aparecen los descuentos de inventario al registrar un pedido.",
+    "commandViewPlan": "Ver en Inteligencia",
     "day": "Jornada",
     "local": "Servidor local",
     "live": "En vivo",

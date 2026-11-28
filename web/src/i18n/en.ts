@@ -69,6 +69,7 @@ export default {
     "commandStock": "Live inventory",
     "commandMovements": "Latest stock movements",
     "commandMovementsEmpty": "Stock deductions appear here when an order is placed.",
+    "commandViewPlan": "View in Intelligence",
     "day": "Workday",
     "local": "Local server",
     "live": "Live",
