@@ -35,6 +35,21 @@ export function pricePlan(state: ModelState, demand = forecast(state)) {
       const recommended = scenarios.reduce((best, s) =>
         s.profit > best.profit ? s : best,
       );
+      // With e < −1 the continuous maximizer of (P − C) × P^e is eC/(e+1).
+      // Keep the same whole-Bs grid as the capped recommendation.
+      let uncappedPrice: number | null = null;
+      if (elasticity < -1) {
+        const optimum = (elasticity * p.exactCost) / (elasticity + 1);
+        const lower = p.price + Math.max(0, Math.floor(optimum - p.price));
+        uncappedPrice =
+          scenario(lower + 1).profit > scenario(lower).profit
+            ? lower + 1
+            : lower;
+      }
+      const capBinding =
+        newCostIncrease &&
+        baseUnits > 0 &&
+        (uncappedPrice === null || uncappedPrice > recommended.price);
       const traditional = scenario(
         Math.ceil(p.exactCost / (1 - p.baseMargin / 100) - 1e-10),
       );
@@ -43,6 +58,9 @@ export function pricePlan(state: ModelState, demand = forecast(state)) {
         name: p.name,
         currentPrice: p.price,
         exactCost: p.exactCost,
+        baseCost: p.exactBaseCost,
+        capBinding,
+        uncappedPrice,
         baseMargin: p.baseMargin,
         baseUnits,
         elasticity,

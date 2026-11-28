@@ -86,9 +86,9 @@
       "metric": "grossLow",
       "source": "official",
       "cases": 3,
-      "model": 389.7819,
+      "model": 408.0312,
       "traditional": 397.7114,
-      "difference": -7.9296,
+      "difference": 10.3198,
       "unit": "Bs"
     },
     {
@@ -96,9 +96,9 @@
       "metric": "grossCentral",
       "source": "official",
       "cases": 3,
-      "model": 450.4754,
+      "model": 439.7804,
       "traditional": 446.4539,
-      "difference": 4.0215,
+      "difference": -6.6734,
       "unit": "Bs"
     },
     {
@@ -106,9 +106,9 @@
       "metric": "grossHigh",
       "source": "official",
       "cases": 3,
-      "model": 506.6326,
+      "model": 467.327,
       "traditional": 490.3036,
-      "difference": 16.3289,
+      "difference": -22.9766,
       "unit": "Bs"
     },
     {
@@ -748,110 +748,190 @@
       }
     ]
   },
+  "priceCases": [
+    {
+      "id": "PROD-01",
+      "baseMargin": 59.285714285714285,
+      "baseUnits": 14.837712519319938,
+      "currentPrice": 28,
+      "exactCost": 12.52,
+      "baseCost": 11.4,
+      "capBinding": true,
+      "uncappedPrice": 48,
+      "recommended": {
+        "price": 30,
+        "margin": 58.266666666666666,
+        "units": 13.518129445871605,
+        "profit": 236.29690271383566,
+        "profitLow": 219.78428917931203,
+        "profitHigh": 250.56867068774417
+      },
+      "traditional": {
+        "price": 31,
+        "margin": 59.612903225806456,
+        "units": 12.932783518956654,
+        "profit": 238.99783943031898,
+        "profitLow": 214.7732204462802,
+        "profitHigh": 260.5956056233851
+      }
+    },
+    {
+      "id": "PROD-02",
+      "baseMargin": 56.00000000000001,
+      "baseUnits": 4.451313755795981,
+      "currentPrice": 35,
+      "exactCost": 17,
+      "baseCost": 15.4,
+      "capBinding": true,
+      "uncappedPrice": 66,
+      "recommended": {
+        "price": 37,
+        "margin": 54.054054054054056,
+        "units": 4.129597644426798,
+        "profit": 82.59195288853596,
+        "profitLow": 77.91074755539424,
+        "profitHigh": 86.58673485189215
+      },
+      "traditional": {
+        "price": 39,
+        "margin": 56.41025641025641,
+        "units": 3.8462972772826935,
+        "profit": 84.61854010021926,
+        "profitLow": 75.52993961571451,
+        "profitHigh": 92.77107873602753
+      }
+    },
+    {
+      "id": "PROD-03",
+      "baseMargin": 56.61363636363637,
+      "baseUnits": 10.015455950540959,
+      "currentPrice": 22,
+      "exactCost": 10.425,
+      "baseCost": 9.545,
+      "capBinding": true,
+      "uncappedPrice": 40,
+      "recommended": {
+        "price": 24,
+        "margin": 56.56250000000001,
+        "units": 8.905456118370115,
+        "profit": 120.8915668068743,
+        "profitLow": 110.33619863688075,
+        "profitHigh": 130.17161199519944
+      },
+      "traditional": {
+        "price": 25,
+        "margin": 58.3,
+        "units": 8.427957416500917,
+        "profit": 122.83747934550085,
+        "profitLow": 107.40826511139664,
+        "profitHigh": 136.93694183996402
+      }
+    }
+  ],
   "elasticityCurve": [
     {
       "elasticity": -2.4,
-      "model": 389.7819,
+      "model": 408.0312,
       "traditional": 397.7114
     },
     {
       "elasticity": -2.305,
-      "model": 394.9116,
+      "model": 410.8047,
       "traditional": 401.891
     },
     {
       "elasticity": -2.21,
-      "model": 400.1104,
+      "model": 413.5975,
       "traditional": 406.115
     },
     {
       "elasticity": -2.115,
-      "model": 405.3791,
+      "model": 416.4097,
       "traditional": 410.3838
     },
     {
       "elasticity": -2.02,
-      "model": 410.7187,
+      "model": 419.2415,
       "traditional": 414.698
     },
     {
       "elasticity": -1.925,
-      "model": 416.1302,
+      "model": 422.0929,
       "traditional": 419.058
     },
     {
       "elasticity": -1.83,
-      "model": 421.6145,
+      "model": 424.9642,
       "traditional": 423.4643
     },
     {
       "elasticity": -1.735,
-      "model": 427.1727,
+      "model": 427.8555,
       "traditional": 427.9174
     },
     {
       "elasticity": -1.64,
-      "model": 432.8057,
+      "model": 430.7669,
       "traditional": 432.4178
     },
     {
       "elasticity": -1.545,
-      "model": 438.5147,
+      "model": 433.6986,
       "traditional": 436.966
     },
     {
       "elasticity": -1.45,
-      "model": 444.3006,
+      "model": 436.6507,
       "traditional": 441.5626
     },
     {
       "elasticity": -1.355,
-      "model": 450.1645,
+      "model": 439.6234,
       "traditional": 446.208
     },
     {
       "elasticity": -1.26,
-      "model": 456.1076,
+      "model": 442.6168,
       "traditional": 450.9028
     },
     {
       "elasticity": -1.165,
-      "model": 462.1307,
+      "model": 445.631,
       "traditional": 455.6475
     },
     {
       "elasticity": -1.07,
-      "model": 468.2352,
+      "model": 448.6662,
       "traditional": 460.4426
     },
     {
       "elasticity": -0.975,
-      "model": 474.422,
+      "model": 451.7226,
       "traditional": 465.2888
     },
     {
       "elasticity": -0.88,
-      "model": 480.6924,
+      "model": 454.8002,
       "traditional": 470.1864
     },
     {
       "elasticity": -0.785,
-      "model": 487.0475,
+      "model": 457.8994,
       "traditional": 475.1362
     },
     {
       "elasticity": -0.69,
-      "model": 493.4884,
+      "model": 461.0201,
       "traditional": 480.1386
     },
     {
       "elasticity": -0.595,
-      "model": 500.0164,
+      "model": 464.1626,
       "traditional": 485.1942
     },
     {
       "elasticity": -0.5,
-      "model": 506.6326,
+      "model": 467.327,
       "traditional": 490.3036
     }
   ],
@@ -4138,5 +4218,115 @@
       "p90": 12,
       "traditional": 10
     }
-  ]
+  ],
+  "impact": {
+    "asOf": "2026-11-28T12:25:00-04:00",
+    "days": 24,
+    "erosion": 781.2945904173106,
+    "recovered": 336.9619770800165,
+    "shortage": 7172.584285714283,
+    "expiry": 231.4971428571428,
+    "stockoutPlates": 359.1428571428571,
+    "count": {
+      "synthetic": true,
+      "ingredient": "INS-01",
+      "theoretical": 440,
+      "physical": 300,
+      "difference": -140,
+      "unitCost": 0.056,
+      "amount": 7.84,
+      "flagged": true
+    },
+    "frequency": 2,
+    "inventory": 15.68,
+    "targetSeconds": 60,
+    "measuredSeconds": null,
+    "total": 568.4591199371592,
+    "sensitivity": {
+      "operatingDaysPerMonth": [
+        {
+          "trial": 18,
+          "total": 426.34433995286946,
+          "inventory": 15.68,
+          "time": 60
+        },
+        {
+          "trial": 30,
+          "total": 710.5738999214491,
+          "inventory": 15.68,
+          "time": 60
+        }
+      ],
+      "maxIncrease": [
+        {
+          "trial": 1.5,
+          "total": 411.47218360034765,
+          "inventory": 15.68,
+          "time": 60
+        },
+        {
+          "trial": 2.5,
+          "total": 568.4591199371592,
+          "inventory": 15.68,
+          "time": 60
+        }
+      ],
+      "elasticity": [
+        {
+          "trial": -1.0125000000000002,
+          "total": 826.0548145872086,
+          "inventory": 15.68,
+          "time": 60
+        },
+        {
+          "trial": -1.6875,
+          "total": 317.13796500077206,
+          "inventory": 15.68,
+          "time": 60
+        }
+      ],
+      "inventoryEventsPerMonth": [
+        {
+          "trial": 1.5,
+          "total": 568.4591199371592,
+          "inventory": 11.76,
+          "time": 60
+        },
+        {
+          "trial": 2.5,
+          "total": 568.4591199371592,
+          "inventory": 19.6,
+          "time": 60
+        }
+      ],
+      "orderTimeTargetSeconds": [
+        {
+          "trial": 45,
+          "total": 568.4591199371592,
+          "inventory": 15.68,
+          "time": 45
+        },
+        {
+          "trial": 75,
+          "total": 568.4591199371592,
+          "inventory": 15.68,
+          "time": 75
+        }
+      ],
+      "base.PROD-01": [
+        {
+          "trial": 10.5,
+          "total": 539.6722742665834,
+          "inventory": 15.68,
+          "time": 60
+        },
+        {
+          "trial": 17.5,
+          "total": 596.2173941791644,
+          "inventory": 15.68,
+          "time": 60
+        }
+      ]
+    }
+  }
 }

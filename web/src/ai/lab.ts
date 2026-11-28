@@ -88,9 +88,14 @@ function evaluateDemand(series: Day[]) {
   return points;
 }
 type Lot = { quantity: number; expires: number; unitCost: number };
-function simulatePurchases(series: Day[], policy: "model" | "traditional") {
-  const state = blankState(),
-    get = parameters(state);
+function simulatePurchases(
+  series: Day[],
+  policy: "model" | "traditional",
+  assumptions?: ModelState["assumptions"],
+) {
+  const state = blankState();
+  state.assumptions = assumptions;
+  const get = parameters(state);
   const stock: Lot[][] = state.ingredients.map((i, index) => [
     {
       quantity: buyingCase.openingStock[index],
@@ -208,6 +213,15 @@ function simulatePurchases(series: Day[], policy: "model" | "traditional") {
     });
   }
   return days;
+}
+export function comparePurchases(
+  assumptions?: ModelState["assumptions"],
+  series = generateSeries(),
+) {
+  return {
+    model: simulatePurchases(series, "model", assumptions),
+    traditional: simulatePurchases(series, "traditional", assumptions),
+  };
 }
 function evaluateAnomalies() {
   const state = blankState(),
@@ -352,10 +366,7 @@ export function evaluateLab() {
     mean(peak.map((p) => Math.abs(p.actual - p.traditional))),
     "unid",
   );
-  const buying = {
-    model: simulatePurchases(series, "model"),
-    traditional: simulatePurchases(series, "traditional"),
-  };
+  const buying = comparePurchases(official.assumptions, series);
   for (const metric of ["stockoutPlates", "expiryBs", "totalCostBs"] as const) {
     const sum = (method: keyof typeof buying) =>
       buying[method].reduce((s, d) => s + d[metric], 0);
@@ -450,6 +461,31 @@ export function evaluateLab() {
     },
     peak,
     buying,
+    priceCases: prices.map(
+      ({
+        id,
+        baseMargin,
+        baseUnits,
+        currentPrice,
+        exactCost,
+        baseCost,
+        capBinding,
+        uncappedPrice,
+        recommended,
+        traditional,
+      }) => ({
+        id,
+        baseMargin,
+        baseUnits,
+        currentPrice,
+        exactCost,
+        baseCost,
+        capBinding,
+        uncappedPrice,
+        recommended,
+        traditional,
+      }),
+    ),
     elasticityCurve,
     confusion: matrix,
     anomalyCases,

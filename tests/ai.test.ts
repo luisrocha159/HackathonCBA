@@ -10,6 +10,12 @@ import {
 } from "../web/src/ai/plan.ts";
 import { predictive } from "../web/src/ai/demand.ts";
 import { evaluateLab, officialCase } from "../web/src/ai/lab.ts";
+import {
+  evaluateImpactReference,
+  monthlyImpact,
+  impactSensitivity,
+  purchasingImpact,
+} from "../web/src/ai/impact.ts";
 import { median } from "../web/src/ai/anomalies.ts";
 import { serviceStamp, serviceTime } from "../web/src/ai/model-state.ts";
 const at = "2026-11-28T12:25:00-04:00";
@@ -149,7 +155,7 @@ test("precios comparan todas las alternativas, conservan costo exacto del RPC y 
   );
   assert.equal(plan[2].exactCost, 10.425);
   for (const p of plan) {
-    assert.equal(p.scenarios.length, 5);
+    assert.equal(p.scenarios.length, 3);
     assert.equal(
       p.recommended.profit,
       Math.max(...p.scenarios.map((s) => s.profit)),
@@ -171,7 +177,7 @@ test("precios comparan todas las alternativas, conservan costo exacto del RPC y 
   state.products[0].price = plan[0].recommended.price;
   assert.equal(pricePlan(state, forecast(state, at))[0].scenarios.length, 1);
   state.products[0].exactCost += 0.2;
-  assert.equal(pricePlan(state, forecast(state, at))[0].scenarios.length, 5);
+  assert.equal(pricePlan(state, forecast(state, at))[0].scenarios.length, 3);
   state.assumptions = [{ key: "maxIncrease", value: 0 }];
   assert.ok(
     pricePlan(state, forecast(state, at)).every(
@@ -235,7 +241,10 @@ test("las métricas y el plan local se reproducen exactamente, sin ajustes a pos
       "utf8",
     ),
   );
-  assert.deepEqual(evaluation, evidence);
+  assert.deepEqual(
+    { ...evaluation, impact: evaluateImpactReference(at) },
+    evidence,
+  );
   assert.equal(evaluation.demandCases.length, 280);
   assert.equal(evaluation.anomalyCases.length, 20);
   assert.deepEqual(
@@ -257,6 +266,93 @@ test("las métricas y el plan local se reproducen exactamente, sin ajustes a pos
     null,
   );
   assert.ok(
-    evaluation.rows.some((r) => r.metric === "grossLow" && r.difference! < 0),
+    evaluation.rows.some(
+      (r) => r.metric === "grossCentral" && r.difference! < 0,
+    ),
   );
+});
+
+test("el tope explica el resultado solo si excluye un precio superior con mayor ganancia", () => {
+  const s = officialCase();
+  const plan = pricePlan(s, forecast(s, at));
+  assert.deepEqual(
+    plan.map((p) => p.recommended.price),
+    [30, 37, 24],
+  );
+  assert.deepEqual(
+    plan.map((p) => p.uncappedPrice),
+    [48, 66, 40],
+  );
+  for (const p of plan) {
+    assert.equal(p.capBinding, true);
+    const gross = (v: number) =>
+      (v - p.exactCost) * p.baseUnits * (v / p.currentPrice) ** p.elasticity;
+    assert.ok(gross(p.uncappedPrice!) > gross(p.uncappedPrice! - 1));
+    assert.ok(gross(p.uncappedPrice!) > gross(p.uncappedPrice! + 1));
+  }
+  for (const e of [-1, -0.5, 0]) {
+    s.assumptions = [{ key: "elasticity", value: e }];
+    assert.ok(
+      pricePlan(s).every((p) => p.capBinding && p.uncappedPrice === null),
+    );
+  }
+  s.assumptions = [{ key: "elasticity", value: -4 }];
+  assert.ok(
+    pricePlan(s).every(
+      (p) => !p.capBinding && p.uncappedPrice === p.currentPrice,
+    ),
+  );
+  s.salePrices = [
+    {
+      id: 1,
+      productId: "PROD-01",
+      exactCost: plan[0].exactCost,
+      createdAt: at,
+    },
+  ];
+  s.assumptions = [];
+  assert.equal(pricePlan(s)[0].capBinding, false);
+});
+test("impacto reestima ambas políticas y separa el margen en riesgo, la recuperación y los conteos", () => {
+  const state = officialCase();
+  const m = monthlyImpact(state, at);
+  almost(m.erosion, 781.2945904173106);
+  almost(m.recovered, 336.9619770800165);
+  almost(m.shortage, 7172.584285714283);
+  almost(m.expiry, 231.4971428571428);
+  almost(m.total, m.recovered + m.expiry);
+  assert.equal(m.count.synthetic, true);
+  almost(m.inventory, 15.68);
+  state.counts = [
+    {
+      id: 1,
+      ingredientId: "INS-01",
+      theoretical: 440,
+      physical: 290,
+      difference: -150,
+      unitCost: 0.05,
+      businessDay: state.businessDay,
+      createdAt: at,
+      status: "Pendiente",
+    },
+  ];
+  state.assumptions = [{ key: "inventoryEventsPerMonth", value: 3 }];
+  const observed = monthlyImpact(state, at, m.buying);
+  assert.equal(observed.count.synthetic, false);
+  almost(observed.inventory, 22.5);
+  almost(observed.total, m.total);
+  state.assumptions.push({ key: "tolerance.g", value: 200 });
+  assert.equal(monthlyImpact(state, at, m.buying).inventory, 0);
+  const [less, more] = impactSensitivity(
+    state,
+    at,
+    "operatingDaysPerMonth",
+    m.buying,
+  );
+  almost(less.total, 0.75 * m.total);
+  almost(more.total, 1.25 * m.total);
+  const [weak, strong] = impactSensitivity(state, at, "elasticity", m.buying);
+  assert.ok(weak.total > m.total && strong.total < m.total);
+  const buy = purchasingImpact([{ key: "life.INS-01", value: 1 }]);
+  assert.notEqual(buy.model.expiry, m.buying.model.expiry);
 });
