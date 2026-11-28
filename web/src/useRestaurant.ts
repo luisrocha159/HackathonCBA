@@ -24,6 +24,7 @@ import {
 } from "./data/local";
 import { flushQueue } from "./data/queue";
 import { apiMessage } from "./errors";
+import type { Role } from "./types";
 
 function localized(error: unknown) {
   const lang = document.documentElement.lang === "en" ? "en" : "es";
@@ -40,11 +41,17 @@ export function useRestaurant() {
     [problem, setProblem] = useState("");
   const current = useRef(owner),
     sequence = useRef(0),
-    applied = useRef(0),
+    applied = useRef<{ sequence: number; role: Role | false }>({
+      sequence: 0,
+      role: false,
+    }),
     bus = useRef<BroadcastChannel | null>(null);
   useEffect(() => {
     return listenToAuth((next) => {
       if (current.current !== next) {
+        if (current.current)
+          sessionStorage.removeItem("valle-purchase-preview");
+        applied.current = { sequence: 0, role: false };
         current.current = next;
         setOwner(next);
         setSnapshot(null);
@@ -74,10 +81,11 @@ export function useRestaurant() {
     const attempt = ++sequence.current;
     try {
       const state = await obtenerEstado();
-      if (!sameSession() || attempt < applied.current) return false;
+      if (!sameSession()) return false;
+      if (attempt < applied.current.sequence) return applied.current.role;
       if (!["admin", "caja", "cocina", "barra"].includes(state.role))
         throw new DataError("Inicia sesión para continuar.", 403);
-      applied.current = attempt;
+      applied.current = { sequence: attempt, role: state.role };
       const record = { owner, state, savedAt: Date.now() };
       setSnapshot(record);
       setBoot(false);
@@ -86,16 +94,18 @@ export function useRestaurant() {
       await writeSnapshot(record);
       return state.role;
     } catch (err) {
-      if (!sameSession() || attempt < applied.current) return false;
+      if (!sameSession()) return false;
+      if (attempt < applied.current.sequence) return applied.current.role;
       setBoot(false);
       if (isOfflineError(err)) {
         setOffline(true);
         const cached = await readSnapshot(owner).catch(() => null);
-        if (cached && sameSession() && attempt >= applied.current)
+        if (cached && sameSession() && attempt >= applied.current.sequence)
           setSnapshot(cached);
       } else {
         setProblem(err instanceof Error ? err.message : String(err));
         if (err instanceof DataError && [401, 403].includes(err.status)) {
+          applied.current = { sequence: attempt, role: false };
           setSnapshot(null);
           setQueue([]);
           await clearSnapshot(owner);

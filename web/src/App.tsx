@@ -222,12 +222,7 @@ export default function App() {
           <div className="top-end">
             {api.state && (
               <time dateTime={api.state.businessDay}>
-                {new Intl.DateTimeFormat(lang === "es" ? "es-BO" : "en-GB", {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                  timeZone: "America/La_Paz",
-                }).format(new Date(api.state.businessDay + "T12:00:00-04:00"))}
+                {dateLabel(lang, api.state.businessDay)}
               </time>
             )}
             <span className="connection">
