@@ -147,12 +147,10 @@ export function Orders({
   actions,
   offline,
   notify,
-  acknowledgedReady,
   filter,
   setFilter,
 }: Pick<OperationProps, "state" | "lang" | "actions" | "offline"> & {
   notify: (msg: Notice) => void;
-  acknowledgedReady: ReadonlySet<number>;
   filter: OrdersFilter;
   setFilter: (filter: OrdersFilter) => void;
 }) {
@@ -264,12 +262,6 @@ export function Orders({
                   <span>
                     <Check size={14} />
                     {t.deliveredState}
-                  </span>
-                )}
-                {acknowledgedReady.has(o.id) && (
-                  <span>
-                    <Check size={14} />
-                    {cashCopy[lang].readyAcknowledged}
                   </span>
                 )}
               </div>

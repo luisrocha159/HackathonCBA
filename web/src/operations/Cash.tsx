@@ -10,15 +10,7 @@ import type { OperationProps } from "./shared";
 import type { Quote } from "../data/api";
 import { apiMessage } from "../errors";
 export type Notice = { key: keyof Labels; id?: number } | { error: string };
-
-function readAcknowledgments(key: string, value?: string | null): string[] {
-  try {
-    const saved: unknown = JSON.parse((value === undefined ? localStorage.getItem(key) : value) ?? "[]");
-    return Array.isArray(saved) ? saved.filter((entry) => typeof entry === "string") : [];
-  } catch {
-    return [];
-  }
-}
+const READY_ALERT_MS = 60_000;
 
 export function Cash({
   state,
@@ -31,12 +23,16 @@ export function Cash({
     labels = cashCopy[lang],
     root = useRef<HTMLElement>(null),
     ordersDialog = useRef<HTMLDialogElement>(null),
-    lock = useRef(false);
+    lock = useRef(false),
+    deliveryLock = useRef(false);
   const [draft, setDraft] = useState(readDraft),
     [busy, setBusy] = useState(false);
   const [message, notify] = useState<Notice | null>(null);
   const [area, setArea] = useState<MenuArea>("all");
   const [ordersFilter, setOrdersFilter] = useState<OrdersFilter>("active");
+  const [delivering, setDelivering] = useState<number | null>(null);
+  const [deliveredHere, setDeliveredHere] = useState<string[]>([]);
+  const [deliveryError, setDeliveryError] = useState<{ id: number; text: string } | null>(null);
   const [now, setNow] = useState(() => new Date().toISOString());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date().toISOString()), 1000);
@@ -59,38 +55,43 @@ export function Cash({
   const shiftOrders = state.orders.filter(
     (order) => !order.historical && order.businessDay === state.businessDay,
   );
-  const acknowledgmentKey = "valle-ready:" + state.role + ":" + state.businessDay;
-  const [received, setReceived] = useState(() => ({
-    key: acknowledgmentKey,
-    ids: readAcknowledgments(acknowledgmentKey),
-  }));
-  useEffect(() => {
-    setReceived({ key: acknowledgmentKey, ids: readAcknowledgments(acknowledgmentKey) });
-    function sync(event: StorageEvent) {
-      if (event.key === acknowledgmentKey) {
-        setReceived({ key: acknowledgmentKey, ids: readAcknowledgments(acknowledgmentKey, event.newValue) });
-      }
+  const readyTimes = useMemo(() => {
+    const latest = new Map<number, number>();
+    for (const ticket of state.tickets) {
+      if (ticket.status !== "Listo") continue;
+      const time = Date.parse(ticket.updatedAt);
+      if (time > (latest.get(ticket.orderId) ?? 0)) latest.set(ticket.orderId, time);
     }
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, [acknowledgmentKey]);
-  const readyOrders = shiftOrders.filter((order) => order.status === "Listo").sort((a, b) => a.id - b.id);
-  const readyKey = (order: (typeof readyOrders)[number]) => {
-    const receivedAt = state.tickets.find((ticket) => ticket.orderId === order.id)?.receivedAt;
-    return order.id + "@" + (receivedAt ?? order.createdAt);
-  };
-  const receivedIds = new Set(
-    received.key === acknowledgmentKey ? received.ids : readAcknowledgments(acknowledgmentKey),
+    return latest;
+  }, [state.tickets]);
+  const readyKey = (order: (typeof shiftOrders)[number]) =>
+    order.id + "@" + (readyTimes.get(order.id) ?? order.createdAt);
+  const cutoff = Date.parse(now) - READY_ALERT_MS;
+  const readyOrders = shiftOrders.filter((order) =>
+    order.status === "Listo" &&
+    !deliveredHere.includes(readyKey(order)) &&
+    (order.id === delivering || (readyTimes.get(order.id) ?? 0) > cutoff),
   );
-  const readyAlert = readyOrders.find((order) => !receivedIds.has(readyKey(order)));
-  function acknowledgeReady() {
-    if (!readyAlert) return;
-    const ids = [...new Set([...readAcknowledgments(acknowledgmentKey), ...receivedIds, readyKey(readyAlert)])];
-    setReceived({ key: acknowledgmentKey, ids });
+  const readyAlert = readyOrders.find((order) => order.id === delivering) ??
+    readyOrders.sort((a, b) => a.id - b.id)[0];
+  async function deliverFromNotice() {
+    if (!readyAlert || offline || deliveryLock.current) return;
+    const order = readyAlert;
+    deliveryLock.current = true;
+    setDelivering(order.id);
+    setDeliveryError(null);
     try {
-      localStorage.setItem(acknowledgmentKey, JSON.stringify(ids));
-    } catch {
-      // El aviso queda aceptado en esta vista si el almacenamiento está bloqueado.
+      await actions.entregarPedido({ id: order.id });
+      setDeliveredHere((previous) => [...previous, readyKey(order)]);
+      notify({ key: "delivered", id: order.shiftNumber ?? order.id });
+    } catch (error) {
+      setDeliveryError({
+        id: order.id,
+        text: error instanceof Error ? apiMessage(error.message, lang) : t.loadingError,
+      });
+    } finally {
+      setDelivering(null);
+      deliveryLock.current = false;
     }
   }
   const items = useMemo(
@@ -275,13 +276,18 @@ export function Cash({
           <div role="alert" aria-atomic="true">
             <strong>{labels.readyForDelivery}</strong>
             <p>{t.order} #{readyAlert.shiftNumber ?? readyAlert.id} · {destination(t, readyAlert)}</p>
+            {deliveryError?.id === readyAlert.id && <p>{deliveryError.text}</p>}
           </div>
-          <button type="button" className="ui-button ui-primary" onClick={acknowledgeReady}>
-            {labels.acknowledgeReady}
+          <button type="button" className="ui-button ui-primary"
+            aria-busy={delivering === readyAlert.id}
+            disabled={offline || delivering !== null}
+            onClick={() => void deliverFromNotice()}>
+            {delivering === readyAlert.id ? t.saving : labels.deliverFromNotice}
           </button>
         </div>
       )}
       <div className="ops-feedback" role="status">
+        {deliveryError && readyAlert?.id !== deliveryError.id && deliveryError.text}
         {message &&
           ("error" in message
             ? apiMessage(message.error, lang)
@@ -303,7 +309,6 @@ export function Cash({
           notify={notify}
           filter={ordersFilter}
           setFilter={setOrdersFilter}
-          acknowledgedReady={new Set(readyOrders.filter((order) => receivedIds.has(readyKey(order))).map((order) => order.id))}
         />
       </dialog>
         <div className="ops-pos">
