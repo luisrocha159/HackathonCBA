@@ -1,0 +1,1304 @@
+{
+  "navegador": "158.0.8127.88",
+  "mediciones": [
+    {
+      "rol": "admin",
+      "vista": "PIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "panel",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 8,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cerrar jornada",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "command",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 27,
+      "focusable": 20,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cash",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 34,
+      "focusable": 28,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "bar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "inventory",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "costs",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 5,
+      "focusable": 5,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 21,
+      "focusable": 17,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "aprobar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "rechazar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/assumptions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 78,
+      "focusable": 78,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/comparison",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 9,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/impact",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/usage",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 9,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "demo",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 13,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "restaurar escenario",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "EN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 13,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "panel",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 8,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cerrar jornada",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "command",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 27,
+      "focusable": 20,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cash",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 34,
+      "focusable": 28,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "bar",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "inventory",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "costs",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 5,
+      "focusable": 5,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 21,
+      "focusable": 17,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "aprobar",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "rechazar",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/assumptions",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 78,
+      "focusable": 78,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/comparison",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 9,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/impact",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/usage",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 9,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "demo",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 13,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "restaurar escenario",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "EN",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 13,
+      "focusable": 9,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": null,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "panel",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 7,
+      "focusable": 7,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cerrar jornada",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "command",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 26,
+      "focusable": 19,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "cash",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 33,
+      "focusable": 27,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "bar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "inventory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "costs",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 4,
+      "focusable": 4,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 20,
+      "focusable": 16,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "aprobar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "rechazar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/assumptions",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 77,
+      "focusable": 77,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/comparison",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 8,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/impact",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "intelligence/usage",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 8,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "demo",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 12,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "restaurar escenario",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "admin",
+      "vista": "EN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 12,
+      "focusable": 8,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.7554312816994555,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "PIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cash",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 34,
+      "focusable": 28,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "pedidos activos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cobrar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cancelar pedido",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 3,
+      "focusable": 2,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "EN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cash",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 34,
+      "focusable": 28,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "pedidos activos",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cobrar",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cancelar pedido",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 3,
+      "focusable": 2,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "EN",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": null,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cash",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 34,
+      "focusable": 31,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 5.8783062138172,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "pedidos activos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 12,
+      "focusable": 12,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cobrar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 3,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "cancelar pedido",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 3,
+      "focusable": 2,
+      "minHeight": 44,
+      "minText": 5.8783062138172,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "caja",
+      "vista": "EN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 12,
+      "focusable": 12,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 6.973876361441823,
+      "minFocus": 5.303518275017038,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "PIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "EN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "EN",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "kitchen",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "cocina",
+      "vista": "EN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "PIN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "total": 13,
+      "focusable": 13,
+      "minHeight": 44,
+      "minText": 5.705649722635787,
+      "minIcon": 6.973876361441823,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "bar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "EN",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "bar",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "EN",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "total": 11,
+      "focusable": 11,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "bar",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    },
+    {
+      "rol": "barra",
+      "vista": "EN",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "total": 10,
+      "focusable": 10,
+      "minHeight": 44,
+      "minText": 6.973876361441823,
+      "minIcon": 8.96751789456219,
+      "minFocus": 6.456252049650959,
+      "failures": []
+    }
+  ],
+  "escenario": {
+    "ventaBs": 504,
+    "saldos": [
+      440,
+      500,
+      44,
+      92
+    ],
+    "margenes": [
+      55.3,
+      51.4,
+      52.6
+    ]
+  },
+  "estados": [
+    "Deshabilitado",
+    "Normal",
+    "Cursor encima",
+    "Al presionar",
+    "Foco de teclado",
+    "Enviando"
+  ],
+  "erroresConsola": 0,
+  "demoRestaurada": true
+}
