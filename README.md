@@ -1,154 +1,143 @@
-# El Valle · Gestión inteligente
+# El Valle · Silpanchería Cochabambina
 
-Aplicación funcional para el reto **Hackathon Cochabamba 2026: Silpanchería El Valle**. Conecta pedidos, caja, cocina, barra, inventario, costos y compras. Los modelos de demanda se ejecutan localmente. El servidor y la base de datos funcionan sin internet.
+El Valle conecta los cuatro puestos de una silpanchería durante la hora pico. Al confirmar un pedido, Postgres descuenta los ingredientes y envía una comanda a cada área. El dueño puede ver cuánto queda, cuánto cuesta cada plato y qué sugieren comprar las ventas anteriores. La aplicación React se instala como PWA y conserva la caja operativa durante un corte de internet.
 
-## Iniciar en un minuto
+## Ejecutar la aplicación
 
-Instala **Node.js 24 o superior** con npm. Desde la raíz del repositorio, prepara la interfaz una vez con acceso a internet:
+Necesitas Node.js 24 o superior, npm y conexión para la instalación y el primer ingreso de cada puesto. Desde la raíz del repositorio:
+
+1. Ejecuta `npm install`.
+2. Crea `.env.local` en la raíz a partir de `.env.example` si todavía no existe. Completa las dos variables públicas con los datos del proyecto Supabase **llajta-pass**, referencia `mwubilvziwyuvlnpvred`.
+3. Ejecuta `npm run dev` y abre la dirección que indica Vite. Para probar la PWA, compila y sirve los archivos de producción con los comandos siguientes.
 
 ```sh
-npm install
 npm run build
-```
-
-Para cada demo, ejecuta:
-
-```sh
 npm start
 ```
 
-Abre **http://127.0.0.1:3000**. El servidor Node sirve la aplicación compilada y la API local. Las fuentes, los íconos y los gráficos están empaquetados. En Windows también puedes abrir `iniciar.cmd` después de compilar. Mantén el servidor encendido durante el servicio y usa Ctrl+C para detenerlo.
+La vista previa local se abre en [127.0.0.1:3000](http://127.0.0.1:3000). El build genera `web/dist/`, las fuentes locales, los iconos de instalación y el paquete oficial consultable desde la demo. Las escrituras se confirman en Supabase.
 
-Para desarrollar, `npm run dev` levanta Node y Vite con recarga automática. Abre la dirección que imprime Vite (normalmente http://127.0.0.1:5173). El proxy conecta la interfaz con la API en el puerto de Node. Después de editar la interfaz, vuelve a ejecutar `npm run build` antes de iniciar la demo.
-
-| Perfil | PIN de demostración | Acceso |
+| Variable | Dónde se usa | Valor |
 | --- | --- | --- |
-| Administrador | `1234` | Todos los módulos y demo |
-| Mesero / Caja | `1111` | Pedidos, cobro y entrega |
-| Cocina | `2222` | Comandas de platos |
-| Barra | `3333` | Comandas de bebidas |
+| `VITE_SUPABASE_URL` | Vite y Vercel Preview | `https://mwubilvziwyuvlnpvred.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Vite y Vercel Preview | Clave publicable de **llajta-pass**, disponible en la configuración de API Keys de Supabase |
+| `SUPABASE_SECRET_KEY` | Solo en el equipo que aprovisiona los puestos | Clave secreta del mismo proyecto. Mantenerla en `.env.local`, fuera de Git, Vercel, logs y variables `VITE_` |
 
-Estos accesos son públicos para el prototipo. Configura PIN propios antes de usarlo con datos reales. El servidor verifica los permisos; cambiar el menú del navegador no concede acceso.
+Después de modificar una variable `VITE_`, reinicia Vite o genera un nuevo build para que la interfaz use el cambio.
 
-## Ejecutar el escenario del jurado
+## Acceso y permisos
 
-1. Ingresa como administrador y abre **Demo del jurado**.
-2. Si ya hiciste pruebas, pulsa **Restaurar escenario** y escribe `RESTAURAR`. Se eliminan sólo los movimientos de esta instancia y se carga el paquete oficial inicial.
-3. Pulsa **Aplicar alza de la carne**: pasa de 48 a 56 Bs/kg.
-4. Pulsa **Ingresar los tres pedidos**. El lote #101–103 se registra en una transacción; platos van a Cocina y bebidas a Barra.
-5. Comprueba las existencias y abre **Costos y márgenes**.
-6. En **Inteligencia**, genera una propuesta y compárala con reponer al mínimo. Aprobar exige una justificación y crea una compra pendiente. **No** aumenta existencias ni envía mensajes al proveedor. Confirma la recepción desde Inventario → Compras cuando corresponda.
+| Puesto | PIN de demo | Datos y acciones |
+| --- | --- | --- |
+| Administración | `1234` | Caja, dos estaciones, inventario, costos, mermas, compras, propuestas, cierre, respaldo y controles de demo |
+| Mesero / Caja | `1111` | Carta, pedidos, cobros y entrega. Crea y cancela pedidos, consulta su preparación y registra el pago recibido |
+| Cocina | `2222` | Líneas de platos de sus comandas. Avanza preparación y marca listo |
+| Barra | `3333` | Líneas de bebidas de sus comandas. Avanza preparación y marca listo |
+| Sin sesión o sin puesto asignado | — | El dominio requiere una sesión con un rol en `personal` |
 
-Para la demostración manual, abre **Centro de mando**. Los cuatro paneles comparten la jornada en vivo. Usa los controles de caja o ingresa desde otra tablet con el PIN de caja. Los atajos 1–5 añaden productos y Ctrl+Enter confirma el pedido. La lista de comprobación se actualiza cuando coinciden las existencias y las ventas.
+Supabase Auth autentica un usuario de demostración por puesto, con una contraseña derivada del PIN. Postgres lee el rol asociado al usuario y aplica permisos en cada operación. Solo administración recibe costos e inventario. Para probar cuatro sesiones en una computadora, usa perfiles de navegador separados. En producción corresponden cuentas individuales y credenciales privadas.
 
-| Resultado | Esperado |
-| --- | ---: |
-| Carne de res | 440 g |
-| Naranja fresca | 500 g |
-| Soda personal | 44 unid. |
-| Envases disponibles | 92 unid. (8 consumidos) |
-| Ventas confirmadas | 504,00 Bs |
-| Costo actual del clásico | 12,52 Bs |
-| Costo actual del especial | 17,00 Bs |
-| Costo actual del trancapecho | 10,43 Bs |
+### Preparar o actualizar Supabase
 
-Las ventas confirmadas incluyen pedidos pendientes de cobro. **Cobrado** es una métrica separada. Los márgenes son brutos de ingredientes y envases; no son utilidad neta y no incluyen salarios, alquiler, impuestos ni otros gastos.
+El proyecto de esta demo es **llajta-pass**. Las migraciones de `supabase/migrations/` documentan el esquema, el seed, las políticas y las funciones del dominio. El seed incluye cinco productos, 30 líneas de receta, 13 insumos, ocho proveedores, diez registros de precios, tres pedidos históricos y seis mermas históricas.
 
-## Trabajar sin internet
+Para comprobar el historial desde una cuenta con acceso al proyecto y aplicar únicamente migraciones pendientes:
 
-En la computadora que ejecuta El Valle, abre `http://127.0.0.1:3000`. Caja, cocina, inventario y sugerencias pueden trabajar sin salida a internet. Para varios puestos en Windows, cierra la instancia local si está abierta y ejecuta `iniciar-en-red.cmd` en el equipo que aloja la base. Desde la misma Wi-Fi o red cableada, abre la dirección que la consola muestra para esa red. Si Windows pide acceso de red, usa la red privada del restaurante. La conexión entre los puestos y ese equipo debe mantenerse disponible.
+```sh
+npx supabase login
+npx supabase link --project-ref mwubilvziwyuvlnpvred
+npx supabase migration list --remote
+npx supabase db push --remote --dry-run
+```
 
-Si se pierde el servidor mientras la pantalla está abierta, un aviso indica cómo reconectar. Puedes seguir armando el pedido en la misma pestaña. Al volver la conexión, revisa el pedido y confírmalo. El navegador conserva el borrador durante las recargas de esa pestaña. En localhost o HTTPS, después de haber abierto la aplicación con el servidor disponible, también puede mostrar una página de recuperación si recargas mientras el servidor está apagado. Las ventas, cobros y movimientos requieren confirmación del servidor.
+Si el ensayo muestra migraciones pendientes que corresponden a este repositorio, aplícalas con `npx supabase db push --remote`. El seed viaja en las propias migraciones. El historial de un despliegue ya preparado debe coincidir con el local. [Migraciones de Supabase](https://supabase.com/docs/guides/deployment/database-migrations)
 
-## Uso cotidiano
+Con el esquema disponible y la clave secreta configurada localmente, ejecuta `npm run usuarios`. El script crea los puestos ausentes, vincula cada cuenta con su rol y puede repetirse. Para usar una instalación ya aprovisionada bastan las dos variables públicas.
 
-- **Pedidos y caja:** selecciona los cinco productos oficiales, cantidades y mesa o llevar. Confirma, registra pago recibido y entrega cuando ambas áreas estén listas. QR y tarjeta son registros de un cobro recibido; no integran una pasarela bancaria.
-- **Cocina / Barra:** avance por área `Pendiente → En preparación → Listo`. Cambiar estado no vuelve a descontar inventario. El servidor avisa por SSE cuando cambia la versión. Cada puesto vuelve a pedir su vista autorizada; si el canal se interrumpe, reintenta y consulta cada tres segundos. El cronómetro cuenta desde la llegada real de la comanda.
-- **Cancelación:** sólo antes de preparar y cobrar. Devuelve exactamente los consumos guardados, una sola vez.
-- **Inventario:** existencias, mínimos, proveedores y movimientos. Las mermas nuevas descuentan stock y conservan motivo y costo.
-- **Costos:** desglose de recetas y cambios del proveedor en Bs/kg, Bs/litro o Bs/unidad. Las ventas anteriores conservan su precio y costo originales.
-- **Compras:** órdenes manuales o aprobadas desde IA; la recepción suma existencias una sola vez. Las cantidades se ingresan en g, ml o unidades, según el insumo.
-- **Cerrar jornada:** desde Panel, con todos los pedidos terminados o cancelados. Avanza la fecha operativa, conserva el historial y permite que el modelo aprenda de las ventas entregadas del día anterior. El prototipo inicia el 28/11/2026 para reproducir el caso oficial.
-- **Respaldo:** descarga el JSON de consulta desde Demo del jurado. Para recuperar íntegramente la instancia, detén el servidor y copia `data/el-valle.sqlite`; con el servidor detenido no quedan escrituras activas. El JSON exportado no es un importador automático ni sustituye la copia de SQLite.
+## Operar con baja conectividad
 
-## Qué usa IA
+Abre el build por HTTPS o en localhost e inicia sesión con internet en cada dispositivo. El service worker prepara los recursos para recarga offline e IndexedDB guarda la última vista autorizada del puesto. El aviso de desconexión muestra la hora de esa copia en Bolivia.
 
-**Operación:** modelo local **Gamma-Poisson**. Por producto aprende una distribución de demanda a partir de jornadas históricas entregadas. Prior explícito `Gamma(1,1)`, posterior `Gamma(1 + unidades, 1 + jornadas)`. Se muestra la media, el número de observaciones y una advertencia de confianza. Para compras se utiliza una reserva predictiva aproximada, las recetas y el inventario, descontando órdenes pendientes.
+- **Caja.** Puede confirmar pedidos en una cola persistente del dispositivo. Cada uno lleva una clave única. Al reconectar, la caja los envía en orden. Stock, número definitivo y comandas se registran cuando Postgres acepta el pedido. Un rechazo muestra el motivo y deja a la caja reintentar o descartar esa entrada antes de continuar.
+- **Cocina, barra y administración.** Pueden consultar los últimos datos recibidos. La preparación, los cobros y las demás escrituras requieren conexión.
+- **Inteligencia.** El pronóstico, el laboratorio y la propuesta de compras se calculan en el navegador. Una propuesta generada offline muestra sus cantidades como borrador. Tras reconectar, administración puede guardarla y revisarla. La aprobación crea una compra pendiente y su recepción suma existencias.
+- **Actualizaciones.** La PWA avisa cuando hay una versión nueva. El operador elige cuándo aplicarla.
 
-**Alternativa tradicional:** `máximo(0, mínimo − existencia − compras pendientes)`, con exactamente el mismo stock y los mismos precios. La diferencia de cantidades es visible por insumo. Una propuesta que cambia por nuevos pedidos, precios, jornada o compras debe regenerarse antes de aprobarse.
+## Escenario de aceptación
 
-**Límite real:** el paquete oficial sólo contiene **una jornada anterior de ventas** (#98–100). No permite afirmar que el modelo mejora compras o predice correctamente fines de semana. No se usan los pedidos futuros #101–103 para entrenar el pronóstico anterior ni se consideran jornadas sin registros como días de venta cero. Se recomienda recoger al menos cuatro semanas completas, incluyendo cierres sin ventas, y validar error, desperdicio y quiebres de stock antes de confiar en cantidades sugeridas.
+La jornada empieza el **28 de noviembre de 2026**, zona `America/La_Paz`. El alza lleva la carne de Bs 48,00 a Bs 56,00 por kg. En el pedido #102, los ocho platos para llevar consumen ocho envases. Tras ingresar por caja los tres pedidos oficiales, las ventas son **Bs 504,00** y quedan **440 g de carne, 500 g de naranja, 44 sodas y 92 envases**. La métrica de cobros avanza al registrar cada pago.
 
-**Laboratorio separado:** regresión ridge que aprende tendencia y estacionalidad sobre **84 jornadas sintéticas**, con semilla fija. Evalúa por origen móvil: 56 días iniciales y 28 días posteriores por cada uno de los cinco productos. Se compara contra promedio móvil de 7 días. Los 140 casos, coeficientes y resultados se guardan con `npm run evaluate`. El ensayo da MAE 1,3319 unidades para el modelo y 2,3827 para la referencia; estos resultados sintéticos no son evidencia de beneficios reales en El Valle. Ambos modelos funcionan sin APIs ni tokens.
+| Plato | Costo actual | Margen base → actual | Cambio |
+| --- | ---: | ---: | ---: |
+| Silpancho Clásico | Bs 12,52 | 59,3 % → 55,3 % | −4,0 pp |
+| Silpancho Especial | Bs 17,00 | 56,0 % → 51,4 % | −4,6 pp |
+| Trancapecho | Bs 10,43 | 56,6 % → 52,6 % | −4,0 pp |
 
-Descontar recetas, calcular costos, enrutamiento, alertas y estados son reglas deterministas. Se identifican como tales.
+Los márgenes son brutos de receta. Para el trancapecho se conserva la precisión de Bs 9,545 de base y Bs 10,425 tras el alza. El respaldo descargable en Demo del jurado exporta el estado visible del administrador en JSON. El guion indica los productos de cada pedido y los controles para repetir el recorrido. [Guion de tres minutos](docs/DEMO.md)
 
-## Verificación
+## IA local y reglas del negocio
 
-```powershell
+**Reposición.** Gamma-Poisson aprende de las jornadas anteriores con pedidos entregados. La media posterior por producto es `(1 + unidades observadas) / (1 + jornadas observadas)`. Una reserva predictiva aproximada, las recetas y las compras en camino completan la sugerencia. La alternativa tradicional repone al mínimo con las mismas existencias. Para carne, el escenario oficial produce 2.970 g sugeridos frente a 1.060 g con la regla. Para naranja, 3.500 g frente a 1.500 g. Una sola jornada histórica da confianza baja.
+
+**Validación humana.** El responsable justifica la aprobación o el rechazo. Al aprobar, la base contrasta el stock, los precios, la jornada y las compras pendientes con la instantánea de la propuesta. Si cambiaron, pide regenerarla.
+
+**Laboratorio.** La regresión ridge y el promedio móvil de siete días se comparan en 140 casos sintéticos. Se empieza con 56 jornadas de entrenamiento y se evalúan las 28 siguientes para cada producto. El MAE es 1,332 unidades para ridge y 2,383 para el promedio. La evaluación de beneficios para el restaurante requiere ventas reales adicionales.
+
+**Transacciones.** Las RPC de Postgres confirman el pedido y su consumo juntos, bloquean los insumos en orden y conservan el precio y costo históricos. Repetir una clave con el mismo pedido devuelve su identificador. La cancelación devuelve el consumo original. Realtime comunica cambios de versión y cada puesto vuelve a consultar su estado filtrado.
+
+## Verificación y evidencias
+
+```sh
 npm test
-npm run check
-npm run evaluate
 npm run build
+```
+
+Las pruebas unitarias verifican la IA y los formatos sin acceder a Supabase. Las pruebas de integración y navegador siguientes **restauran la demo remota compartida al inicio y al final**. Eliminan los pedidos, compras, propuestas, mermas y cambios añadidos durante la jornada de demostración. Ejecútalas en serie cuando los demás puestos hayan terminado. Requieren las cuentas de demo, las dos variables públicas y acceso a **llajta-pass**.
+
+```sh
+npm run test:db
+npx playwright install chromium
 npm run test:ui
-npm run test:operations:ui
-npm run test:offline
 ```
 
-Para la prueba visual usa Chrome local o instala Chromium con `npx playwright install chromium` antes de desconectarte. El guion abre una base temporal, ingresa los tres pedidos a través de caja y guarda capturas y resultados en [docs/evidence/ui-v2](docs/evidence/ui-v2).
+`test:db` cubre los saldos oficiales, permisos por rol, transacciones concurrentes, cancelación, reintentos idempotentes, recepción única y propuestas desactualizadas. `test:ui` sirve el build y opera los controles de caja, estaciones y administración con Playwright. También corta la red, recarga la PWA, encola una venta y comprueba su registro único al reconectar. `npm run test:offline` permite repetir solo ese último caso y también restaura la demo compartida.
 
-`node:test` comprueba escenario oficial, validación, rollback, idempotencia, estados, cancelación, mermas, recepción, cierre de jornada, permisos por HTTP, concurrencia, protección de origen, datos privados, modelos y propuestas desactualizadas. `check` valida sintaxis de JavaScript y balance de llaves CSS; no sustituye pruebas visuales ni es un linter completo.
+El guion escribe `centro-de-mando.png`, `sin-conexion.png`, `cola-pendiente.png` y, tras una ejecución completa aprobada, `verificacion-ui.json`. El informe de Supabase registra las siete migraciones, las 17 RPC, los permisos y el resultado de los advisors. En la misma carpeta se conservan el inventario anterior y el estado inmediatamente posterior a la limpieza del proyecto. [Evidencias de fase 2](docs/evidence/fase2/)
 
-Las pruebas crean bases aisladas; no alteran los datos de tu aplicación. Evidencias visuales y resultado de IA están en [`docs/evidence`](docs/evidence). La revisión de escritorio y móvil utiliza el navegador, con flujos de usuario reales.
+La comprobación de rendimiento quedó sin avisos. El advisor de seguridad indica que la protección de contraseñas filtradas está desactivada. Supabase habilita esa opción desde el plan Pro. [Protección de contraseñas en Supabase](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection)
 
-## Configuración
+## Desplegar un Preview en Vercel
 
-Variables opcionales leídas por el proceso. El archivo `.env.example` es una guía: el servidor **no** carga archivos `.env` automáticamente.
+Usa la raíz de este repositorio y el equipo **luis-rochas-projects-d45eb46b**. La configuración de `vercel.json` compila con `npm run build`, publica `web/dist/` y admite conexiones HTTPS y WebSocket con **llajta-pass**. La siguiente secuencia despliega en el entorno **Preview** desde una sesión con permisos en ese equipo.
 
-```powershell
-$env:PORT = '3001'
-$env:ADMIN_PIN = 'cambia-este-pin'
-$env:CAJA_PIN = 'otro-pin'
-$env:COCINA_PIN = 'otro-pin-para-cocina'
-$env:BARRA_PIN = 'otro-pin-para-barra'
-npm start
+```sh
+npx vercel@latest login
+npx vercel@latest link --scope luis-rochas-projects-d45eb46b
+npx vercel@latest project inspect --scope luis-rochas-projects-d45eb46b
 ```
 
-Para varios dispositivos en una red local de confianza, configura `$env:HOST = '0.0.0.0'`, permite el puerto elegido en el firewall y abre `http://IP-DEL-EQUIPO:3000` desde los otros dispositivos. Todos deben llegar al mismo servidor. No necesita internet, pero sí esa conexión local y el equipo anfitrión encendido. No se encolan escrituras si se pierde conexión al servidor para evitar ventas que no hayan reservado stock.
+Vincula el proyecto de El Valle del equipo y verifica su nombre antes de continuar. Si hace falta crearlo para la primera vista previa, créalo allí con el directorio raíz `.`. Configura las dos variables públicas de la tabla anterior para el entorno Preview. Introduce los valores en los prompts de la CLI.
 
-Para despliegue público se necesita un host Node 24 con **disco persistente**, HTTPS mediante proxy, PIN propios, `COOKIE_SECURE=1` y copias de seguridad. SQLite local no debe desplegarse en un sistema de archivos efímero ni compartirse entre múltiples servidores. El prototipo utiliza perfiles compartidos con PIN y sesiones en memoria de ocho horas; no sustituye un sistema de cuentas individuales para producción.
-
-## Arquitectura
-
-```text
-web/src/                Aplicación React y TypeScript, acceso y centro de mando
-web/src/operations/     Caja, carrito, pedidos y comandas por área
-web/src/admin/          Panel, inventario, costos, compras inteligentes y demo
-web/dist/               Aplicación compilada y recursos locales
-public/                 Presentación, paquete oficial y recuperación sin servidor
-server/http.js          Rutas HTTP, sesiones, validación de origen y permisos
-server/store.js         Dominio y transacciones SQLite
-server/seed.js          Datos oficiales y escenario de demostración
-server/reference.js     Lectura de las tablas del documento oficial incluido en docs/sources/
-server/intelligence.js  Gamma-Poisson, recomendaciones, ridge y evaluación
-tests/                  Pruebas de dominio, IA y HTTP
-scripts/                Verificación y evaluación reproducible
-docs/                   Análisis, guía de defensa, fuentes y evidencias
-data/el-valle.sqlite    Datos locales de ejecución (excluidos de Git)
+```sh
+npx vercel@latest env add VITE_SUPABASE_URL --environment preview --scope luis-rochas-projects-d45eb46b
+npx vercel@latest env add VITE_SUPABASE_PUBLISHABLE_KEY --environment preview --scope luis-rochas-projects-d45eb46b
+npx vercel@latest deploy --environment=preview --scope luis-rochas-projects-d45eb46b
 ```
 
-Importes internos en diezmilésimas de boliviano y cantidades enteras normalizadas. `BEGIN IMMEDIATE` agrupa cada operación; restricciones evitan stock negativo. Una clave única identifica cada pedido y permite reintentar sin duplicar consumos. SQLite WAL conserva datos entre reinicios. Las sesiones se invalidan al reiniciar; los pedidos permanecen.
+Si las variables ya existen, `vercel env update` permite actualizar sus valores antes de generar el nuevo Preview. El aprovisionamiento de Auth se realiza localmente. Abre la URL HTTPS que devuelve el despliegue, ingresa con el PIN del puesto y espera la primera sincronización. [Vercel Link](https://vercel.com/docs/cli/link) · [Variables de entorno](https://vercel.com/docs/cli/env) · [Vercel Deploy](https://vercel.com/docs/cli/deploy)
 
-## Entregables y fuentes
+## Estructura y materiales del jurado
 
-- [Análisis y trazabilidad de requisitos](docs/REQUISITOS.md).
-- En **Demo del jurado → Consultar paquete oficial** se pueden cotejar las siete tablas sin internet. **Ingresar los tres pedidos** reproduce la llegada a cocina y barra. **Ingresar con los estados del paquete** reproduce el corte publicado a las 12:15, 12:20 y 12:25. Cada modalidad aplica el consumo una sola vez.
-- [Guion de 3 minutos y defensa técnica](docs/DEMO.md).
-- [Declaración de uso de IA](docs/DECLARACION_IA.md).
-- [Presentación de cinco diapositivas](http://127.0.0.1:3000/presentation.html), imprimible y disponible localmente en `public/presentation.html`.
-- [Presentación PDF para respaldo](output/pdf/El-Valle-presentacion.pdf), cinco páginas verificadas.
-- [Video de respaldo de la aplicación](docs/evidence/El-Valle-demo.webm), 48 segundos desde el cambio de precio hasta la revisión de la compra. Se puede reproducir sin internet.
-- [Viabilidad y plan de adopción](docs/VIABILIDAD.md).
-- [Datos oficiales](https://docs.google.com/document/d/101Ppich2-ihLZGy35lj7LO6UvwGwXWLHfP6CC2SGboU/edit) y [reglamento](https://docs.google.com/document/d/1bSqyQmUu3POTQRNZLrNkJIHCr6jijMFFxgH5A6tNgjU/edit), con copias textuales atribuidas en `docs/sources/`.
+| Ruta | Contenido |
+| --- | --- |
+| `web/src/operations/`, `web/src/admin/` | Caja, comandas y administración |
+| `web/src/data/` | Sesiones, RPC, estado, Realtime e IndexedDB |
+| `web/src/ai/`, `web/src/i18n/` | Modelos locales, textos ES/EN, fechas y formatos |
+| `supabase/migrations/` | Esquema, seed, reglas de negocio, RLS y RPC |
+| `public/`, `scripts/prepare-web.mjs` | Presentación, referencia e iconos de la PWA |
+| `tests/`, `scripts/` | Pruebas unitarias, de integración y de navegador |
+| `docs/sources/`, `docs/evidence/` | Fuentes del reto y evidencias por fase |
 
-El jurado puede consultar el [repositorio público y su historial](https://github.com/luisrocha159/HackatonCBA), el [video de la demo](https://github.com/luisrocha159/HackatonCBA/blob/main/docs/evidence/El-Valle-demo.webm) y la [presentación en PDF](https://github.com/luisrocha159/HackatonCBA/blob/main/output/pdf/El-Valle-presentacion.pdf). Para completar la entrega, el equipo debe registrar sus nombres y aportaciones en la declaración de IA y enviar el formulario de la organización.
+La presentación y el paquete de referencia se abren desde **Demo del jurado**. Los archivos de la primera fase documentan el prototipo anterior. [Reglamento](docs/sources/reglamento.txt) · [Paquete oficial](docs/sources/datos-oficiales.txt) · [Declaración de uso de IA](docs/DECLARACION_IA.md) · [Viabilidad](docs/VIABILIDAD.md) · [PDF de la fase 1](output/pdf/El-Valle-presentacion.pdf) · [Video de fase 1](docs/evidence/El-Valle-demo.webm)
+
+El jurado puede consultar también el historial del proyecto y la trazabilidad de los requisitos. [Repositorio público](https://github.com/luisrocha159/HackatonCBA) · [Análisis de requisitos](docs/REQUISITOS.md)

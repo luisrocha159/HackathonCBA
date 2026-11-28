@@ -1,11 +1,36 @@
 # El Valle · Reglas del proyecto
 
-- Trabajar en la rama acordada, con un commit pequeño en español por hito y estilo Conventional Commits. No cambiar la configuración de Git, reescribir el historial ni hacer push sin autorización.
-- Leer el reglamento y los datos oficiales de docs/sources antes de cambiar el dominio. Mantener el contrato por rol y la revisión humana de las propuestas. Incorporar módulos nuevos de IA solo en la fase que los solicite.
-- Conservar los cálculos deterministas y las pruebas existentes. Tras aplicar el alza e ingresar los pedidos 101–103 deben quedar carne 440 g, naranja 500 g, soda 44 unidades, envases 92 unidades y ventas Bs 504,00. Clásico, especial y trancapecho cuestan Bs 12,52, Bs 17,00 y Bs 10,43 y rinden márgenes de 55,3 %, 51,4 % y 52,6 %.
-- Empaquetar fuentes e iconos localmente. Después de instalar y compilar, la demo debe funcionar sin internet. Usar SVG propios y evitar datos personales.
-- Mantener componentes cortos, tipos comprensibles, textos ES/EN, objetivos táctiles de 44 px y navegación accesible. Usar America/La_Paz para fechas y respetar la jornada operativa.
-- PIN públicos de demostración: admin 1234, caja 1111, cocina 2222 y barra 3333.
-- Usar Node 24+. Ejecutar npm install para instalar, npm run dev para desarrollar, npm run build para compilar web/dist, npm start para servir la demo y npm test para probar.
-- web/ contiene la interfaz React/TypeScript. server/ contiene la API, SQLite y el modelo local. public/ conserva la presentación y el paquete de referencia. tests/ y scripts/ contienen pruebas y verificaciones. docs/sources/ contiene las fuentes y docs/evidence/ las evidencias.
-- Cada fase termina con pruebas, compilación y verificación real en navegador. Para cambios visuales, revisar escritorio, tablet y móvil con la red externa bloqueada.
+## Trabajo y permisos
+
+- Inspeccionar el repositorio y leer `docs/sources/` antes de cambiar el dominio. Mantener la arquitectura de la fase y limitar cada cambio a su propósito.
+- Trabajar en la rama acordada y registrar hitos autorizados con commits Conventional Commits pequeños, en español. Conservar el historial y la configuración de Git. El push y el despliegue requieren autorización expresa.
+- La demo de Supabase corresponde exclusivamente al proyecto **llajta-pass** (`mwubilvziwyuvlnpvred`). Verificar la referencia antes de cualquier operación remota. Para una limpieza, inventariar primero, mostrar el alcance y obtener aprobación antes de borrar. Preservar los esquemas administrados.
+- Excluir `.env*.local`, credenciales, datos personales y sesiones de Git y de los artefactos. Vite y Vercel Preview reciben únicamente `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Reservar `SUPABASE_SECRET_KEY` al script de aprovisionamiento local.
+- Usar el paquete oficial y marcar los datos sintéticos como tales. Mantener revisión humana de las compras. Incorporar nuevos módulos de IA cuando la fase los solicite.
+
+## Contrato del restaurante
+
+- Postgres es la autoridad de stock, precios, costos, márgenes, alertas, totales y transiciones. Reproducir las reglas en migraciones versionadas. Leer los resultados desde RPC tipadas y limitar la interfaz a presentarlos y formatearlos.
+- Mantener RLS en todas las tablas del dominio, validación del rol desde `personal` y `auth.uid()`, permisos mínimos de ejecución y `search_path` vacío en funciones privilegiadas. Realtime publica únicamente la versión. Cada puesto obtiene su estado filtrado por RPC.
+- Crear el pedido, descontar insumos y generar comandas en una sola transacción. Bloquear los insumos en orden, conservar precio y costo instantáneos y validar la huella de cada clave de idempotencia. Una cancelación devuelve exactamente el consumo guardado y una recepción se aplica una sola vez.
+- Registrar y mostrar la hora de Bolivia (`America/La_Paz`). La jornada inicial es el 28/11/2026. Las comandas conservan la llegada efectiva a cocina o barra. Los pedidos y mermas del historial oficial ya están reflejados en los saldos iniciales.
+- Tras el alza de carne a Bs 56,00/kg y los pedidos 101–103 deben quedar **440 g de carne, 500 g de naranja, 44 sodas, 92 envases y Bs 504,00 en ventas**. Clásico, especial y trancapecho deben costar **Bs 12,52 / 17,00 / 10,43** y rendir **55,3 % / 51,4 % / 52,6 %**. Sus caídas son **−4,0 / −4,6 / −4,0 pp**. El costo exacto de trancapecho pasa de 9,545 a 10,425.
+- Mantener los PIN públicos de la demo. Administración usa `1234`, caja `1111`, cocina `2222` y barra `3333`. Cada rol ve solo los datos que necesita.
+- Mantener textos ES/EN en el sistema i18n, cantidades agrupadas en es-BO/en-US, foco visible, contraste y objetivos táctiles de 44 px. Empaquetar las fuentes y los iconos, y usar ilustraciones propias.
+- La PWA conserva por cuenta y dispositivo el último estado recibido y la cola de caja en IndexedDB. Conservar el orden y las claves al reenviar. Comunicar rechazos al operador. Permitir propuestas locales offline y exigir conexión para guardar o aprobar. Ofrecer la actualización del service worker a petición del operador.
+
+## Estructura y comprobaciones
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| `supabase/migrations/` | Esquema, seguridad, seed, RPC y sincronización |
+| `web/src/data/` | Cliente Supabase, modelos de datos, RPC con nombre, Auth, Realtime y persistencia local |
+| `web/src/operations/`, `web/src/admin/` | Puestos de servicio y administración |
+| `web/src/ai/`, `web/src/i18n/` | Pronóstico, sugerencia de compras, laboratorio, textos y formatos |
+| `public/`, `web/dist/` | Recursos públicos y build generado de la PWA |
+| `scripts/`, `tests/` | Aprovisionamiento y pruebas reproducibles |
+| `docs/sources/`, `docs/evidence/` | Fuentes y pruebas del escenario por fase |
+
+Usar Node 24+. Instalar con `npm install`, desarrollar con `npm run dev`, compilar con `npm run build` y servir el build localmente con `npm start`. Para un Preview autorizado, usar la cuenta de Vercel acordada y las instrucciones del README.
+
+Ejecutar `npm test` para IA y formatos. **`npm run test:db`, `npm run test:ui` y `npm run test:offline` restauran los datos de la demo remota compartida.** Coordinar la ventana y ejecutar esos comandos en serie. Cada fase termina con compilación y verificación real en navegador. Comprobar los cuatro roles, la consola, la CSP y la recarga offline. Guardar en `docs/evidence/` las capturas y resultados de la versión probada.
