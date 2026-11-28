@@ -1,0 +1,120 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { createStore } from "../server/store.js";
+import { createApp } from "../server/http.js";
+
+async function setup(t) {
+  const store = createStore(),
+    server = createApp({ store });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(async () => {
+    await new Promise((r) => server.close(r));
+    store.close();
+  });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  async function request(path, body, cookie, method = "POST") {
+    const r = await fetch(url + path, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...(cookie ? { cookie } : {}),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+    return {
+      status: r.status,
+      data: await r.json(),
+      cookie: r.headers.get("set-cookie")?.split(";")[0],
+    };
+  }
+  async function login(role, pin) {
+    return (await request("/api/login", { role, pin })).cookie;
+  }
+  return { store, url, request, login };
+}
+test("sesión, PIN y permisos se aplican en servidor", async (t) => {
+  const { request, login } = await setup(t);
+  assert.equal(
+    (await request("/api/state", undefined, null, "GET")).status,
+    401,
+  );
+  assert.equal(
+    (await request("/api/login", { role: "admin", pin: "incorrecto" })).status,
+    401,
+  );
+  const caja = await login("caja", "1111");
+  assert.ok(caja);
+  assert.equal((await request("/api/demo/price", {}, caja)).status, 403);
+  const state = await request("/api/state", undefined, caja, "GET");
+  assert.equal(state.status, 200);
+  assert.equal(state.data.audit.length, 0);
+  assert.equal(state.data.ingredients.length, 0);
+  assert.equal(state.data.products[0].cost, undefined);
+});
+test("cocina no avanza barra; servidor enruta área y rechaza transiciones inválidas", async (t) => {
+  const { request, login } = await setup(t),
+    admin = await login("admin", "1234");
+  assert.equal((await request("/api/demo/orders", {}, admin)).status, 200);
+  const state = (await request("/api/state", undefined, admin, "GET")).data;
+  const barra = state.tickets.find((x) => x.area === "Barra"),
+    cocina = await login("cocina", "2222");
+  assert.equal(
+    (
+      await request(
+        `/api/tickets/${barra.id}`,
+        { status: "En preparación" },
+        cocina,
+      )
+    ).status,
+    403,
+  );
+});
+test("concurrencia HTTP conserva stock y reintento no duplica pedido", async (t) => {
+  const { request, login, store } = await setup(t),
+    cookie = await login("caja", "1111");
+  const payload = (key) => ({
+    mode: "mesa",
+    table: 3,
+    items: [{ productId: "PROD-01", quantity: 10 }],
+    key,
+  });
+  const responses = await Promise.all([
+    request("/api/orders", payload("concurrent-a"), cookie),
+    request("/api/orders", payload("concurrent-b"), cookie),
+  ]);
+  assert.deepEqual(responses.map((r) => r.status).sort(), [200, 400]);
+  assert.equal(store.state().ingredients[0].stock, 1100);
+  const successful = responses.findIndex((r) => r.status === 200);
+  const again = await request(
+    "/api/orders",
+    payload(successful === 0 ? "concurrent-a" : "concurrent-b"),
+    cookie,
+  );
+  assert.equal(again.status, 200);
+  assert.equal(store.state().ingredients[0].stock, 1100);
+});
+test("protección origen y recursos privados", async (t) => {
+  const { url, login } = await setup(t),
+    cookie = await login("admin", "1234");
+  const r = await fetch(url + "/api/demo/reset", {
+    method: "POST",
+    headers: {
+      cookie,
+      Origin: "https://malicioso.example",
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+  assert.equal(r.status, 403);
+  assert.equal((await fetch(url + "/server/store.js")).status, 404);
+});
+test("sirve interfaz y módulos estáticos sin exponer archivos del servidor", async (t) => {
+  const { url } = await setup(t);
+  for (const file of ["/", "/app.js", "/styles.css", "/assets/plate.svg"]) {
+    const r = await fetch(url + file);
+    assert.equal(r.status, 200, file);
+    assert.ok((await r.text()).length > 100);
+  }
+});

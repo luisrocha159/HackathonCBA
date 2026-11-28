@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>El Valle · Presentación del reto</title>
+    <link rel="stylesheet" href="/presentation.css" />
+    <link rel="icon" href="/assets/brand.svg" />
+    <script type="module" src="/presentation.js"></script>
+  </head>
+  <body class="deck">
+    <header class="deck-nav">
+      <a href="/#demo"><img src="/assets/brand.svg" alt="" /> El Valle</a
+      ><span>← → para navegar · P para imprimir / PDF</span
+      ><button id="print-deck">Imprimir</button>
+    </header>
+    <main>
+      <section class="slide cover" id="slide-1" aria-label="Diapositiva 1 de 5">
+        <div class="cover-copy">
+          <p class="event">Hackathon Cochabamba 2026</p>
+          <h1>Gestión inteligente<br />para El Valle</h1>
+          <p class="lead">
+            Pedidos conectados.<br />Costos visibles.<br />Compras con
+            evidencia.
+          </p>
+          <p class="cover-context">
+            Una silpanchería necesita saber qué preparar, cuánto queda y cómo
+            cambia su margen cuando suben los insumos.
+          </p>
+        </div>
+        <img
+          class="cover-plate"
+          src="/assets/plate.svg"
+          alt="Ilustración de un silpancho"
+        />
+        <footer>El Valle · Prototipo funcional local <span>1 / 5</span></footer>
+      </section>
+      <section class="slide" id="slide-2" aria-label="Diapositiva 2 de 5">
+        <h2>Un flujo completo para tres perfiles</h2>
+        <p class="subtitle">
+          La misma operación conecta al salón, las áreas de preparación y la
+          administración.
+        </p>
+        <div class="flow">
+          <article>
+            <span>Mesero / Caja</span>
+            <h3>Registrar</h3>
+            <p>
+              Mesa o llevar.<br />Menú oficial y total.<br />Cobro y entrega.
+            </p>
+          </article>
+          <b>→</b>
+          <article>
+            <span>Cocina / Barra</span>
+            <h3>Preparar</h3>
+            <p>
+              Comandas separadas.<br />Pendiente, en preparación<br />y listo.
+            </p>
+          </article>
+          <b>→</b>
+          <article>
+            <span>Administrador</span>
+            <h3>Decidir</h3>
+            <p>
+              Stock, mermas y costos.<br />Alertas y márgenes.<br />Compras
+              revisables.
+            </p>
+          </article>
+        </div>
+        <div class="architecture">
+          <strong>Navegadores → Servidor Node.js → SQLite</strong>
+          <p>
+            Transacciones e idempotencia evitan descuentos dobles y stock
+            negativo.<br />Operación e IA locales, sin conexión a servicios
+            externos.
+          </p>
+        </div>
+        <footer>
+          5 productos · 13 insumos · Recetas y unidades oficiales
+          <span>2 / 5</span>
+        </footer>
+      </section>
+      <section class="slide" id="slide-3" aria-label="Diapositiva 3 de 5">
+        <h2>El escenario del jurado, comprobable</h2>
+        <p class="subtitle">
+          Carne de 48 a 56 Bs/kg; tres pedidos y 26 productos vendidos.
+        </p>
+        <div class="demo-values">
+          <div>
+            <strong>440 <small>g</small></strong
+            ><span>carne restante</span>
+          </div>
+          <div>
+            <strong>500 <small>g</small></strong
+            ><span>naranja restante</span>
+          </div>
+          <div><strong>8</strong><span>envases consumidos</span></div>
+          <div>
+            <strong>504 <small>Bs</small></strong
+            ><span>ventas confirmadas</span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Producto afectado</th>
+              <th>Costo antes → después</th>
+              <th>Margen antes → después</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Silpancho Clásico</td>
+              <td>11,40 → 12,52 Bs</td>
+              <td>59,3% → 55,3%</td>
+            </tr>
+            <tr>
+              <td>Silpancho Especial</td>
+              <td>15,40 → 17,00 Bs</td>
+              <td>56,0% → 51,4%</td>
+            </tr>
+            <tr>
+              <td>Trancapecho</td>
+              <td>9,55 → 10,43 Bs</td>
+              <td>56,6% → 52,6%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small-note">
+          Valores oficiales redondeados. Los costos se calculan con gramajes
+          exactos. Envases únicamente por platos para llevar.
+        </p>
+        <footer>
+          Fuente: paquete de datos oficial de Silpanchería El Valle
+          <span>3 / 5</span>
+        </footer>
+      </section>
+      <section class="slide" id="slide-4" aria-label="Diapositiva 4 de 5">
+        <h2>IA con comparación y supervisión</h2>
+        <div class="ai-comparison">
+          <article>
+            <h3>Dentro de la operación</h3>
+            <p>
+              <strong>Modelo Gamma-Poisson</strong><br />Aprende demanda de
+              jornadas anteriores y propone compras usando recetas y
+              existencias.
+            </p>
+            <p>
+              <strong>Comparación tradicional</strong><br />Reponer únicamente
+              hasta stock mínimo.
+            </p>
+            <p class="caution">
+              El historial oficial contiene una jornada: confianza baja y sin
+              mejora real validada.
+            </p>
+          </article>
+          <article>
+            <h3>Laboratorio reproducible</h3>
+            <p>
+              Regresión ridge local frente a promedio móvil de 7 días. Datos
+              sintéticos, con 56 días iniciales y 28 días de prueba por
+              producto.
+            </p>
+            <div class="evaluation">
+              <div><strong>1,33</strong><span>MAE del modelo</span></div>
+              <div><strong>2,38</strong><span>MAE de referencia</span></div>
+            </div>
+            <p class="small-note">
+              140 casos, origen móvil y semilla 20261128. El resultado sintético
+              no demuestra impacto en ventas reales.
+            </p>
+          </article>
+        </div>
+        <div class="human-loop">
+          Propuesta → Revisión humana → Orden pendiente → Recepción → Stock
+          actualizado
+        </div>
+        <footer>
+          Recetas, descuento de stock y costos son reglas deterministas; no se
+          presentan como IA <span>4 / 5</span>
+        </footer>
+      </section>
+      <section
+        class="slide final-slide"
+        id="slide-5"
+        aria-label="Diapositiva 5 de 5"
+      >
+        <h2>Viable para una cocina local</h2>
+        <div class="viability">
+          <article>
+            <h3>Operación sin internet</h3>
+            <p>
+              Un equipo con Node.js y almacenamiento local. Sin llamadas a APIs
+              ni gasto por tokens. Otros puestos pueden conectarse por red
+              local.
+            </p>
+          </article>
+          <article>
+            <h3>Control y trazabilidad</h3>
+            <p>
+              Perfiles con permisos, bitácora, costos históricos y respaldo. Las
+              compras siempre requieren decisión del administrador.
+            </p>
+          </article>
+          <article>
+            <h3>Un piloto medible</h3>
+            <p>
+              Medir tiempo de toma de pedido, quiebres de stock, merma y error
+              del pronóstico durante cuatro semanas antes de afirmar ahorros.
+            </p>
+          </article>
+        </div>
+        <p class="assumption">
+          <strong>Hipótesis de impacto:</strong> ahorrar 30 segundos en 30
+          pedidos equivale a 15 minutos por jornada. Es una estimación para
+          validar, no un resultado observado.
+        </p>
+        <div class="closing">
+          <span
+            >La tradición se mantiene.<br />La operación se puede medir.</span
+          ><a href="/#demo">Abrir demostración →</a>
+        </div>
+        <footer>
+          Uso de Codex declarado · Datos oficiales identificados · Mantenimiento
+          a cargo del administrador <span>5 / 5</span>
+        </footer>
+      </section>
+    </main>
+    <nav class="deck-controls" aria-label="Diapositivas">
+      <button id="previous-slide" aria-label="Diapositiva anterior">←</button
+      ><span id="slide-counter">1 / 5</span
+      ><button id="next-slide" aria-label="Diapositiva siguiente">→</button>
+    </nav>
+  </body>
+</html>

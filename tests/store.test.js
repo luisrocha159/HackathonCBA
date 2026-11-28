@@ -1,83 +1,145 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { createStore } from '../server/store.js';
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createStore } from "../server/store.js";
 
-const open = t => { const s=createStore(); t.after(()=>s.close()); return s; };
-const classic = (quantity=1) => ({ mode:'mesa', table:3, items:[{productId:'PROD-01',quantity}] });
+const open = (t) => {
+  const s = createStore();
+  t.after(() => s.close());
+  return s;
+};
+const classic = (quantity = 1) => ({
+  mode: "mesa",
+  table: 3,
+  items: [{ productId: "PROD-01", quantity }],
+});
 
-test('escenario oficial: 3 pedidos, gramajes, envases, alertas y márgenes exactos', t=>{
-  const s=open(t);
-  assert.equal(s.state().ingredients.length,13);
-  assert.equal(s.state().products.length,5);
-  s.changePrice('INS-01',0.056,'PROV-01');
+test("escenario oficial: 3 pedidos, gramajes, envases, alertas y márgenes exactos", (t) => {
+  const s = open(t);
+  assert.equal(s.state().ingredients.length, 13);
+  assert.equal(s.state().products.length, 5);
+  s.changePrice("INS-01", 0.056, "PROV-01");
   s.demoOrders();
-  const state=s.state(), stock=id=>state.ingredients.find(x=>x.id===id).stock;
-  assert.equal(stock('INS-01'),440); assert.equal(stock('INS-11'),500);
-  assert.equal(stock('INS-12'),44); assert.equal(stock('INS-13'),92);
-  assert.equal(state.summary.sales,504);
-  assert.deepEqual(state.alerts.map(x=>x.id).sort(),['INS-01','INS-11']);
-  assert.deepEqual(state.products.slice(0,3).map(x=>x.cost),[12.52,17,10.43]);
-  assert.equal(state.orders.filter(x=>!x.historical).length,3);
-  assert.equal(state.tickets.filter(x=>x.status==='Pendiente').length,6);
-  assert.equal(state.tickets.find(x=>x.orderId===102&&x.area==='Barra').items.length,1);
+  const state = s.state(),
+    stock = (id) => state.ingredients.find((x) => x.id === id).stock;
+  assert.equal(stock("INS-01"), 440);
+  assert.equal(stock("INS-11"), 500);
+  assert.equal(stock("INS-12"), 44);
+  assert.equal(stock("INS-13"), 92);
+  assert.equal(state.summary.sales, 504);
+  assert.deepEqual(state.alerts.map((x) => x.id).sort(), ["INS-01", "INS-11"]);
+  assert.deepEqual(
+    state.products.slice(0, 3).map((x) => x.cost),
+    [12.52, 17, 10.43],
+  );
+  assert.equal(state.orders.filter((x) => !x.historical).length, 3);
+  assert.equal(state.tickets.filter((x) => x.status === "Pendiente").length, 6);
+  assert.equal(
+    state.tickets.find((x) => x.orderId === 102 && x.area === "Barra").items
+      .length,
+    1,
+  );
 });
-test('rechazo atómico cuando falta un insumo: no crea pedido ni modifica stock',t=>{
-  const s=open(t),before=s.state();
-  assert.throws(()=>s.createOrder(classic(100),'too-large'),/Stock insuficiente/);
-  assert.deepEqual(s.state().ingredients,before.ingredients);
-  assert.equal(s.state().orders.length,3);
+test("rechazo atómico cuando falta un insumo: no crea pedido ni modifica stock", (t) => {
+  const s = open(t),
+    before = s.state();
+  assert.throws(
+    () => s.createOrder(classic(100), "too-large"),
+    /Stock insuficiente/,
+  );
+  assert.deepEqual(s.state().ingredients, before.ingredients);
+  assert.equal(s.state().orders.length, 3);
 });
-test('idempotencia persiste y rechaza reutilizar clave con contenido distinto',t=>{
-  const s=open(t),a=s.createOrder(classic(),'same-key'),b=s.createOrder(classic(),'same-key');
-  assert.equal(a.id,b.id); assert.equal(s.state().ingredients[0].stock,2360);
-  assert.throws(()=>s.createOrder(classic(2),'same-key'),/reutilizada/);
+test("idempotencia persiste y rechaza reutilizar clave con contenido distinto", (t) => {
+  const s = open(t),
+    a = s.createOrder(classic(), "same-key"),
+    b = s.createOrder(classic(), "same-key");
+  assert.equal(a.id, b.id);
+  assert.equal(s.state().ingredients[0].stock, 2360);
+  assert.throws(() => s.createOrder(classic(2), "same-key"), /reutilizada/);
 });
-test('cantidades inválidas, productos inexistentes y mesa ausente se rechazan',t=>{
-  const s=open(t);
-  for(const q of [0,-1,1.5,NaN,Infinity,'2']) assert.throws(()=>s.createOrder(classic(q),'key-'+q));
-  assert.throws(()=>s.createOrder({...classic(),table:null},'null-table'));
-  assert.throws(()=>s.createOrder({mode:'llevar',items:[{productId:'PROD-X',quantity:1}]},'missing'));
+test("cantidades inválidas, productos inexistentes y mesa ausente se rechazan", (t) => {
+  const s = open(t);
+  for (const q of [0, -1, 1.5, NaN, Infinity, "2"])
+    assert.throws(() => s.createOrder(classic(q), "key-" + q));
+  assert.throws(() =>
+    s.createOrder({ ...classic(), table: null }, "null-table"),
+  );
+  assert.throws(() =>
+    s.createOrder(
+      { mode: "llevar", items: [{ productId: "PROD-X", quantity: 1 }] },
+      "missing",
+    ),
+  );
 });
-test('estados por área, cobro y entrega sin descontar otra vez',t=>{
-  const s=open(t),o=s.createOrder(classic(),'flow');
-  const ticket=s.state().tickets.find(x=>x.orderId===o.id);
-  assert.throws(()=>s.advanceTicket(ticket.id,'Listo'),/Transición/);
-  assert.throws(()=>s.deliver(o.id),/listas/);
-  s.advanceTicket(ticket.id,'En preparación'); s.advanceTicket(ticket.id,'Listo');
-  s.pay(o.id,'efectivo'); s.deliver(o.id);
-  assert.equal(s.state().orders.find(x=>x.id===o.id).status,'Entregado');
-  assert.equal(s.state().ingredients[0].stock,2360);
-  assert.throws(()=>s.pay(o.id,'efectivo'),/cobrado/);
+test("estados por área, cobro y entrega sin descontar otra vez", (t) => {
+  const s = open(t),
+    o = s.createOrder(classic(), "flow");
+  const ticket = s.state().tickets.find((x) => x.orderId === o.id);
+  assert.throws(() => s.advanceTicket(ticket.id, "Listo"), /Transición/);
+  assert.throws(() => s.deliver(o.id), /listas/);
+  s.advanceTicket(ticket.id, "En preparación");
+  s.advanceTicket(ticket.id, "Listo");
+  s.pay(o.id, "efectivo");
+  s.deliver(o.id);
+  assert.equal(s.state().orders.find((x) => x.id === o.id).status, "Entregado");
+  assert.equal(s.state().ingredients[0].stock, 2360);
+  assert.throws(() => s.pay(o.id, "efectivo"), /cobrado/);
 });
-test('cancelación devuelve consumo original una vez y conserva costo histórico',t=>{
-  const s=open(t),o=s.createOrder(classic(),'cancel');
-  s.changePrice('INS-01',0.056,'PROV-01');
-  assert.equal(s.state().orders.find(x=>x.id===o.id).cost,11.4);
-  s.cancel(o.id,'Cliente se retiró');
-  assert.equal(s.state().ingredients[0].stock,2500);
-  assert.throws(()=>s.cancel(o.id,'Repetido'),/cancelado/);
+test("cancelación devuelve consumo original una vez y conserva costo histórico", (t) => {
+  const s = open(t),
+    o = s.createOrder(classic(), "cancel");
+  s.changePrice("INS-01", 0.056, "PROV-01");
+  assert.equal(s.state().orders.find((x) => x.id === o.id).cost, 11.4);
+  s.cancel(o.id, "Cliente se retiró");
+  assert.equal(s.state().ingredients[0].stock, 2500);
+  assert.throws(() => s.cancel(o.id, "Repetido"), /cancelado/);
 });
-test('no cancela cuando cocina ya empezó; merma y recepción quedan auditadas',t=>{
-  const s=open(t),o=s.createOrder(classic(),'cooking');
-  s.advanceTicket(s.state().tickets[0].id,'En preparación');
-  assert.throws(()=>s.cancel(o.id,'Ya preparan'),/preparación/);
-  s.waste('INS-01',100,'Recorte adicional');
-  assert.equal(s.state().ingredients[0].stock,2260);
-  assert.throws(()=>s.waste('INS-01',9999,'Exceso'),/Stock/);
-  const p=s.createPurchase([{ingredientId:'INS-01',quantity:500}], 'Compra manual');
+test("no cancela cuando cocina ya empezó; merma y recepción quedan auditadas", (t) => {
+  const s = open(t),
+    o = s.createOrder(classic(), "cooking");
+  s.advanceTicket(s.state().tickets[0].id, "En preparación");
+  assert.throws(() => s.cancel(o.id, "Ya preparan"), /preparación/);
+  s.waste("INS-01", 100, "Recorte adicional");
+  assert.equal(s.state().ingredients[0].stock, 2260);
+  assert.throws(() => s.waste("INS-01", 9999, "Exceso"), /Stock/);
+  const p = s.createPurchase(
+    [{ ingredientId: "INS-01", quantity: 500 }],
+    "Compra manual",
+  );
   s.receivePurchase(p.id);
-  assert.equal(s.state().ingredients[0].stock,2760);
-  assert.throws(()=>s.receivePurchase(p.id),/recibida/);
-  assert.ok(s.state().movements.length>=3);
+  assert.equal(s.state().ingredients[0].stock, 2760);
+  assert.throws(() => s.receivePurchase(p.id), /recibida/);
+  assert.ok(s.state().movements.length >= 3);
 });
-test('paquete demo no se aplica dos veces y reset restaura datos base',t=>{
-  const s=open(t); s.demoOrders(); assert.throws(()=>s.demoOrders(),/ejecutado/);
-  s.reset(); assert.equal(s.state().ingredients[0].stock,2500);
-  assert.equal(s.state().orders.length,3);
+test("paquete demo no se aplica dos veces y reset restaura datos base", (t) => {
+  const s = open(t);
+  s.demoOrders();
+  assert.throws(() => s.demoOrders(), /ejecutado/);
+  s.reset();
+  assert.equal(s.state().ingredients[0].stock, 2500);
+  assert.equal(s.state().orders.length, 3);
 });
-test('precio sólo proveedor autorizado y valor positivo finito; no altera ventas previas',t=>{
-  const s=open(t);
-  assert.throws(()=>s.changePrice('INS-01',0.05,'PROV-99'),/proveedor/);
-  for(const v of [0,-1,Infinity,NaN,'0.056']) assert.throws(()=>s.changePrice('INS-01',v,'PROV-01'));
-  assert.equal(s.state().ingredients[0].unitCost,0.048);
+test("precio sólo proveedor autorizado y valor positivo finito; no altera ventas previas", (t) => {
+  const s = open(t);
+  assert.throws(() => s.changePrice("INS-01", 0.05, "PROV-99"), /proveedor/);
+  for (const v of [0, -1, Infinity, NaN, "0.056"])
+    assert.throws(() => s.changePrice("INS-01", v, "PROV-01"));
+  assert.equal(s.state().ingredients[0].unitCost, 0.048);
+});
+test("cerrar jornada exige terminar pedidos y permite aprender de la nueva jornada", (t) => {
+  const s = open(t);
+  const o = s.createOrder(classic(), "close-day");
+  assert.throws(() => s.closeDay(), /activos/);
+  const ticket = s.state().tickets.find((t) => t.orderId === o.id);
+  s.advanceTicket(ticket.id, "En preparación");
+  s.advanceTicket(ticket.id, "Listo");
+  s.pay(o.id, "qr");
+  s.deliver(o.id);
+  s.closeDay();
+  assert.equal(s.state().businessDay, "2026-11-29");
+  assert.equal(s.state().summary.sales, 0);
+  assert.equal(
+    s.state().orders.find((x) => x.id === o.id).businessDay,
+    "2026-11-28",
+  );
 });

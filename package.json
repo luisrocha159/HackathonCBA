@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Gestión local e inteligencia de compras para Silpanchería El Valle",
-  "engines": { "node": ">=24.0.0" },
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
