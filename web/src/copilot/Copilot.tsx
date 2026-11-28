@@ -8,6 +8,7 @@ import {
   localPlan,
   renderFacts,
   type Headlines,
+  type Module as CopilotModule,
   type Fact,
 } from "../../../supabase/functions/copiloto/contract";
 import { copilotCopy as copy } from "../i18n/copilot";
@@ -18,10 +19,7 @@ const destination = {
   purchase: "purchases",
   price: "prices",
   anomaly: "anomalies",
-} satisfies Record<
-  keyof Headlines & ("demand" | "purchase" | "price" | "anomaly"),
-  PlanModule
->;
+} satisfies Record<CopilotModule, PlanModule>;
 interface Turn {
   version: number;
   lang: Lang;
@@ -47,7 +45,9 @@ export function Copilot({
   const t = copy[lang];
   const [turn, setTurn] = useState<Turn | null>(null);
   const [question, setQuestion] = useState("");
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [helpMode, setHelpMode] = useState<"auto" | "pinned" | "dismissed">(
+    "auto",
+  );
   const facts = useMemo(
     () => factsFor(state, headlines, lang),
     [state, headlines, lang],
@@ -166,23 +166,36 @@ export function Copilot({
               }
               data-testid="copilot-mode"
             >
-              {response.mode === "llm"
-                ? t.verified + " · " + response.model
-                : t.local}
+              {response.mode === "llm" ? t.verified : t.local}
             </span>
             {response.mode === "local" && (
-              <div className="copilot-help" data-open={helpOpen}>
+              <div
+                className="copilot-help"
+                data-help={helpMode}
+                onMouseLeave={() => {
+                  if (
+                    helpMode === "dismissed" &&
+                    !document.activeElement?.closest(".copilot-help")
+                  )
+                    setHelpMode("auto");
+                }}
+              >
                 <button
                   type="button"
                   className="ui-button ui-icon ui-text"
                   aria-label={t.helpLabel}
                   aria-describedby="copilot-local-help"
-                  onClick={() => setHelpOpen(!helpOpen)}
+                  onClick={() =>
+                    setHelpMode(helpMode === "pinned" ? "dismissed" : "pinned")
+                  }
+                  onFocus={() => {
+                    if (helpMode === "dismissed") setHelpMode("auto");
+                  }}
+                  onBlur={() => {
+                    if (helpMode !== "pinned") setHelpMode("auto");
+                  }}
                   onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      setHelpOpen(false);
-                      e.currentTarget.blur();
-                    }
+                    if (e.key === "Escape") setHelpMode("dismissed");
                   }}
                 >
                   <Info aria-hidden="true" />

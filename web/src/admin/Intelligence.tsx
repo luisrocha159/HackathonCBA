@@ -211,10 +211,12 @@ function PlanOverview({
   lang,
   values,
   states,
+  asOf,
 }: {
   lang: PageProps["lang"];
   values: Record<Module, string>;
   states: Record<Module, Signal>;
+  asOf: string;
 }) {
   const t = planText(lang);
   return (
@@ -240,6 +242,11 @@ function PlanOverview({
           );
         })}
       </ul>
+      <p className="plan-cutoff">
+        {t("latestData")}{" "}
+        <time dateTime={asOf}>{dateLabel(lang, asOf, true)}</time>{" "}
+        {t("latestDataHelp")}
+      </p>
     </Section>
   );
 }
@@ -531,13 +538,13 @@ export function Intelligence(props: PageProps) {
               headlines={values}
               onJump={goToPlanCard}
             />
-            <PlanOverview lang={lang} values={display} states={planSignals} />
+            <PlanOverview
+              lang={lang}
+              values={display}
+              states={planSignals}
+              asOf={plan.asOf}
+            />
           </div>
-          <p className="plan-cutoff">
-            {t("latestData")}{" "}
-            <time dateTime={plan.asOf}>{dateLabel(lang, plan.asOf, true)}</time>{" "}
-            {t("latestDataHelp")}
-          </p>
           <div className="plan-cards">
             <ModuleCard
               module="demand"
@@ -711,16 +718,7 @@ export function Intelligence(props: PageProps) {
               }
               onAssumptions={edit}
             >
-              <button
-                className="ui-button"
-                data-testid="ai-register-count"
-                disabled={offline}
-                onClick={() => setCountOpen(true)}
-              >
-                <Plus size={16} />
-                {t("count")}
-              </button>
-              {anomaly ? (
+              {anomaly && (
                 <label className="plan-select">
                   {t("countPick")}
                   <select
@@ -738,21 +736,30 @@ export function Intelligence(props: PageProps) {
                     {cash(lang, anomaly.amountBs)}
                   </small>
                 </label>
-              ) : (
-                <p>{t("noCounts")}</p>
               )}
-              <DecisionButtons
-                module="anomalies"
-                lang={lang}
-                disabled={
-                  offline ||
-                  !anomaly ||
-                  (anomaly.kind === "count"
-                    ? anomaly.status !== "Pendiente"
-                    : !waste)
-                }
-                onDecide={(d) => decide("anomalies", d)}
-              />
+              <div className="plan-count-actions">
+                <button
+                  className="ui-button"
+                  data-testid="ai-register-count"
+                  disabled={offline}
+                  onClick={() => setCountOpen(true)}
+                >
+                  <Plus size={16} />
+                  {t("count")}
+                </button>
+                <DecisionButtons
+                  module="anomalies"
+                  lang={lang}
+                  disabled={
+                    offline ||
+                    !anomaly ||
+                    (anomaly.kind === "count"
+                      ? anomaly.status !== "Pendiente"
+                      : !waste)
+                  }
+                  onDecide={(d) => decide("anomalies", d)}
+                />
+              </div>
             </ModuleCard>
           </div>
           <details className="adm-section plan-history">

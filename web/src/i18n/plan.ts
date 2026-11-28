@@ -63,6 +63,10 @@ const copy = {
     "¿Chefcito decide mejor que la regla de siempre?",
     "Does Chefcito make better decisions than the usual rule?",
   ],
+  centralPriceLoss: [
+    "En el escenario central de precios, el margen de Chefcito quedó por debajo de la regla de siempre.",
+    "In the central pricing scenario, Chefcito’s margin was below the usual rule.",
+  ],
   tabSavings: [
     "Cuánto podría ahorrar el local",
     "How much the restaurant could save",
@@ -363,8 +367,8 @@ const copy = {
     "No assumptions available. Reconnect to retrieve restaurant data.",
   ],
   sensitivityLink: [
-    "Ver supuestos y simular cambios",
-    "View assumptions and simulate changes",
+    "Simular cambios en Ajustes del negocio",
+    "Simulate changes in Business settings",
   ],
   saleLog: ["Cambios de precio aprobados", "Approved selling price changes"],
   modelBadge: ["Modelo local", "Local model"],

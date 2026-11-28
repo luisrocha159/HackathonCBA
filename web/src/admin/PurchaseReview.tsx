@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Check, ClipboardList, X } from "lucide-react";
 import { recommend } from "../ai/plan";
 import { serviceTime } from "../ai/model-state";
-import { cash, itemName, quantity, term, translator } from "../i18n";
+import { cash, itemName, quantity, translator } from "../i18n";
 import { planText } from "../i18n/plan";
 import { apiMessage } from "../errors";
 import type { PurchaseProposal, State } from "../types";
@@ -214,7 +214,6 @@ export function PurchaseReview({
             <X size={16} />
             {t("reject")}
           </button>
-          {pending && <small>{term(lang, pending.status)}</small>}
         </div>
       )}
       {!draft && !pending && <small>{text("saveFirst")}</small>}

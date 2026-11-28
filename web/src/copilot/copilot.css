@@ -78,6 +78,12 @@
   .chefcito[data-expression="happy"] .chefcito-mouth {
     animation: chefcito-smile 280ms ease-out;
   }
+  .chefcito[data-expression="alert"] .chefcito-eyes {
+    animation: chefcito-breathe 430ms ease-out;
+  }
+  .chefcito[data-expression="calm"] .chefcito-eyes {
+    animation: chefcito-breathe 480ms ease-in-out;
+  }
 }
 
 @keyframes chefcito-wave {
@@ -183,9 +189,9 @@
   padding: 8px 10px;
   font-size: 13px;
 }
-.copilot-help:hover [role="tooltip"],
-.copilot-help:focus-within [role="tooltip"],
-.copilot-help[data-open="true"] [role="tooltip"] { visibility: visible; }
+.copilot-help:not([data-help="dismissed"]):is(:hover, :focus-within, [data-help="pinned"]) [role="tooltip"] {
+  visibility: visible;
+}
 .copilot-bubble summary { min-height: 44px; align-content: center; }
 .copilot-questions { margin-top: 12px; }
 .copilot-questions > strong { display: block; margin-bottom: 5px; }
@@ -202,4 +208,9 @@
 @media (max-width: 490px) {
   .copilot-help [role="tooltip"] { inset-inline-end: -5px; }
   .copilot form > button { width: 100%; }
+}
+
+.copilot input::placeholder { color: var(--muted-placeholder); opacity: 1; }
+@keyframes chefcito-breathe {
+  50% { transform: scaleY(.55); }
 }

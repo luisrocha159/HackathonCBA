@@ -37,6 +37,9 @@ const mapRows: [PlanWord | "Copiloto", PlanWord, boolean][] = [
 export function PlanEvidence({ lang }: { lang: Lang }) {
   const t = planText(lang);
   const rows = evidence.rows as MetricRow[];
+  const priceDifference = rows.find(
+    (r) => r.module === "prices" && r.metric === "grossCentral",
+  )?.difference;
   const metric = (v: number | null, unit: string) => {
     if (v === null) return "—";
     const units: Record<string, string> = {
@@ -51,6 +54,12 @@ export function PlanEvidence({ lang }: { lang: Lang }) {
   return (
     <>
       <Section title={t("comparison")} subtitle={t("compareIntro")}>
+        {priceDifference != null && priceDifference < 0 && (
+          <p className="plan-compare-loss">
+            <strong>{metric(priceDifference, "Bs")}</strong>{" "}
+            {t("centralPriceLoss")}
+          </p>
+        )}
         <DataTable
           label={t("comparison")}
           columns={[
