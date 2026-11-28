@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { planDecisions, planPermissions } from "./test-db-plan.mjs";
 import { publicClient, station, rpc, reset, state } from "./test-client.mjs";
+import { advanceOfficialTickets, takeOfficialOrders, updateBeefPrice } from "./test-live-scenario.mjs";
 import { recommend } from "../web/src/ai/purchases.ts";
 
 import {
@@ -104,8 +105,9 @@ async function official() {
   const meals = initial.products.slice(0, 3);
   assert.equal(meals[2].exactBaseCost, 9.545);
   assert.equal(initial.products.flatMap((p) => p.recipe).length, 30);
-  await rpc(admin, "aplicar_alza_demo", {});
-  await rpc(admin, "cargar_pedidos_demo", { referenceStates: true });
+  await updateBeefPrice(admin);
+  await takeOfficialOrders(cash);
+  await advanceOfficialTickets(admin);
   const s = await state(admin);
   for (const [
     id,
@@ -119,9 +121,18 @@ async function official() {
   ] of saleRows) {
     const order = s.orders.find((o) => o.id === Number(id.slice(4)));
     const item = order.items.find((i) => i.productId === product);
+    if (order.historical) {
+      assert.equal(
+        Date.parse(order.createdAt),
+        Date.parse(localTime.replace(" ", "T") + ":00-04:00"),
+      );
+    } else {
+      assert.ok(Number.isFinite(Date.parse(order.createdAt)));
+      assert.equal(order.businessDay, s.businessDay);
+      assert.equal(order.officialDemo, false);
+    }
     assert.deepEqual(
       [
-        Date.parse(order.createdAt),
         order.mode === "mesa" ? "Mesa " + order.table : "Para llevar",
         order.status,
         item.quantity,
@@ -129,7 +140,6 @@ async function official() {
         item.quantity * item.price,
       ],
       [
-        Date.parse(localTime.replace(" ", "T") + ":00-04:00"),
         mode,
         status,
         Number(qty),
@@ -172,7 +182,6 @@ async function official() {
       .sort(),
     [101, 102, 103],
   );
-  await assert.rejects(rpc(admin, "cargar_pedidos_demo", {}));
 }
 async function permissions() {
   for (const [client, area] of [
@@ -257,7 +266,7 @@ async function retryAndCancel() {
   assert.equal(a.shiftNumber, b.shiftNumber);
   assert.equal(stock(await state(admin)), 2360);
   await assert.rejects(rpc(cash, "crear_pedido", classic(payload.key, 2)));
-  await rpc(admin, "aplicar_alza_demo", {});
+  await updateBeefPrice(admin);
   assert.equal(
     (await state(admin)).orders.find((o) => o.id === a.id).cost,
     11.4,
@@ -281,7 +290,7 @@ async function purchases() {
   await rpc(admin, "recibir_compra", { id });
   await assert.rejects(rpc(admin, "recibir_compra", { id }));
   assert.equal(stock(await state(admin)), 3000);
-  await rpc(admin, "cargar_pedidos_demo", {});
+  await takeOfficialOrders(cash);
   const s = await state(admin);
   const proposal = await rpc(admin, "guardar_recomendacion", {
     ...recommend(s),

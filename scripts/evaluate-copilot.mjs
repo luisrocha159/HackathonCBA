@@ -6,6 +6,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { chromium, expect } from "playwright/test";
 import { preview } from "vite";
 import { reset, rpc, station, state } from "./test-client.mjs";
+import { advanceOfficialTickets, takeOfficialOrders, updateBeefPrice } from "./test-live-scenario.mjs";
 import { buildPlan } from "../web/src/ai/plan.ts";
 import { factsFor } from "../supabase/functions/copiloto/contract.ts";
 import { maxAttemptUsd } from "../supabase/functions/copiloto/provider.ts";
@@ -366,8 +367,9 @@ assert.ok(
 );
 await mkdir(screenshots, { recursive: true });
 try {
-  await rpc(client, "aplicar_alza_demo", {});
-  await rpc(client, "cargar_pedidos_demo", { referenceStates: true });
+  await updateBeefPrice(client);
+  await takeOfficialOrders(await station("caja"));
+  await advanceOfficialTickets(client);
   const snapshot = await state(client);
   assert.equal(snapshot.summary.sales, 504);
   await measure(snapshot);

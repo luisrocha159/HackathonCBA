@@ -28,7 +28,6 @@ const views = {
     "costs",
     "intelligence",
     "command",
-    "demo",
   ],
   caja: ["cash"],
   cocina: ["kitchen"],

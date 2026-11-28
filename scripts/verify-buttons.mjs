@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { chromium, expect } from "playwright/test";
 import { preview } from "vite";
-import { reset, rpc, state, station } from "./test-client.mjs";
+import { reset, state, station } from "./test-client.mjs";
+import { advanceOfficialTickets, takeOfficialOrders, updateBeefPrice } from "./test-live-scenario.mjs";
 
 const sizes = [
   { width: 1440, height: 900 },
@@ -13,7 +14,7 @@ const sizes = [
   { width: 390, height: 844 },
 ];
 const roles = {
-  admin: ["1234", ["panel", "command", "cash", "kitchen", "bar", "inventory", "costs", "intelligence", "demo"]],
+  admin: ["1234", ["panel", "command", "cash", "kitchen", "bar", "inventory", "costs", "intelligence"]],
   caja: ["1111", ["cash"]],
   cocina: ["2222", ["kitchen"]],
   barra: ["3333", ["bar"]],
@@ -217,8 +218,9 @@ let admin;
 try {
   admin = await station("admin");
   await reset(admin);
-  await rpc(admin, "aplicar_alza_demo", {});
-  await rpc(admin, "cargar_pedidos_demo", { referenceStates: true });
+  await updateBeefPrice(admin);
+  await takeOfficialOrders(await station("caja"));
+  await advanceOfficialTickets(admin);
   const official = await state(admin);
   const stock = ["INS-01", "INS-11", "INS-12", "INS-13"].map((id) =>
     official.ingredients.find((row) => row.id === id).stock,
@@ -297,13 +299,10 @@ try {
             await page.getByTestId("cash-active").click();
             await measure(page, role, "pedidos activos");
             await checkDialog(page, role, "cobrar", page.getByRole("button", { name: "Cobrar", exact: true }).first());
-            await checkDialog(page, role, "cancelar pedido", page.getByRole("button", { name: "Cancelar pedido", exact: true }).first());
+            await expect(page.getByRole("button", { name: "Cancelar pedido", exact: true })).toHaveCount(0);
           }
           if (view === "panel") {
             await checkDialog(page, role, "cerrar jornada", page.getByRole("button", { name: "Cerrar jornada", exact: true }));
-          }
-          if (view === "demo") {
-            await checkDialog(page, role, "restaurar escenario", page.getByRole("button", { name: "Restaurar escenario", exact: true }));
           }
           if (view === "intelligence") {
             const approve = page.getByTestId("ai-approve-demand");
