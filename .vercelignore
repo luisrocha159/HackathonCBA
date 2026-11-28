@@ -1,9 +1,10 @@
 .env*
 env.local
 .git
-data/
+/data/
 docs/evidence/*
 !docs/evidence/El-Valle-demo.webm
+!docs/evidence/El-Valle-demo.mp4
 !docs/evidence/evaluacion-ia.json
 !docs/evidence/copiloto-modelos.json
 tmp/
