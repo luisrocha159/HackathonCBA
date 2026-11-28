@@ -26,6 +26,8 @@ import {
 } from "./copy";
 import type { OperationProps, Ticket } from "./shared";
 
+const READY_VISIBLE_MS = 60_000;
+
 // Centro de mando comparte el sintetizador entre Cocina y Barra.
 let speechQueue = Promise.resolve();
 
@@ -273,7 +275,7 @@ function KitchenTicket({
       {isReady ? (
         <div className="ops-waiting">
           <CheckCheck size={17} />
-          {t.waiting}
+          {t.ready}
         </div>
       ) : (
         <button
@@ -310,23 +312,26 @@ export function Kitchen({
     [message, setMessage] = useState("");
   const lock = useRef(new Set<number>()),
     [busy, setBusy] = useState<number[]>([]);
-  const tickets = useMemo(() => {
-    const active = new Set(
+  const stationTickets = useMemo(() => {
+    const eligible = new Set(
       state.orders
         .filter(
-          (o) =>
-            !o.historical && !["Entregado", "Cancelado"].includes(o.status),
+          (o) => !o.historical && o.status !== "Cancelado",
         )
         .map((o) => o.id),
     );
     return state.tickets.filter(
       (tk) =>
         tk.area === area &&
-        active.has(tk.orderId) &&
+        eligible.has(tk.orderId) &&
         stationStates.some((status) => status === tk.status),
     );
   }, [state.orders, state.tickets, area]);
-  const { recent, sound, toggle, notice } = useArrivals(tickets, area, lang);
+  const { recent, sound, toggle, notice } = useArrivals(stationTickets, area, lang);
+  const tickets = stationTickets.filter(
+    (ticket) =>
+      ticket.status !== "Listo" || now - Date.parse(ticket.updatedAt) < READY_VISIBLE_MS,
+  );
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
