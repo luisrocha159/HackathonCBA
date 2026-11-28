@@ -24,6 +24,7 @@ function OrderDialog({
   action,
   lang,
   busy,
+  offline,
   close,
   submit,
   error,
@@ -31,6 +32,7 @@ function OrderDialog({
   action: Action;
   lang: Language;
   busy: boolean;
+  offline: boolean;
   error: string;
   close: () => void;
   submit: (body: { method?: string; reason?: string }) => void;
@@ -52,13 +54,14 @@ function OrderDialog({
       aria-labelledby={heading}
       onCancel={(e) => {
         e.preventDefault();
-        if (!busy) close();
+        if (!busy && !offline) close();
       }}
     >
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (!busy) submit(pay ? { method: value } : { reason: value.trim() });
+          if (!busy && !offline)
+            submit(pay ? { method: value } : { reason: value.trim() });
         }}
       >
         <div className="ops-dialog-head">
@@ -67,7 +70,8 @@ function OrderDialog({
           </h2>
           <button
             type="button"
-            disabled={busy}
+            className="ui-button ui-icon"
+            disabled={busy || offline}
             aria-label={t.back}
             onClick={close}
           >
@@ -112,16 +116,17 @@ function OrderDialog({
         <div className="ops-dialog-foot">
           <button
             type="button"
-            className="ops-outline"
-            disabled={busy}
+            className="ui-button"
+            disabled={busy || offline}
             onClick={close}
           >
             {t.back}
           </button>
           <button
             type="submit"
-            className={pay ? "ops-primary" : "ops-danger"}
-            disabled={busy || (!pay && value.trim().length < 3)}
+            className={pay ? "ui-button ui-primary" : "ui-button ui-danger"}
+            aria-busy={busy}
+            disabled={offline || busy || (!pay && value.trim().length < 3)}
           >
             {busy ? t.saving : pay ? t.register : t.cancel}
           </button>
@@ -146,7 +151,8 @@ export function Orders({
   const [action, setAction] = useState<Action | null>(null);
   const [dialogError, setDialogError] = useState("");
   const lock = useRef(false),
-    [busy, setBusy] = useState(false);
+    [sending, setSending] = useState<number | null>(null);
+  const busy = sending !== null;
   const isActive = (o: Order) =>
     !o.historical && !["Entregado", "Cancelado"].includes(o.status);
   const active = state.orders.filter(isActive);
@@ -162,7 +168,7 @@ export function Orders({
   ) {
     if (lock.current) return;
     lock.current = true;
-    setBusy(true);
+    setSending(order.id);
     setDialogError("");
     try {
       if (kind === "deliver") await actions.entregarPedido({ id: order.id });
@@ -187,7 +193,7 @@ export function Orders({
       else notify({ error: message });
     } finally {
       lock.current = false;
-      setBusy(false);
+      setSending(null);
     }
   }
   return (
@@ -196,6 +202,7 @@ export function Orders({
         <div className="ops-filters" role="group" aria-label={t.order}>
           {(["active", "unpaid", "closed"] as const).map((key) => (
             <button
+              className="ui-button ui-segment"
               key={key}
               aria-pressed={filter === key}
               onClick={() => setFilter(key)}
@@ -260,7 +267,7 @@ export function Orders({
             <div className="ops-order-actions">
               {!o.paid && (
                 <button
-                  className="ops-primary"
+                  className="ui-button ui-primary"
                   disabled={busy || offline}
                   onClick={() => setAction({ order: o, kind: "pay" })}
                 >
@@ -270,8 +277,9 @@ export function Orders({
               )}
               {o.status === "Listo" && o.paid && (
                 <button
-                  className="ops-primary"
+                  className="ui-button ui-primary"
                   disabled={busy || offline}
+                  aria-busy={sending === o.id && !action}
                   onClick={() => run(o, "deliver")}
                 >
                   <Check size={16} />
@@ -280,7 +288,7 @@ export function Orders({
               )}
               {o.status === "Pendiente" && !o.paid && (
                 <button
-                  className="ops-outline"
+                  className="ui-button ui-danger"
                   disabled={busy || offline}
                   onClick={() => setAction({ order: o, kind: "cancel" })}
                 >
@@ -308,7 +316,8 @@ export function Orders({
         <OrderDialog
           action={action}
           lang={lang}
-          busy={busy || offline}
+          busy={busy}
+          offline={offline}
           error={dialogError}
           close={() => {
             setAction(null);

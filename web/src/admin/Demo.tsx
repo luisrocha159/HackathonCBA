@@ -40,13 +40,18 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
   const { saved } = useAdminStatus();
   const t = translator(lang),
     [resetting, setResetting] = useState(false),
-    [busy, setBusy] = useState(false),
+    [pending, setPending] = useState<"price" | "firstTwo" | "orders" | "snapshot" | null>(null),
     [error, setError] = useState("");
+  const busy = pending !== null;
   const hasOrders = state.orders.some((o) => !o.historical);
   const beef = state.ingredients.find((i) => i.id === "INS-01")!;
   const increased = beef.unitCost === 0.056;
-  async function action(operation: () => Promise<unknown>) {
-    setBusy(true);
+  async function action(
+    kind: NonNullable<typeof pending>,
+    operation: () => Promise<unknown>,
+  ) {
+    if (busy) return;
+    setPending(kind);
     setError("");
     try {
       await operation();
@@ -54,7 +59,7 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
     } catch (err) {
       setError(err instanceof Error ? err.message : t("failure"));
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
   const checklist = [
@@ -81,7 +86,7 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
   return (
     <>
       <Heading title={t("demo")} description={t("demoIntro")}>
-        <a className="adm-btn adm-primary" href="#command">
+        <a className="ui-button ui-primary" href="#command">
           <LayoutDashboard />
           {t("dashboard")}
         </a>
@@ -108,10 +113,11 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
             </strong>
           </div>
           <button
-            className="adm-btn adm-primary"
+            className="ui-button ui-primary"
             data-testid="demo-price"
+            aria-busy={pending === "price"}
             disabled={increased || busy || offline}
-            onClick={() => action(actions.aplicarAlzaDemo)}
+            onClick={() => action("price", actions.aplicarAlzaDemo)}
           >
             {increased ? <Check /> : <TrendingUp />}
             {t(increased ? "raised" : "raise")}
@@ -149,11 +155,12 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
           </ol>
           <div className="adm-buttons">
             <button
-              className="adm-btn adm-primary"
+              className="ui-button ui-primary"
               data-testid="demo-first-two"
+              aria-busy={pending === "firstTwo"}
               disabled={busy || hasOrders || offline}
               onClick={() =>
-                action(() =>
+                action("firstTwo", () =>
                   actions.cargarPedidosDemo({
                     firstTwoOnly: true,
                     referenceStates: true,
@@ -165,19 +172,21 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
               {t("firstTwo")}
             </button>
             <button
-              className="adm-btn"
+              className="ui-button"
               data-testid="demo-orders"
+              aria-busy={pending === "orders"}
               disabled={busy || hasOrders || offline}
-              onClick={() => action(() => actions.cargarPedidosDemo({}))}
+              onClick={() => action("orders", () => actions.cargarPedidosDemo({}))}
             >
               <Play />
               {t("quickLoad")}
             </button>
             <button
-              className="adm-link"
+              className="ui-button ui-text"
+              aria-busy={pending === "snapshot"}
               disabled={busy || hasOrders || offline}
               onClick={() =>
-                action(() =>
+                action("snapshot", () =>
                   actions.cargarPedidosDemo({ referenceStates: true }),
                 )
               }
@@ -214,13 +223,13 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
       </Section>
       <Section title={t("resources")}>
         <div className="adm-resources">
-          <a className="adm-btn" href="/reference.html">
+          <a className="ui-button" href="/reference.html">
             <BookOpen />
             {t("referencePack")}
             <ArrowUpRight />
           </a>
           <a
-            className="adm-btn"
+            className="ui-button"
             href="/presentation.html"
             target="_blank"
             rel="noopener"
@@ -229,12 +238,12 @@ export function Demo({ state, lang, actions, offline }: PageProps) {
             {t("slides")}
             <ArrowUpRight />
           </a>
-          <button className="adm-btn" onClick={() => downloadBackup(state)}>
+          <button className="ui-button" onClick={() => downloadBackup(state)}>
             <ArrowDownToLine />
             {t("backup")}
           </button>
           <button
-            className="adm-btn"
+            className="ui-button ui-danger"
             disabled={offline}
             onClick={() => setResetting(true)}
           >

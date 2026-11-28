@@ -92,20 +92,20 @@ export function OperatingCost({ state, lang }: { state: State; lang: Lang }) {
           <div className="plan-detail-body">
             <p>
               {t("supabase")}{" "}
-              <a className="adm-link" href="https://supabase.com/pricing">
+              <a className="ui-button ui-text" href="https://supabase.com/pricing">
                 Supabase
               </a>
             </p>
             <p>
               {t("vercel")}{" "}
               <a
-                className="adm-link"
+                className="ui-button ui-text"
                 href="https://vercel.com/docs/plans/pro-plan"
               >
                 Vercel Pro
               </a>{" "}
               ·{" "}
-              <a className="adm-link" href="https://vercel.com/legal/terms">
+              <a className="ui-button ui-text" href="https://vercel.com/legal/terms">
                 {t("terms")}
               </a>
             </p>

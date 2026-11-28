@@ -68,7 +68,7 @@ export function PlanEvidence({ lang }: { lang: Lang }) {
               <th scope="row">{t(r.module)}</th>
               <td>{metricName(lang, r.metric)}</td>
               <td>
-                <span className="adm-chip is-amber">
+                <span className="status-chip is-amber">
                   {evaluationSource(lang, r.module, r.source)}
                 </span>
               </td>

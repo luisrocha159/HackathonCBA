@@ -37,7 +37,7 @@ export function Impact({
   const format = (v: number) => cash(lang, v);
   const num = (v: number) => number(lang, v, 0, 1);
   const tag = (label: string) => (
-    <span className="adm-chip is-amber">{label}</span>
+    <span className="status-chip is-amber">{label}</span>
   );
   const assumption = (key: string) => {
     const row =
@@ -59,7 +59,7 @@ export function Impact({
       <Section
         title={t("overview")}
         tools={
-          <button className="adm-btn" onClick={onAssumptions}>
+          <button className="ui-button" onClick={onAssumptions}>
             {t("adjust")}
           </button>
         }
@@ -192,7 +192,7 @@ export function Impact({
           </p>
         )}
         <button
-          className="adm-btn"
+          className="ui-button"
           disabled={offline}
           onClick={() => setRecording(true)}
         >

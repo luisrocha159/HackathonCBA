@@ -380,7 +380,9 @@
   --radius-station: 16px;
   --radius-icon: 13px;
   --radius-dialog: 21px;
-  --radius-button: 9px;
+  --radius-button: 11px;
+  --shadow-button-hover: 0 2px 5px #182e2526;
+  --shadow-button-pressed: inset 0 2px 3px #182e2533;
   --radius-chip: 6px;
   --radius-circle: 50%;
   --radius-tile: 12px;

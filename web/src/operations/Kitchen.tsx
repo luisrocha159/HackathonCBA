@@ -155,6 +155,7 @@ function KitchenTicket({
   now,
   fresh,
   busy,
+  offline,
   advance,
 }: {
   ticket: Ticket;
@@ -162,6 +163,7 @@ function KitchenTicket({
   now: number;
   fresh: boolean;
   busy: boolean;
+  offline: boolean;
   advance: () => void;
 }) {
   const t = copy[lang],
@@ -203,7 +205,9 @@ function KitchenTicket({
         </div>
       ) : (
         <button
-          disabled={busy}
+          className="ui-button ui-primary ui-ticket"
+          aria-busy={busy}
+          disabled={busy || offline}
           data-testid={"advance-" + ticket.area + "-" + ticket.orderId}
           onClick={advance}
         >
@@ -322,7 +326,7 @@ export function Kitchen({
           </select>
         )}
         <button
-          className="ops-sound"
+          className="ui-button ui-icon ui-segment"
           aria-pressed={sound}
           aria-label={sound ? t.soundOn : t.soundOff}
           title={sound ? t.soundOn : t.soundOff}
@@ -337,6 +341,7 @@ export function Kitchen({
             <div className="ops-k-filters" role="group" aria-label={name}>
               {["all", ...stationStates].map((s) => (
                 <button
+                  className="ui-button ui-segment"
                   key={s}
                   aria-pressed={s === selected}
                   onClick={() => setSelected(s)}
@@ -378,7 +383,8 @@ export function Kitchen({
                   now={now}
                   lang={lang}
                   fresh={recent.includes(ticket.id)}
-                  busy={offline || busy.includes(ticket.id)}
+                  busy={busy.includes(ticket.id)}
+                  offline={offline}
                   advance={() => void advance(ticket)}
                 />
               ))}

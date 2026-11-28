@@ -17,19 +17,20 @@ export function OfflineQueue({
   decide: (row: QueuedOrder, choice: "retry" | "discard") => Promise<void>;
 }) {
   const { app: t, ops } = strings(lang),
-    [busy, setBusy] = useState(false),
+    [pending, setPending] = useState<{ key: string; choice: "retry" | "discard" } | null>(null),
     [error, setError] = useState("");
+  const busy = pending !== null;
   async function act(row: QueuedOrder, choice: "retry" | "discard") {
     if (busy || (choice === "discard" && !window.confirm(t.queueConfirm)))
       return;
-    setBusy(true);
+    setPending({ key: row.key, choice });
     setError("");
     try {
       await decide(row, choice);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
   if (!queue.length) return null;
@@ -72,12 +73,19 @@ export function OfflineQueue({
           {row.error && (
             <div className="local-queue-actions flex flex-wrap items-center gap-2">
               <button
+                className="ui-button"
                 onClick={() => void act(row, "retry")}
+                aria-busy={pending?.key === row.key && pending.choice === "retry"}
                 disabled={busy || offline}
               >
                 {t.queueRetry}
               </button>
-              <button onClick={() => void act(row, "discard")} disabled={busy}>
+              <button
+                className="ui-button ui-danger"
+                onClick={() => void act(row, "discard")}
+                aria-busy={pending?.key === row.key && pending.choice === "discard"}
+                disabled={busy}
+              >
                 {t.queueDiscard}
               </button>
             </div>

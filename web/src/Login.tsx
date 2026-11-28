@@ -44,7 +44,12 @@ export function Languages({
   return (
     <div className="languages" aria-label={messages[lang].language}>
       {(["es", "en"] as const).map((l) => (
-        <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>
+        <button
+          className="ui-button ui-segment"
+          key={l}
+          aria-pressed={lang === l}
+          onClick={() => setLang(l)}
+        >
           {l.toUpperCase()}
         </button>
       ))}
@@ -115,7 +120,7 @@ export function Login({
                 return (
                   <Dialog.Trigger asChild key={r}>
                     <button
-                      className={"station s-" + r}
+                      className={"ui-button station s-" + r}
                       data-role={r}
                       onClick={() => {
                         setPin("");
@@ -139,7 +144,7 @@ export function Login({
             <Dialog.Portal>
               <div aria-hidden="true" className="shade" />
               <Dialog.Content className="pin-dialog">
-                <Dialog.Close className="x" aria-label={m.close}>
+                <Dialog.Close className="ui-button ui-icon x" aria-label={m.close}>
                   <X />
                 </Dialog.Close>
                 <LockKeyhole />
@@ -169,6 +174,7 @@ export function Login({
                   <div className="keypad">
                     {"123456789".split("").map((n) => (
                       <button
+                        className="ui-button"
                         type="button"
                         key={n}
                         onClick={() => setPin((p) => p + n)}
@@ -178,12 +184,14 @@ export function Login({
                     ))}
                     <span />
                     <button
+                      className="ui-button"
                       type="button"
                       onClick={() => setPin((p) => p + "0")}
                     >
                       0
                     </button>
                     <button
+                      className="ui-button ui-icon"
                       type="button"
                       aria-label={m.erase}
                       onClick={() => setPin((p) => p.slice(0, -1))}
@@ -193,8 +201,9 @@ export function Login({
                   </div>
                   {error && <p role="alert">{m[error]}</p>}
                   <button
-                    className="primary-btn"
+                    className="ui-button ui-primary ui-full"
                     type="submit"
+                    aria-busy={busy}
                     disabled={!pin || busy || offline}
                   >
                     {m.enter}

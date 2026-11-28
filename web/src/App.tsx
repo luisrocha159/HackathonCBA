@@ -132,7 +132,7 @@ export default function App() {
         </strong>
         <small>{api.state ? m.offlineInfo : m.queueMissing}</small>
       </span>
-      <button onClick={() => void api.retry().catch(() => {})}>
+      <button className="ui-button" onClick={() => void api.retry().catch(() => {})}>
         {m.retry}
       </button>
     </div>
@@ -146,7 +146,7 @@ export default function App() {
         {api.problem && (
           <p role="alert">
             {apiMessage(api.problem, lang)}{" "}
-            <button onClick={() => void api.retry()}>{m.retry}</button>
+            <button className="ui-button" onClick={() => void api.retry()}>{m.retry}</button>
           </p>
         )}
         <Login {...{ lang, setLang }} login={api.login} offline={api.offline} />
@@ -220,7 +220,7 @@ export default function App() {
             <Brand lang={lang} />
           </div>
           <button
-            className="rail-control rail-toggle"
+            className="ui-button ui-icon rail-control rail-toggle"
             aria-controls="side-menu"
             aria-expanded={menu}
             aria-label={menu ? m.closeMenu : m.openMenu}
@@ -256,7 +256,7 @@ export default function App() {
           <div className="user-badge">{role.slice(0, 2).toUpperCase()}</div>
           <strong>{m[role]}</strong>
           <button
-            className="rail-control"
+            className="ui-button ui-icon rail-control"
             aria-label={m.logout}
             onClick={() =>
               void api
@@ -273,7 +273,7 @@ export default function App() {
       <div className="workspace-body" inert={menu}>
         <header className="topline">
           <button
-            className="show-menu"
+            className="ui-button ui-icon show-menu"
             aria-label={menu ? m.closeMenu : m.openMenu}
             aria-controls="side-menu"
             aria-expanded={menu}

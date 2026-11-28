@@ -67,7 +67,7 @@ function Levels({ state, lang }: { state: State; lang: Language }) {
       tools={
         <span
           className={
-            "adm-chip " + (state.alerts.length ? "is-amber" : "is-green")
+            "status-chip " + (state.alerts.length ? "is-amber" : "is-green")
           }
         >
           <Boxes size={14} />
@@ -101,7 +101,7 @@ function Levels({ state, lang }: { state: State; lang: Language }) {
           </div>
         </div>
       )}
-      <a className="adm-link" href="#inventory">
+      <a className="ui-button ui-text" href="#inventory">
         {t("seeInventory")}
         <ArrowRight size={16} />
       </a>
@@ -115,7 +115,7 @@ function Sold({ state, lang }: DataProps) {
     <Section
       title={t("unitsSold")}
       subtitle={t("unitsConfirmed")}
-      tools={<span className="adm-chip">{t("menu")}</span>}
+      tools={<span className="status-chip">{t("menu")}</span>}
     >
       <div className="adm-sales-list">
         {state.products.map((p) => (
@@ -214,14 +214,14 @@ export function Panel({ state, lang, actions, offline, compact }: PageProps) {
     <>
       <Heading title={t("panel")} description={t("panelIntro")}>
         <button
-          className="adm-btn"
+          className="ui-button ui-danger"
           disabled={offline}
           onClick={() => setClosing(true)}
         >
           <Clock3 />
           {t("closeDay")}
         </button>
-        <a className="adm-btn adm-primary" href="#cash">
+        <a className="ui-button ui-primary" href="#cash">
           <Plus />
           {t("sell")}
         </a>
@@ -286,7 +286,7 @@ export function Panel({ state, lang, actions, offline, compact }: PageProps) {
       <Section
         title={t("latest")}
         tools={
-          <a className="adm-link" href="#cash">
+          <a className="ui-button ui-text" href="#cash">
             {t("sell")}
             <ArrowUpRight size={16} />
           </a>

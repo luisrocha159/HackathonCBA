@@ -108,7 +108,7 @@ export function PurchaseReview({
           </select>
         </label>
         <button
-          className="adm-btn"
+          className="ui-button"
           data-testid="ai-generate-purchases"
           disabled={busy}
           onClick={() => {
@@ -182,17 +182,18 @@ export function PurchaseReview({
       )}
       {draft ? (
         <button
-          className="adm-btn adm-primary"
+          className="ui-button ui-primary"
           disabled={offline || busy || !fresh}
           onClick={() => void save()}
           data-testid="ai-save-purchases"
+          aria-busy={busy}
         >
           {t("saveProposal")}
         </button>
       ) : (
         <div className="adm-buttons">
           <button
-            className="adm-btn adm-primary"
+            className="ui-button ui-primary"
             data-testid="ai-approve-purchases"
             disabled={
               offline || !pending || !data?.items.some((i) => i.recommended > 0)
@@ -203,7 +204,7 @@ export function PurchaseReview({
             {t("approve")}
           </button>
           <button
-            className="adm-btn"
+            className="ui-button ui-reject"
             data-testid="ai-reject-purchases"
             disabled={offline || !pending}
             onClick={() => pending && onReview(pending.id, "Rechazada")}

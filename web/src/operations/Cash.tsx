@@ -168,6 +168,7 @@ export function Cash({
         </div>
         <div className="ops-tabs" role="group" aria-label={t.cashTitle}>
           <button
+            className="ui-button ui-segment"
             data-testid="cash-new"
             aria-pressed={tab === "new"}
             onClick={() => setTab("new")}
@@ -176,6 +177,7 @@ export function Cash({
             {t.newOrder}
           </button>
           <button
+            className="ui-button ui-segment"
             data-testid="cash-active"
             aria-pressed={tab === "orders"}
             onClick={() => setTab("orders")}
@@ -203,7 +205,7 @@ export function Cash({
       ) : (
         <div className="ops-pos">
           {quantity > 0 && (
-            <button className="ops-jump ops-primary" onClick={jump}>
+            <button className="ui-button ui-primary ops-cart-jump" onClick={jump}>
               <ShoppingBasket size={17} />
               {t.review} <b>{totalText}</b>
             </button>

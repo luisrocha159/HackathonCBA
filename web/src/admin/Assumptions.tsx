@@ -214,7 +214,7 @@ export function Assumptions(props: PageProps & { plan: Plan }) {
                   <th scope="row">
                     {info.title}
                     <small>{a.key}</small>
-                    <span className="adm-chip is-amber">
+                    <span className="status-chip is-amber">
                       {t(a.origin === "supuesto" ? "assumption" : "official")}
                     </span>
                   </th>
@@ -226,7 +226,7 @@ export function Assumptions(props: PageProps & { plan: Plan }) {
                   </td>
                   <td>
                     <button
-                      className="adm-btn"
+                      className="ui-button"
                       data-testid={"ai-assumption-" + a.key}
                       onClick={() => setSelected(a)}
                     >

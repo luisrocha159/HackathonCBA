@@ -15,7 +15,7 @@ export function UpdateNotice({ lang }: { lang: Language }) {
   return refresh ? (
     <aside className="network" role="status">
       {updateAvailable}{" "}
-      <button onClick={() => void refresh()}>{updateNow}</button>
+      <button className="ui-button" onClick={() => void refresh()}>{updateNow}</button>
     </aside>
   ) : null;
 }

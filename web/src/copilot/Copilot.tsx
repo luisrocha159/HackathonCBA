@@ -107,7 +107,7 @@ export function Copilot({
         <h2>
           <MessageSquareText size={18} /> {t.title}
         </h2>
-        <span className="adm-chip" data-testid="copilot-mode">
+        <span className="status-chip" data-testid="copilot-mode">
           {response.mode === "llm"
             ? t.verified + " · " + response.model
             : t.local}
@@ -154,10 +154,11 @@ export function Copilot({
           />
         </label>
         <button
-          className="adm-btn"
+          className="ui-button ui-primary"
           type="submit"
           data-testid="copilot-ask"
           disabled={current.pending}
+          aria-busy={current.pending}
         >
           {current.pending ? t.wait : t.send}
         </button>

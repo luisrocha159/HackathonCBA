@@ -39,6 +39,7 @@ export function Cart({
       <div role="group" aria-label={t.chooseTable}>
         {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
           <button
+            className="ui-button ui-segment"
             key={n}
             data-testid={"table-" + n}
             disabled={busy}
@@ -82,6 +83,7 @@ export function Cart({
       <div className="ops-cart-content">
         <div className="ops-mode" aria-label={t.location} role="group">
           <button
+            className="ui-button ui-segment"
             data-testid="mode-mesa"
             disabled={busy}
             aria-pressed={draft.mode === "mesa"}
@@ -91,6 +93,7 @@ export function Cart({
             {t.table}
           </button>
           <button
+            className="ui-button ui-segment"
             data-testid="mode-llevar"
             disabled={busy}
             aria-pressed={draft.mode === "llevar"}
@@ -132,7 +135,7 @@ export function Cart({
               </div>
             ))
           ) : (
-            <p className="ops-cart-empty">
+            <p className="ops-cart-empty" id={heading + "-empty"}>
               <ReceiptText size={22} />
               {t.emptyCart}
             </p>
@@ -144,8 +147,10 @@ export function Cart({
         </div>
         <button
           type="button"
-          className="ops-primary ops-confirm"
+          className="ui-button ui-primary ui-full ops-checkout"
           data-testid="confirm-order"
+          aria-busy={busy}
+          aria-describedby={!count ? heading + "-empty" : undefined}
           disabled={!count || busy}
           onClick={confirm}
         >

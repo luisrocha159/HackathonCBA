@@ -45,7 +45,7 @@ export function Command(props: OperationProps) {
       <header className="cmd-title">
         <h1>{m.command}</h1>
         <button
-          className="plain-btn"
+          className="ui-button"
           onClick={async () => {
             try {
               if (full) await document.exitFullscreen();
@@ -67,8 +67,9 @@ export function Command(props: OperationProps) {
           </span>
         ))}
         <button
-          className="primary-btn"
+          className="ui-button ui-primary"
           data-testid="command-price"
+          aria-busy={busy}
           disabled={raised || busy || offline}
           onClick={async () => {
             setBusy(true);

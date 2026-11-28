@@ -83,6 +83,7 @@ function DecisionForm({
       lang={lang}
       title={t(approve ? "approve" : "reject") + " · " + text(review.module)}
       help={review.help}
+      danger={!approve}
       onClose={onClose}
       submitLabel={
         review.module === "purchases" && approve
@@ -215,7 +216,7 @@ function ModuleCard({
           <p>
             <b>{t("assumptions")}</b> · {t(assumptions[module])}
           </p>
-          <button className="adm-link" onClick={onAssumptions}>
+          <button className="ui-button ui-text" onClick={onAssumptions}>
             {t("sensitivityLink")}
           </button>
         </div>
@@ -243,7 +244,7 @@ function DecisionButtons({
           text = t(approve ? "approve" : "reject");
         return (
           <button
-            className={"adm-btn" + (approve ? " adm-primary" : "")}
+            className={approve ? "ui-button ui-primary" : "ui-button ui-reject"}
             key={d}
             aria-label={text + " · " + name}
             data-testid={
@@ -350,7 +351,7 @@ export function Intelligence(props: PageProps) {
       <nav className="adm-tabs plan-tabs" aria-label={t("tabLabel")}>
         {tabs.map((v) => (
           <button
-            className={tab === v ? "selected" : ""}
+            className="ui-button ui-segment"
             aria-current={tab === v ? "page" : undefined}
             key={v}
             data-testid={"ai-tab-" + v}
@@ -396,7 +397,7 @@ export function Intelligence(props: PageProps) {
                       {t("partialOfficialDay")}{" "}
                       <button
                         type="button"
-                        className="adm-link"
+                        className="ui-button ui-text"
                         onClick={() => setTab("comparison")}
                       >
                         {t("comparison")}
@@ -551,7 +552,7 @@ export function Intelligence(props: PageProps) {
               onAssumptions={edit}
             >
               <button
-                className="adm-btn"
+                className="ui-button"
                 data-testid="ai-register-count"
                 disabled={offline}
                 onClick={() => setCountOpen(true)}
@@ -609,7 +610,7 @@ export function Intelligence(props: PageProps) {
                       {term(lang, r.status)}
                       {r.status === "Pendiente" && (
                         <button
-                          className="adm-link"
+                          className="ui-button ui-reject"
                           aria-label={legacy("reject") + " #" + r.id}
                           disabled={offline}
                           onClick={() =>

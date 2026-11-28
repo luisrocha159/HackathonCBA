@@ -213,7 +213,7 @@ export function Costs(props: PageProps) {
     <>
       <Heading title={t("costs")} description={t("costsIntro")}>
         <button
-          className="adm-btn adm-primary"
+          className="ui-button ui-primary"
           disabled={props.offline}
           onClick={() => setOpen(true)}
         >
@@ -256,7 +256,7 @@ export function Costs(props: PageProps) {
                   <strong>{pct(lang, p.margin)}</strong>
                 </td>
                 <td>
-                  <span className={"adm-chip " + (delta < 0 ? "is-amber" : "")}>
+                  <span className={"status-chip " + (delta < 0 ? "is-amber" : "")}>
                     {p.exactBaseCost === p.exactCost
                       ? t("noChange")
                       : percentagePoints(lang, delta)}
@@ -294,7 +294,7 @@ export function Costs(props: PageProps) {
                 <td>
                   <span
                     className={
-                      "adm-chip " + (p.referenceOnly ? "is-amber" : "")
+                      "status-chip " + (p.referenceOnly ? "is-amber" : "")
                     }
                   >
                     {t(p.origin === "paquete" ? "reference" : "registered")}

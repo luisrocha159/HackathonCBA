@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./buttons.css";
 @theme {
   --color-primary: var(--primary);
   --color-surface: var(--canvas);
@@ -39,10 +40,6 @@ select {
 button:enabled,
 a {
   cursor: pointer;
-}
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
 }
 a {
   text-decoration: none;
@@ -121,14 +118,7 @@ svg {
 }
 .languages button {
   width: 45px;
-  border: 0;
-  border-radius: var(--radius-segment);
-  font-size: 13px;
-  font-weight: 600;
-}
-.languages button[aria-pressed="true"] {
-  background: var(--primary-language-active);
-  color: var(--on-primary-language);
+  padding: 0;
 }
 .entry-layout {
   width: min(1240px, 92%);
@@ -191,6 +181,9 @@ svg {
   gap: 14px;
 }
 .station {
+  --button-bg: var(--surface-card);
+  --button-ink: var(--ink);
+  --button-edge: var(--control-station);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -199,16 +192,6 @@ svg {
   text-align: left;
   min-height: 164px;
   padding: 21px;
-  background: var(--surface-card);
-  border: 1px solid var(--control-station);
-  border-radius: var(--radius-station);
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-.station:hover {
-  border-color: var(--control-station-hover);
-  background: var(--surface-tint);
 }
 .station-symbol {
   display: grid;
@@ -294,12 +277,6 @@ svg {
   letter-spacing: 0.35em;
   font-size: 22px;
 }
-.x,
-.show-menu {
-  width: 44px;
-  display: inline-grid;
-  place-items: center;
-}
 .x {
   position: absolute;
   right: 12px;
@@ -311,38 +288,9 @@ svg {
   gap: 6px;
   margin: 10px 0;
 }
-.keypad button,
-.plain-btn {
-  border: 1px solid var(--control-keypad);
-  background: var(--surface-card);
-  border-radius: var(--radius-control);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  color: var(--action-ink-keypad);
-}
 .keypad button {
   font-size: 21px;
   font-weight: 600;
-}
-.plain-btn,
-.primary-btn {
-  padding: 8px 15px;
-  font-weight: 600;
-  font-size: 14px;
-}
-.primary-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  background: var(--primary);
-  color: var(--on-primary-action);
-  border-radius: var(--radius-button);
-}
-.pin-dialog .primary-btn {
-  width: 100%;
 }
 .workspace {
   --rail-width: 70px;
@@ -527,10 +475,6 @@ svg {
   align-items: center;
   gap: 10px;
 }
-.network button {
-  text-decoration: underline;
-  font-weight: bold;
-}
 .skip {
   position: fixed;
   left: 10px;
@@ -706,10 +650,6 @@ svg {
   .cmd-title {
     align-items: flex-start;
   }
-  .cmd-title .plain-btn {
-    font-size: 12px;
-    padding: 5px;
-  }
   .cmd-title h1 {
     font-size: 28px;
   }
@@ -718,8 +658,8 @@ svg {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
   }
 }
 

@@ -79,7 +79,7 @@ function StockTable({ state, lang }: { state: State; lang: Language }) {
             />
           </label>
           <button
-            className={"adm-btn " + (onlyLow ? "adm-selected" : "")}
+            className="ui-button ui-segment"
             aria-pressed={onlyLow}
             onClick={() => setOnlyLow(!onlyLow)}
           >
@@ -139,7 +139,7 @@ function StockTable({ state, lang }: { state: State; lang: Language }) {
         <div>
           <Empty>{t("noResults")}</Empty>
           <button
-            className="adm-link"
+            className="ui-button ui-text"
             onClick={() => {
               setSearch("");
               setOnlyLow(false);
@@ -250,7 +250,7 @@ function PurchaseList({
               </div>
               <span
                 className={
-                  "adm-chip " +
+                  "status-chip " +
                   (p.status === "Pendiente" ? "is-amber" : "is-green")
                 }
               >
@@ -280,7 +280,7 @@ function PurchaseList({
               </div>
               {p.status === "Pendiente" && (
                 <button
-                  className="adm-btn adm-primary"
+                  className="ui-button ui-primary"
                   disabled={offline}
                   onClick={() => onReceive(p.id)}
                 >
@@ -363,7 +363,7 @@ export function Inventory(props: PageProps) {
     <>
       <Heading title={t("inventory")} description={t("inventoryIntro")}>
         <button
-          className="adm-btn"
+          className="ui-button"
           disabled={offline}
           onClick={() => setForm("waste")}
         >
@@ -371,7 +371,7 @@ export function Inventory(props: PageProps) {
           {t("logWaste")}
         </button>
         <button
-          className="adm-btn adm-primary"
+          className="ui-button ui-primary"
           disabled={offline}
           onClick={() => setForm("purchase")}
         >
@@ -382,7 +382,7 @@ export function Inventory(props: PageProps) {
       <nav className="adm-tabs" aria-label={t("inventory")}>
         {tabs.map(({ id, icon: Icon }) => (
           <button
-            className={tab === id ? "selected" : ""}
+            className="ui-button ui-segment"
             aria-pressed={tab === id}
             onClick={() => setTab(id)}
             key={id}
@@ -426,7 +426,7 @@ export function Inventory(props: PageProps) {
             await actions.recibirCompra({ id: receiving });
           }}
         >
-          <span className="adm-chip is-amber">
+          <span className="status-chip is-amber">
             <ArrowDownLeft size={15} />
             {t("pendingReceive")}
           </span>

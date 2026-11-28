@@ -76,7 +76,7 @@
   color: var(--primary);
   font-weight: 700;
 }
-.plan-detail-body .adm-link {
+.plan-detail-body .ui-text {
   justify-self: start;
 }
 .plan-line {

@@ -151,7 +151,7 @@ export function Modal({
           <h2>{title}</h2>
           <button
             type="button"
-            className="adm-icon-button"
+            className="ui-button ui-icon"
             aria-label={t("cancel")}
             onClick={onClose}
             disabled={busy}
@@ -170,7 +170,7 @@ export function Modal({
         )}
         <div className="adm-dialog-actions">
           <button
-            className="adm-btn"
+            className="ui-button"
             type="button"
             onClick={onClose}
             disabled={busy}
@@ -178,7 +178,8 @@ export function Modal({
             {t("cancel")}
           </button>
           <button
-            className={"adm-btn " + (danger ? "adm-danger" : "adm-primary")}
+            className={danger ? "ui-button ui-danger" : "ui-button ui-primary"}
+            aria-busy={busy}
             disabled={offline || submitDisabled || busy}
             type="submit"
           >

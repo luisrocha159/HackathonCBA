@@ -29,11 +29,3 @@
 .local-queue article p {
   margin: 3px 0;
 }
-.local-queue-actions button {
-  min-height: 44px;
-  border: 1px solid var(--control-queue-button);
-  border-radius: var(--radius-compact);
-  padding: 0 12px;
-  background: var(--surface-elevated);
-  color: var(--ink-queue-button);
-}

@@ -28,8 +28,9 @@ function Stepper({
 }) {
   const t = copy[lang];
   return (
-    <div className="ops-stepper">
+    <div className="quantity-control">
       <button
+        className="ui-button ui-icon ui-quantity"
         type="button"
         disabled={!value || busy}
         aria-label={t.minus + " " + name}
@@ -39,6 +40,7 @@ function Stepper({
       </button>
       <output aria-label={t.quantity + " " + name}>{value}</output>
       <button
+        className="ui-button ui-icon ui-quantity"
         type="button"
         data-testid={"add-" + id}
         disabled={busy}
@@ -90,6 +92,7 @@ export function Menu({
           <div className="ops-filters" role="group" aria-label={t.menu}>
             {groups.map(({ key, title, Icon }) => (
               <button
+                className="ui-button ui-segment"
                 type="button"
                 key={key}
                 aria-pressed={area === key}
