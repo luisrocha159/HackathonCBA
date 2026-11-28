@@ -1,5 +1,6 @@
 import type { Lang } from "../types";
 const words = {
+  details: ["Ver cómo se estima el impacto", "See how impact is estimated"],
   overview: ["Impacto mensual proyectado", "Projected monthly impact"],
   scope: [
     "Margen recuperado al cambiar precios + menor caducidad simulada. El margen de ventas por faltantes se informa por separado porque depende de esas mismas ventas. El valor detectado en conteos y el tiempo quedan fuera del total.",

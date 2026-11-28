@@ -1,0 +1,489 @@
+{
+  "navegador": "158.0.8127.88",
+  "url": "http://127.0.0.1:4817",
+  "lecturasRemotasEstado": 1,
+  "comprobaciones": [
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 169,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 169,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 169,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 169,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 221,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "stock",
+      "audit": {
+        "nText": 221,
+        "minText": 5.8783062138172,
+        "nTargets": 38,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "moves",
+      "audit": {
+        "nText": 161,
+        "minText": 5.8783062138172,
+        "nTargets": 13,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "waste",
+      "audit": {
+        "nText": 63,
+        "minText": 5.8783062138172,
+        "nTargets": 11,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "vista": "purchases",
+      "audit": {
+        "nText": 126,
+        "minText": 5.8783062138172,
+        "nTargets": 12,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    }
+  ],
+  "muestras": [
+    "es-1440-stock.png",
+    "es-1440-moves.png",
+    "es-1440-historial-oficial.png",
+    "es-1440-waste.png",
+    "es-1440-purchases.png",
+    "en-1440-stock.png",
+    "en-1440-moves.png",
+    "en-1440-historial-oficial.png",
+    "en-1440-waste.png",
+    "en-1440-purchases.png",
+    "es-1024-stock.png",
+    "es-1024-moves.png",
+    "es-1024-waste.png",
+    "es-1024-purchases.png",
+    "en-1024-stock.png",
+    "en-1024-moves.png",
+    "en-1024-waste.png",
+    "en-1024-purchases.png",
+    "es-390-stock.png",
+    "es-390-fila-insumo.png",
+    "es-390-moves.png",
+    "es-390-waste.png",
+    "es-390-purchases.png",
+    "es-390-compra-vacia.png",
+    "es-390-precios-proveedor.png",
+    "en-390-stock.png",
+    "en-390-fila-insumo.png",
+    "en-390-moves.png",
+    "en-390-waste.png",
+    "en-390-purchases.png",
+    "en-390-compra-vacia.png",
+    "en-390-precios-proveedor.png",
+    "local-390-movimientos-interceptados-es.png",
+    "local-390-movimientos-interceptados-en.png"
+  ],
+  "fixture": {
+    "origen": "Estado de prueba interceptado en Playwright, independiente de Supabase",
+    "movimientos": 5,
+    "fechas": 2,
+    "filtros": [
+      "tipo",
+      "insumo"
+    ],
+    "conteos": 1,
+    "mermaJornada": 1,
+    "compras": [
+      "Pendiente",
+      "Recibida"
+    ],
+    "formularioPorFila": [
+      "Registrar merma",
+      "Comprar"
+    ],
+    "recepcion": "se abrió la confirmación",
+    "plan": "navegó a Inteligencia con Plan del día seleccionado"
+  },
+  "estadoReal": {
+    "jornada": "2026-11-28",
+    "insumos": 13,
+    "pedidosHistoricos": [
+      98,
+      99,
+      100
+    ],
+    "mermasHistoricas": 6,
+    "preciosPaquete": 10,
+    "movimientosJornada": 0,
+    "mermasJornada": 0,
+    "compras": 0
+  },
+  "alzaRegistradaInterceptada": "Compras conserva la comparación y el historial oficial conserva únicamente precios del paquete.",
+  "erroresConsola": 0,
+  "rpcEscritura": 0
+}

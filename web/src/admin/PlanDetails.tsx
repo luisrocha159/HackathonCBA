@@ -20,13 +20,15 @@ export function Measures({ values }: { values: [string, ReactNode][] }) {
 export function DemandDetails({ plan, lang }: { plan: Plan; lang: Lang }) {
   const t = planText(lang),
     f = plan.demand;
-  const interval = (v: { mean: number; p10: number; p90: number }) =>
-    number(lang, v.mean, 1) +
-    " [" +
-    number(lang, v.p10) +
-    "–" +
-    number(lang, v.p90) +
-    "]";
+  const interval = (v: { mean: number; p10: number; p90: number }) => (
+    <>
+      <span>{number(lang, v.mean, 1)}</span>
+      <small>
+        {t("likelyFrom")} {number(lang, v.p10)} {t("likelyTo")}{" "}
+        {number(lang, v.p90)}
+      </small>
+    </>
+  );
   return (
     <>
       <p>{t("demandMethod")}</p>

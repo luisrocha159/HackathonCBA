@@ -1,0 +1,276 @@
+{
+  "navegador": "158.0.8127.88",
+  "url": "http://127.0.0.1:4817",
+  "lecturasRemotasEstado": 1,
+  "comprobaciones": [
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "sin-alza-real",
+      "audit": {
+        "nText": 164,
+        "minText": 5.8783062138172,
+        "nTargets": 8,
+        "minHeight": 44,
+        "minRing": 5.303518275017038,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1440,
+        "viewport": 1440
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 390,
+        "viewport": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "estado": "alza-interceptada",
+      "audit": {
+        "nText": 195,
+        "minText": 5.8783062138172,
+        "nTargets": 10,
+        "minHeight": 44,
+        "minRing": 5.7554312816994555,
+        "width": 390,
+        "viewport": 390
+      }
+    }
+  ],
+  "muestras": [
+    "es-1440-sin-alza-real.png",
+    "en-1440-sin-alza-real.png",
+    "es-1024-sin-alza-real.png",
+    "en-1024-sin-alza-real.png",
+    "es-390-sin-alza-real.png",
+    "es-390-sin-alza-real-margenes.png",
+    "es-390-sin-alza-real-historial.png",
+    "en-390-sin-alza-real.png",
+    "en-390-sin-alza-real-margenes.png",
+    "en-390-sin-alza-real-historial.png",
+    "es-1440-alza-interceptada.png",
+    "es-1440-alza-interceptada-receta.png",
+    "en-1440-alza-interceptada.png",
+    "en-1440-alza-interceptada-receta.png",
+    "es-1024-alza-interceptada.png",
+    "en-1024-alza-interceptada.png",
+    "es-390-alza-interceptada.png",
+    "es-390-alza-interceptada-margenes.png",
+    "es-390-alza-interceptada-historial.png",
+    "es-390-alza-interceptada-receta.png",
+    "es-390-alza-interceptada-formulario.png",
+    "en-390-alza-interceptada.png",
+    "en-390-alza-interceptada-margenes.png",
+    "en-390-alza-interceptada-historial.png",
+    "en-390-alza-interceptada-receta.png",
+    "en-390-alza-interceptada-formulario.png"
+  ],
+  "estadoReal": {
+    "jornada": "2026-11-28",
+    "precioCarneBsKg": 48,
+    "productos": 5,
+    "precios": 10
+  },
+  "alzaInterceptada": {
+    "origen": "Respuesta de obtener_estado interceptada solo en Playwright",
+    "antesBsKg": 48,
+    "despuesBsKg": 56,
+    "platos": [
+      {
+        "id": "PROD-01",
+        "costo": 12.52,
+        "margen": 55.3,
+        "caidaPp": -4
+      },
+      {
+        "id": "PROD-02",
+        "costo": 17,
+        "margen": 51.4,
+        "caidaPp": -4.6
+      },
+      {
+        "id": "PROD-03",
+        "costo": 10.43,
+        "margen": 52.6,
+        "caidaPp": -4
+      }
+    ],
+    "trancapechoExacto": [
+      9.545,
+      10.425
+    ]
+  },
+  "erroresConsola": 0,
+  "rpcEscritura": 0
+}

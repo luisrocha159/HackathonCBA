@@ -1,0 +1,594 @@
+{
+  "navegador": "158.0.8127.88",
+  "url": "http://127.0.0.1:4817",
+  "lecturasRemotasEstado": 1,
+  "consultasInterceptadas": 12,
+  "pruebas": [
+    {
+      "lang": "es",
+      "viewport": [
+        1440,
+        900
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1440,
+          "viewport": 1440
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1440,
+          "viewport": 1440
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1440,
+          "viewport": 1440
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1024,
+          "viewport": 1024
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.7554312816994555,
+          "width": 1024,
+          "viewport": 1024
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.3856880728287155,
+          "width": 1024,
+          "viewport": 1024
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "poses": [
+        "greeting",
+        "thinking",
+        "happy",
+        "alert",
+        "calm"
+      ],
+      "tarjetas": 4,
+      "pestanas": 5,
+      "centroDeMando": true,
+      "auditoria": [
+        {
+          "tab": "respuesta-verificada",
+          "nText": 84,
+          "minText": 5.8783062138172,
+          "nTargets": 34,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "respuesta-local",
+          "nText": 86,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "assumptions",
+          "nText": 706,
+          "minText": 5.705649722635787,
+          "nTargets": 75,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "comparison",
+          "nText": 149,
+          "minText": 5.8783062138172,
+          "nTargets": 5,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "impact",
+          "nText": 25,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "usage",
+          "nText": 17,
+          "minText": 6.379196924008546,
+          "nTargets": 7,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        },
+        {
+          "tab": "plan",
+          "nText": 87,
+          "minText": 5.8783062138172,
+          "nTargets": 36,
+          "minHeight": 44,
+          "minRing": 5.303518275017038,
+          "width": 390,
+          "viewport": 390
+        }
+      ]
+    }
+  ],
+  "muestras": [
+    "es-1440-plan.png",
+    "es-1440-tarjetas.png",
+    "es-1440-respuesta-verificada.png",
+    "es-1440-assumptions.png",
+    "es-1440-comparison.png",
+    "es-1440-impact.png",
+    "es-1440-usage.png",
+    "es-1440-centro-mando.png",
+    "en-1440-plan.png",
+    "en-1440-tarjetas.png",
+    "en-1440-respuesta-verificada.png",
+    "en-1440-assumptions.png",
+    "en-1440-comparison.png",
+    "en-1440-impact.png",
+    "en-1440-usage.png",
+    "en-1440-centro-mando.png",
+    "es-1024-plan.png",
+    "es-1024-tarjetas.png",
+    "es-1024-assumptions.png",
+    "es-1024-comparison.png",
+    "es-1024-impact.png",
+    "es-1024-usage.png",
+    "en-1024-plan.png",
+    "en-1024-tarjetas.png",
+    "en-1024-assumptions.png",
+    "en-1024-comparison.png",
+    "en-1024-impact.png",
+    "en-1024-usage.png",
+    "es-390-plan.png",
+    "es-390-tarjetas.png",
+    "es-390-respuesta-verificada.png",
+    "es-390-assumptions.png",
+    "es-390-comparison.png",
+    "es-390-impact.png",
+    "es-390-usage.png",
+    "es-390-centro-mando.png",
+    "en-390-plan.png",
+    "en-390-tarjetas.png",
+    "en-390-respuesta-verificada.png",
+    "en-390-assumptions.png",
+    "en-390-comparison.png",
+    "en-390-impact.png",
+    "en-390-usage.png",
+    "en-390-centro-mando.png",
+    "chefcito-cinco-expresiones.png"
+  ],
+  "movimientoReducido": "El saludo se anima con movimiento permitido y permanece quieto con movimiento reducido.",
+  "offline": "Chefcito usó la copia de la sesión al cortar la conexión",
+  "erroresConsola": 0,
+  "rpcEscritura": 0,
+  "consultasReales": 0
+}

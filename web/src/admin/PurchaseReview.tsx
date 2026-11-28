@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
-import { Check, ClipboardList, X } from "lucide-react";
+import { ArrowRight, Check, ClipboardList, X } from "lucide-react";
 import { recommend } from "../ai/plan";
-import { cash, itemName, quantity, term, translator } from "../i18n";
+import { serviceTime } from "../ai/model-state";
+import { cash, itemName, quantity, translator } from "../i18n";
 import { planText } from "../i18n/plan";
 import { apiMessage } from "../errors";
-import type { PurchaseProposal } from "../types";
+import type { PurchaseProposal, State } from "../types";
 import type { Plan } from "./PlanHeadlines";
 import type { PageProps } from "./settings";
 import { PurchaseDetails } from "./PlanDetails";
-import { DataTable, Notice } from "./ui";
+import { inventoryText, type Language } from "./messages";
+import { DataTable, Notice, Section } from "./ui";
 export type Decision = "Aprobada" | "Rechazada";
 type Draft = { version: number; asOf: string; horizon: number; day: string };
 const storageKey = "valle-purchase-preview";
@@ -212,11 +214,66 @@ export function PurchaseReview({
             <X size={16} />
             {t("reject")}
           </button>
-          {pending && <small>{term(lang, pending.status)}</small>}
         </div>
       )}
       {!draft && !pending && <small>{text("saveFirst")}</small>}
       {error && <Notice text={apiMessage(error, lang)} error />}
     </div>
+  );
+}
+
+export function PurchaseSuggestion({
+  state,
+  lang,
+}: {
+  state: State;
+  lang: Language;
+}) {
+  const t = inventoryText(lang);
+  const labels = planText(lang);
+  const proposal = useMemo(
+    () => recommend(state, 1, serviceTime(state)),
+    [state],
+  );
+  const lines = proposal.items.filter(
+    (line) => line.recommended || line.traditional,
+  );
+  return (
+    <Section
+      className="inventory-suggestion"
+      title={t("suggestion")}
+      subtitle={t("suggestionIntro")}
+      tools={
+        <a className="ui-button ui-primary" href="#intelligence">
+          {t("review")} <ArrowRight aria-hidden="true" />
+        </a>
+      }
+    >
+      {lines.length ? (
+        <DataTable
+          label={t("suggestion")}
+          columns={[
+            labels("ingredient"),
+            labels("traditional"),
+            labels("next"),
+          ]}
+        >
+          {lines.map((line) => (
+            <tr key={line.id}>
+              <th scope="row">{itemName(lang, line.id, line.name)}</th>
+              <td>{quantity(lang, line.traditional, line.unit)}</td>
+              <td>
+                <strong>{quantity(lang, line.recommended, line.unit)}</strong>
+              </td>
+            </tr>
+          ))}
+        </DataTable>
+      ) : (
+        <p>{t("noSuggestion")}</p>
+      )}
+      <p className="inventory-suggestion-total">
+        {labels("estimate")} <strong>{cash(lang, proposal.total)}</strong>
+      </p>
+    </Section>
   );
 }

@@ -2,6 +2,14 @@ import type { Lang } from "../types";
 
 const copy = {
   title: ["Costo de operar", "Operating cost"],
+  oneLocation: [
+    "Presupuesto mensual para un local",
+    "Monthly budget for one location",
+  ],
+  budgetDetails: [
+    "Ver desglose y escenarios por local",
+    "See cost breakdown and location scenarios",
+  ],
   monthly: [
     "Presupuesto mensual en USD para un restaurante en operación.",
     "Monthly budget in USD for a restaurant in service.",
@@ -15,7 +23,10 @@ const copy = {
     "queries with reported cost in the phase 4 DeepSeek benchmark",
   ],
   daily: ["Consultas por día y local", "Daily queries per location"],
-  assumption: ["Supuesto editable en Supuestos", "Editable in Assumptions"],
+  assumption: [
+    "Supuesto editable en Ajustes del negocio",
+    "Editable in Business settings",
+  ],
   formula: [
     "USD por consulta × consultas por día y local × 30 días × locales",
     "USD per query × daily queries per location × 30 days × locations",

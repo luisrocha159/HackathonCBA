@@ -1,0 +1,438 @@
+.costs-page {
+  display: grid;
+  gap: var(--space-admin-gap);
+  min-width: 0;
+}
+
+.costs-impact {
+  display: grid;
+  gap: 12px;
+}
+
+.costs-status {
+  display: grid;
+  align-items: center;
+  gap: 8px 14px;
+  border: 1px solid var(--line-admin);
+  border-radius: var(--radius-card);
+  padding: clamp(12px, 1.7vw, 22px);
+}
+
+.costs-status h2 {
+  font-size: clamp(20px, 2vw, 29px);
+}
+
+.costs-status-stable {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  background: var(--surface-tint);
+}
+
+.costs-status-stable > svg {
+  color: var(--success);
+}
+
+.costs-status-change {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  background: var(--warning-soft-chip);
+  border-color: var(--warning-border);
+  color: var(--warning-chip);
+}
+
+.costs-change-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.costs-status-change p,
+.costs-change-values time {
+  color: var(--warning-chip);
+  font-size: 13px;
+}
+
+.costs-change-values {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: end;
+}
+
+.costs-change-values > span {
+  font-family: var(--type-display);
+  font-size: clamp(18px, 1.95vw, 29px);
+  font-weight: 700;
+  line-height: 1.14;
+}
+
+.costs-change-values strong {
+  color: inherit;
+}
+
+.costs-compare {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.costs-compare > span,
+.costs-compare > strong {
+  white-space: nowrap;
+}
+
+.costs-impact-grid,
+.costs-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.costs-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 9px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line-admin);
+  border-radius: var(--radius-group);
+  background: var(--surface-card);
+}
+
+.costs-impact-card {
+  border-top: 3px solid var(--warning-border);
+  grid-template-rows: auto 1fr auto;
+}
+
+.costs-card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.costs-card-head > :first-child {
+  min-width: 0;
+}
+
+.adm .costs-card h3 {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.costs-delta {
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.costs-product-metrics {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.costs-product-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  padding: 4px 0;
+}
+
+.costs-product-metrics dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.costs-product-metrics dd {
+  font-size: 14px;
+}
+
+.costs-suggest {
+  justify-self: start;
+  margin-block-start: 0;
+}
+
+.costs-chart-legend {
+  display: flex;
+  gap: 9px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.costs-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.costs-chart-legend i {
+  width: 17px;
+  height: 10px;
+  border-radius: var(--radius-badge);
+}
+
+.costs-chart-base {
+  fill: var(--accent-chart-base);
+  background: var(--accent-chart-base);
+}
+
+.costs-chart-current {
+  fill: var(--primary-chart-current);
+  background: var(--primary-chart-current);
+}
+
+.costs-chart-list {
+  display: grid;
+  gap: 9px;
+}
+
+.costs-chart-item {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 3.5fr);
+  align-items: center;
+  gap: 3px 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-table);
+}
+
+.costs-chart-pair {
+  display: grid;
+  gap: 4px;
+}
+
+.costs-chart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8ch;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.costs-chart-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-tint-chart-track);
+  border-radius: var(--radius-badge);
+}
+
+.costs-chart-zero {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.costs-recipes,
+.costs-history {
+  display: grid;
+  gap: 10px;
+}
+
+.costs-recipe,
+.costs-history-group {
+  padding: 10px 12px;
+  border: 1px solid var(--line-admin);
+  border-radius: var(--radius-control);
+}
+
+.costs-recipe-toggle {
+  justify-content: space-between;
+  width: 100%;
+  padding-inline: 5px;
+  font-size: 16px;
+  text-align: start;
+}
+
+.costs-recipe-toggle[aria-expanded="true"] svg,
+.costs-rotate {
+  transform: rotate(180deg);
+}
+
+.costs-composition {
+  display: flex;
+  min-width: 0;
+  height: 12px;
+  gap: 1px;
+  margin: 7px 0 2px;
+  background: var(--surface-tint);
+  border-radius: var(--radius-badge);
+  overflow: hidden;
+}
+
+.costs-composition span {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.costs-portion-0,
+.costs-portion-6 {
+  --costs-portion: var(--primary-chart-current);
+}
+.costs-portion-1,
+.costs-portion-7 {
+  --costs-portion: var(--accent-chart-base);
+}
+.costs-portion-2,
+.costs-portion-8 {
+  --costs-portion: var(--muted-chart);
+}
+.costs-portion-3,
+.costs-portion-9 {
+  --costs-portion: var(--danger);
+}
+.costs-portion-4,
+.costs-portion-10 {
+  --costs-portion: var(--control-field);
+}
+.costs-portion-5,
+.costs-portion-11 {
+  --costs-portion: var(--warning);
+}
+
+.costs-composition span,
+.costs-ingredients i {
+  background-color: var(--costs-portion);
+}
+
+:is(.costs-composition span, .costs-ingredients i):is(
+  .costs-portion-6,
+  .costs-portion-7,
+  .costs-portion-8,
+  .costs-portion-9,
+  .costs-portion-10,
+  .costs-portion-11
+) {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 3px,
+    var(--surface-tint) 3px 4px
+  );
+}
+
+.costs-recipe-line,
+.costs-history-row,
+.costs-exact {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 9px;
+  border-top: 1px solid var(--line-table);
+}
+
+.costs-breakdown {
+  padding-top: 9px;
+  margin-top: 6px;
+}
+
+.costs-recipe-line > div,
+.costs-history-row > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.costs-ingredients i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 3px;
+  border-radius: var(--radius-mark);
+}
+
+.costs-recipe-change,
+.costs-history-change {
+  background: var(--warning-soft-chip);
+  color: var(--warning-chip);
+  border-radius: var(--radius-compact);
+}
+
+.costs-exact {
+  background: var(--surface-tint);
+  border-radius: var(--radius-compact);
+  font-size: 14px;
+}
+
+.costs-history-group h3 {
+  margin: 2px 0 8px;
+}
+
+.costs-history-row time {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.costs-history-price,
+.costs-line-price {
+  justify-items: end;
+  text-align: end;
+}
+
+.costs-form-context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin-block: 12px;
+  padding: 10px;
+  background: var(--surface-tint);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+}
+
+.costs-form-context dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 1050px) {
+  .costs-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .costs-impact-grid,
+  .costs-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .costs-impact-card {
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .costs-impact-card .costs-product-metrics {
+    gap: 0;
+  }
+  .costs-impact-card .costs-product-metrics > div {
+    padding-block: 3px;
+  }
+  .costs-status-stable,
+  .costs-status-change {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .costs-status-stable a,
+  .costs-change-values {
+    grid-column: 2;
+  }
+  .costs-status-stable a {
+    justify-self: start;
+  }
+  .costs-change-values {
+    justify-items: start;
+    text-align: start;
+  }
+  .costs-chart-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .costs-history-price,
+  .costs-line-price {
+    justify-items: start;
+    text-align: start;
+  }
+}

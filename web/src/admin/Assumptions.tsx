@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pencil } from "lucide-react";
+import { Pencil, Search } from "lucide-react";
 import { buildPlan } from "../ai/plan";
 import { dateLabel, itemName, measure } from "../i18n";
 import { planText } from "../i18n/plan";
@@ -188,58 +188,115 @@ function Simulator({
     </Modal>
   );
 }
+const settingsGroups = [
+  "demand",
+  "purchases",
+  "prices",
+  "anomalies",
+  "impact",
+  "chefcitoUsage",
+] as const;
+type SettingsGroup = (typeof settingsGroups)[number];
+
+function settingsGroup(key: string): SettingsGroup {
+  const prefix = key.split(".")[0];
+  if (["base", "weight", "profile", "weekend"].includes(prefix))
+    return "demand";
+  if (["life", "lead", "takeawayShare"].includes(prefix)) return "purchases";
+  if (prefix.startsWith("elasticity") || prefix === "maxIncrease")
+    return "prices";
+  if (
+    ["tolerance", "madMultiplier", "inventoryEventsPerMonth"].includes(prefix)
+  )
+    return "anomalies";
+  return prefix === "queriesPerDay" ? "chefcitoUsage" : "impact";
+}
+
+const searchable = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "");
+
 export function Assumptions(props: PageProps & { plan: Plan }) {
   const { state, lang } = props,
     t = planText(lang);
   const [selected, setSelected] = useState<Assumption | null>(null);
-  const rows = state.assumptions ?? [];
+  const [query, setQuery] = useState("");
+  const search = searchable(query.trim());
+  const rows = (state.assumptions ?? [])
+    .map((row) => ({
+      row,
+      group: settingsGroup(row.key),
+      info: assumptionCopy(lang, row, state),
+    }))
+    .filter(({ row, group, info }) =>
+      searchable(
+        [row.key, t(group), info.title, info.reason].join(" "),
+      ).includes(search),
+    );
   return (
     <>
-      <Section title={t("assumptions")} subtitle={t("sensitivityHelp")}>
+      <Section
+        title={t("businessSettings")}
+        subtitle={t("sensitivityHelp")}
+        tools={
+          <label className="plan-settings-search">
+            <Search size={18} aria-hidden="true" />
+            <input
+              aria-label={t("searchSettings")}
+              placeholder={t("searchSettings")}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+        }
+      >
         {rows.length ? (
-          <DataTable
-            label={t("assumptions")}
-            columns={[
-              t("assumption"),
-              t("value"),
-              t("why"),
-              t("changed"),
-              t("simulate"),
-            ]}
-          >
-            {rows.map((a) => {
-              const info = assumptionCopy(lang, a, state);
-              return (
-                <tr key={a.key}>
-                  <th scope="row">
-                    {info.title}
-                    <small>{a.key}</small>
-                    <span className="status-chip is-amber">
-                      {t(a.origin === "supuesto" ? "assumption" : "official")}
-                    </span>
-                  </th>
-                  <td>{measure(lang, a.value, a.unit, info.unit)}</td>
-                  <td className="plan-prose">{info.reason}</td>
-                  <td>
-                    {dateLabel(lang, a.changedAt)}
-                    <small>{dateLabel(lang, a.changedAt, true)}</small>
-                  </td>
-                  <td>
-                    <button
-                      className="ui-button"
-                      data-testid={"ai-assumption-" + a.key}
-                      onClick={() => setSelected(a)}
-                    >
-                      <Pencil size={15} />
-                      {t("edit")}
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </DataTable>
+          settingsGroups.map((group) => {
+            const items = rows.filter((item) => item.group === group);
+            if (!items.length) return null;
+            return (
+              <div className="plan-settings-group" key={group}>
+                <h3>{t(group)}</h3>
+                <ul>
+                  {items.map(({ row, info }) => (
+                    <li className="plan-setting-row" key={row.key}>
+                      <div>
+                        <strong>{info.title}</strong>
+                        <p>{info.reason}</p>
+                        <small>
+                          {t("changed")} · {dateLabel(lang, row.changedAt)} ·{" "}
+                          {dateLabel(lang, row.changedAt, true)}
+                        </small>
+                      </div>
+                      <div className="plan-setting-value">
+                        <b>{measure(lang, row.value, row.unit, info.unit)}</b>
+                        <span className="status-chip is-amber">
+                          {t(
+                            row.origin === "supuesto"
+                              ? "assumption"
+                              : "official",
+                          )}
+                        </span>
+                        <button
+                          className="ui-button"
+                          data-testid={"ai-assumption-" + row.key}
+                          onClick={() => setSelected(row)}
+                        >
+                          <Pencil aria-hidden="true" />
+                          {t("edit")}
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })
         ) : (
-          <Empty>{t("missing")}</Empty>
+          <Empty>{t(query ? "noMatchingSettings" : "missing")}</Empty>
         )}
       </Section>
       {selected && (
