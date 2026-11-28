@@ -13,6 +13,28 @@
     400 15px/1.4 var(--type-body);
   font-variant-numeric: var(--figures-body);
 }
+.dark-station .rail nav {
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-color: transparent transparent;
+}
+.dark-station .rail:not(.opened) nav {
+  padding-inline: 2px;
+  margin-inline-end: -4px;
+}
+.dark-station .rail:is(:hover, :focus-within) nav {
+  scrollbar-color: var(--station-control) transparent;
+}
+@media (hover: none) {
+  .dark-station .rail nav {
+    scrollbar-color: var(--station-control) transparent;
+  }
+}
+@media (forced-colors: active) {
+  .dark-station .rail nav {
+    scrollbar-color: auto;
+  }
+}
 .ops-root *,
 .ops-dialog * {
   box-sizing: border-box;
