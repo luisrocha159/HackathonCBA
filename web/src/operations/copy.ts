@@ -19,6 +19,10 @@ export const cashCopy = {
   },
 };
 export const stationStates = ["Pendiente", "En preparación", "Listo"] as const;
+export const spokenTicket = {
+  es: { order: "Pedido número", unit: "unidad", units: "unidades" },
+  en: { order: "Order number", unit: "unit", units: "units" },
+};
 export function statusName(text: Labels, status: string) {
   const names: Record<string, string> = {
     Pendiente: text.pending,
