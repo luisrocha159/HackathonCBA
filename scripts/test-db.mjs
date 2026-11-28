@@ -1,0 +1,210 @@
+// Pruebas de integración con sesiones reales. El finally restaura la jornada oficial.
+import assert from "node:assert/strict";
+import { publicClient, station, rpc, reset, state } from "./test-client.mjs";
+import { recommend } from "../web/src/ai/purchases.ts";
+
+const [admin, cash, cook, bar] = await Promise.all(
+  ["admin", "caja", "cocina", "barra"].map(station),
+);
+const anonymous = publicClient();
+const classic = (key, quantity = 1) => ({
+  key,
+  mode: "mesa",
+  table: 3,
+  items: [{ productId: "PROD-01", quantity }],
+});
+const stock = (s, id = "INS-01") =>
+  s.ingredients.find((x) => x.id === id).stock;
+async function official() {
+  const initial = await state(admin);
+  assert.equal(initial.businessDay, "2026-11-28");
+  assert.deepEqual(
+    [
+      initial.products.length,
+      initial.ingredients.length,
+      initial.suppliers.length,
+      initial.prices.length,
+      initial.orders.length,
+      initial.wastes.length,
+    ],
+    [5, 13, 8, 10, 3, 6],
+  );
+  const meals = initial.products.slice(0, 3);
+  assert.equal(meals[2].exactBaseCost, 9.545);
+  assert.equal(initial.products.flatMap((p) => p.recipe).length, 30);
+  await rpc(admin, "aplicar_alza_demo", {});
+  await rpc(admin, "cargar_pedidos_demo", {});
+  const s = await state(admin);
+  assert.equal(s.summary.sales, 504);
+  assert.deepEqual(
+    ["INS-01", "INS-11", "INS-12", "INS-13"].map((id) => stock(s, id)),
+    [440, 500, 44, 92],
+  );
+  assert.deepEqual(
+    s.products.slice(0, 3).map((p) => p.cost),
+    [12.52, 17, 10.43],
+  );
+  assert.equal(s.products[2].exactCost, 10.425);
+  assert.deepEqual(
+    s.products.slice(0, 3).map((p) => p.margin.toFixed(1)),
+    ["55.3", "51.4", "52.6"],
+  );
+  assert.deepEqual(
+    s.products.slice(0, 3).map((p) => p.marginDelta.toFixed(1)),
+    ["-4.0", "-4.6", "-4.0"],
+  );
+  assert.deepEqual(s.alerts.map((i) => i.id).sort(), ["INS-01", "INS-11"]);
+  assert.equal(s.tickets.length, 6);
+  assert.ok(s.tickets.every((t) => Date.parse(t.receivedAt) > 0));
+  assert.equal(
+    s.prices.filter((p) => p.ingredientId === "INS-01" && p.unitCost === 0.056)
+      .length,
+    1,
+  );
+  assert.deepEqual(
+    s.orders
+      .filter((o) => !o.historical)
+      .map((o) => o.id)
+      .sort(),
+    [101, 102, 103],
+  );
+  await assert.rejects(rpc(admin, "cargar_pedidos_demo", {}));
+}
+async function permissions() {
+  for (const [client, area] of [
+    [cook, "Cocina"],
+    [bar, "Barra"],
+    [cash, null],
+  ]) {
+    const s = await state(client);
+    for (const privateKey of [
+      "ingredients",
+      "prices",
+      "alerts",
+      "recommendations",
+      "purchases",
+      "audit",
+    ])
+      assert.equal(s[privateKey].length, 0);
+    assert.ok(
+      !Object.hasOwn(s.summary, "cost") && !Object.hasOwn(s.summary, "margin"),
+    );
+    for (const product of s.products)
+      assert.ok(!("cost" in product) && !("recipe" in product));
+    for (const ticket of s.tickets) {
+      if (area) assert.equal(ticket.area, area);
+      for (const line of ticket.items)
+        assert.ok(!("cost" in line) && !("costUnits" in line));
+    }
+    for (const order of s.orders) {
+      assert.ok(!("cost" in order) && !("consumption" in order));
+      if (area) assert.ok(order.items.every((i) => i.area === area));
+    }
+    await assert.rejects(
+      rpc(client, "cambiar_precio", {
+        ingredientId: "INS-01",
+        supplierId: "PROV-01",
+        unitCost: 0.5,
+      }),
+    );
+    assert.ok((await client.from("insumos").select("id").limit(1)).error);
+  }
+  await assert.rejects(state(anonymous));
+  await assert.rejects(
+    rpc(anonymous, "crear_pedido", classic("anonymous-check")),
+  );
+  for (const table of [
+    "personal",
+    "sincronizacion",
+    "productos",
+    "insumos",
+    "pedidos",
+  ])
+    assert.ok((await anonymous.from(table).select("*").limit(1)).error);
+  const other = (await state(bar)).tickets[0];
+  await assert.rejects(
+    rpc(cook, "avanzar_comanda", { id: other.id, status: "En preparación" }),
+  );
+}
+async function race() {
+  const outcomes = await Promise.allSettled(
+    ["race-left", "race-right"].map((k) =>
+      rpc(cash, "crear_pedido", classic(k, 10)),
+    ),
+  );
+  assert.equal(outcomes.filter((r) => r.status === "fulfilled").length, 1);
+  assert.match(
+    outcomes.find((r) => r.status === "rejected").reason.message,
+    /stock/i,
+  );
+  const s = await state(admin);
+  assert.equal(stock(s), 1100);
+  assert.equal(s.summary.orders, 1);
+  assert.ok(s.ingredients.every((i) => i.stock >= 0));
+}
+async function retryAndCancel() {
+  const payload = classic("same-payload-key");
+  const [a, b] = await Promise.all([
+    rpc(cash, "crear_pedido", payload),
+    rpc(cash, "crear_pedido", payload),
+  ]);
+  assert.equal(a.id, b.id);
+  assert.equal(stock(await state(admin)), 2360);
+  await assert.rejects(rpc(cash, "crear_pedido", classic(payload.key, 2)));
+  await rpc(admin, "aplicar_alza_demo", {});
+  assert.equal(
+    (await state(admin)).orders.find((o) => o.id === a.id).cost,
+    11.4,
+  );
+  await rpc(cash, "cancelar", { id: a.id, reason: "Cambio de mesa" });
+  await assert.rejects(
+    rpc(cash, "cancelar", { id: a.id, reason: "Segundo intento" }),
+  );
+  assert.equal(stock(await state(admin)), 2500);
+}
+async function purchases() {
+  const { id } = await rpc(admin, "crear_compra", {
+    items: [{ ingredientId: "INS-01", quantity: 500 }],
+    reason: "Compra de prueba",
+  });
+  await rpc(admin, "recibir_compra", { id });
+  await assert.rejects(rpc(admin, "recibir_compra", { id }));
+  assert.equal(stock(await state(admin)), 3000);
+  await rpc(admin, "cargar_pedidos_demo", {});
+  const s = await state(admin);
+  const proposal = await rpc(admin, "guardar_recomendacion", {
+    ...recommend(s),
+    version: s.version,
+  });
+  await rpc(admin, "registrar_merma", {
+    ingredientId: "INS-01",
+    quantity: 10,
+    reason: "Recorte adicional",
+  });
+  await assert.rejects(
+    rpc(admin, "revisar_recomendacion", {
+      id: proposal.id,
+      decision: "Aprobada",
+      reason: "Cantidad revisada",
+    }),
+    /desactualizada/i,
+  );
+}
+try {
+  await reset(admin);
+  await official();
+  await permissions();
+  console.log("Escenario oficial, valores exactos y permisos: OK");
+  await reset(admin);
+  await race();
+  console.log("Dos pedidos simultáneos: un ganador y stock íntegro");
+  await reset(admin);
+  await retryAndCancel();
+  console.log("Idempotencia, costo histórico y cancelación: OK");
+  await reset(admin);
+  await purchases();
+  console.log("Recepción única y propuesta desactualizada: OK");
+} finally {
+  await reset(admin);
+  assert.equal((await state(admin)).summary.orders, 0);
+}
