@@ -70,7 +70,7 @@ export function Cash({
       ? money(exact.total, lang)
       : offline || quoteFailed
         ? t.quotePending
-        : t.checkingTotal;
+        : null;
   useEffect(() => saveDraft(draft), [draft]);
   useEffect(() => {
     if (message) {
@@ -208,7 +208,7 @@ export function Cash({
           {quantity > 0 && (
             <button className="ui-button ui-primary ops-cart-jump" onClick={jump}>
               <ShoppingBasket size={17} />
-              {t.review} <b>{totalText}</b>
+              {t.review} {totalText && <b>{totalText}</b>}
             </button>
           )}
           <Menu

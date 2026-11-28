@@ -26,7 +26,7 @@ export function Cart({
   confirm: () => void;
   compact: boolean;
   quote: Quote | null;
-  totalText: string;
+  totalText: string | null;
 }) {
   const t = copy[lang],
     heading = useId();
@@ -124,7 +124,7 @@ export function Cart({
         </div>
         <div className="ops-cart-total">
           <span>{t.total}</span>
-          <strong data-testid="cart-total">{totalText}</strong>
+          <strong data-testid="cart-total" aria-live="polite">{totalText ?? "—"}</strong>
         </div>
         <button
           type="button"

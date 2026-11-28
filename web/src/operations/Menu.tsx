@@ -119,7 +119,16 @@ export function Menu({
         {visible.map((p) => (
           <article key={p.id} className={"ops-product ops-art-" + p.art}>
             <div className="ops-product-image">
-              <FoodArt id={p.id} />
+              <button
+                type="button"
+                className="ui-button ui-text ui-full ops-product-photo"
+                data-testid={"photo-add-" + p.id}
+                aria-label={t.add + " " + productName(t, p)}
+                disabled={busy}
+                onClick={() => change(p.id, 1)}
+              >
+                <FoodArt id={p.id} />
+              </button>
             </div>
             <div className="ops-product-body">
               <h3>{productName(t, p)}</h3>
