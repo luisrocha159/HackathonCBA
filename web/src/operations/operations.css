@@ -170,6 +170,10 @@
   display: block;
   width: 100%;
   height: clamp(90px, 12.1cqw, 153px);
+  object-fit: cover;
+}
+.ops-art-soda .ops-food-art {
+  object-fit: contain;
 }
 .ops-product-body {
   padding: var(--space-product-inset);
