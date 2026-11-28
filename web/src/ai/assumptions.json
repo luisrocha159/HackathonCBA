@@ -1,0 +1,587 @@
+[
+  {
+    "key": "base.PROD-01",
+    "value": 14,
+    "unit": "unid/jornada",
+    "justification": "Estimación inicial de una jornada laborable completa. El paquete contiene bloques parciales de pedidos; el dueño debe calibrarla.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 500
+  },
+  {
+    "key": "weight.PROD-01",
+    "value": 2,
+    "unit": "jornadas",
+    "justification": "Dos jornadas equivalentes moderan la estimación inicial mientras se acumulan cierres reales.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 60
+  },
+  {
+    "key": "base.PROD-02",
+    "value": 5,
+    "unit": "unid/jornada",
+    "justification": "Estimación inicial de una jornada laborable completa. El paquete contiene bloques parciales de pedidos; el dueño debe calibrarla.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 500
+  },
+  {
+    "key": "weight.PROD-02",
+    "value": 2,
+    "unit": "jornadas",
+    "justification": "Dos jornadas equivalentes moderan la estimación inicial mientras se acumulan cierres reales.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 60
+  },
+  {
+    "key": "base.PROD-03",
+    "value": 9,
+    "unit": "unid/jornada",
+    "justification": "Estimación inicial de una jornada laborable completa. El paquete contiene bloques parciales de pedidos; el dueño debe calibrarla.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 500
+  },
+  {
+    "key": "weight.PROD-03",
+    "value": 2,
+    "unit": "jornadas",
+    "justification": "Dos jornadas equivalentes moderan la estimación inicial mientras se acumulan cierres reales.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 60
+  },
+  {
+    "key": "base.PROD-04",
+    "value": 11,
+    "unit": "unid/jornada",
+    "justification": "Estimación inicial de una jornada laborable completa. El paquete contiene bloques parciales de pedidos; el dueño debe calibrarla.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 500
+  },
+  {
+    "key": "weight.PROD-04",
+    "value": 2,
+    "unit": "jornadas",
+    "justification": "Dos jornadas equivalentes moderan la estimación inicial mientras se acumulan cierres reales.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 60
+  },
+  {
+    "key": "base.PROD-05",
+    "value": 8,
+    "unit": "unid/jornada",
+    "justification": "Estimación inicial de una jornada laborable completa. El paquete contiene bloques parciales de pedidos; el dueño debe calibrarla.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 500
+  },
+  {
+    "key": "weight.PROD-05",
+    "value": 2,
+    "unit": "jornadas",
+    "justification": "Dos jornadas equivalentes moderan la estimación inicial mientras se acumulan cierres reales.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 60
+  },
+  {
+    "key": "profile.0",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "key": "profile.1",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.2",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.3",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.4",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.5",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.6",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.7",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.8",
+    "value": 0,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.9",
+    "value": 0.01,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.10",
+    "value": 0.03,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.11",
+    "value": 0.08,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.12",
+    "value": 0.2,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.13",
+    "value": 0.43,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.14",
+    "value": 0.66,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.15",
+    "value": 0.78,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.16",
+    "value": 0.83,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.17",
+    "value": 0.86,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.18",
+    "value": 0.89,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.19",
+    "value": 0.93,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.20",
+    "value": 0.97,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.21",
+    "value": 0.99,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.22",
+    "value": 1,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "profile.23",
+    "value": 1,
+    "unit": "fracción",
+    "justification": "Fracción acumulada de la venta diaria a esta hora de Bolivia; la interpolación entre horas representa el ritmo del servicio.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 1
+  },
+  {
+    "key": "weekend",
+    "value": 1.25,
+    "unit": "factor",
+    "justification": "Se supone mayor afluencia los sábados y domingos. El paquete no mide este efecto.",
+    "origin": "supuesto",
+    "min": 0.1,
+    "max": 4
+  },
+  {
+    "key": "life.INS-01",
+    "value": 3,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-02",
+    "value": 120,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-03",
+    "value": 14,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-04",
+    "value": 21,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-05",
+    "value": 30,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-06",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-07",
+    "value": 4,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-08",
+    "value": 15,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-09",
+    "value": 7,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-10",
+    "value": 90,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-11",
+    "value": 6,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-12",
+    "value": 90,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "life.INS-13",
+    "value": 365,
+    "unit": "jornadas",
+    "justification": "Duración comercial estimada de un lote recién recibido. Revisar con el proveedor y las condiciones locales de almacenamiento.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 730
+  },
+  {
+    "key": "lead.PROV-01",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-02",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-03",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-04",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-05",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-06",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-07",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "lead.PROV-08",
+    "value": 1,
+    "unit": "jornadas",
+    "justification": "Se supone entrega al inicio de la siguiente jornada. Ajustar según el acuerdo de este proveedor.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 14
+  },
+  {
+    "key": "elasticity",
+    "value": -1.35,
+    "unit": "elasticidad",
+    "justification": "Escenario de elasticidad constante de la demanda al precio; el paquete no incluye un experimento de precios.",
+    "origin": "supuesto",
+    "min": -8,
+    "max": 0
+  },
+  {
+    "key": "elasticityLow",
+    "value": -2.4,
+    "unit": "elasticidad",
+    "justification": "Escenario de elasticidad constante de la demanda al precio; el paquete no incluye un experimento de precios.",
+    "origin": "supuesto",
+    "min": -8,
+    "max": 0
+  },
+  {
+    "key": "elasticityHigh",
+    "value": -0.5,
+    "unit": "elasticidad",
+    "justification": "Escenario de elasticidad constante de la demanda al precio; el paquete no incluye un experimento de precios.",
+    "origin": "supuesto",
+    "min": -8,
+    "max": 0
+  },
+  {
+    "key": "maxIncrease",
+    "value": 4,
+    "unit": "Bs",
+    "justification": "Tope comercial de aumento por decisión sujeto a aprobación del dueño.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 30
+  },
+  {
+    "key": "tolerance.g",
+    "value": 50,
+    "unit": "g",
+    "justification": "Diferencia absoluta admisible en un conteo físico según su unidad de medición.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "key": "tolerance.ml",
+    "value": 50,
+    "unit": "ml",
+    "justification": "Diferencia absoluta admisible en un conteo físico según su unidad de medición.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "key": "tolerance.unid",
+    "value": 1,
+    "unit": "unid",
+    "justification": "Diferencia absoluta admisible en un conteo físico según su unidad de medición.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "key": "takeawayShare",
+    "value": 0.3,
+    "unit": "fracción",
+    "justification": "Fracción de platos para llevar cuando aún no hay platos vendidos en jornadas cerradas.",
+    "origin": "supuesto",
+    "min": 0,
+    "max": 1
+  },
+  {
+    "key": "madMultiplier",
+    "value": 3,
+    "unit": "factor",
+    "justification": "Umbral de desviaciones robustas sobre la mediana para detectar mermas atípicas.",
+    "origin": "supuesto",
+    "min": 1,
+    "max": 10
+  }
+]
