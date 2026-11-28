@@ -1,8 +1,28 @@
-import { strings, cash, dateLabel, type Language } from "../i18n";
+import { strings, cash, dateLabel, number, type Language } from "../i18n";
 export type { Language };
 export const copy = { es: strings("es").ops, en: strings("en").ops };
 export type Labels = typeof copy.es;
+export const cashCopy = {
+  es: {
+    shiftOrders: "Comandas del turno",
+    discardDraft: "Borrar pedido",
+    clearItems: "Quitar todo",
+    draftActions: "Opciones del pedido",
+    removeItem: "Quitar",
+  },
+  en: {
+    shiftOrders: "Shift tickets",
+    discardDraft: "Clear draft order",
+    clearItems: "Remove all",
+    draftActions: "Order options",
+    removeItem: "Remove",
+  },
+};
 export const stationStates = ["Pendiente", "En preparación", "Listo"] as const;
+export const spokenTicket = {
+  es: { order: "Pedido número", unit: "unidad", units: "unidades" },
+  en: { order: "Order number", unit: "unit", units: "units" },
+};
 export function statusName(text: Labels, status: string) {
   const names: Record<string, string> = {
     Pendiente: text.pending,
@@ -33,3 +53,5 @@ export function destination(
 export const money = (value: number, lang: Language) => cash(lang, value);
 export const boliviaTime = (date: string, lang: Language) =>
   dateLabel(lang, date, true);
+export const boliviaDate = (date: string, lang: Language) => dateLabel(lang, date);
+export const quantityText = (value: number, lang: Language) => number(lang, value);

@@ -19,20 +19,100 @@ import {
   copy,
   destination,
   productName,
+  spokenTicket,
   stationStates,
   statusName,
   type Language,
 } from "./copy";
 import type { OperationProps, Ticket } from "./shared";
 
+// Centro de mando comparte el sintetizador entre Cocina y Barra.
+let speechQueue = Promise.resolve();
+
+function announceTicket(
+  ticket: Ticket,
+  lang: Language,
+  station: string,
+  signal: AbortSignal,
+  chime: () => void,
+) {
+  speechQueue = speechQueue.then(() => {
+    if (signal.aborted) return;
+    const synthesis = window.speechSynthesis;
+    const locale = lang === "es" ? "es-BO" : "en-US";
+    const local = synthesis?.getVoices().filter(
+      (voice) => voice.localService && voice.lang.toLowerCase().split("-")[0] === lang,
+    );
+    const voice = local?.find((voice) => voice.lang === locale) ?? local?.[0];
+    if (!voice || !window.SpeechSynthesisUtterance) {
+      chime();
+      return;
+    }
+    const t = copy[lang], words = spokenTicket[lang];
+    const items = ticket.items.map(({ quantity, ...item }) =>
+      `${productName(t, item)}, ${quantity} ${quantity === 1 ? words.unit : words.units}`,
+    );
+    const utterance = new SpeechSynthesisUtterance(
+      [`${words.order} ${ticket.shiftNumber ?? ticket.orderId}`, station, destination(t, ticket), ...items].join(". ") + ".",
+    );
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    return new Promise<void>((resolve) => {
+      function done() {
+        signal.removeEventListener("abort", cancel);
+        resolve();
+      }
+      function cancel() {
+        synthesis.cancel();
+        done();
+      }
+      function failed() {
+        if (!signal.aborted) chime();
+        done();
+      }
+      utterance.onend = done;
+      utterance.onerror = failed;
+      signal.addEventListener("abort", cancel, { once: true });
+      try {
+        synthesis.speak(utterance);
+      } catch {
+        failed();
+      }
+    });
+  });
+}
+
+function playChime(context: AudioContext | null) {
+  if (context?.state !== "running") return;
+  const osc = context.createOscillator(),
+    gain = context.createGain(),
+    start = context.currentTime;
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(660, start);
+  osc.frequency.setValueAtTime(825, start + 0.09);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.055, start + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.21);
+  osc.connect(gain);
+  gain.connect(context.destination);
+  osc.start(start);
+  osc.stop(start + 0.22);
+  osc.onended = () => {
+    osc.disconnect();
+    gain.disconnect();
+  };
+}
+
 function useArrivals(tickets: Ticket[], area: string, lang: Language) {
   const previous = useRef<{ area: string; ids: Set<string> } | null>(null),
-    audio = useRef<AudioContext | null>(null);
+    audio = useRef<AudioContext | null>(null),
+    speech = useRef<AbortController | null>(null);
   const [recent, setRecent] = useState<number[]>([]),
     [sound, setSound] = useState(true);
   const [audioError, setAudioError] = useState(false),
     t = copy[lang];
   function arm() {
+    window.speechSynthesis?.getVoices();
     if (!window.AudioContext) return;
     audio.current ??= new AudioContext();
     if (audio.current.state === "suspended")
@@ -57,6 +137,11 @@ function useArrivals(tickets: Ticket[], area: string, lang: Language) {
     [],
   );
   useEffect(() => {
+    const controller = new AbortController();
+    speech.current = controller;
+    return () => controller.abort();
+  }, [area, lang, sound]);
+  useEffect(() => {
     const id = (ticket: Ticket) => ticket.id + "@" + ticket.receivedAt;
     const last = previous.current;
     previous.current = { area, ids: new Set(tickets.map(id)) };
@@ -69,29 +154,16 @@ function useArrivals(tickets: Ticket[], area: string, lang: Language) {
     );
     if (!added.length) return;
     setRecent(added.map((ticket) => ticket.id));
-    if (!sound) return;
+    const signal = speech.current?.signal;
+    if (!sound || !signal) return;
     // Navegadores con reproducción automática restringida habilitan el audio al tocar la pantalla.
     if (!audio.current && navigator.userActivation?.hasBeenActive) arm();
-    const context = audio.current;
-    if (context?.state !== "running") return;
-    const osc = context.createOscillator(),
-      gain = context.createGain(),
-      start = context.currentTime;
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(660, start);
-    osc.frequency.setValueAtTime(825, start + 0.09);
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.055, start + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.21);
-    osc.connect(gain);
-    gain.connect(context.destination);
-    osc.start(start);
-    osc.stop(start + 0.22);
-    osc.onended = () => {
-      osc.disconnect();
-      gain.disconnect();
-    };
-  }, [tickets, area, sound]);
+    const station = area === "Cocina" ? t.kitchen : t.bar;
+    added.sort((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt) || a.id - b.id);
+    for (const ticket of added) {
+      announceTicket(ticket, lang, station, signal, () => playChime(audio.current));
+    }
+  }, [tickets, area, lang, sound, t]);
   useEffect(() => {
     if (!recent.length) return;
     const timer = window.setTimeout(() => setRecent([]), 6000);
@@ -175,7 +247,7 @@ function KitchenTicket({
     >
       <div className="ops-k-meta">
         <span>
-          {t.order} <b>#{ticket.orderId}</b>
+          {t.order} <b>#{ticket.shiftNumber ?? ticket.orderId}</b>
         </span>
         <TimerBadge ticket={ticket} now={now} label={t.elapsed} />
       </div>
@@ -278,7 +350,7 @@ export function Kitchen({
         id: ticket.id,
         status: ticket.status === "Pendiente" ? "En preparación" : "Listo",
       });
-      if (result) setMessage(t.readyAlert + " #" + ticket.orderId);
+      if (result) setMessage(t.readyAlert + " #" + (ticket.shiftNumber ?? ticket.orderId));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : t.loadingError);
     } finally {

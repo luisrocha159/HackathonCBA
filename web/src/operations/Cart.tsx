@@ -1,7 +1,8 @@
-import { Check, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
+import { Check, Ellipsis, ReceiptText, ShoppingBag, Utensils, X } from "lucide-react";
 import { useId } from "react";
-import { copy, money, productName, type Language } from "./copy";
-import type { Draft, Mode } from "./draft";
+import { cashCopy, copy, money, productName, quantityText, type Language } from "./copy";
+import { QuantityInput } from "./Menu";
+import { isSelectableTable, LAST_TABLE, type Draft, type Mode } from "./draft";
 import type { Quote } from "../data/api";
 import type { Product } from "./shared";
 
@@ -11,6 +12,9 @@ export function Cart({
   lang,
   setMode,
   setTable,
+  setQuantity,
+  clearItems,
+  discardDraft,
   busy,
   confirm,
   compact,
@@ -22,22 +26,27 @@ export function Cart({
   lang: Language;
   setMode: (mode: Mode) => void;
   setTable: (n: number) => void;
+  setQuantity: (id: string, quantity: number) => void;
+  clearItems: () => void;
+  discardDraft: () => void;
   busy: boolean;
   confirm: () => void;
   compact: boolean;
   quote: Quote | null;
-  totalText: string;
+  totalText: string | null;
 }) {
   const t = copy[lang],
     heading = useId();
+  const labels = cashCopy[lang];
   const lines = products.filter((p) => draft.cart[p.id] > 0);
   const count = lines.reduce((n, p) => n + draft.cart[p.id], 0);
+  const needsTable = draft.mode === "mesa" && !isSelectableTable(draft.table);
 
   const tables = (
     <div className="ops-tables">
       <span>{t.chooseTable}</span>
       <div role="group" aria-label={t.chooseTable}>
-        {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+        {Array.from({ length: LAST_TABLE }, (_, i) => i + 1).map((n) => (
           <button
             className="ui-button ui-segment"
             key={n}
@@ -51,26 +60,6 @@ export function Cart({
           </button>
         ))}
       </div>
-      <label className="ops-other-tables">
-        {t.otherTables}
-        <select
-          aria-label={t.otherTables}
-          value={draft.table > 12 ? draft.table : ""}
-          disabled={busy}
-          onChange={(e) => {
-            if (e.target.value) setTable(Number(e.target.value));
-          }}
-        >
-          <option value="" disabled>
-            13–50
-          </option>
-          {Array.from({ length: 38 }, (_, i) => i + 13).map((n) => (
-            <option key={n} value={n}>
-              {t.table} {n}
-            </option>
-          ))}
-        </select>
-      </label>
     </div>
   );
   return (
@@ -78,7 +67,33 @@ export function Cart({
       <div className="ops-cart-title">
         <ReceiptText size={21} />
         <h2 id={heading}>{t.ticket}</h2>
-        <span>{count}</span>
+        <span>{quantityText(count, lang)}</span>
+        {count > 0 && (
+          <details className="ops-draft-actions"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && event.currentTarget.open) {
+                event.preventDefault();
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
+          >
+            <summary className="ui-button ui-icon ui-text" aria-label={labels.draftActions} title={labels.draftActions}>
+              <Ellipsis size={18} />
+            </summary>
+            <div className="ops-draft-options">
+              <button type="button" className="ui-button ui-text ui-full" disabled={busy} onClick={clearItems}>
+                {labels.clearItems}
+              </button>
+              <button type="button" className="ui-button ui-text ui-full" disabled={busy} onClick={discardDraft}>
+                {labels.discardDraft}
+              </button>
+            </div>
+          </details>
+        )}
       </div>
       <div className="ops-cart-content">
         <div className="ops-mode" aria-label={t.location} role="group">
@@ -107,7 +122,7 @@ export function Cart({
           compact ? (
             <details className="ops-table-drawer">
               <summary>
-                {t.table} {draft.table}
+                {needsTable ? t.chooseTable : `${t.table} ${draft.table}`}
               </summary>
               {tables}
             </details>
@@ -120,8 +135,7 @@ export function Cart({
         <div className="ops-cart-lines">
           {lines.length ? (
             lines.map((p) => (
-              <div className="ops-cart-line" key={p.id}>
-                <span className="ops-line-qty">{draft.cart[p.id]}×</span>
+              <div className="ops-cart-line ops-editable-line" key={p.id}>
                 <span>{productName(t, p)}</span>
                 <b>
                   {quote
@@ -132,18 +146,25 @@ export function Cart({
                       )
                     : "—"}
                 </b>
+                <QuantityInput value={draft.cart[p.id]} name={productName(t, p)}
+                  lang={lang} busy={busy} save={(value) => setQuantity(p.id, value)} />
+                <button type="button" className="ui-button ui-icon ui-text ops-remove-line"
+                  aria-label={labels.removeItem + " " + productName(t, p)}
+                  title={labels.removeItem}
+                  disabled={busy} onClick={() => setQuantity(p.id, 0)}>
+                  <X size={16} />
+                </button>
               </div>
             ))
           ) : (
             <p className="ops-cart-empty" id={heading + "-empty"}>
-              <ReceiptText size={22} />
               {t.emptyCart}
             </p>
           )}
         </div>
         <div className="ops-cart-total">
           <span>{t.total}</span>
-          <strong data-testid="cart-total">{totalText}</strong>
+          <strong data-testid="cart-total" aria-live="polite">{totalText ?? "—"}</strong>
         </div>
         <button
           type="button"
@@ -151,13 +172,12 @@ export function Cart({
           data-testid="confirm-order"
           aria-busy={busy}
           aria-describedby={!count ? heading + "-empty" : undefined}
-          disabled={!count || busy}
+          disabled={!count || busy || needsTable}
           onClick={confirm}
         >
           <Check size={19} />
           {busy ? t.confirming : t.confirm}
         </button>
-        {!compact && <p className="ops-keyhint">{t.shortcuts}</p>}
       </div>
     </aside>
   );
