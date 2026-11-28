@@ -3,7 +3,7 @@ import { Banknote, BellRing, ClipboardList, ShoppingBasket, X } from "lucide-rea
 import { boliviaDate, boliviaTime, cashCopy, copy, destination, money, quantityText, type Labels } from "./copy";
 import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu, MenuFilters, type MenuArea } from "./Menu";
-import { Cart } from "./Cart";
+import { Cart, type TableActivity } from "./Cart";
 import { isPendingCollection, Orders, type OrdersFilter } from "./Orders";
 import type { OperationProps } from "./shared";
 
@@ -55,6 +55,18 @@ export function Cash({
   const shiftOrders = state.orders.filter(
     (order) => !order.historical && order.businessDay === state.businessDay,
   );
+  const tableActivity = new Map<number, TableActivity>();
+  for (const order of shiftOrders) {
+    if (
+      order.mode !== "mesa" || order.table === null || order.status === "Cancelado" ||
+      (order.status === "Entregado" && order.paid)
+    ) continue;
+    const previous = tableActivity.get(order.table);
+    tableActivity.set(order.table, {
+      since: Math.min(previous?.since ?? Infinity, Date.parse(order.createdAt)),
+      status: previous?.status === "delivery" || order.status !== "Entregado" ? "delivery" : "payment",
+    });
+  }
   const readyTimes = useMemo(() => {
     const latest = new Map<number, number>();
     for (const ticket of state.tickets) {
@@ -179,7 +191,7 @@ export function Cash({
         items,
       });
       if (!result) return;
-      const next = newDraft();
+      const next = newDraft(draft.table);
       saveDraft(next);
       setDraft(next);
       notify(
@@ -328,6 +340,8 @@ export function Cash({
             area={area}
           />
           <Cart
+            now={Date.parse(now)}
+            tableActivity={tableActivity}
             quote={exact}
             totalText={totalText}
             draft={draft}

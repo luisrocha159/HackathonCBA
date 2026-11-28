@@ -1461,6 +1461,68 @@
 .ops-cash .ops-tables > div {
   grid-template-columns: repeat(7, minmax(44px, 1fr));
 }
+.ops-cash .ops-tables > .ops-tables-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 8px;
+}
+.ops-table-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+.ops-table-legend small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+.ops-table-legend small i,
+.ops-table-choice[data-table-status] .ops-table-number::after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ops-table-legend [data-table-status="delivery"] i {
+  background: var(--pending);
+  border: 1px solid var(--warning);
+}
+.ops-table-legend [data-table-status="payment"] i {
+  background: var(--primary);
+}
+.ops-tables .ops-table-choice {
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 5px;
+}
+.ops-table-choice .ops-table-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ops-table-choice[data-table-status] .ops-table-number::after {
+  content: "";
+}
+.ops-table-choice[data-table-status="delivery"] {
+  --button-bg: var(--pending);
+  --button-ink: var(--warning);
+  --button-edge: var(--warning);
+}
+.ops-table-choice[data-table-status="payment"] {
+  --button-bg: var(--primary);
+  --button-ink: var(--on-primary-action);
+  --button-edge: var(--primary);
+}
+.ops-tables .ops-table-choice[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.ops-table-choice small {
+  font-size: 10px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
 .ops-draft-actions {
   position: relative;
 }

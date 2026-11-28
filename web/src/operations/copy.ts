@@ -14,6 +14,8 @@ export const cashCopy = {
     tablesToCollect: (count: number) => count === 1 ? "1 mesa" : `${number("es", count)} mesas`,
     takeawaysToCollect: (count: number) => `${number("es", count)} para llevar`,
     noPendingCollections: "Sin pedidos entregados por cobrar",
+    tableDelivery: "Por entregar",
+    tablePayment: "Por cobrar",
   },
   en: {
     shiftOrders: "Shift tickets",
@@ -26,6 +28,8 @@ export const cashCopy = {
     tablesToCollect: (count: number) => count === 1 ? "1 table" : `${number("en", count)} tables`,
     takeawaysToCollect: (count: number) => `${number("en", count)} takeaway`,
     noPendingCollections: "No delivered orders awaiting payment",
+    tableDelivery: "Awaiting delivery",
+    tablePayment: "Awaiting payment",
   },
 };
 export const stationStates = ["Pendiente", "En preparación", "Listo"] as const;

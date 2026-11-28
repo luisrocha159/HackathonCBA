@@ -15,8 +15,8 @@ export interface Draft {
   orderKey: string;
 }
 const storageKey = "valle-draft";
-export function newDraft(): Draft {
-  return { cart: {}, table: 3, mode: "mesa", orderKey: operationKey() };
+export function newDraft(table = 3): Draft {
+  return { cart: {}, table, mode: "mesa", orderKey: operationKey() };
 }
 export function readDraft(): Draft {
   try {
