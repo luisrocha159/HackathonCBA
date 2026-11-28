@@ -63,7 +63,8 @@ export default defineConfig({
           "**/*.{js,css,html,svg,woff,woff2,png,json,webmanifest}",
         ],
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/(?:reference|presentation)\.html$/],
+        // Las vistas de la app usan fragmentos. Solo su documento necesita el fallback.
+        navigateFallbackAllowlist: [/^\/(?:index\.html)?(?:\?.*)?$/],
       },
     }),
   ],
