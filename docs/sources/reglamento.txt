@@ -1,0 +1,226 @@
+Fuente: https://docs.google.com/document/d/1bSqyQmUu3POTQRNZLrNkJIHCr6jijMFFxgH5A6tNgjU/edit
+
+﻿Reglamento Hackathon Cochabamba 2026
+1. Datos Generales
+* Lugar: CBA Cochabamba, Calle 25 de Mayo casi Plaza Colón.
+* Fechas y horas: 27 de noviembre de  19:00  a 20:15
+   28 de noviembre de  08:00 a 14:30 
+* Condiciones logísticas y recursos disponibles:
+   * Mesas y sillas de trabajo para cada equipo.
+   * Internet Wi‑Fi durante toda la jornada.
+   * Acceso a energía eléctrica.
+   * Proyector, pantalla, sonido y micrófono para las presentaciones.
+   * Espacios de trabajo, baños, señalética y apoyo logístico.
+   * Refrigerios.
+   * Apoyo técnico para incidencias de conectividad o proyección. 
+* Cada participante debe traer:
+   * Laptop o computadora con cargador.
+   * Regleta/Alargadores para su equipo.
+   * Celular, si lo utilizará para pruebas o demostración.
+   * Cargadores, adaptadores y accesorios personales.
+   * Credenciales de las cuentas necesarias para desarrollar y desplegar su solución.
+   * Auriculares, si los necesita.
+   * Documento de identidad.
+2. Habilitación de participantes
+* Todo participante debe estar registrado en el formulario de registro de la convocatoria.
+* Cada participante integrará un solo equipo.
+* Podrán participar equipos de una a tres personas. 
+* Los participantes individuales podrán formar equipos de 2 o 3 participantes, hasta antes del anuncio del reto y registrarse en la lista de asistencia  habilitada.
+* Participación de menores de edad: si un equipo incluye menores de 18 años, al menos uno de sus integrantes deberá ser mayor de edad y responsable del equipo. Si el equipo clasifica a la final en Santa Cruz, esta persona deberá acompañar y supervisar a los menores durante el viaje y la estadía, previa presentación de las autorizaciones correspondientes.
+* Asistencia a las capacitaciones virtuales de al menos 1 integrante por equipo.
+3. Reto oficial
+* Las reglas, la rúbrica y un ejemplo de datos se publicarán antes del evento. 
+* Al comenzar se entregarán simultáneamente a todos los equipos el perfil de usuario, las restricciones definitivas, el conjunto de datos y los casos de evaluación. 
+* Habrá un solo reto común para asegurar comparabilidad .
+4. Cronograma
+
+
+Fecha/Horario
+	Actividad
+	Viernes 27
+19:00 - 20:15
+	Taller presencial de EducationUSA: “Pensamiento Crítico y Trabajo en Equipo para STEM” en el CBA.
+Anuncio del reto para la Hackathon y entrega de reglas.
+
+
+	Viernes 27
+20:15
+Remoto 
+	Inicio de la competencia.
+Desarrollo del prototipo (los equipos trabajarán de forma remota fuera del CBA)
+
+
+	Sábado 28
+08:00 - 12:00
+Presencial
+
+
+	Acreditación de los participantes de la Hackathon.
+	Continuación de trabajo por equipos en su prototipo en el CBA
+	Pruebas y preparación del demo.
+	Congelamiento de código y entrega final.
+	12:30 -14:30 
+	Pitches, demostraciones (3 min) y preguntas del jurado (2 minutos)
+	Deliberación, resultados y premiación.
+	La organización podrá ajustar el horario por necesidades logísticas, pero comunicará cualquier cambio antes o durante el evento.
+
+
+5. Reglas de desarrollo
+
+
+* Trabajo durante el evento: 
+Todo el desarrollo relevante del prototipo debe realizarse durante las horas oficiales de la hackathon. Se permite llegar con ideas, investigación previa, bocetos, datos de prueba y conocimientos adquiridos durante la capacitación, pero no con un producto terminado ni código funcional previamente desarrollado para este reto.
+* Repositorio obligatorio:
+Cada equipo debe trabajar en un repositorio visible para el jurado, que incluya:
+   * Código fuente del prototipo.
+   * Archivo README.md con explicación del problema, solución, usuario objetivo, tecnologías utilizadas, instrucciones de instalación y ejecución.
+   * Historial de commits realizado durante el evento debe ser contínuo. 
+   * Declaración de uso de IA.
+   * Datos, prompts, configuraciones y recursos utilizados, cuando corresponda.
+   * Instrucciones claras para ejecutar la demo.
+   * No se aceptarán repositorios vacíos, con un único commit masivo al final o con código que el equipo no pueda explicar.
+   * Librerías y Plantillas Permitidas: Se permite el uso de librerías, marcos de trabajo (frameworks) y plantillas open source estándar.
+
+
+* Herramientas permitidas
+   * Lenguajes, frameworks, librerías y plantillas de código abierto.
+   * Herramientas de desarrollo asistido por IA, como Cursor, GitHub Copilot, Claude, ChatGPT, Codex, Bolt, v0 u otras similares, tanto en plataformas web como integradas mediante APIs o extensiones en tu entorno de desarrollo.
+   * APIs públicas, mapas, servicios de geolocalización, servicios en la nube y modelos de IA.
+   * Datos públicos, datos autorizados o datos sintéticos claramente identificados.
+El uso de IA está permitido, pero el equipo debe entender, explicar y defender todo lo que presente.
+* Declaración de uso de IA
+Cada equipo debe entregar una declaración breve que indique:
+   * Qué herramientas de IA utilizó.
+   * Para qué las utilizó: generación de código, diseño, pruebas, documentación, datos, ideas o integración de modelos.
+   * Qué partes fueron decididas, diseñadas o implementadas directamente por el equipo.
+   * Qué riesgos identificó en el uso de IA y cómo los mitigó.
+La falta de declaración no elimina automáticamente al equipo, pero afectará la evaluación de uso responsable de IA y podrá generar preguntas adicionales del jurado.
+
+
+* Uso responsable de datos e IA
+   * No usar datos personales reales sin autorización.
+   * Anonimizar o eliminar información sensible.
+   * Indicar las fuentes de datos utilizadas.
+   * Evitar inventar lugares, horarios, precios, reseñas o disponibilidad como si fueran información verificada.
+   * Identificar claramente los datos de prueba o sintéticos.
+   * Prever errores del modelo de IA, respuestas incorrectas o alucinaciones.
+   * Incluir supervisión humana para decisiones importantes o información de seguridad.
+   * No usar contenido protegido por derechos de autor sin autorización.
+
+
+* Congelamiento de código
+El desarrollo se detendrá 30 minutos antes de los pitches. Después del congelamiento no se aceptarán cambios en el repositorio, la aplicación ni el demo.
+Solo se permitirá corregir problemas críticos de conectividad, acceso o ejecución, con autorización y supervisión del comité organizador.
+
+
+* Entregables finales
+   * Enlace al repositorio público o accesible para el jurado.
+   * Enlace a la aplicación desplegada, demo en línea o video de respaldo.
+   * Presentación breve de máximo cinco diapositivas o equivalente.
+   * Declaración de uso de IA.
+   * Pitch y demo en vivo de máximo 3 minutos.
+   * Respuestas a las preguntas técnicas del jurado.
+Si la aplicación requiere conexión a internet, el equipo debe tener un plan de respaldo: video de la demo, capturas, datos locales o ejecución parcial sin conexión.
+6. Criterios de evaluación 
+La evaluación se centra en la ingeniería real, comprensión técnica, impacto fundamentado e integración de Inteligencia Artificial.
+La evaluación total será de 100 puntos, más un bono máximo de cinco puntos. Total: 105 puntos.
+
+
+
+
+
+
+
+
+
+
+Detalle de la Rúbrica
+
+
+Criterio Base
+	Puntos
+	Qué se Evalúa
+	A. Prototipo Funcional e Ingeniería
+	25
+	Demo en vivo de flujo completo (no maqueta), calidad del código, arquitectura y estado del repositorio.
+	B. IA: Pertinencia, Implementación y Evidencia
+	25
+	Comparación con alternativa sin IA (8 pts), implementación técnica de IA (12 pts), evaluación con métricas o casos de prueba (5 pts).
+	C. Problema, Impacto y Validación
+	20
+	Comprensión del reto (5 pts), alineación con el sector de la sede (5 pts), impacto con supuestos explícitos/métricas estimadas (10 pts).
+	D. Demo en Vivo y Defensa Técnica
+	10
+	Fluidez de la demostración y ronda de preguntas técnicas (5 minutos).
+	E. Uso Responsable de Datos e IA
+	10
+	Cumplimiento de la lista de verificación: privacidad de datos, sesgos, manejo de errores de modelos y supervisión humana.
+	F. Viabilidad y Sostenibilidad
+	10
+	Escalabilidad técnica, estructura de costos, definición de usuarios y mantenimiento en el tiempo.
+	Bono opcional
+	+5
+	Implementación de técnica avanzada con mejora demostrada, funcionamiento sin conexión (offline/Edge) o soporte en Inglés.
+	A. Prototipo Funcional e Ingeniería (25 pts)
+* Demo en vivo de flujo completo (15 pts): Ejecución en vivo de la aplicación (web, móvil, backend) procesando datos del reto (autorizados o sintéticos identificados)y completando un flujo de usuario de inicio a fin.
+* Arquitectura y Calidad del Repositorio (10 pts): Organización del código, buenas prácticas, modularidad e historial de commits consistente durante el evento.
+B. IA: Pertinencia, Implementación y Evidencia (25 pts)
+* Comparación con alternativa sin IA (8 pts): El equipo compara su solución con un enfoque tradicional usando los mismos casos de prueba, e indica qué módulos usan IA y cuáles no, con la razón de cada decisión.
+* Implementación Técnica de IA (12 pts): Integración efectiva de modelos (APIs, modelos locales, RAG, agentes, etc.) dentro del flujo de la solución.
+* Evaluación y Evidencia (5 pts): Presentación de evidencia con casos de prueba o métricas de evaluación que demuestren que la IA funciona correctamente.
+C. Problema, Impacto y Validación (20 pts)
+* Comprensión y Alineación con la Sede (10 pts): Definición precisa del problema asignado y su contexto específico en el sector regional.
+* Impacto con Supuestos Explícitos (10 pts): Sustentación realista del beneficio (tiempo/costo ahorrado, usuarios beneficiados) basada en supuestos explícitos y comprobables.
+D. Demo en Vivo y Defensa Técnica (10 pts)
+* Pitch y Demostración Fluida (5 pts): Presentación clara enfocada en la solución técnica desarrollada.
+* Ronda de Preguntas  Técnicas (5 pts): Evaluación de la comprensión del equipo, en la que cualquier integrante debe responder sobre decisiones de arquitectura, manejo del código y lógica interna.
+E. Uso Responsable de Datos e IA (10 pts)
+* Lista de Verificación Ética:
+   * Datos: Fuentes transparentes y autorizadas.
+   * Privacidad: Protección y anonimización de datos sensibles.
+   * Sesgos y Alucinaciones: Mitigación de errores o respuestas imprecisas del modelo.
+   * Supervisión Humana: Presencia de una persona en el bucle (human-in-the-loop) para validar decisiones críticas de la IA.
+F. Viabilidad y Sostenibilidad (10 pts)
+* Escalabilidad y Costos (5 pts): Estimación razonable de infraestructura, consumo de tokens/APIs y modelo de sostenibilidad.
+* Adopción y Mantenimiento (5 pts): Claridad sobre quién usará la herramienta y cómo se mantendrá en funcionamiento posevento.
+Bono opcional (máximo 5 pts)
+Se otorgarán hasta +5 puntos adicionales si la solución incluye:
+* Funcionamiento offline o en baja conectividad (Edge AI / modelos locales).
+* Soporte e integración en el idioma Inglés.
+* Implementación de una técnica avanzada de IA (Fine-tuning / RAG avanzado) que demuestre una mejora medida.
+7. Proceso de Evaluación, Jurado y Desempate
+* Jurado y evaluación: 
+El jurado estará integrado por perfiles técnicos: desarrolladores, arquitectos de software o especialistas en IA y por personas con conocimiento del sector gastronómico, turístico, cultural o empresarial de Cochabamba.
+Antes de evaluar, el jurado realizará una calibración breve para alinear criterios y escala de puntaje. Cada miembro del jurado evaluará de forma independiente y el puntaje final será el promedio de las calificaciones.
+
+
+* Desempate: 
+Si dos o más equipos obtienen el mismo puntaje final, se aplicará el siguiente orden:
+   * Mayor puntaje en IA pertinente y evidenciada.
+   * Mayor puntaje en prototipo funcional e ingeniería.
+   * Mayor puntaje en problema, impacto y validación.
+   * Si persiste el empate, votación individual y secreta del jurado.
+   * Si la votación queda igualada, decidirá el jurado técnico designado por la organización antes del evento.
+   * No se utilizará sorteo ni se priorizará la calidad estética de la presentación por sí sola.
+
+
+* Premios y clasificación
+   * Equipo Ganador: representará a Cochabamba en la Hackathon Nacional en Santa Cruz, con pasajes, hospedaje, alimentación y gastos logísticos cubiertos por la organización, según las condiciones que esta establezca.
+
+
+La organización podrá otorgar menciones especiales o reconocimientos.
+La clasificación estará sujeta a verificación posterior del repositorio, la demo grabada y el cumplimiento del reglamento. Si se detecta fraude, plagio, uso indebido de datos o falseamiento de información, la organización podrá descalificar al equipo o retirar el premio.
+ 
+* Faltas y sanciones
+   * Presentar código, diseño, datos o ideas de terceros como propios sin atribución.
+   * Usar un proyecto previamente terminado como si hubiera sido desarrollado durante la hackathon.
+   * Manipular commits, historial de desarrollo o evidencia de trabajo.
+   * Usar datos personales sin autorización.
+   * Copiar soluciones de otros equipos.
+   * Falsear información sobre el funcionamiento de la solución.
+   * Alterar el sistema, la plataforma de evaluación o el trabajo de otro equipo.
+   * Según la gravedad, la organización podrá reducir puntaje, invalidar entregables, descalificar al equipo o retirar premios y beneficios.
+
+
+* Aceptación del reglamento
+La inscripción y participación en la Hackathon Cochabamba 2026 implican la aceptación plena de este reglamento, las decisiones del jurado y las disposiciones del comité organizador.

@@ -1,0 +1,638 @@
+Fuente: https://docs.google.com/document/d/101Ppich2-ihLZGy35lj7LO6UvwGwXWLHfP6CC2SGboU/edit
+
+﻿Hackathon Cochabamba 2026: Paquete de Datos de Referencia
+Caso de Estudio: Gestión Inteligente para "Silpanchería El Valle"
+Documento base estandarizado para todos los equipos participantes en la Hackathon Cochabamba. Contiene el catálogo de 5 productos (3 platos tradicionales y 2 bebidas), las recetas con gramajes exactos, el inventario inicial de 12 insumos y los valores oficiales del caso práctico de evaluación.
+1. Menú de la Silpanchería El Valle (01_Menu)
+Catálogo único de productos disponibles para pedidos en mesa y para llevar. Precios expresados en Bolivianos (Bs).
+ID_Producto
+	Nombre del Producto
+	Categoría
+	Área
+	Precio Venta (Bs)
+	Costo Base (Bs)
+	Margen Bruto
+	PROD-01
+	Silpancho Clásico Cochabambino
+	Platos
+	Cocina
+	28.00
+	11.40
+	59.3%
+	PROD-02
+	Silpancho Especial (Doble Huevo y Extra Carne)
+	Platos
+	Cocina
+	35.00
+	15.40
+	56.0%
+	PROD-03
+	Trancapecho (Silpancho en Pan)
+	Platos
+	Cocina
+	22.00
+	9.55
+	56.6%
+	PROD-04
+	Jugo de Naranja Natural (400 ml)
+	Bebidas
+	Barra
+	10.00
+	3.60
+	64.0%
+	PROD-05
+	Soda / Gaseosa Personal (500 ml)
+	Bebidas
+	Barra
+	8.00
+	4.50
+	43.8%
+	
+
+2. Catálogo Maestro de Insumos, Proveedores e Inventario (03_Proveedores / 05_Inventario)
+Todas las cantidades de sólidos se manejan en gramos (g) o unidades (unid) y los líquidos en mililitros (ml) para mantener coherencia directa entre recetas e inventario.
+ID_Insumo
+	Nombre del Insumo
+	Unidad
+	Proveedor
+	Costo Unit. Inicial (Bs)
+	Stock Inicial
+	Stock Mínimo
+	INS-01
+	Carne de res (filete para apanar)
+	g
+	Frigorífico del Valle (PROV-01)
+	0.0480 (48.00 Bs/kg)
+	2,500 g
+	1,500 g
+	INS-02
+	Arroz blanco
+	g
+	Abarrotes Central (PROV-02)
+	0.0080 (8.00 Bs/kg)
+	5,000 g
+	2,000 g
+	INS-03
+	Papa blanca
+	g
+	Agrícola Quillacollo (PROV-03)
+	0.0060 (6.00 Bs/kg)
+	6,000 g
+	2,500 g
+	INS-04
+	Huevo fresco de granja
+	unid
+	Avícola Tunari (PROV-04)
+	0.9000 (0.90 Bs/u)
+	60 unid
+	24 unid
+	INS-05
+	Pan molido (para apanar)
+	g
+	Panadería La Espiga (PROV-05)
+	0.0140 (14.00 Bs/kg)
+	2,000 g
+	800 g
+	INS-06
+	Pan marraqueta / redondo grande
+	unid
+	Panadería La Espiga (PROV-05)
+	1.2000 (1.20 Bs/u)
+	30 unid
+	12 unid
+	INS-07
+	Tomate fresco (para sarza)
+	g
+	Agrícola Quillacollo (PROV-03)
+	0.0080 (8.00 Bs/kg)
+	2,500 g
+	1,000 g
+	INS-08
+	Cebolla roja (para sarza)
+	g
+	Agrícola Quillacollo (PROV-03)
+	0.0070 (7.00 Bs/kg)
+	2,000 g
+	800 g
+	INS-09
+	Locoto fresco (para sarza)
+	g
+	Agrícola Quillacollo (PROV-03)
+	0.0150 (15.00 Bs/kg)
+	600 g
+	200 g
+	INS-10
+	Aceite vegetal de fritura
+	ml
+	Abarrotes Central (PROV-02)
+	0.0160 (16.00 Bs/L)
+	4,000 ml
+	1,500 ml
+	INS-11
+	Naranja fresca para jugo
+	g
+	Frutas del Trópico (PROV-06)
+	0.0072 (7.20 Bs/kg)
+	3,500 g
+	2,000 g
+	INS-12
+	Soda / Gaseosa botella 500 ml
+	unid
+	Embotelladora Boliviana (PROV-07)
+	4.5000 (4.50 Bs/u)
+	48 unid
+	20 unid
+	INS-13
+	Envase desechable (solo para llevar)
+	unid
+	EcoEmpaques SRL (PROV-08)
+	0.8000 (0.80 Bs/u)
+	100 unid
+	30 unid
+	
+
+3. Recetas Estándar y Gramajes por Producto (02_Recetas)
+Regla operativa: Cuando un pedido sea en modalidad 'Para llevar', el sistema deberá descontar adicionalmente 1 unidad de INS-13 (Envase desechable, 0.80 Bs).
+
+
+PROD-01: Silpancho Clásico Cochabambino (Precio: 28.00 Bs | Costo Base: 11.40 Bs)
+ID_Insumo
+	Ingrediente
+	Cantidad
+	Unidad
+	Costo Unit. (Bs)
+	Subtotal (Bs)
+	INS-01
+	Carne de res (filete para apanar)
+	140
+	g
+	0.0480
+	6.72
+	INS-02
+	Arroz blanco
+	120
+	g
+	0.0080
+	0.96
+	INS-03
+	Papa blanca
+	180
+	g
+	0.0060
+	1.08
+	INS-04
+	Huevo fresco de granja
+	1
+	unid
+	0.9000
+	0.90
+	INS-05
+	Pan molido (para apanar)
+	30
+	g
+	0.0140
+	0.42
+	INS-07
+	Tomate fresco (para sarza)
+	50
+	g
+	0.0080
+	0.40
+	INS-08
+	Cebolla roja (para sarza)
+	30
+	g
+	0.0070
+	0.21
+	INS-09
+	Locoto fresco (para sarza)
+	10
+	g
+	0.0150
+	0.15
+	INS-10
+	Aceite vegetal de fritura
+	35
+	ml
+	0.0160
+	0.56
+	
+
+PROD-02: Silpancho Especial: Doble Huevo y Extra Carne (Precio: 35.00 Bs | Costo Base: 15.40 Bs)
+ID_Insumo
+	Ingrediente
+	Cantidad
+	Unidad
+	Costo Unit. (Bs)
+	Subtotal (Bs)
+	INS-01
+	Carne de res (filete para apanar)
+	200
+	g
+	0.0480
+	9.60
+	INS-02
+	Arroz blanco
+	120
+	g
+	0.0080
+	0.96
+	INS-03
+	Papa blanca
+	180
+	g
+	0.0060
+	1.08
+	INS-04
+	Huevo fresco de granja
+	2
+	unid
+	0.9000
+	1.80
+	INS-05
+	Pan molido (para apanar)
+	40
+	g
+	0.0140
+	0.56
+	INS-07
+	Tomate fresco (para sarza)
+	50
+	g
+	0.0080
+	0.40
+	INS-08
+	Cebolla roja (para sarza)
+	30
+	g
+	0.0070
+	0.21
+	INS-09
+	Locoto fresco (para sarza)
+	10
+	g
+	0.0150
+	0.15
+	INS-10
+	Aceite vegetal de fritura
+	40
+	ml
+	0.0160
+	0.64
+	
+
+PROD-03: Trancapecho: Silpancho en Pan (Precio: 22.00 Bs | Costo Base: 9.55 Bs)
+ID_Insumo
+	Ingrediente
+	Cantidad
+	Unidad
+	Costo Unit. (Bs)
+	Subtotal (Bs)
+	INS-06
+	Pan marraqueta / redondo grande
+	1
+	unid
+	1.2000
+	1.20
+	INS-01
+	Carne de res (filete para apanar)
+	110
+	g
+	0.0480
+	5.28
+	INS-02
+	Arroz blanco
+	60
+	g
+	0.0080
+	0.48
+	INS-03
+	Papa blanca
+	80
+	g
+	0.0060
+	0.48
+	INS-04
+	Huevo fresco de granja
+	1
+	unid
+	0.9000
+	0.90
+	INS-05
+	Pan molido (para apanar)
+	25
+	g
+	0.0140
+	0.35
+	INS-07
+	Tomate fresco (para sarza)
+	30
+	g
+	0.0080
+	0.24
+	INS-08
+	Cebolla roja (para sarza)
+	20
+	g
+	0.0070
+	0.14
+	INS-09
+	Locoto fresco (para sarza)
+	5
+	g
+	0.0150
+	0.08
+	INS-10
+	Aceite vegetal de fritura
+	25
+	ml
+	0.0160
+	0.40
+	
+
+PROD-04 y PROD-05: Bebidas
+Producto
+	ID_Insumo
+	Ingrediente
+	Cantidad
+	Unidad
+	Subtotal (Bs)
+	PROD-04: Jugo de Naranja Natural (Precio: 10.00 Bs)
+	INS-11
+	Naranja fresca para jugo
+	500
+	g
+	3.60
+	PROD-05: Soda Personal 500 ml (Precio: 8.00 Bs)
+	INS-12
+	Soda / Gaseosa botella 500 ml
+	1
+	unid
+	4.50
+	
+
+4. Precios Históricos de Insumos (04_Precios_Historicos)
+Registro cronológico de precios de compra por insumo y proveedor. Incluye la variación reciente de la carne de res (INS-01) de 48.00 Bs/kg (0.0480 Bs/g) a 56.00 Bs/kg (0.0560 Bs/g) utilizada en el caso práctico de evaluación.
+ID_Registro
+	ID_Insumo
+	ID_Proveedor
+	Fecha
+	Precio_Unitario_Bs
+	Unidad
+	Observación / Referencia
+	PH-01
+	INS-01
+	PROV-01
+	2026-11-06
+	0.0460
+	g
+	46.00 Bs/kg — Carne de res (inicio de mes)
+	PH-02
+	INS-01
+	PROV-01
+	2026-11-13
+	0.0480
+	g
+	48.00 Bs/kg — Carne de res (ajuste quincenal)
+	PH-03
+	INS-01
+	PROV-01
+	2026-11-20
+	0.0480
+	g
+	48.00 Bs/kg — Carne de res (estable)
+	PH-04
+	INS-01
+	PROV-01
+	2026-11-27
+	0.0560
+	g
+	56.00 Bs/kg — Alza (+16.67%) Caso Práctico
+	PH-05
+	INS-03
+	PROV-03
+	2026-11-10
+	0.0055
+	g
+	5.50 Bs/kg — Papa blanca
+	PH-06
+	INS-03
+	PROV-03
+	2026-11-20
+	0.0060
+	g
+	6.00 Bs/kg — Papa blanca
+	PH-07
+	INS-04
+	PROV-04
+	2026-11-12
+	0.8500
+	unid
+	0.85 Bs/unid — Huevo fresco de granja
+	PH-08
+	INS-04
+	PROV-04
+	2026-11-22
+	0.9000
+	unid
+	0.90 Bs/unid — Huevo fresco de granja
+	PH-09
+	INS-10
+	PROV-02
+	2026-11-15
+	0.0160
+	ml
+	16.00 Bs/L — Aceite vegetal de fritura
+	PH-10
+	INS-11
+	PROV-06
+	2026-11-15
+	0.0072
+	g
+	7.20 Bs/kg — Naranja fresca para jugo
+	
+
+5. Registro de Pedidos y Ventas (06_Pedidos_Ventas)
+
+
+Incluye una muestra de ventas previas recientes y los tres pedidos oficiales del Caso Práctico en hora pico (PED-101, PED-102 y PED-103). En la modalidad 'Para llevar', el sistema descuenta automáticamente 1 unidad de INS-13 (Envase desechable) por cada plato.
+ID_Pedido
+	Fecha_Hora
+	Modalidad
+	ID_Producto
+	Cantidad
+	Precio_Unit_Bs
+	Subtotal_Bs
+	Estado
+	PED-098
+	2026-11-27 13:10
+	Mesa 2
+	PROD-01
+	2
+	28.00
+	56.00
+	Entregado
+	PED-098
+	2026-11-27 13:10
+	Mesa 2
+	PROD-04
+	2
+	10.00
+	20.00
+	Entregado
+	PED-099
+	2026-11-27 13:25
+	Para llevar
+	PROD-02
+	2
+	35.00
+	70.00
+	Entregado
+	PED-100
+	2026-11-27 13:40
+	Mesa 4
+	PROD-03
+	3
+	22.00
+	66.00
+	Entregado
+	PED-101
+	2026-11-28 12:15
+	Mesa 3
+	PROD-01
+	6
+	28.00
+	168.00
+	Pendiente
+	PED-101
+	2026-11-28 12:15
+	Mesa 3
+	PROD-04
+	4
+	10.00
+	40.00
+	Pendiente
+	PED-102
+	2026-11-28 12:20
+	Para llevar
+	PROD-01
+	4
+	28.00
+	112.00
+	En preparación
+	PED-102
+	2026-11-28 12:20
+	Para llevar
+	PROD-03
+	4
+	22.00
+	88.00
+	En preparación
+	PED-102
+	2026-11-28 12:20
+	Para llevar
+	PROD-05
+	2
+	8.00
+	16.00
+	En preparación
+	PED-103
+	2026-11-28 12:25
+	Mesa 1
+	PROD-03
+	2
+	22.00
+	44.00
+	Listo
+	PED-103
+	2026-11-28 12:25
+	Mesa 1
+	PROD-04
+	2
+	10.00
+	20.00
+	Listo
+	PED-103
+	2026-11-28 12:25
+	Mesa 1
+	PROD-05
+	2
+	8.00
+	16.00
+	Listo
+	
+
+6. Registro de Mermas e Incidencias (07_Mermas)
+
+
+Historial de pérdidas de insumos por descomposición, rotura o recambio operativo. Sirve como base para el ajuste de stock real y para entrenar o validar módulos de detección de anomalías con inteligencia artificial.
+
+
+ID_Merma
+	Fecha
+	ID_Insumo
+	Insumo
+	Cantidad_Perdida
+	Unidad
+	Motivo / Observación
+	MER-01
+	2026-11-22
+	INS-07
+	Tomate fresco (para sarza)
+	250
+	g
+	Tomate sobre-maduro descartado en limpieza
+	MER-02
+	2026-11-23
+	INS-08
+	Cebolla roja (para sarza)
+	180
+	g
+	Descarte de capas externas dañadas
+	MER-03
+	2026-11-24
+	INS-10
+	Aceite vegetal de fritura
+	350
+	ml
+	Recambio de aceite quemado en freidora
+	MER-04
+	2026-11-25
+	INS-04
+	Huevo fresco de granja
+	2
+	unid
+	Huevos quebrados durante recepción
+	MER-05
+	2026-11-26
+	INS-11
+	Naranja fresca para jugo
+	400
+	g
+	Naranjas con daño en cáscara
+	MER-06
+	2026-11-27
+	INS-01
+	Carne de res (filete)
+	180
+	g
+	Recorte de nervios y grasa no aprovechable
+	
+
+7. Caso Práctico para la Demostración en Vivo
+Escenario único de prueba que todos los equipos deberán ejecutar frente al jurado:
+* Actualización de Precio de Proveedor (04_Precios_Historicos): 
+   * El proveedor PROV-01 (Frigorífico del Valle) incrementa el precio de INS-01 (Carne de res) de 48.00 Bs/kg (0.0480 Bs/g) a 56.00 Bs/kg (0.0560 Bs/g).
+* Pedidos Recibidos en Hora Pico: 
+   *  Pedido #101 (Mesa 3): 6x PROD-01 (Silpancho Clásico) + 4x PROD-04 (Jugo de Naranja).
+   * Pedido #102 (Para llevar): 4x PROD-01 (Silpancho Clásico) + 4x PROD-03 (Trancapecho) + 2x PROD-05 (Soda). (Consume 8x INS-13 Envases).
+   * Pedido #103 (Mesa 1): 2x PROD-03 (Trancapecho) + 2x PROD-04 (Jugo de Naranja) + 2x PROD-05 (Soda).
+   * Total consolidado: 10 Silpanchos Clásicos, 6 Trancapechos, 6 Jugos de Naranja y 4 Sodas.
+* Consumo de Insumos Críticos y Alertas de Stock: 
+   * Carne de res (INS-01): Consumo = (10×140g) + (6×110g) = 2,060 g. Stock inicial: 2,500 g -> Stock final: 440 g (ALERTA: < mínimo de 1,500 g).
+   * Naranja fresca (INS-11): Consumo = 6×500g = 3,000 g. Stock inicial: 3,500 g -> Stock final: 500g (ALERTA: mínimo de 2,000 g).
+   * Soda 500 ml (INS-12): Consumo = 4 unid. Stock inicial: 48 unid -> Stock final: 44 unid (OK, > mínimo de 20 unid).
+* Nuevo Costo y Margen (con carne a 0.0560 Bs/g): 
+   * PROD-01 (Silpancho Clásico): Costo sube de 11.40 Bs a 12.52 Bs (+1.12 Bs) | Margen baja de 59.3% a 55.3%.
+   * PROD-02 (Silpancho Especial): Costo sube de 15.40 Bs a 17.00 Bs (+1.60Bs) | Margen baja de 56.0% a 51.4%.
+   * PROD-03 (Trancapecho): Costo sube de 9.55 Bs a 10.43 Bs (+0.88 Bs) | Margen baja de 56.6% a 52.6%.
