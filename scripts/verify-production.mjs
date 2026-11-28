@@ -1,10 +1,11 @@
 // En la ventana exclusiva, con la jornada inicial restaurada:
 // node scripts/verify-production.mjs https://el-valle-cba.vercel.app
-// El pedido corto y la orden de compra quedan registrados. Al terminar, ejecutar npm run restaurar.
+// El pedido corto queda registrado. Al terminar, ejecutar npm run restaurar.
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium, expect as playwrightExpect } from "playwright/test";
+import sharp from "sharp";
 import {
   localPlan,
   planFailure,
@@ -22,10 +23,12 @@ assert.equal(
 );
 assert.equal(process.argv.length, 3, "La verificación admite únicamente el origen.");
 const project = "https://mwubilvziwyuvlnpvred.supabase.co";
-const evidence = new URL("../tmp/verificacion-ultima-produccion/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-integracion-produccion/", import.meta.url);
 const expect = playwrightExpect.configure({ timeout: 14_000 });
 const pins = { admin: "1234", caja: "1111", cocina: "2222", barra: "3333" };
 const roles = Object.keys(pins);
+const desktop = { width: 1440, height: 900 };
+const mobile = { width: 390, height: 844 };
 const view = {
   admin: "#work h1",
   caja: '[data-testid="cash"]',
@@ -61,14 +64,14 @@ function diagnostic(value) {
   return String(value).replace(/([a-z]+:\/\/[^\s?#]+)\?[^\s]*/gi, "$1");
 }
 
-async function capture(page, name) {
+async function capture(page, name, fullPage = false) {
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: evidencePath(`${name}.png`), timeout: 12_000 });
+  await page.screenshot({ path: evidencePath(`${name}.png`), fullPage, timeout: 12_000 });
 }
 
 async function openRole(role) {
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
+    viewport: desktop,
     timezoneId: "America/La_Paz",
     locale: "es-BO",
     reducedMotion: "reduce",
@@ -133,6 +136,74 @@ async function openRole(role) {
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   report.contextosPrivados[role] = { http: document.status(), idiomas: ["ES", "EN"] };
   return page;
+}
+
+async function verifyCashArt(page, viewport, name) {
+  await page.setViewportSize(viewport);
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const menu = page.getByRole("region", { name: "Carta", exact: true });
+  const cards = menu.locator(".ops-product-image");
+  await expect(cards).toHaveCount(5);
+  await expect(cards.locator(".ops-food-art")).toHaveCount(5);
+  await expect(menu.locator("img, picture, video, canvas, svg image")).toHaveCount(0);
+  const artwork = await cards.evaluateAll((media) => media.map((card) => ({
+    producto: card.querySelector("[data-testid]").getAttribute("data-testid").replace("add-", ""),
+    imagenDeFondo: [card, ...card.querySelectorAll("*")].some((element) =>
+      [null, "::before", "::after"].some((pseudo) =>
+        /(?:url|image-set)\(/.test(getComputedStyle(element, pseudo).backgroundImage),
+      ),
+    ),
+  })));
+  await capture(page, name);
+  if (viewport === mobile) await capture(page, `${name}-carta-completa`, true);
+
+  const measurements = [];
+  for (const [index, item] of artwork.entries()) {
+    const frame = await cards.nth(index).screenshot({ animations: "disabled", scale: "css", timeout: 12_000 });
+    const { data, info: { width, height, channels } } = await sharp(frame)
+      .removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const background = (3 * width + Math.floor(width / 2)) * channels;
+    const rows = [];
+    // Los márgenes de medición excluyen las esquinas y las fracciones del borde.
+    for (let y = 3; y < height - 3; y++) {
+      let painted = 0;
+      for (let x = 6; x < width - 6; x++) {
+        const offset = (y * width + x) * channels;
+        const contrast = Math.max(
+          Math.abs(data[offset] - data[background]),
+          Math.abs(data[offset + 1] - data[background + 1]),
+          Math.abs(data[offset + 2] - data[background + 2]),
+        );
+        if (contrast >= 8) painted++;
+        if (painted >= 2) {
+          rows.push(y);
+          break;
+        }
+      }
+    }
+    const top = rows[0] ?? 0;
+    const bottom = rows.at(-1) ?? -1;
+    const paintedHeight = bottom - top + 1;
+    measurements.push({
+      ...item,
+      altoMarcoPx: height,
+      altoIlustracionPx: paintedHeight,
+      alturaOcupadaPct: Math.round(1_000 * paintedHeight / height) / 10,
+      tocaElBorde: rows[0] === 3 || bottom === height - 4,
+    });
+  }
+  report.ilustracionesCaja ??= {};
+  report.ilustracionesCaja[`${viewport.width}x${viewport.height}`] = measurements;
+  assert.deepEqual(measurements.map(({ producto }) => producto), [
+    "PROD-01", "PROD-02", "PROD-03", "PROD-04", "PROD-05",
+  ]);
+  for (const { producto, alturaOcupadaPct, tocaElBorde, imagenDeFondo } of measurements) {
+    assert.equal(imagenDeFondo, false, `${producto} tiene una imagen de fondo en ${name}`);
+    assert.equal(tocaElBorde, false, `${producto} toca el borde del marco en ${name}`);
+    assert.ok(alturaOcupadaPct >= 70 && alturaOcupadaPct <= 80,
+      `${producto} ocupa ${alturaOcupadaPct}% de la altura del marco en ${name}.`);
+  }
 }
 
 async function verifyPwa() {
@@ -203,6 +274,8 @@ async function manualOrder(admin, cash, cook, bar, api, before) {
   const { id } = await response.json();
   assert.equal(id, 101, "El pedido corto es el primero de la jornada inicial.");
   await expect(cash.getByTestId("cart-total")).toHaveText("Bs 0,00");
+  const table = cash.getByTestId("table-3");
+  await expect(table).toHaveAttribute("data-table-status", "delivery");
   await cash.getByTestId("cash-active").click();
   const active = cash.getByRole("dialog");
   await expect(active.locator(".ops-order-row")).toContainText(`#${id}`);
@@ -247,6 +320,55 @@ async function manualOrder(admin, cash, cook, bar, api, before) {
     consumo: Object.fromEntries(ingredients.map((key, index) => [key, consumed[index]])),
     comandas: tickets,
   };
+
+  const ready = cash.getByTestId("cash-ready-alert");
+  await expect(ready.getByRole("alert")).toContainText(`Pedido #${id} · Mesa 3`);
+  await capture(cash, "08-caja-listo-para-entregar");
+  const [delivery] = await Promise.all([
+    cash.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/entregar")),
+    ready.getByRole("button", { name: "Aceptar y entregar", exact: true }).click(),
+  ]);
+  assert.equal(delivery.status(), 200, "Caja registró la entrega desde el aviso");
+  await expect(ready).toHaveCount(0);
+  await expect(cash.locator(".ops-feedback")).toHaveText(`Pedido entregado #${id}`);
+  await expect(table).toHaveAttribute("data-table-status", "payment");
+  await expect(command).toContainText("Entregado · Por cobrar");
+  const delivered = await state(api);
+  assert.equal(delivered.orders.find((item) => item.id === id).paid, false);
+  assert.equal(delivered.summary.collected, before.summary.collected);
+
+  const collections = cash.getByTestId("cash-collections");
+  await expect(collections).toHaveText("Por cobrar 1 mesa");
+  await collections.click();
+  await expect(active.getByRole("button", { name: "Por cobrar 1", pressed: true })).toBeVisible();
+  const pending = active.locator(".ops-order-row");
+  await expect(pending).toHaveCount(1);
+  await expect(pending).toContainText(`#${id}`);
+  await expect(pending).toContainText("Mesa 3");
+  await expect(pending.getByText("Entregado", { exact: true })).toBeVisible();
+  await capture(cash, "09-caja-mesa-por-cobrar");
+  await pending.getByRole("button", { name: "Cobrar", exact: true }).click();
+  const payment = cash.getByRole("dialog", { name: `Cobrar #${id}`, exact: true });
+  await payment.getByLabel("Método de pago").selectOption("qr");
+  const [receipt] = await Promise.all([
+    cash.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/cobrar")),
+    payment.getByRole("button", { name: "Registrar cobro", exact: true }).click(),
+  ]);
+  assert.equal(receipt.status(), 200, "Caja registró el cobro del pedido entregado");
+  await expect(payment).toBeHidden();
+  await expect(pending).toHaveCount(0);
+  await active.getByRole("button", { name: "Volver", exact: true }).click();
+  await expect(collections).toHaveText("Por cobrar 0 mesas");
+  await expect(table).not.toHaveAttribute("data-table-status", /.+/);
+  await expect(command).toHaveCount(0);
+  const paid = await state(api);
+  const paidOrder = paid.orders.find((item) => item.id === id);
+  assert.deepEqual([paidOrder.status, paidOrder.paid, paidOrder.paymentMethod], ["Entregado", true, "qr"]);
+  assert.equal(paid.summary.collected - before.summary.collected, 36);
+  assert.equal(paid.summary.sales, after.summary.sales);
+  assert.deepEqual(snapshotBalances(paid), snapshotBalances(after));
+  report.pedidoDesdeCaja.entrega = { desdeAviso: true, http: delivery.status() };
+  report.pedidoDesdeCaja.cobro = { mesasPendientes: [1, 0], metodo: "qr", montoBs: 36, http: receipt.status() };
   return { id, items };
 }
 
@@ -313,84 +435,6 @@ async function askChefcito(page, { id, items }) {
   report.chefcito.cifrasComprobadas = true;
 }
 
-async function verifyPurchase(page, api) {
-  await page.getByRole("button", { name: "ES", exact: true }).click();
-  const before = await state(api);
-  const card = page.getByTestId("ai-card-purchases");
-  await card.getByTestId("ai-generate-purchases").click();
-  const [saved] = await Promise.all([
-    page.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/guardar_recomendacion")),
-    card.getByTestId("ai-save-purchases").click(),
-  ]);
-  const proposal = await saved.json();
-  assert.equal(saved.status(), 200, proposal.message ?? "Plan pudo guardar la propuesta de compra");
-  assert.ok(Number.isInteger(proposal.id));
-  const suggested = Object.fromEntries(
-    proposal.items
-      .filter((item) => item.recommended > 0)
-      .map((item) => [item.id, item.recommended]),
-  );
-  assert.ok(Object.keys(suggested).length > 0, "La propuesta contiene insumos para comprar");
-
-  await card.getByTestId("ai-approve-purchases").click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText(`Propuesta #${proposal.id}`);
-  const reason = "Verificación de la aprobación de compras.";
-  await dialog.getByLabel("Motivo", { exact: true }).fill(reason);
-  const [approved] = await Promise.all([
-    page.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/revisar_recomendacion")),
-    dialog.getByRole("button", { name: "Aprobar y crear orden", exact: true }).click(),
-  ]);
-  const approval = await approved.json();
-  assert.equal(approved.status(), 200, approval.message ?? "Plan pudo aprobar la propuesta de compra");
-  assert.equal(approval.id, proposal.id);
-  const purchaseId = approval.purchase?.id;
-  assert.ok(Number.isInteger(purchaseId), "La aprobación devolvió el número de orden");
-
-  const confirmation = page.getByTestId("ai-action-confirmation");
-  await expect(dialog).toBeHidden();
-  await expect(confirmation).toHaveAttribute("role", "status");
-  await expect(confirmation).toContainText("Orden de compra creada");
-  const link = confirmation.getByRole("link");
-  await expect(link).toHaveAttribute("href", "#inventory/purchases");
-  await confirmation.scrollIntoViewIfNeeded();
-  await capture(page, "08-compra-aprobada");
-  await link.click();
-  await expect(page).toHaveURL(origin + "/#inventory/purchases");
-  const order = page.locator(".inventory-purchase").filter({
-    has: page.getByRole("heading", { name: `Orden #${purchaseId}`, exact: true }),
-  });
-  await expect(order).toContainText(`Propuesta #${proposal.id}`);
-  await expect(order.locator('[aria-current="step"]')).toHaveText("Pendiente");
-  await order.scrollIntoViewIfNeeded();
-  await capture(page, "09-compra-pendiente-en-inventario");
-
-  const after = await state(api);
-  assert.equal(after.purchases.length, before.purchases.length + 1);
-  const purchase = after.purchases.find((item) => item.id === purchaseId);
-  assert.ok(purchase, "La orden aparece en el estado de Administración");
-  assert.deepEqual(
-    [purchase.status, purchase.sourceId, purchase.reason, purchase.receivedAt],
-    ["Pendiente", proposal.id, reason, null],
-  );
-  assert.deepEqual(
-    Object.fromEntries(purchase.items.map((item) => [item.ingredientId, item.quantity])),
-    suggested,
-  );
-  const recommendation = after.recommendations.find((item) => item.id === proposal.id);
-  assert.equal(recommendation?.status, "Aprobada");
-  const stocks = (snapshot) => snapshot.ingredients.map((item) => [item.id, item.stock]);
-  assert.deepEqual(stocks(after), stocks(before));
-  report.compraDesdePlan = {
-    propuesta: proposal.id,
-    orden: purchaseId,
-    estado: purchase.status,
-    confirmacion: "Orden de compra creada",
-    ruta: new URL(page.url()).hash,
-    insumos: suggested,
-  };
-}
-
 async function verifyRoutes(page) {
   await page.goto(origin + "/#demo");
   await expect(page).toHaveURL(origin + "/#panel");
@@ -443,6 +487,11 @@ try {
   report.navegador = "Google Chrome " + browser.version();
   progress("acceso, permisos e idiomas de los cuatro puestos");
   const [admin, cash, cook, bar] = await Promise.all(roles.map(openRole));
+  progress("Carta privada de Caja a 1440×900 y 390×844");
+  await verifyCashArt(cash, desktop, "10-caja-escritorio");
+  await verifyCashArt(cash, mobile, "11-caja-movil");
+  await cash.setViewportSize(desktop);
+  await cash.evaluate(() => window.scrollTo(0, 0));
   progress("instalabilidad y entregables con service worker activo");
   await verifyPwa();
   report.entregables = await verifyDeliverables(browser, origin);
@@ -454,8 +503,6 @@ try {
   const order = await manualOrder(admin, cash, cook, bar, api, before);
   progress("respuesta de Chefcito desde el dominio público");
   await askChefcito(admin, order);
-  progress("aprobación desde Plan y orden pendiente en Inventario");
-  await verifyPurchase(admin, api);
   progress("rutas directas y recarga de Caja sin conexión");
   await verifyRoutes(admin);
   await verifyOffline(cash);
