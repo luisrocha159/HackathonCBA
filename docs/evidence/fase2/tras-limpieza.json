@@ -1,0 +1,23 @@
+{
+  "project": "mwubilvziwyuvlnpvred",
+  "public_relations": 0,
+  "public_functions": 0,
+  "public_types": 0,
+  "policies": 0,
+  "user_triggers": 0,
+  "previous_schema": null,
+  "auth_users": 0,
+  "buckets": 0,
+  "analytics": 0,
+  "vectors": 0,
+  "realtime_members": 0,
+  "migrations": 0,
+  "extensions": [
+    "pg_stat_statements",
+    "pgcrypto",
+    "plpgsql",
+    "supabase_vault",
+    "uuid-ossp"
+  ],
+  "edge_functions": 0
+}
