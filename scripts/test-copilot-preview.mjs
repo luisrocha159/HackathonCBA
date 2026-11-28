@@ -5,13 +5,15 @@ import {
 } from "../supabase/functions/copiloto/contract.ts";
 
 // Ejecutar en el Plan en español después de registrar los pedidos desde Caja.
-export async function verifyCopilotPreview(page, capture) {
+export async function verifyCopilotPreview(page, capture, snapshot) {
   const panel = page.getByTestId("copilot");
   const mode = panel.getByTestId("copilot-mode");
   const summary = panel.getByTestId("copilot-summary");
   const ask = panel.getByTestId("copilot-ask");
   const input = panel.getByTestId("copilot-question");
   const endpoint = "**/functions/v1/copiloto";
+  const stateEndpoint = "**/rpc/obtener_estado";
+  const pinState = (request) => request.fulfill({ json: snapshot });
   let route;
   let intercepted = 0;
   const previews = [];
@@ -29,7 +31,8 @@ export async function verifyCopilotPreview(page, capture) {
     previews.push(Math.round(performance.now() - start));
     await expect(ask).toBeDisabled();
     await expect.poll(() => Boolean(route)).toBe(true);
-    const { lang, facts } = route.request().postDataJSON();
+    const { version, lang, facts } = route.request().postDataJSON();
+    expect(version).toBe(snapshot.version);
     const expected = renderFacts(
       localPlan(lang, question, facts).summary,
       facts,
@@ -52,7 +55,13 @@ export async function verifyCopilotPreview(page, capture) {
   });
   const first = "¿Cuál fue el total de los pedidos #101, #102 y #103?";
   const second = "¿Cuánto sumó el pedido #102?";
+  const browserTimeout = 22_000;
+  // El sondeo de la jornada continúa mientras medimos el plazo del navegador.
+  await page.route(stateEndpoint, pinState);
+  await page.clock.install();
   try {
+    await page.reload();
+    await expect(panel).toBeVisible();
     const { facts } = await submit(first);
     const totals = [
       [101, "208,00"],
@@ -106,22 +115,27 @@ export async function verifyCopilotPreview(page, capture) {
     await expect(mode).toHaveText(
       "Respuesta rápida calculada en este dispositivo",
     );
-    const start = performance.now();
+    await page.clock.pauseAt(Date.now() + 1_000);
     await submit(second);
-    await expect(ask).toBeEnabled({ timeout: 24_000 });
+    await page.clock.runFor(browserTimeout - 1);
+    await expect(ask).toBeDisabled();
+    await page.clock.runFor(1);
+    await expect(ask).toBeEnabled();
     await expect(panel.getByRole("status")).toContainText("tiempo de espera");
     await expect(summary).toHaveText(expected);
-    const elapsed = Math.round(performance.now() - start);
-    expect(elapsed).toBeGreaterThanOrEqual(22_000);
     await route.fulfill({ json: good });
     expect(intercepted).toBe(6);
     return {
       consultas_interceptadas: intercepted,
       previa_local_max_ms: Math.max(...previews),
       llamadas_al_proveedor: 0,
-      espera_navegador_ms: elapsed,
+      espera_navegador_ms: browserTimeout,
+      reloj_simulado: true,
     };
   } finally {
+    await page.clock.setSystemTime(Date.now());
+    await page.clock.resume();
+    await page.unroute(stateEndpoint, pinState);
     await page.unroute(endpoint, intercept);
   }
 }

@@ -5,8 +5,8 @@ import { chromium, expect as playwrightExpect } from "playwright/test";
 import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
-import { verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../tmp/verificacion-final-local/", import.meta.url);
+import { actionConfirmation, followConfirmation, purchaseCard, verifyPlan } from "./scenario-plan.js";
+const evidence = new URL("../tmp/verificacion-ultima-local/", import.meta.url);
 const expect = playwrightExpect.configure({ timeout: 18_000 });
 const api = await apiStation("admin");
 const app = await preview({
@@ -253,20 +253,41 @@ async function online() {
       await advance.click();
       await advance.filter({ hasText: "Marcar listo" }).click();
       await expect(advance).toHaveCount(0);
-      await expect(page.getByTestId("ticket-" + area + "-" + id)).toContainText("Por entregar");
+      await expect(page.getByTestId("ticket-" + area + "-" + id)).toContainText("Listo");
     }
   }
+  await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
+  const ready = cash.getByTestId("cash-ready-alert");
   for (const id of orderIds) {
-    const row = cashOrders.locator(".ops-order-row").filter({
-      has: cash.getByRole("heading", { name: "#" + id, exact: true }),
-    });
+    await expect(ready.getByRole("alert")).toContainText("Pedido #" + id);
+    await ready.getByRole("button", { name: "Aceptar", exact: true }).click();
+  }
+  await expect(ready).toHaveCount(0);
+  await cash.getByTestId("cash-active").click();
+  await admin.goto(origin + "/#command");
+  const cashOrder = (id) => cashOrders.locator(".ops-order-row").filter({
+    has: cash.getByRole("heading", { name: "#" + id, exact: true }),
+  });
+  for (const id of orderIds) {
+    const row = cashOrder(id);
+    if (id === 101) {
+      await row.getByRole("button", { name: "Entregar", exact: true }).click();
+      await expect(row.getByText("Entregado", { exact: true })).toBeVisible();
+      await expect(row.getByText("Por cobrar", { exact: true })).toBeVisible();
+      await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toBeVisible();
+      const delivered = await state(api);
+      assert.equal(delivered.orders.find((order) => order.id === id).paid, false);
+      assert.equal(delivered.summary.collected, 0);
+      await capture(cash, "recorrido-entregado-por-cobrar", row);
+    }
     await row.getByRole("button", { name: "Cobrar" }).click();
     const payment = cash.getByRole("dialog", { name: "Cobrar #" + id, exact: true });
     await payment.locator("select").selectOption("qr");
     await payment.locator("[type=submit]").click();
     await expect(payment).toHaveCount(0);
-    await row.getByRole("button", { name: "Entregar" }).click();
+    if (id !== 101) await row.getByRole("button", { name: "Entregar" }).click();
     await expect(row).toHaveCount(0);
+    if (id === 101) await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toHaveCount(0);
   }
   await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
   await expect(cashOrders).toHaveCount(0);
@@ -347,15 +368,28 @@ async function online() {
   await admin.getByRole("button", { name: "Guardar propuesta" }).click();
   disconnected = null;
   await admin.getByTestId("ai-approve-purchases").click();
+  const beforePurchase = await state(api);
   const approval = admin.getByRole("dialog");
   await approval
     .locator("[name=reason]")
     .fill("Cantidades revisadas para el servicio");
   await approval.locator("[type=submit]").click();
   await expect(approval).toHaveCount(0);
+  const purchaseConfirmation = await actionConfirmation(admin, "purchases", "Orden de compra creada");
+  await capture(admin, "confirmacion-compra", purchaseConfirmation);
   const result = await state(api);
   assert.equal(result.summary.collected, 504);
   assert.equal(result.purchases.length, 1);
+  const [purchase] = result.purchases;
+  assert.equal(purchase.status, "Pendiente");
+  assert.equal(purchase.receivedAt, null);
+  assert.ok(result.recommendations.some((row) =>
+    row.id === purchase.sourceId && row.type === "compras" && row.status === "Aprobada",
+  ));
+  assert.deepEqual(result.ingredients.map((row) => row.stock), beforePurchase.ingredients.map((row) => row.stock));
+  await followConfirmation(admin, purchaseConfirmation, "Ver compras", "#inventory/purchases");
+  await expect(purchaseCard(admin, purchase.id).locator('[aria-current="step"]')).toHaveText("Pendiente");
+  await admin.goto(origin + "/#intelligence");
   assert.ok(
     signals.get(cook) > 0 && signals.get(bar) > 0,
     "Cocina y barra deben recibir mensajes de Realtime",
@@ -366,10 +400,12 @@ async function online() {
       cash,
       readState: () => state(api),
       capture,
+      purchaseId: purchase.id,
     }),
     latencies,
     idiomas_por_puesto: ["admin", "caja", "cocina", "barra"],
     pedidos_verificados: orderIds,
+    entregado_antes_del_cobro: 101,
     propuesta_generada_sin_red: true,
     puestos_con_cache: ["admin", "caja", "cocina", "barra"],
     ventas: result.summary.sales,

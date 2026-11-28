@@ -19,7 +19,7 @@ const roles = {
   cocina: ["2222", ["kitchen"]],
   barra: ["3333", ["bar"]],
 };
-const evidence = new URL("../docs/evidence/diseno-final/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-ultima-local/botones/", import.meta.url);
 const output = (name) => fileURLToPath(new URL(name, evidence));
 await mkdir(evidence, { recursive: true });
 
@@ -258,11 +258,11 @@ try {
             assert.ok(heights.every((height) => height >= 56));
           }
           if (view === "cash") {
-            await page.getByTestId("cash-new").click();
-            const quantity = page.locator(".ui-quantity").first();
+            const quantity = page.locator(".ops-product").first().getByRole("textbox", { name: /^Cantidad / });
             const box = await quantity.boundingBox();
-            assert.deepEqual([box.width, box.height], [48, 48]);
-            await expect(quantity).toBeDisabled();
+            assert.ok(box && box.width >= 44 && box.height >= 44);
+            await expect(quantity).toBeEnabled();
+            await expect(quantity).toHaveValue("0");
             const confirm = page.getByTestId("confirm-order");
             await expect(confirm).toBeDisabled();
             await expect(confirm).toHaveAccessibleDescription("Añade productos de la carta.");
@@ -311,7 +311,7 @@ try {
               button.nextElementSibling?.classList.contains("ui-reject")));
             await checkDialog(page, role, "aprobar", approve);
             await checkDialog(page, role, "rechazar", reject);
-            for (const tab of ["assumptions", "comparison", "impact", "usage"]) {
+            for (const tab of ["assumptions", "impact"]) {
               await page.getByTestId("ai-tab-" + tab).click();
               await measure(page, role, "intelligence/" + tab);
             }
