@@ -1,5 +1,42 @@
 import type { Language } from "../i18n";
 
+const costs = {
+  impactTitle: ["Efecto del cambio de precio", "Impact of the price change"],
+  stable: [
+    "Sin cambios de costo desde la base",
+    "Costs unchanged from baseline",
+  ],
+  goToDemo: ["Ver alza en Demo del jurado", "View price increase in Jury demo"],
+  increase: ["Alza de precio", "Price increase"],
+  decrease: ["Baja de precio", "Price decrease"],
+  per: ["por", "per"],
+  costPerServing: ["Costo por porción", "Cost per serving"],
+  grossMargin: ["Margen bruto", "Gross margin"],
+  seePriceSuggestion: ["Ver precio sugerido", "View suggested price"],
+  exactCost: ["Costo exacto por porción", "Exact cost per serving"],
+  recipeCost: ["Composición del costo", "Cost composition"],
+  subtotal: ["Subtotal", "Subtotal"],
+  openAll: ["Abrir todas las recetas", "Open all recipes"],
+  closeAll: ["Cerrar todas las recetas", "Close all recipes"],
+  chartIntro: [
+    "Margen bruto por producto, ordenado del mayor al menor margen actual.",
+    "Gross margin by product, ordered from highest to lowest current margin.",
+  ],
+  editPrice: ["Actualizar precio de insumo", "Update ingredient price"],
+  activePrice: ["Precio vigente", "Current purchase price"],
+  newPrice: ["Precio nuevo", "New price"],
+  package: ["Paquete oficial", "Official data pack"],
+  beefIncrease: ["Alza de la carne", "Beef price increase"],
+  recordedIncrease: ["Alza registrada", "Recorded increase"],
+  noPrices: [
+    "No hay precios en el historial.",
+    "There are no prices in the history.",
+  ],
+} as const;
+
+export const costsText = (lang: Language) => (key: keyof typeof costs) =>
+  costs[key][lang === "es" ? 0 : 1];
+
 const inventory = {
   summary: ["Resumen de inventario", "Inventory overview"],
   lowOnly: ["Solo bajo mínimo", "Below minimum only"],
