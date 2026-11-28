@@ -39,7 +39,8 @@ export function Copilot({
     model: null,
     reason: offline ? "offline" : "",
   };
-  const format = (s: string) => renderFacts(s, current && answer ? answer.facts : facts, lang);
+  const format = (s: string) =>
+    renderFacts(s, current && answer ? answer.facts : facts, lang);
   async function ask() {
     if (busy) return;
     setBusy(true);
@@ -57,7 +58,7 @@ export function Copilot({
         mode: "local",
         reason: e instanceof Error ? e.message : "unavailable",
         model: null,
-        plan: localPlan(lang, question),
+        plan: localPlan(lang, question, facts),
       };
     } finally {
       setBusy(false);
@@ -96,7 +97,7 @@ export function Copilot({
               <p>
                 {format(r.justification)} {t.risk}: {format(r.risks)}
               </p>
-              <small>{t.approve}</small>
+              {r.requiresApproval && <small>{t.approve}</small>}
             </li>
           ))}
         </ol>

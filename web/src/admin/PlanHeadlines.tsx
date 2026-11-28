@@ -23,9 +23,11 @@ export const labels = {
 
 export function headlineValues(plan: Plan, state: State) {
   const classic = state.products.find((p) => p.id === "PROD-01");
+  const projected = plan.demand.products.find((p) => p.id === "PROD-01")?.next;
   return {
-    demand:
-      plan.demand.products.find((p) => p.id === "PROD-01")?.next.mean ?? 0,
+    demand: projected?.mean ?? 0,
+    p10: projected?.p10,
+    p90: projected?.p90,
     purchase:
       plan.purchases.items.find((i) => i.id === "INS-01")?.recommended ?? 0,
     price:

@@ -116,6 +116,7 @@ const validationTranslations: Record<string, [string, string]> = {
   invalid_output: ["Respuesta rechazada", "Response rejected"],
   invalid_json: ["JSON inválido", "Invalid JSON"],
   truncated: ["Respuesta truncada", "Truncated response"],
+  inverted_interval: ["Intervalo invertido", "Reversed interval"],
   unknown_reference: ["Referencia inexistente", "Unknown reference"],
   missing_reference: ["Falta una referencia", "Missing reference"],
   disallowed_number: ["Cifra no permitida", "Disallowed number"],
