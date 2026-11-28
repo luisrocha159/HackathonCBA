@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { MessageSquareText } from "lucide-react";
 import type { Lang, State } from "../types";
 import { consultCopilot, type CopilotReply } from "../data/copilot";
 import {
@@ -10,6 +9,7 @@ import {
   type Fact,
 } from "../../../supabase/functions/copiloto/contract";
 import { copilotCopy as copy } from "../i18n/copilot";
+import { Chefcito, type Expression } from "./Chefcito";
 import "./copilot.css";
 interface Turn {
   version: number;
@@ -98,15 +98,25 @@ export function Copilot({
       active === preview ? { ...preview, result, pending: false } : active,
     );
   }
+  const expression: Expression = current.pending
+    ? "thinking"
+    : response.mode === "llm"
+      ? "happy"
+      : offline || turn
+        ? "calm"
+        : state.alerts.length || headlines.anomaly
+          ? "alert"
+          : "greeting";
   const reason =
     t.reasons[response.reason as keyof typeof t.reasons] ??
     t.reasons.unavailable;
   return (
     <section className="adm-section copilot" data-testid="copilot">
       <header className="adm-section-head">
-        <h2>
-          <MessageSquareText size={18} /> {t.title}
-        </h2>
+        <div className="chefcito-heading">
+          <Chefcito lang={lang} expression={expression} />
+          <h2>{t.title}</h2>
+        </div>
         <span className="status-chip" data-testid="copilot-mode">
           {response.mode === "llm"
             ? t.verified + " · " + response.model

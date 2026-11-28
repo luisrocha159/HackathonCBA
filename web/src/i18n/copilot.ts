@@ -1,6 +1,6 @@
 export const copilotCopy = {
   es: {
-    title: "Copiloto",
+    title: "Chefcito · tu copiloto",
     local: "Modo local",
     verified: "Cifras verificadas",
     ask: "¿Qué quieres revisar del servicio?",
@@ -58,7 +58,7 @@ export const copilotCopy = {
     },
   },
   en: {
-    title: "Copilot",
+    title: "Chefcito · your copilot",
     local: "Local mode",
     verified: "Verified figures",
     ask: "What would you like to review about this shift?",

@@ -48,3 +48,46 @@
   padding: 0.5rem 0.75rem;
   font: inherit;
 }
+
+.chefcito {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.chefcito-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.chefcito-arm,
+.chefcito-eyes,
+.chefcito-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chefcito[data-expression="greeting"] .chefcito-arm {
+    transform-origin: right bottom;
+    animation: chefcito-wave 700ms ease-in-out 2;
+  }
+  .chefcito[data-expression="thinking"] .chefcito-eyes {
+    animation: chefcito-think 1.8s ease-in-out infinite;
+  }
+  .chefcito[data-expression="happy"] .chefcito-mouth {
+    animation: chefcito-smile 280ms ease-out;
+  }
+}
+
+@keyframes chefcito-wave {
+  50% { transform: rotate(-13deg); }
+}
+
+@keyframes chefcito-think {
+  50% { transform: translateX(2px); }
+}
+
+@keyframes chefcito-smile {
+  from { transform: scale(.8); }
+}
