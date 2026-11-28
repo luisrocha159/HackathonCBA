@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClipboardList, Plus, ShoppingBasket } from "lucide-react";
 import { copy, money, type Labels } from "./copy";
-import { newDraft, readDraft, saveDraft, type Draft } from "./draft";
+import { isSelectableTable, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu } from "./Menu";
 import { Cart } from "./Cart";
 import { Orders } from "./Orders";
@@ -90,6 +90,7 @@ export function Cash({
   }
   async function confirm() {
     if (lock.current || !quantity) return;
+    if (draft.mode === "mesa" && !isSelectableTable(draft.table)) return;
     lock.current = true;
     setBusy(true);
     try {

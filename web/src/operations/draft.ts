@@ -1,6 +1,12 @@
 import { operationKey } from "../shared/operations.js";
 
 export type Mode = "mesa" | "llevar";
+export const LAST_TABLE = 14;
+
+export function isSelectableTable(table: number) {
+  return Number.isInteger(table) && table >= 1 && table <= LAST_TABLE;
+}
+
 export interface Draft {
   cart: Record<string, number>;
   table: number;
@@ -21,7 +27,7 @@ export function readDraft(): Draft {
       ["mesa", "llevar"].includes(draft.mode) &&
       Number.isInteger(draft.table) &&
       draft.table > 0 &&
-      draft.table <= 50 &&
+      draft.table <= 50 && // Incluye borradores previos al cambio del selector.
       typeof draft.orderKey === "string" &&
       draft.orderKey &&
       draft.cart &&

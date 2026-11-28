@@ -1,7 +1,7 @@
 import { Check, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
 import { useId } from "react";
 import { copy, money, productName, type Language } from "./copy";
-import type { Draft, Mode } from "./draft";
+import { isSelectableTable, LAST_TABLE, type Draft, type Mode } from "./draft";
 import type { Quote } from "../data/api";
 import type { Product } from "./shared";
 
@@ -32,12 +32,13 @@ export function Cart({
     heading = useId();
   const lines = products.filter((p) => draft.cart[p.id] > 0);
   const count = lines.reduce((n, p) => n + draft.cart[p.id], 0);
+  const needsTable = draft.mode === "mesa" && !isSelectableTable(draft.table);
 
   const tables = (
     <div className="ops-tables">
       <span>{t.chooseTable}</span>
       <div role="group" aria-label={t.chooseTable}>
-        {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+        {Array.from({ length: LAST_TABLE }, (_, i) => i + 1).map((n) => (
           <button
             className="ui-button ui-segment"
             key={n}
@@ -51,26 +52,6 @@ export function Cart({
           </button>
         ))}
       </div>
-      <label className="ops-other-tables">
-        {t.otherTables}
-        <select
-          aria-label={t.otherTables}
-          value={draft.table > 12 ? draft.table : ""}
-          disabled={busy}
-          onChange={(e) => {
-            if (e.target.value) setTable(Number(e.target.value));
-          }}
-        >
-          <option value="" disabled>
-            13–50
-          </option>
-          {Array.from({ length: 38 }, (_, i) => i + 13).map((n) => (
-            <option key={n} value={n}>
-              {t.table} {n}
-            </option>
-          ))}
-        </select>
-      </label>
     </div>
   );
   return (
@@ -107,7 +88,7 @@ export function Cart({
           compact ? (
             <details className="ops-table-drawer">
               <summary>
-                {t.table} {draft.table}
+                {needsTable ? t.chooseTable : `${t.table} ${draft.table}`}
               </summary>
               {tables}
             </details>
@@ -151,7 +132,7 @@ export function Cart({
           data-testid="confirm-order"
           aria-busy={busy}
           aria-describedby={!count ? heading + "-empty" : undefined}
-          disabled={!count || busy}
+          disabled={!count || busy || needsTable}
           onClick={confirm}
         >
           <Check size={19} />

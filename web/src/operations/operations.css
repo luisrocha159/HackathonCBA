@@ -1064,23 +1064,6 @@
     justify-content: center;
   }
 }
-.ops-other-tables {
-  margin-top: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  color: var(--ops-muted);
-  font-size: 12px;
-}
-.ops-other-tables select {
-  min-height: 44px;
-  padding: 0 7px;
-  background: transparent;
-  color: var(--ops-green);
-  border: none;
-  font-weight: 650;
-}
 .ops-tables > div {
   grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
 }
