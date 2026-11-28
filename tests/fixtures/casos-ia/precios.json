@@ -1,0 +1,7 @@
+{
+  "source": "paquete oficial con supuestos de demanda y elasticidad",
+  "scenario": "../compra-oficial.json",
+  "asOf": "2026-11-28T12:25:00-04:00",
+  "products": ["PROD-01","PROD-02","PROD-03"],
+  "protocol": "Tres platos afectados por la misma alza oficial. Se suma la ganancia bruta esperada de sus alternativas a lo largo del mismo rango. No son ventas realizadas."
+}

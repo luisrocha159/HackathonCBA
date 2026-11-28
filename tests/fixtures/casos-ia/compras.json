@@ -1,0 +1,11 @@
+{
+  "source": "sintético",
+  "seed": 20261128,
+  "series": "demanda.json",
+  "days": 28,
+  "openingStock": [2500,5000,6000,60,2000,30,2500,2000,600,4000,3500,48,100],
+  "beefRiseIndex": 12,
+  "beefCostBefore": 0.048,
+  "beefCostAfter": 0.056,
+  "protocol": "Mismos pedidos individuales, con modalidad y secuencia fijas para ambas políticas. Lotes FIFO recién recibidos al inicio; plazo real igual al supuesto del proveedor. Decisión de compra al cierre, solo con sus ventas realizables, entregas al abrir y caducidad por lote. El costo económico total suma caducidad al costo de compra y margen de contribución de unidades no servidas; el inventario vigente conserva su valor al cierre."
+}

@@ -1,0 +1,16 @@
+{
+  "source": "sintético",
+  "ingredientId": "INS-01",
+  "initialDay": "2026-12-07",
+  "historyGrams": [0, 16, 37, 42, 48, 52, 68],
+  "counts": [
+    [440, -140, true], [2500, -160, true], [1100, 120, true], [1000, -40, true],
+    [1800, -90, true], [3000, 38, false], [160, -21, false], [800, 0, false],
+    [950, -54, false], [1950, 20, false], [80, -4, false], [1600, 18, false]
+  ],
+  "waste": [
+    [440, 195, true], [2500, 150, true], [680, 72, true], [980, 88, true],
+    [330, 20, false], [550, 47, false], [130, 35, false], [1200, 118, false]
+  ],
+  "protocol": "Casos independientes. Cada tripleta indica stock teórico de referencia, desvío contado o merma en g y anomalía inyectada. La etiqueta queda fuera del detector. Incluye desvíos pequeños inyectados y variación normal con valores atípicos."
+}

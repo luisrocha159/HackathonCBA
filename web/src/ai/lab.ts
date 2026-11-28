@@ -1,124 +1,458 @@
-// Ridge: mínimos cuadrados regularizados, resueltos con eliminación de Gauss con pivote.
-// Sin bibliotecas remotas; los coeficientes se aprenden, no se codifican como reglas.
-export function fitRidge(xs: number[][], ys: number[], lambda = 0.5) {
-  if (!xs.length || xs.length !== ys.length)
-    throw new Error("Muestras de entrenamiento inválidas.");
-  const n = xs[0].length;
-  const a = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n + 1 }, (_, j) =>
-      j === n
-        ? xs.reduce((s, x, k) => s + x[i] * ys[k], 0)
-        : xs.reduce((s, x) => s + x[i] * x[j], 0) +
-          (i === j && i !== 0 ? lambda : 0),
-    ),
-  );
-  for (let i = 0; i < n; i++) {
-    let pivot = i;
-    for (let j = i + 1; j < n; j++)
-      if (Math.abs(a[j][i]) > Math.abs(a[pivot][i])) pivot = j;
-    [a[i], a[pivot]] = [a[pivot], a[i]];
-    if (Math.abs(a[i][i]) < 1e-10)
-      throw new Error("Datos insuficientes para ajustar el modelo.");
-    const scale = a[i][i];
-    for (let j = i; j <= n; j++) a[i][j] /= scale;
-    for (let k = 0; k < n; k++)
-      if (k !== i) {
-        const f = a[k][i];
-        for (let j = i; j <= n; j++) a[k][j] -= f * a[i][j];
-      }
-  }
-  return a.map((row) => row[n]);
+// Both policies receive the same dated cases. Only the simulator sees unfilled demand and labels.
+import officialData from "../../../tests/fixtures/compra-oficial.json" with { type: "json" };
+import demandCase from "../../../tests/fixtures/casos-ia/demanda.json" with { type: "json" };
+import buyingCase from "../../../tests/fixtures/casos-ia/compras.json" with { type: "json" };
+import pricingCase from "../../../tests/fixtures/casos-ia/precios.json" with { type: "json" };
+import anomalyCase from "../../../tests/fixtures/casos-ia/anomalias.json" with { type: "json" };
+import { generateSeries } from "../../../tests/fixtures/casos-ia/serie.ts";
+import { forecast, recommend, pricePlan, anomalyPlan } from "./plan.ts";
+import {
+  addDays,
+  parameters,
+  profileFraction,
+  type ModelState,
+} from "./model-state.ts";
+type Day = ReturnType<typeof generateSeries>[number];
+type Sale = Day["orders"][number];
+const round = (v: number) => Number(v.toFixed(4));
+const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+const timestamp = (date: string, clock: string) =>
+  date + "T" + clock + ":00-04:00";
+export const officialCase = () => structuredClone(officialData) as ModelState;
+function blankState() {
+  const state = officialCase();
+  state.orders = [];
+  state.closedDays = [];
+  state.wastes = [];
+  state.prices = [];
+  return state;
 }
-export const predictRidge = (weights: number[], x: number[]) =>
-  Math.max(
-    0,
-    weights.reduce((s, w, i) => s + w * x[i], 0),
-  );
-const features = (i: number) => [
-  1,
-  i / 84,
-  i % 7 === 5 || i % 7 === 6 ? 1 : 0,
-  Math.sin((i * 2 * Math.PI) / 7),
-  Math.cos((i * 2 * Math.PI) / 7),
-];
-
-export function evaluateLab() {
-  let seed = 20261128;
-  const random = () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const names = [
-    "Silpancho Clásico",
-    "Silpancho Especial",
-    "Trancapecho",
-    "Jugo de Naranja",
-    "Soda Personal",
-  ];
-  const series = names.map((name, p) =>
-    Array.from({ length: 84 }, (_, day) => {
-      const x = features(day),
-        base = [18, 7, 12, 15, 10][p];
-      return Math.max(
-        0,
-        Math.round(
-          base +
-            day * 0.12 +
-            (x[2] ? base * 0.6 : 0) +
-            2 * x[3] +
-            (random() - 0.5) * 5,
-        ),
+function recordSales(state: ModelState, day: Day, sales: Sale[]) {
+  // Combine observations only within the same observation time and mode.
+  for (const early of [true, false])
+    for (const takeaway of [true, false]) {
+      const counts = state.products.map(() => 0);
+      for (const s of sales)
+        if (s.early === early && s.takeaway === takeaway) counts[s.product]++;
+      const items = state.products.flatMap((p, index) =>
+        counts[index]
+          ? [{ productId: p.id, area: p.area, quantity: counts[index] }]
+          : [],
       );
-    }),
-  );
-  const points = [],
-    coefficients = [];
-  for (let p = 0; p < 5; p++) {
-    for (let day = 56; day < 84; day++) {
-      const xs = Array.from({ length: day }, (_, i) => features(i)),
-        ys = series[p].slice(0, day);
-      const weights = fitRidge(xs, ys, 0.15);
-      const predicted = predictRidge(weights, features(day));
-      const baseline = ys.slice(-7).reduce((s, v) => s + v, 0) / 7;
-      points.push({
-        product: names[p],
-        dayIndex: day,
-        actual: series[p][day],
-        predicted,
-        baseline,
+      if (items.length)
+        state.orders.push({
+          businessDay: day.date,
+          createdAt: timestamp(day.date, early ? "12:20" : "18:30"),
+          mode: takeaway ? "llevar" : "mesa",
+          status: "Entregado",
+          items,
+        });
+    }
+}
+function evaluateDemand(series: Day[]) {
+  const state = blankState();
+  const points = [];
+  for (const day of series) {
+    state.businessDay = day.date;
+    recordSales(
+      state,
+      day,
+      day.orders.filter((o) => o.early),
+    );
+    for (const clock of ["00:00", "12:25"]) {
+      const prediction = forecast(state, timestamp(day.date, clock));
+      for (const [idx, p] of prediction.products.entries()) {
+        const actual = day.orders.filter(
+          (s) => s.product === idx && (clock === "00:00" || !s.early),
+        ).length;
+        points.push({
+          date: day.date,
+          clock,
+          id: p.id,
+          closed: prediction.days,
+          actual,
+          mean: p.remaining.mean,
+          p10: p.remaining.p10,
+          p90: p.remaining.p90,
+          traditional: p.baselineRemaining,
+        });
+      }
+    }
+    recordSales(
+      state,
+      day,
+      day.orders.filter((o) => !o.early),
+    );
+    state.closedDays!.push(day.date);
+  }
+  return points;
+}
+type Lot = { quantity: number; expires: number; unitCost: number };
+function simulatePurchases(series: Day[], policy: "model" | "traditional") {
+  const state = blankState(),
+    get = parameters(state);
+  const stock: Lot[][] = state.ingredients.map((i, index) => [
+    {
+      quantity: buyingCase.openingStock[index],
+      expires: get("life." + i.id),
+      unitCost: i.baseUnitCost,
+    },
+  ]);
+  const pipeline: {
+    arrives: number;
+    ingredient: number;
+    quantity: number;
+    unitCost: number;
+  }[] = [];
+  const days = [];
+  for (const [d, day] of series.entries()) {
+    state.businessDay = day.date;
+    // The new beef quote becomes visible only on its effective date.
+    const after = d >= buyingCase.beefRiseIndex;
+    const beef = state.ingredients[0];
+    beef.unitCost = after
+      ? buyingCase.beefCostAfter
+      : buyingCase.beefCostBefore;
+    if (d === 0 || d === buyingCase.beefRiseIndex)
+      state.prices!.push({
+        date: day.date,
+        unitCost: beef.unitCost,
+        ingredientId: beef.id,
+        referenceOnly: 0,
       });
-      if (day === 83) coefficients.push({ product: names[p], weights });
+    for (const [p, index] of state.products.map((p, i) => [p, i] as const))
+      p.exactCost = after
+        ? officialData.products[index].exactCost
+        : p.exactBaseCost;
+    for (const delivery of pipeline.filter((p) => p.arrives === d))
+      stock[delivery.ingredient].push({
+        quantity: delivery.quantity,
+        unitCost: delivery.unitCost,
+        expires: d + get("life." + state.ingredients[delivery.ingredient].id),
+      });
+    const inventory = (index: number) =>
+      stock[index].reduce((s, lot) => s + lot.quantity, 0);
+    const sold: Sale[] = [];
+    let stockoutPlates = 0,
+      stockoutDrinks = 0,
+      lostMargin = 0,
+      expiryBs = 0;
+    for (const s of day.orders) {
+      const p = state.products[s.product];
+      const use = p.recipe.map((r) => ({
+        index: state.ingredients.findIndex((i) => i.id === r.ingredientId),
+        amount: r.quantity,
+      }));
+      const takeaway = s.takeaway && p.area === "Cocina";
+      if (takeaway) use.push({ index: stock.length - 1, amount: 1 });
+      if (use.some((r) => inventory(r.index) < r.amount)) {
+        if (p.area === "Cocina") stockoutPlates++;
+        else stockoutDrinks++;
+        lostMargin +=
+          p.price -
+          p.exactCost -
+          (takeaway ? state.ingredients.at(-1)!.unitCost : 0);
+        continue;
+      }
+      for (const r of use) {
+        let remaining = r.amount;
+        for (const lot of stock[r.index]) {
+          const consumed = Math.min(remaining, lot.quantity);
+          lot.quantity -= consumed;
+          remaining -= consumed;
+          if (!remaining) break;
+        }
+      }
+      sold.push(s);
+    }
+    recordSales(state, day, sold);
+    for (const [i, lots] of stock.entries()) {
+      for (const lot of lots)
+        if (lot.expires <= d + 1) expiryBs += lot.quantity * lot.unitCost;
+      stock[i] = lots.filter((l) => l.expires > d + 1 && l.quantity > 0);
+      state.ingredients[i].stock = inventory(i);
+    }
+    state.purchases = pipeline
+      .filter((p) => p.arrives > d)
+      .map((p, id) => ({
+        id,
+        status: "Pendiente",
+        items: [
+          {
+            ingredientId: state.ingredients[p.ingredient].id,
+            quantity: p.quantity,
+          },
+        ],
+      }));
+    const plan = recommend(state, 1, timestamp(day.date, "23:00"));
+    for (const [i, line] of plan.items.entries()) {
+      const quantity = policy === "model" ? line.recommended : line.traditional;
+      if (quantity > 0)
+        pipeline.push({
+          arrives: d + line.leadDays,
+          ingredient: i,
+          quantity,
+          unitCost: line.unitCost,
+        });
+    }
+    state.closedDays!.push(day.date);
+    days.push({
+      date: day.date,
+      requested: day.orders.length,
+      sold: sold.length,
+      stockoutPlates,
+      stockoutDrinks,
+      lostMargin,
+      expiryBs,
+      totalCostBs: lostMargin + expiryBs,
+    });
+  }
+  return days;
+}
+function evaluateAnomalies() {
+  const state = blankState(),
+    date = anomalyCase.initialDay;
+  state.businessDay = date;
+  const beef = state.ingredients.find(
+    (i) => i.id === anomalyCase.ingredientId,
+  )!;
+  state.wastes = anomalyCase.historyGrams.map((quantity, index) => ({
+    ingredientId: beef.id,
+    quantity,
+    date: addDays(date, index - anomalyCase.historyGrams.length),
+  }));
+  state.closedDays = state.wastes.map((w) => w.date);
+  const history = state.wastes,
+    at = timestamp(date, "12:25");
+  const cases = [];
+  for (const kind of ["counts", "waste"] as const) {
+    for (const [stock, change, label] of anomalyCase[kind]) {
+      if (
+        typeof stock !== "number" ||
+        typeof change !== "number" ||
+        typeof label !== "boolean"
+      )
+        throw new TypeError("Caso anómalo inválido.");
+      state.counts = [];
+      state.wastes = [...history];
+      beef.stock = stock;
+      if (kind === "counts")
+        state.counts.push({
+          id: 1,
+          ingredientId: beef.id,
+          physical: stock + change,
+          theoretical: stock,
+          difference: change,
+          unitCost: beef.unitCost,
+          businessDay: date,
+          createdAt: at,
+          status: "Pendiente",
+        });
+      else {
+        state.wastes.push({
+          ingredientId: beef.id,
+          quantity: change,
+          date: at,
+        });
+        beef.stock -= change;
+      }
+      const detection = anomalyPlan(state, at)[0];
+      cases.push({
+        kind,
+        stock,
+        change,
+        label,
+        model: detection.flagged,
+        traditional: detection.traditional,
+        threshold: detection.threshold,
+      });
     }
   }
-  const modelMae =
-    points.reduce((s, p) => s + Math.abs(p.actual - p.predicted), 0) /
-    points.length;
-  const baselineMae =
-    points.reduce((s, p) => s + Math.abs(p.actual - p.baseline), 0) /
-    points.length;
+  return cases;
+}
+export function evaluateLab() {
+  const series = generateSeries(),
+    points = evaluateDemand(series),
+    cold = points.filter((p) => p.closed < 3);
+  const rows: {
+    module: string;
+    metric: string;
+    source: string;
+    cases: number;
+    model: number | null;
+    traditional: number | null;
+    difference: number | null;
+    unit: string;
+  }[] = [];
+  function row(
+    module: string,
+    metric: string,
+    source: string,
+    cases: number,
+    model: number,
+    traditional: number | null,
+    unit: string,
+  ) {
+    rows.push({
+      module,
+      metric,
+      source,
+      cases,
+      model: round(model),
+      traditional: traditional === null ? null : round(traditional),
+      difference: traditional === null ? null : round(model - traditional),
+      unit,
+    });
+  }
+  for (const [data, mae, coverage] of [
+    [points, "mae", "coverage"],
+    [cold, "coldMae", "coldCoverage"],
+  ] as const) {
+    row(
+      "demand",
+      mae,
+      "synthetic",
+      data.length,
+      mean(data.map((p) => Math.abs(p.actual - p.mean))),
+      mean(data.map((p) => Math.abs(p.actual - p.traditional))),
+      "unid",
+    );
+    row(
+      "demand",
+      coverage,
+      "synthetic",
+      data.length,
+      100 *
+        mean(data.map((p) => Number(p.actual >= p.p10 && p.actual <= p.p90))),
+      null,
+      "%",
+    );
+  }
+  const official = officialCase(),
+    morning = forecast(official, timestamp(official.businessDay, "00:00"));
+  const noon = forecast(official, pricingCase.asOf);
+  const frac = profileFraction(pricingCase.asOf, parameters(official));
+  const peak = noon.products.map((p, index) => {
+    const m = morning.products[index];
+    const predicted = m.remaining.mean * frac;
+    // Repeating the previous day's schedule gives zero units before 12:25 in the package.
+    return {
+      id: p.id,
+      actual: p.sold,
+      model: predicted,
+      traditional: p.baselineNext - p.baselineRemaining,
+    };
+  });
+  row(
+    "demand",
+    "peakMae",
+    "official",
+    peak.length,
+    mean(peak.map((p) => Math.abs(p.actual - p.model))),
+    mean(peak.map((p) => Math.abs(p.actual - p.traditional))),
+    "unid",
+  );
+  const buying = {
+    model: simulatePurchases(series, "model"),
+    traditional: simulatePurchases(series, "traditional"),
+  };
+  for (const metric of ["stockoutPlates", "expiryBs", "totalCostBs"] as const) {
+    const sum = (method: keyof typeof buying) =>
+      buying[method].reduce((s, d) => s + d[metric], 0);
+    row(
+      "purchases",
+      metric,
+      "synthetic",
+      series.length,
+      sum("model"),
+      sum("traditional"),
+      metric === "stockoutPlates" ? "platos" : "Bs",
+    );
+  }
+  const prices = pricePlan(official, noon);
+  for (const [metric, key] of [
+    ["grossLow", "profitLow"],
+    ["grossCentral", "profit"],
+    ["grossHigh", "profitHigh"],
+  ] as const) {
+    row(
+      "prices",
+      metric,
+      "official",
+      prices.length,
+      prices.reduce((s, p) => s + p.recommended[key], 0),
+      prices.reduce((s, p) => s + p.traditional[key], 0),
+      "Bs",
+    );
+  }
+  const { elasticityLow, elasticityHigh } = prices[0];
+  const elasticityCurve = Array.from({ length: 21 }, (_, i) => {
+    const e = elasticityLow + (i * (elasticityHigh - elasticityLow)) / 20;
+    const sum = (method: "recommended" | "traditional") =>
+      prices.reduce((s, p) => {
+        const price = p[method].price;
+        return (
+          s +
+          (price - p.exactCost) *
+            p.baseUnits *
+            Math.pow(price / p.currentPrice, e)
+        );
+      }, 0);
+    return {
+      elasticity: round(e),
+      model: round(sum("recommended")),
+      traditional: round(sum("traditional")),
+    };
+  });
+  const anomalyCases = evaluateAnomalies();
+  function confusion(method: "model" | "traditional") {
+    const tp = anomalyCases.filter((c) => c[method] && c.label).length,
+      fp = anomalyCases.filter((c) => c[method] && !c.label).length;
+    const fn = anomalyCases.filter((c) => !c[method] && c.label).length;
+    return {
+      tp,
+      fp,
+      fn,
+      tn: anomalyCases.length - tp - fp - fn,
+      precision: (100 * tp) / (tp + fp),
+      recall: (100 * tp) / (tp + fn),
+      falseAlarms: fp,
+    };
+  }
+  const matrix = {
+    model: confusion("model"),
+    traditional: confusion("traditional"),
+  };
+  for (const metric of ["precision", "recall", "falseAlarms"] as const)
+    row(
+      "anomalies",
+      metric,
+      "synthetic",
+      anomalyCases.length,
+      matrix.model[metric],
+      matrix.traditional[metric],
+      metric === "falseAlarms" ? "casos" : "%",
+    );
   return {
-    source: "sintético",
-    seed: 20261128,
-    trainDays: 56,
-    testDays: 28,
-    products: 5,
-    points,
-    coefficients,
-    modelMae,
-    baselineMae,
-    improvement: 100 * (1 - modelMae / baselineMae),
-    model: "Regresión ridge local",
-    baseline: "Promedio móvil de 7 jornadas",
-    features: [
-      "Intercepto",
-      "Tendencia",
-      "Fin de semana",
-      "Seno semanal",
-      "Coseno semanal",
-    ],
-    protocol:
-      "Origen móvil: para cada día se entrena exclusivamente con días anteriores. 56 días iniciales y 28 días de evaluación por producto.",
-    warning:
-      "Datos generados artificialmente para verificar la técnica. Estas métricas no demuestran una mejora en ventas reales ni validan el pronóstico oficial.",
+    seed: demandCase.seed,
+    rows,
+    protocol: {
+      demand:
+        demandCase.protocol +
+        " Origen móvil a apertura y 12:25, horizonte restante al cierre. Arranque: cero a dos jornadas anteriores. Regla: ventas del mismo tramo de la jornada anterior, cero sin precedente. La regla puntual carece de intervalo.",
+      official:
+        "El bloque oficial solo mide unidades acumuladas hasta 12:25, pronosticadas antes de abrir. El cierre del 28/11 no se conoce.",
+      buying: buyingCase.protocol,
+      prices: pricingCase.protocol,
+      anomalies: anomalyCase.protocol,
+      limits:
+        "Evaluación sintética, excepto el bloque de pedidos y los costos y precios del caso oficial. La utilidad de las alternativas de precios está condicionada a la elasticidad supuesta. Las métricas no establecen impacto operativo real.",
+    },
+    peak,
+    buying,
+    elasticityCurve,
+    confusion: matrix,
+    anomalyCases,
+    demandCases: points.map((p) => ({ ...p, mean: round(p.mean) })),
   };
 }

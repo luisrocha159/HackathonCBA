@@ -1,1055 +1,4142 @@
 {
-  "source": "sintético",
   "seed": 20261128,
-  "trainDays": 56,
-  "testDays": 28,
-  "products": 5,
-  "points": [
+  "rows": [
+    {
+      "module": "demand",
+      "metric": "mae",
+      "source": "synthetic",
+      "cases": 280,
+      "model": 3.0282,
+      "traditional": 4.9357,
+      "difference": -1.9075,
+      "unit": "unid"
+    },
+    {
+      "module": "demand",
+      "metric": "coverage",
+      "source": "synthetic",
+      "cases": 280,
+      "model": 74.6429,
+      "traditional": null,
+      "difference": null,
+      "unit": "%"
+    },
+    {
+      "module": "demand",
+      "metric": "coldMae",
+      "source": "synthetic",
+      "cases": 30,
+      "model": 2.9315,
+      "traditional": 5.8667,
+      "difference": -2.9352,
+      "unit": "unid"
+    },
+    {
+      "module": "demand",
+      "metric": "coldCoverage",
+      "source": "synthetic",
+      "cases": 30,
+      "model": 76.6667,
+      "traditional": null,
+      "difference": null,
+      "unit": "%"
+    },
+    {
+      "module": "demand",
+      "metric": "peakMae",
+      "source": "official",
+      "cases": 5,
+      "model": 3.2524,
+      "traditional": 5.2,
+      "difference": -1.9476,
+      "unit": "unid"
+    },
+    {
+      "module": "purchases",
+      "metric": "stockoutPlates",
+      "source": "synthetic",
+      "cases": 28,
+      "model": 219,
+      "traditional": 638,
+      "difference": -419,
+      "unit": "platos"
+    },
+    {
+      "module": "purchases",
+      "metric": "expiryBs",
+      "source": "synthetic",
+      "cases": 28,
+      "model": 45.6,
+      "traditional": 315.68,
+      "difference": -270.08,
+      "unit": "Bs"
+    },
+    {
+      "module": "purchases",
+      "metric": "totalCostBs",
+      "source": "synthetic",
+      "cases": 28,
+      "model": 3191.62,
+      "traditional": 11829.715,
+      "difference": -8638.095,
+      "unit": "Bs"
+    },
+    {
+      "module": "prices",
+      "metric": "grossLow",
+      "source": "official",
+      "cases": 3,
+      "model": 389.7819,
+      "traditional": 397.7114,
+      "difference": -7.9296,
+      "unit": "Bs"
+    },
+    {
+      "module": "prices",
+      "metric": "grossCentral",
+      "source": "official",
+      "cases": 3,
+      "model": 450.4754,
+      "traditional": 446.4539,
+      "difference": 4.0215,
+      "unit": "Bs"
+    },
     {
-      "product": "Silpancho Clásico",
-      "dayIndex": 56,
-      "actual": 24,
-      "predicted": 24.47151234152391,
-      "baseline": 27.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 57,
-      "actual": 27,
-      "predicted": 26.679865391905565,
-      "baseline": 27.571428571428573
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 58,
-      "actual": 28,
-      "predicted": 27.355637841008033,
-      "baseline": 27.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 59,
-      "actual": 26,
-      "predicted": 26.014126240254807,
-      "baseline": 27.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 60,
-      "actual": 26,
-      "predicted": 23.67327586497689,
-      "baseline": 27.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 61,
-      "actual": 36,
-      "predicted": 33.39256827702602,
-      "baseline": 28.285714285714285
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 62,
-      "actual": 34,
-      "predicted": 34.218264237318486,
-      "baseline": 28.571428571428573
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 63,
-      "actual": 26,
-      "predicted": 25.418644708158407,
-      "baseline": 28.714285714285715
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 64,
-      "actual": 27,
-      "predicted": 27.696962943925026,
-      "baseline": 29
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 65,
-      "actual": 25,
-      "predicted": 28.314663920560236,
-      "baseline": 29
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 66,
-      "actual": 25,
-      "predicted": 26.788234406373018,
-      "baseline": 28.571428571428573
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 67,
-      "actual": 24,
-      "predicted": 24.615410851846622,
-      "baseline": 28.428571428571427
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 68,
-      "actual": 33,
-      "predicted": 34.127948772999694,
-      "baseline": 28.142857142857142
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 69,
-      "actual": 37,
-      "predicted": 34.63196110563269,
-      "baseline": 27.714285714285715
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 70,
-      "actual": 27,
-      "predicted": 26.066689571262938,
-      "baseline": 28.142857142857142
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 71,
-      "actual": 27,
-      "predicted": 28.15670281938421,
-      "baseline": 28.285714285714285
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 72,
-      "actual": 28,
-      "predicted": 28.565542559705364,
-      "baseline": 28.285714285714285
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 73,
-      "actual": 25,
-      "predicted": 27.259814112422177,
-      "baseline": 28.714285714285715
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 74,
-      "actual": 28,
-      "predicted": 25.1245234877615,
-      "baseline": 28.714285714285715
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 75,
-      "actual": 37,
-      "predicted": 34.930556257879836,
-      "baseline": 29.285714285714285
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 76,
-      "actual": 35,
-      "predicted": 35.71473835236618,
-      "baseline": 29.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 77,
-      "actual": 29,
-      "predicted": 26.91900668702009,
-      "baseline": 29.571428571428573
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 78,
-      "actual": 31,
-      "predicted": 28.877875066816323,
-      "baseline": 29.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 79,
-      "actual": 31,
-      "predicted": 29.429364234342973,
-      "baseline": 30.428571428571427
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 80,
-      "actual": 29,
-      "predicted": 28.323503823076607,
-      "baseline": 30.857142857142858
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 81,
-      "actual": 29,
-      "predicted": 26.491086064269016,
-      "baseline": 31.428571428571427
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 82,
-      "actual": 37,
-      "predicted": 36.1149150125457,
-      "baseline": 31.571428571428573
-    },
-    {
-      "product": "Silpancho Clásico",
-      "dayIndex": 83,
-      "actual": 37,
-      "predicted": 36.803622453886504,
-      "baseline": 31.571428571428573
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 56,
-      "actual": 16,
-      "predicted": 13.507405603602274,
-      "baseline": 14.714285714285714
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 57,
-      "actual": 15,
-      "predicted": 15.34548538869208,
-      "baseline": 15.285714285714286
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 58,
-      "actual": 14,
-      "predicted": 15.872257827572247,
-      "baseline": 15
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 59,
-      "actual": 17,
-      "predicted": 14.995770963896039,
-      "baseline": 14.857142857142858
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 60,
-      "actual": 13,
-      "predicted": 13.88481510831909,
-      "baseline": 15
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 61,
-      "actual": 18,
-      "predicted": 16.614212434294792,
-      "baseline": 15
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 62,
-      "actual": 17,
-      "predicted": 17.054038970985605,
-      "baseline": 15.285714285714286
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 63,
-      "actual": 17,
-      "predicted": 14.601653728821553,
-      "baseline": 15.714285714285714
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 64,
-      "actual": 14,
-      "predicted": 16.27693406863227,
-      "baseline": 15.857142857142858
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 65,
-      "actual": 17,
-      "predicted": 16.58055710095912,
-      "baseline": 15.714285714285714
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 66,
-      "actual": 13,
-      "predicted": 15.986092145267904,
-      "baseline": 16.142857142857142
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 67,
-      "actual": 14,
-      "predicted": 14.54385750600891,
-      "baseline": 15.571428571428571
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 68,
-      "actual": 16,
-      "predicted": 17.402369269594168,
-      "baseline": 15.714285714285714
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 69,
-      "actual": 17,
-      "predicted": 17.662927349073914,
-      "baseline": 15.428571428571429
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 70,
-      "actual": 16,
-      "predicted": 15.342722322476863,
-      "baseline": 15.428571428571429
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 71,
-      "actual": 17,
-      "predicted": 16.708926257944444,
-      "baseline": 15.285714285714286
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 72,
-      "actual": 18,
-      "predicted": 17.13874726426223,
-      "baseline": 15.714285714285714
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 73,
-      "actual": 15,
-      "predicted": 16.491801095058143,
-      "baseline": 15.857142857142858
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 74,
-      "actual": 16,
-      "predicted": 15.151752517977252,
-      "baseline": 16.142857142857142
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 75,
-      "actual": 20,
-      "predicted": 18.03070342128349,
-      "baseline": 16.428571428571427
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 76,
-      "actual": 20,
-      "predicted": 18.597473070817617,
-      "baseline": 17
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 77,
-      "actual": 14,
-      "predicted": 16.377624621960287,
-      "baseline": 17.428571428571427
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 78,
-      "actual": 16,
-      "predicted": 17.50665864199399,
-      "baseline": 17.142857142857142
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 79,
-      "actual": 18,
-      "predicted": 17.87366836939495,
-      "baseline": 17
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 80,
-      "actual": 16,
-      "predicted": 17.218349696310987,
-      "baseline": 17
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 81,
-      "actual": 15,
-      "predicted": 15.915439053284604,
-      "baseline": 17.142857142857142
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 82,
-      "actual": 20,
-      "predicted": 18.898180848678827,
-      "baseline": 17
-    },
-    {
-      "product": "Silpancho Especial",
-      "dayIndex": 83,
-      "actual": 18,
-      "predicted": 19.351194155089335,
-      "baseline": 17
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 56,
-      "actual": 20,
-      "predicted": 18.771705657838872,
-      "baseline": 19
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 57,
-      "actual": 19,
-      "predicted": 20.55791790207214,
-      "baseline": 19.571428571428573
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 58,
-      "actual": 21,
-      "predicted": 20.86161869218188,
-      "baseline": 19.714285714285715
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 59,
-      "actual": 20,
-      "predicted": 19.94798908721368,
-      "baseline": 20.142857142857142
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 60,
-      "actual": 19,
-      "predicted": 18.42900253173319,
-      "baseline": 20
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 61,
-      "actual": 24,
-      "predicted": 24.24745379396433,
-      "baseline": 20.571428571428573
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 62,
-      "actual": 23,
-      "predicted": 24.734931738255312,
-      "baseline": 21
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 63,
-      "actual": 21,
-      "predicted": 19.629527994255604,
-      "baseline": 20.857142857142858
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 64,
-      "actual": 23,
-      "predicted": 21.318238166933064,
-      "baseline": 21
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 65,
-      "actual": 19,
-      "predicted": 21.88693134926257,
-      "baseline": 21.571428571428573
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 66,
-      "actual": 21,
-      "predicted": 20.72410520186536,
-      "baseline": 21.285714285714285
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 67,
-      "actual": 21,
-      "predicted": 19.37526238348331,
-      "baseline": 21.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 68,
-      "actual": 25,
-      "predicted": 25.028405202388598,
-      "baseline": 21.714285714285715
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 69,
-      "actual": 26,
-      "predicted": 25.542557429354154,
-      "baseline": 21.857142857142858
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 70,
-      "actual": 19,
-      "predicted": 20.83721534589891,
-      "baseline": 22.285714285714285
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 71,
-      "actual": 21,
-      "predicted": 22.08652109748553,
-      "baseline": 22
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 72,
-      "actual": 25,
-      "predicted": 22.436780174440656,
-      "baseline": 21.714285714285715
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 73,
-      "actual": 20,
-      "predicted": 21.82830285820245,
-      "baseline": 22.571428571428573
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 74,
-      "actual": 20,
-      "predicted": 20.274288711408605,
-      "baseline": 22.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 75,
-      "actual": 27,
-      "predicted": 25.860795255533873,
-      "baseline": 22.285714285714285
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 76,
-      "actual": 25,
-      "predicted": 26.445911547788604,
-      "baseline": 22.571428571428573
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 77,
-      "actual": 19,
-      "predicted": 21.4158199510124,
-      "baseline": 22.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 78,
-      "actual": 21,
-      "predicted": 22.774462464669554,
-      "baseline": 22.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 79,
-      "actual": 23,
-      "predicted": 23.195989531732792,
-      "baseline": 22.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 80,
-      "actual": 22,
-      "predicted": 22.389616863896116,
-      "baseline": 22.142857142857142
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 81,
-      "actual": 22,
-      "predicted": 20.92023415625689,
-      "baseline": 22.428571428571427
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 82,
-      "actual": 28,
-      "predicted": 26.622856303139073,
-      "baseline": 22.714285714285715
-    },
-    {
-      "product": "Trancapecho",
-      "dayIndex": 83,
-      "actual": 28,
-      "predicted": 27.096100767962216,
-      "baseline": 22.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 56,
-      "actual": 24,
-      "predicted": 22.116966718548706,
-      "baseline": 24.285714285714285
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 57,
-      "actual": 25,
-      "predicted": 24.103983098659644,
-      "baseline": 24.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 58,
-      "actual": 21,
-      "predicted": 24.63988995004371,
-      "baseline": 25.142857142857142
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 59,
-      "actual": 23,
-      "predicted": 23.23266262024547,
-      "baseline": 24.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 60,
-      "actual": 22,
-      "predicted": 21.679793580252632,
-      "baseline": 24.428571428571427
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 61,
-      "actual": 31,
-      "predicted": 30.209306663631605,
-      "baseline": 24.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 62,
-      "actual": 32,
-      "predicted": 30.93692383761704,
-      "baseline": 25.285714285714285
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 63,
-      "actual": 20,
-      "predicted": 23.38088815546936,
-      "baseline": 25.428571428571427
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 64,
-      "actual": 26,
-      "predicted": 24.676759903256293,
-      "baseline": 24.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 65,
-      "actual": 27,
-      "predicted": 25.26633909476086,
-      "baseline": 25
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 66,
-      "actual": 22,
-      "predicted": 24.368973665364344,
-      "baseline": 25.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 67,
-      "actual": 24,
-      "predicted": 22.46146448122035,
-      "baseline": 25.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 68,
-      "actual": 28,
-      "predicted": 31.31730813155477,
-      "baseline": 26
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 69,
-      "actual": 29,
-      "predicted": 31.643421472872742,
-      "baseline": 25.571428571428573
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 70,
-      "actual": 24,
-      "predicted": 23.857815431893044,
-      "baseline": 25.142857142857142
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 71,
-      "actual": 26,
-      "predicted": 25.56859592906254,
-      "baseline": 25.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 72,
-      "actual": 28,
-      "predicted": 26.04900278919023,
-      "baseline": 25.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 73,
-      "actual": 27,
-      "predicted": 25.140777530642055,
-      "baseline": 25.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 74,
-      "actual": 25,
-      "predicted": 23.540643282707975,
-      "baseline": 26.571428571428573
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 75,
-      "actual": 33,
-      "predicted": 31.976880632709527,
-      "baseline": 26.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 76,
-      "actual": 32,
-      "predicted": 32.609186770422156,
-      "baseline": 27.428571428571427
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 77,
-      "actual": 23,
-      "predicted": 25.033275318926826,
-      "baseline": 27.857142857142858
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 78,
-      "actual": 28,
-      "predicted": 26.67841163028606,
-      "baseline": 27.714285714285715
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 79,
-      "actual": 25,
-      "predicted": 27.3791881849119,
-      "baseline": 28
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 80,
-      "actual": 25,
-      "predicted": 26.210188218502946,
-      "baseline": 27.571428571428573
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 81,
-      "actual": 25,
-      "predicted": 24.454714696899664,
-      "baseline": 27.285714285714285
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 82,
-      "actual": 31,
-      "predicted": 32.84388623457217,
-      "baseline": 27.285714285714285
-    },
-    {
-      "product": "Jugo de Naranja",
-      "dayIndex": 83,
-      "actual": 32,
-      "predicted": 33.23491839932199,
-      "baseline": 27
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 56,
-      "actual": 18,
-      "predicted": 17.210256789236187,
-      "baseline": 17.142857142857142
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 57,
-      "actual": 17,
-      "predicted": 18.474736989995243,
-      "baseline": 17.714285714285715
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 58,
-      "actual": 17,
-      "predicted": 18.46125540205911,
-      "baseline": 17.857142857142858
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 59,
-      "actual": 19,
-      "predicted": 17.45821421184028,
-      "baseline": 17.428571428571427
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 60,
-      "actual": 16,
-      "predicted": 16.517413150634372,
-      "baseline": 18
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 61,
-      "actual": 23,
-      "predicted": 21.05890599205724,
-      "baseline": 18.285714285714285
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 62,
-      "actual": 22,
-      "predicted": 21.883449867448835,
-      "baseline": 18.571428571428573
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 63,
-      "actual": 16,
-      "predicted": 18.05704294788719,
-      "baseline": 18.857142857142858
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 64,
-      "actual": 20,
-      "predicted": 19.012184357716777,
-      "baseline": 18.571428571428573
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 65,
-      "actual": 20,
-      "predicted": 19.327514240208558,
-      "baseline": 19
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 66,
-      "actual": 17,
-      "predicted": 18.53344373043287,
-      "baseline": 19.428571428571427
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 67,
-      "actual": 20,
-      "predicted": 17.195917935307556,
-      "baseline": 19.142857142857142
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 68,
-      "actual": 22,
-      "predicted": 22.1642565671741,
-      "baseline": 19.714285714285715
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 69,
-      "actual": 22,
-      "predicted": 22.710955755716427,
-      "baseline": 19.571428571428573
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 70,
-      "actual": 20,
-      "predicted": 18.81545663319112,
-      "baseline": 19.571428571428573
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 71,
-      "actual": 19,
-      "predicted": 20.026767970169615,
-      "baseline": 20.142857142857142
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 72,
-      "actual": 23,
-      "predicted": 20.12946656227149,
-      "baseline": 20
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 73,
-      "actual": 20,
-      "predicted": 19.59081531505545,
-      "baseline": 20.428571428571427
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 74,
-      "actual": 17,
-      "predicted": 18.486287779599138,
-      "baseline": 20.857142857142858
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 75,
-      "actual": 21,
-      "predicted": 22.997307817382534,
-      "baseline": 20.428571428571427
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 76,
-      "actual": 22,
-      "predicted": 23.426397800831083,
-      "baseline": 20.285714285714285
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 77,
-      "actual": 17,
-      "predicted": 19.61168425500163,
-      "baseline": 20.285714285714285
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 78,
-      "actual": 22,
-      "predicted": 20.675283198723836,
-      "baseline": 19.857142857142858
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 79,
-      "actual": 19,
-      "predicted": 21.09095093178472,
-      "baseline": 20.285714285714285
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 80,
-      "actual": 22,
-      "predicted": 20.094016575987563,
-      "baseline": 19.714285714285715
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 81,
-      "actual": 18,
-      "predicted": 18.984835386938332,
-      "baseline": 20
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 82,
-      "actual": 24,
-      "predicted": 23.47830629911282,
-      "baseline": 20.142857142857142
-    },
-    {
-      "product": "Soda Personal",
-      "dayIndex": 83,
-      "actual": 25,
-      "predicted": 24.051673009385457,
-      "baseline": 20.571428571428573
+      "module": "prices",
+      "metric": "grossHigh",
+      "source": "official",
+      "cases": 3,
+      "model": 506.6326,
+      "traditional": 490.3036,
+      "difference": 16.3289,
+      "unit": "Bs"
+    },
+    {
+      "module": "anomalies",
+      "metric": "precision",
+      "source": "synthetic",
+      "cases": 20,
+      "model": 75,
+      "traditional": 66.6667,
+      "difference": 8.3333,
+      "unit": "%"
+    },
+    {
+      "module": "anomalies",
+      "metric": "recall",
+      "source": "synthetic",
+      "cases": 20,
+      "model": 66.6667,
+      "traditional": 44.4444,
+      "difference": 22.2222,
+      "unit": "%"
+    },
+    {
+      "module": "anomalies",
+      "metric": "falseAlarms",
+      "source": "synthetic",
+      "cases": 20,
+      "model": 2,
+      "traditional": 2,
+      "difference": 0,
+      "unit": "casos"
     }
   ],
-  "coefficients": [
+  "protocol": {
+    "demand": "Demanda Poisson y variación compartida de afluencia entre 0,75 y 1,25. Cada jornada contiene pedidos a las 12:20 y 18:30. El modelo desconoce estos parámetros sintéticos. Origen móvil a apertura y 12:25, horizonte restante al cierre. Arranque: cero a dos jornadas anteriores. Regla: ventas del mismo tramo de la jornada anterior, cero sin precedente. La regla puntual carece de intervalo.",
+    "official": "El bloque oficial solo mide unidades acumuladas hasta 12:25, pronosticadas antes de abrir. El cierre del 28/11 no se conoce.",
+    "buying": "Mismos pedidos individuales, con modalidad y secuencia fijas para ambas políticas. Lotes FIFO recién recibidos al inicio; plazo real igual al supuesto del proveedor. Decisión de compra al cierre, solo con sus ventas realizables, entregas al abrir y caducidad por lote. El costo económico total suma caducidad al costo de compra y margen de contribución de unidades no servidas; el inventario vigente conserva su valor al cierre.",
+    "prices": "Tres platos afectados por la misma alza oficial. Se suma la ganancia bruta esperada de sus alternativas a lo largo del mismo rango. No son ventas realizadas.",
+    "anomalies": "Casos independientes. Cada tripleta indica stock teórico de referencia, desvío contado o merma en g y anomalía inyectada. La etiqueta queda fuera del detector. Incluye desvíos pequeños inyectados y variación normal con valores atípicos.",
+    "limits": "Evaluación sintética, excepto el bloque de pedidos y los costos y precios del caso oficial. La utilidad de las alternativas de precios está condicionada a la elasticidad supuesta. Las métricas no establecen impacto operativo real."
+  },
+  "peak": [
     {
-      "product": "Silpancho Clásico",
-      "weights": [
-        18.630538806081145,
-        9.510608537249626,
-        10.422837851967115,
-        2.185833295315578,
-        0.0991388701374938
-      ]
+      "id": "PROD-01",
+      "actual": 10,
+      "model": 3.6979166666666665,
+      "traditional": 0
     },
     {
-      "product": "Silpancho Especial",
-      "weights": [
-        7.539636010845488,
-        9.29660534747314,
-        3.8838603051638816,
-        1.5654936637136814,
-        -0.0549831019067231
-      ]
+      "id": "PROD-02",
+      "actual": 0,
+      "model": 1.4791666666666667,
+      "traditional": 0
     },
     {
-      "product": "Trancapecho",
-      "weights": [
-        11.847472317856832,
-        10.255711912617766,
-        6.554015903931289,
-        1.7508852704472149,
-        -0.11244824073455299
-      ]
+      "id": "PROD-03",
+      "actual": 6,
+      "model": 2.5885416666666665,
+      "traditional": 0
     },
     {
-      "product": "Jugo de Naranja",
-      "weights": [
-        14.603668346826531,
-        11.123565838904417,
-        9.245783122973336,
-        2.059242371287137,
-        0.006904698927508115
-      ]
+      "id": "PROD-04",
+      "actual": 6,
+      "model": 2.9583333333333335,
+      "traditional": 0
     },
     {
-      "product": "Soda Personal",
-      "weights": [
-        10.292015925243447,
-        9.781021243804169,
-        5.275414736294294,
-        1.6089305248991348,
-        0.12441963024117528
-      ]
+      "id": "PROD-05",
+      "actual": 4,
+      "model": 1.9722222222222223,
+      "traditional": 0
     }
   ],
-  "modelMae": 1.3318798184237441,
-  "baselineMae": 2.3826530612244885,
-  "improvement": 44.100975500844974,
-  "model": "Regresión ridge local",
-  "baseline": "Promedio móvil de 7 jornadas",
-  "features": [
-    "Intercepto",
-    "Tendencia",
-    "Fin de semana",
-    "Seno semanal",
-    "Coseno semanal"
+  "buying": {
+    "model": [
+      {
+        "date": "2026-11-30",
+        "requested": 64,
+        "sold": 37,
+        "stockoutPlates": 23,
+        "stockoutDrinks": 4,
+        "lostMargin": 393.5300000000001,
+        "expiryBs": 33.6,
+        "totalCostBs": 427.1300000000001
+      },
+      {
+        "date": "2026-12-01",
+        "requested": 39,
+        "sold": 39,
+        "stockoutPlates": 0,
+        "stockoutDrinks": 0,
+        "lostMargin": 0,
+        "expiryBs": 1.2,
+        "totalCostBs": 1.2
+      },
+      {
+        "date": "2026-12-02",
+        "requested": 38,
+        "sold": 35,
+        "stockoutPlates": 3,
+        "stockoutDrinks": 0,
+        "lostMargin": 36.565,
+        "expiryBs": 0,
+        "totalCostBs": 36.565
+      },
+      {
+        "date": "2026-12-03",
+        "requested": 38,
+        "sold": 38,
+        "stockoutPlates": 0,
+        "stockoutDrinks": 0,
+        "lostMargin": 0,
+        "expiryBs": 2.4,
+        "totalCostBs": 2.4
+      },
+      {
+        "date": "2026-12-04",
+        "requested": 38,
+        "sold": 38,
+        "stockoutPlates": 0,
+        "stockoutDrinks": 0,
+        "lostMargin": 0,
+        "expiryBs": 0,
+        "totalCostBs": 0
+      },
+      {
+        "date": "2026-12-05",
+        "requested": 79,
+        "sold": 64,
+        "stockoutPlates": 7,
+        "stockoutDrinks": 8,
+        "lostMargin": 172.255,
+        "expiryBs": 3.5999999999999996,
+        "totalCostBs": 175.855
+      },
+      {
+        "date": "2026-12-06",
+        "requested": 77,
+        "sold": 66,
+        "stockoutPlates": 8,
+        "stockoutDrinks": 3,
+        "lostMargin": 116.44000000000003,
+        "expiryBs": 0,
+        "totalCostBs": 116.44000000000003
+      },
+      {
+        "date": "2026-12-07",
+        "requested": 66,
+        "sold": 54,
+        "stockoutPlates": 12,
+        "stockoutDrinks": 0,
+        "lostMargin": 189.22,
+        "expiryBs": 1.2,
+        "totalCostBs": 190.42
+      },
+      {
+        "date": "2026-12-08",
+        "requested": 50,
+        "sold": 49,
+        "stockoutPlates": 1,
+        "stockoutDrinks": 0,
+        "lostMargin": 19.6,
+        "expiryBs": 1.2,
+        "totalCostBs": 20.8
+      },
+      {
+        "date": "2026-12-09",
+        "requested": 66,
+        "sold": 52,
+        "stockoutPlates": 12,
+        "stockoutDrinks": 2,
+        "lostMargin": 172.44000000000005,
+        "expiryBs": 0,
+        "totalCostBs": 172.44000000000005
+      },
+      {
+        "date": "2026-12-10",
+        "requested": 41,
+        "sold": 37,
+        "stockoutPlates": 3,
+        "stockoutDrinks": 1,
+        "lostMargin": 43.765,
+        "expiryBs": 0,
+        "totalCostBs": 43.765
+      },
+      {
+        "date": "2026-12-11",
+        "requested": 44,
+        "sold": 40,
+        "stockoutPlates": 4,
+        "stockoutDrinks": 0,
+        "lostMargin": 48.22,
+        "expiryBs": 0,
+        "totalCostBs": 48.22
+      },
+      {
+        "date": "2026-12-12",
+        "requested": 68,
+        "sold": 57,
+        "stockoutPlates": 4,
+        "stockoutDrinks": 7,
+        "lostMargin": 91.10000000000002,
+        "expiryBs": 0,
+        "totalCostBs": 91.10000000000002
+      },
+      {
+        "date": "2026-12-13",
+        "requested": 85,
+        "sold": 68,
+        "stockoutPlates": 15,
+        "stockoutDrinks": 2,
+        "lostMargin": 204.47000000000003,
+        "expiryBs": 0,
+        "totalCostBs": 204.47000000000003
+      },
+      {
+        "date": "2026-12-14",
+        "requested": 47,
+        "sold": 44,
+        "stockoutPlates": 3,
+        "stockoutDrinks": 0,
+        "lostMargin": 34.724999999999994,
+        "expiryBs": 0,
+        "totalCostBs": 34.724999999999994
+      },
+      {
+        "date": "2026-12-15",
+        "requested": 42,
+        "sold": 42,
+        "stockoutPlates": 0,
+        "stockoutDrinks": 0,
+        "lostMargin": 0,
+        "expiryBs": 2.4,
+        "totalCostBs": 2.4
+      },
+      {
+        "date": "2026-12-16",
+        "requested": 59,
+        "sold": 48,
+        "stockoutPlates": 11,
+        "stockoutDrinks": 0,
+        "lostMargin": 125.72500000000002,
+        "expiryBs": 0,
+        "totalCostBs": 125.72500000000002
+      },
+      {
+        "date": "2026-12-17",
+        "requested": 53,
+        "sold": 48,
+        "stockoutPlates": 5,
+        "stockoutDrinks": 0,
+        "lostMargin": 57.075,
+        "expiryBs": 0,
+        "totalCostBs": 57.075
+      },
+      {
+        "date": "2026-12-18",
+        "requested": 49,
+        "sold": 47,
+        "stockoutPlates": 2,
+        "stockoutDrinks": 0,
+        "lostMargin": 23.15,
+        "expiryBs": 0,
+        "totalCostBs": 23.15
+      },
+      {
+        "date": "2026-12-19",
+        "requested": 54,
+        "sold": 50,
+        "stockoutPlates": 4,
+        "stockoutDrinks": 0,
+        "lostMargin": 45.5,
+        "expiryBs": 0,
+        "totalCostBs": 45.5
+      },
+      {
+        "date": "2026-12-20",
+        "requested": 97,
+        "sold": 69,
+        "stockoutPlates": 28,
+        "stockoutDrinks": 0,
+        "lostMargin": 404.71000000000004,
+        "expiryBs": 0,
+        "totalCostBs": 404.71000000000004
+      },
+      {
+        "date": "2026-12-21",
+        "requested": 44,
+        "sold": 37,
+        "stockoutPlates": 7,
+        "stockoutDrinks": 0,
+        "lostMargin": 78.625,
+        "expiryBs": 0,
+        "totalCostBs": 78.625
+      },
+      {
+        "date": "2026-12-22",
+        "requested": 64,
+        "sold": 56,
+        "stockoutPlates": 8,
+        "stockoutDrinks": 0,
+        "lostMargin": 123.16000000000003,
+        "expiryBs": 0,
+        "totalCostBs": 123.16000000000003
+      },
+      {
+        "date": "2026-12-23",
+        "requested": 59,
+        "sold": 50,
+        "stockoutPlates": 9,
+        "stockoutDrinks": 0,
+        "lostMargin": 118.41000000000001,
+        "expiryBs": 0,
+        "totalCostBs": 118.41000000000001
+      },
+      {
+        "date": "2026-12-24",
+        "requested": 60,
+        "sold": 48,
+        "stockoutPlates": 12,
+        "stockoutDrinks": 0,
+        "lostMargin": 165.675,
+        "expiryBs": 0,
+        "totalCostBs": 165.675
+      },
+      {
+        "date": "2026-12-25",
+        "requested": 40,
+        "sold": 32,
+        "stockoutPlates": 8,
+        "stockoutDrinks": 0,
+        "lostMargin": 91,
+        "expiryBs": 0,
+        "totalCostBs": 91
+      },
+      {
+        "date": "2026-12-26",
+        "requested": 69,
+        "sold": 62,
+        "stockoutPlates": 7,
+        "stockoutDrinks": 0,
+        "lostMargin": 81.025,
+        "expiryBs": 0,
+        "totalCostBs": 81.025
+      },
+      {
+        "date": "2026-12-27",
+        "requested": 95,
+        "sold": 72,
+        "stockoutPlates": 23,
+        "stockoutDrinks": 0,
+        "lostMargin": 309.63499999999993,
+        "expiryBs": 0,
+        "totalCostBs": 309.63499999999993
+      }
+    ],
+    "traditional": [
+      {
+        "date": "2026-11-30",
+        "requested": 64,
+        "sold": 37,
+        "stockoutPlates": 23,
+        "stockoutDrinks": 4,
+        "lostMargin": 393.5300000000001,
+        "expiryBs": 33.6,
+        "totalCostBs": 427.1300000000001
+      },
+      {
+        "date": "2026-12-01",
+        "requested": 39,
+        "sold": 20,
+        "stockoutPlates": 14,
+        "stockoutDrinks": 5,
+        "lostMargin": 251.22,
+        "expiryBs": 13.2,
+        "totalCostBs": 264.42
+      },
+      {
+        "date": "2026-12-02",
+        "requested": 38,
+        "sold": 23,
+        "stockoutPlates": 7,
+        "stockoutDrinks": 8,
+        "lostMargin": 154.765,
+        "expiryBs": 7.199999999999999,
+        "totalCostBs": 161.96499999999997
+      },
+      {
+        "date": "2026-12-03",
+        "requested": 38,
+        "sold": 25,
+        "stockoutPlates": 10,
+        "stockoutDrinks": 3,
+        "lostMargin": 188.80000000000004,
+        "expiryBs": 13.28,
+        "totalCostBs": 202.08000000000004
+      },
+      {
+        "date": "2026-12-04",
+        "requested": 38,
+        "sold": 21,
+        "stockoutPlates": 11,
+        "stockoutDrinks": 6,
+        "lostMargin": 219.30999999999997,
+        "expiryBs": 10.799999999999999,
+        "totalCostBs": 230.10999999999999
+      },
+      {
+        "date": "2026-12-05",
+        "requested": 79,
+        "sold": 28,
+        "stockoutPlates": 30,
+        "stockoutDrinks": 21,
+        "lostMargin": 639.365,
+        "expiryBs": 12,
+        "totalCostBs": 651.365
+      },
+      {
+        "date": "2026-12-06",
+        "requested": 77,
+        "sold": 31,
+        "stockoutPlates": 29,
+        "stockoutDrinks": 17,
+        "lostMargin": 564.04,
+        "expiryBs": 7.199999999999999,
+        "totalCostBs": 571.24
+      },
+      {
+        "date": "2026-12-07",
+        "requested": 66,
+        "sold": 27,
+        "stockoutPlates": 30,
+        "stockoutDrinks": 9,
+        "lostMargin": 543.3849999999999,
+        "expiryBs": 13.2,
+        "totalCostBs": 556.5849999999999
+      },
+      {
+        "date": "2026-12-08",
+        "requested": 50,
+        "sold": 31,
+        "stockoutPlates": 18,
+        "stockoutDrinks": 1,
+        "lostMargin": 315.165,
+        "expiryBs": 13.2,
+        "totalCostBs": 328.365
+      },
+      {
+        "date": "2026-12-09",
+        "requested": 66,
+        "sold": 21,
+        "stockoutPlates": 32,
+        "stockoutDrinks": 13,
+        "lostMargin": 570.295,
+        "expiryBs": 9.6,
+        "totalCostBs": 579.895
+      },
+      {
+        "date": "2026-12-10",
+        "requested": 41,
+        "sold": 17,
+        "stockoutPlates": 12,
+        "stockoutDrinks": 12,
+        "lostMargin": 269.02000000000015,
+        "expiryBs": 9.6,
+        "totalCostBs": 278.6200000000002
+      },
+      {
+        "date": "2026-12-11",
+        "requested": 44,
+        "sold": 18,
+        "stockoutPlates": 21,
+        "stockoutDrinks": 5,
+        "lostMargin": 369.27500000000003,
+        "expiryBs": 9.6,
+        "totalCostBs": 378.87500000000006
+      },
+      {
+        "date": "2026-12-12",
+        "requested": 68,
+        "sold": 23,
+        "stockoutPlates": 23,
+        "stockoutDrinks": 22,
+        "lostMargin": 477.7699999999999,
+        "expiryBs": 9.6,
+        "totalCostBs": 487.36999999999995
+      },
+      {
+        "date": "2026-12-13",
+        "requested": 85,
+        "sold": 30,
+        "stockoutPlates": 38,
+        "stockoutDrinks": 17,
+        "lostMargin": 666.3649999999997,
+        "expiryBs": 8.4,
+        "totalCostBs": 674.7649999999996
+      },
+      {
+        "date": "2026-12-14",
+        "requested": 47,
+        "sold": 21,
+        "stockoutPlates": 20,
+        "stockoutDrinks": 6,
+        "lostMargin": 332.03499999999997,
+        "expiryBs": 10.799999999999999,
+        "totalCostBs": 342.835
+      },
+      {
+        "date": "2026-12-15",
+        "requested": 42,
+        "sold": 27,
+        "stockoutPlates": 5,
+        "stockoutDrinks": 10,
+        "lostMargin": 139.00000000000003,
+        "expiryBs": 10.799999999999999,
+        "totalCostBs": 149.80000000000004
+      },
+      {
+        "date": "2026-12-16",
+        "requested": 59,
+        "sold": 23,
+        "stockoutPlates": 28,
+        "stockoutDrinks": 8,
+        "lostMargin": 439.27499999999986,
+        "expiryBs": 12,
+        "totalCostBs": 451.27499999999986
+      },
+      {
+        "date": "2026-12-17",
+        "requested": 53,
+        "sold": 27,
+        "stockoutPlates": 16,
+        "stockoutDrinks": 10,
+        "lostMargin": 304.445,
+        "expiryBs": 7.199999999999999,
+        "totalCostBs": 311.645
+      },
+      {
+        "date": "2026-12-18",
+        "requested": 49,
+        "sold": 24,
+        "stockoutPlates": 14,
+        "stockoutDrinks": 11,
+        "lostMargin": 278.04499999999996,
+        "expiryBs": 10.799999999999999,
+        "totalCostBs": 288.84499999999997
+      },
+      {
+        "date": "2026-12-19",
+        "requested": 54,
+        "sold": 29,
+        "stockoutPlates": 19,
+        "stockoutDrinks": 6,
+        "lostMargin": 320.79499999999985,
+        "expiryBs": 9.6,
+        "totalCostBs": 330.39499999999987
+      },
+      {
+        "date": "2026-12-20",
+        "requested": 97,
+        "sold": 31,
+        "stockoutPlates": 51,
+        "stockoutDrinks": 15,
+        "lostMargin": 866.3900000000001,
+        "expiryBs": 8.4,
+        "totalCostBs": 874.7900000000001
+      },
+      {
+        "date": "2026-12-21",
+        "requested": 44,
+        "sold": 22,
+        "stockoutPlates": 14,
+        "stockoutDrinks": 8,
+        "lostMargin": 243.22500000000002,
+        "expiryBs": 9.6,
+        "totalCostBs": 252.82500000000002
+      },
+      {
+        "date": "2026-12-22",
+        "requested": 64,
+        "sold": 26,
+        "stockoutPlates": 27,
+        "stockoutDrinks": 11,
+        "lostMargin": 476.205,
+        "expiryBs": 13.2,
+        "totalCostBs": 489.405
+      },
+      {
+        "date": "2026-12-23",
+        "requested": 59,
+        "sold": 22,
+        "stockoutPlates": 27,
+        "stockoutDrinks": 10,
+        "lostMargin": 461.25499999999994,
+        "expiryBs": 13.2,
+        "totalCostBs": 474.4549999999999
+      },
+      {
+        "date": "2026-12-24",
+        "requested": 60,
+        "sold": 17,
+        "stockoutPlates": 30,
+        "stockoutDrinks": 13,
+        "lostMargin": 532.2099999999999,
+        "expiryBs": 10.799999999999999,
+        "totalCostBs": 543.0099999999999
+      },
+      {
+        "date": "2026-12-25",
+        "requested": 40,
+        "sold": 23,
+        "stockoutPlates": 14,
+        "stockoutDrinks": 3,
+        "lostMargin": 212.61,
+        "expiryBs": 7.199999999999999,
+        "totalCostBs": 219.81
+      },
+      {
+        "date": "2026-12-26",
+        "requested": 69,
+        "sold": 29,
+        "stockoutPlates": 28,
+        "stockoutDrinks": 12,
+        "lostMargin": 492.425,
+        "expiryBs": 8.4,
+        "totalCostBs": 500.825
+      },
+      {
+        "date": "2026-12-27",
+        "requested": 95,
+        "sold": 31,
+        "stockoutPlates": 47,
+        "stockoutDrinks": 17,
+        "lostMargin": 793.8149999999998,
+        "expiryBs": 13.2,
+        "totalCostBs": 807.0149999999999
+      }
+    ]
+  },
+  "elasticityCurve": [
+    {
+      "elasticity": -2.4,
+      "model": 389.7819,
+      "traditional": 397.7114
+    },
+    {
+      "elasticity": -2.305,
+      "model": 394.9116,
+      "traditional": 401.891
+    },
+    {
+      "elasticity": -2.21,
+      "model": 400.1104,
+      "traditional": 406.115
+    },
+    {
+      "elasticity": -2.115,
+      "model": 405.3791,
+      "traditional": 410.3838
+    },
+    {
+      "elasticity": -2.02,
+      "model": 410.7187,
+      "traditional": 414.698
+    },
+    {
+      "elasticity": -1.925,
+      "model": 416.1302,
+      "traditional": 419.058
+    },
+    {
+      "elasticity": -1.83,
+      "model": 421.6145,
+      "traditional": 423.4643
+    },
+    {
+      "elasticity": -1.735,
+      "model": 427.1727,
+      "traditional": 427.9174
+    },
+    {
+      "elasticity": -1.64,
+      "model": 432.8057,
+      "traditional": 432.4178
+    },
+    {
+      "elasticity": -1.545,
+      "model": 438.5147,
+      "traditional": 436.966
+    },
+    {
+      "elasticity": -1.45,
+      "model": 444.3006,
+      "traditional": 441.5626
+    },
+    {
+      "elasticity": -1.355,
+      "model": 450.1645,
+      "traditional": 446.208
+    },
+    {
+      "elasticity": -1.26,
+      "model": 456.1076,
+      "traditional": 450.9028
+    },
+    {
+      "elasticity": -1.165,
+      "model": 462.1307,
+      "traditional": 455.6475
+    },
+    {
+      "elasticity": -1.07,
+      "model": 468.2352,
+      "traditional": 460.4426
+    },
+    {
+      "elasticity": -0.975,
+      "model": 474.422,
+      "traditional": 465.2888
+    },
+    {
+      "elasticity": -0.88,
+      "model": 480.6924,
+      "traditional": 470.1864
+    },
+    {
+      "elasticity": -0.785,
+      "model": 487.0475,
+      "traditional": 475.1362
+    },
+    {
+      "elasticity": -0.69,
+      "model": 493.4884,
+      "traditional": 480.1386
+    },
+    {
+      "elasticity": -0.595,
+      "model": 500.0164,
+      "traditional": 485.1942
+    },
+    {
+      "elasticity": -0.5,
+      "model": 506.6326,
+      "traditional": 490.3036
+    }
   ],
-  "protocol": "Origen móvil: para cada día se entrena exclusivamente con días anteriores. 56 días iniciales y 28 días de evaluación por producto.",
-  "warning": "Datos generados artificialmente para verificar la técnica. Estas métricas no demuestran una mejora en ventas reales ni validan el pronóstico oficial."
+  "confusion": {
+    "model": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 3,
+      "tn": 9,
+      "precision": 75,
+      "recall": 66.66666666666667,
+      "falseAlarms": 2
+    },
+    "traditional": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 5,
+      "tn": 9,
+      "precision": 66.66666666666667,
+      "recall": 44.44444444444444,
+      "falseAlarms": 2
+    }
+  },
+  "anomalyCases": [
+    {
+      "kind": "counts",
+      "stock": 440,
+      "change": -140,
+      "label": true,
+      "model": true,
+      "traditional": true,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 2500,
+      "change": -160,
+      "label": true,
+      "model": true,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 1100,
+      "change": 120,
+      "label": true,
+      "model": true,
+      "traditional": true,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 1000,
+      "change": -40,
+      "label": true,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 1800,
+      "change": -90,
+      "label": true,
+      "model": true,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 3000,
+      "change": 38,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 160,
+      "change": -21,
+      "label": false,
+      "model": false,
+      "traditional": true,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 800,
+      "change": 0,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 950,
+      "change": -54,
+      "label": false,
+      "model": true,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 1950,
+      "change": 20,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 80,
+      "change": -4,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "counts",
+      "stock": 1600,
+      "change": 18,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 50
+    },
+    {
+      "kind": "waste",
+      "stock": 440,
+      "change": 195,
+      "label": true,
+      "model": true,
+      "traditional": true,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 2500,
+      "change": 150,
+      "label": true,
+      "model": true,
+      "traditional": false,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 680,
+      "change": 72,
+      "label": true,
+      "model": false,
+      "traditional": true,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 980,
+      "change": 88,
+      "label": true,
+      "model": false,
+      "traditional": false,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 330,
+      "change": 20,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 550,
+      "change": 47,
+      "label": false,
+      "model": false,
+      "traditional": false,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 130,
+      "change": 35,
+      "label": false,
+      "model": false,
+      "traditional": true,
+      "threshold": 92
+    },
+    {
+      "kind": "waste",
+      "stock": 1200,
+      "change": 118,
+      "label": false,
+      "model": true,
+      "traditional": false,
+      "threshold": 92
+    }
+  ],
+  "demandCases": [
+    {
+      "date": "2026-11-30",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 0,
+      "actual": 19,
+      "mean": 14,
+      "p10": 8,
+      "p90": 20,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 0,
+      "actual": 11,
+      "mean": 5,
+      "p10": 2,
+      "p90": 9,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 0,
+      "actual": 8,
+      "mean": 9,
+      "p10": 5,
+      "p90": 14,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 0,
+      "actual": 11,
+      "mean": 11,
+      "p10": 6,
+      "p90": 16,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 0,
+      "actual": 15,
+      "mean": 8,
+      "p10": 4,
+      "p90": 13,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 0,
+      "actual": 15,
+      "mean": 9.8149,
+      "p10": 5,
+      "p90": 15,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 0,
+      "actual": 7,
+      "mean": 4.294,
+      "p10": 1,
+      "p90": 7,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 0,
+      "actual": 6,
+      "mean": 6.1343,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 0,
+      "actual": 4,
+      "mean": 8.8947,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 0
+    },
+    {
+      "date": "2026-11-30",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 0,
+      "actual": 8,
+      "mean": 7.0544,
+      "p10": 3,
+      "p90": 11,
+      "traditional": 0
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 1,
+      "actual": 12,
+      "mean": 15.6667,
+      "p10": 10,
+      "p90": 22,
+      "traditional": 19
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 1,
+      "actual": 6,
+      "mean": 7,
+      "p10": 3,
+      "p90": 11,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 1,
+      "actual": 5,
+      "mean": 8.6667,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 1,
+      "actual": 9,
+      "mean": 11,
+      "p10": 6,
+      "p90": 16,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 1,
+      "actual": 7,
+      "mean": 10.3333,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 1,
+      "actual": 8,
+      "mean": 10.8963,
+      "p10": 6,
+      "p90": 16,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 1,
+      "actual": 4,
+      "mean": 4.914,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 1,
+      "actual": 4,
+      "mean": 5.7686,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 1,
+      "actual": 5,
+      "mean": 7.9052,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-01",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 1,
+      "actual": 4,
+      "mean": 7.2642,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 2,
+      "actual": 7,
+      "mean": 14.75,
+      "p10": 9,
+      "p90": 20,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 2,
+      "actual": 2,
+      "mean": 6.75,
+      "p10": 3,
+      "p90": 11,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 2,
+      "actual": 9,
+      "mean": 7.75,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 2,
+      "actual": 12,
+      "mean": 10.5,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 2,
+      "actual": 8,
+      "mean": 9.5,
+      "p10": 5,
+      "p90": 14,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 2,
+      "actual": 3,
+      "mean": 10.3269,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 2,
+      "actual": 1,
+      "mean": 4.5897,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 2,
+      "actual": 5,
+      "mean": 5.7371,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 2,
+      "actual": 7,
+      "mean": 7.7042,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-02",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 2,
+      "actual": 6,
+      "mean": 6.5567,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 3,
+      "actual": 14,
+      "mean": 13.2,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 3,
+      "actual": 3,
+      "mean": 5.8,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 3,
+      "actual": 4,
+      "mean": 8,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 3,
+      "actual": 7,
+      "mean": 10.8,
+      "p10": 6,
+      "p90": 16,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 3,
+      "actual": 10,
+      "mean": 9.2,
+      "p10": 5,
+      "p90": 14,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 3,
+      "actual": 11,
+      "mean": 9.1747,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 3,
+      "actual": 2,
+      "mean": 3.989,
+      "p10": 1,
+      "p90": 7,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 3,
+      "actual": 2,
+      "mean": 5.5846,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 3,
+      "actual": 5,
+      "mean": 7.4461,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-03",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 3,
+      "actual": 8,
+      "mean": 6.3824,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 4,
+      "actual": 11,
+      "mean": 13.3333,
+      "p10": 8,
+      "p90": 19,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 4,
+      "actual": 5,
+      "mean": 5.3333,
+      "p10": 2,
+      "p90": 9,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 4,
+      "actual": 5,
+      "mean": 7.3333,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 4,
+      "actual": 10,
+      "mean": 10.1667,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 4,
+      "actual": 7,
+      "mean": 9.3333,
+      "p10": 5,
+      "p90": 14,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 4,
+      "actual": 8,
+      "mean": 9.2833,
+      "p10": 5,
+      "p90": 14,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 4,
+      "actual": 4,
+      "mean": 3.6909,
+      "p10": 1,
+      "p90": 6,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 4,
+      "actual": 2,
+      "mean": 5.2568,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 4,
+      "actual": 3,
+      "mean": 7.6056,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-04",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 4,
+      "actual": 5,
+      "mean": 6.4871,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 5,
+      "actual": 26,
+      "mean": 16.25,
+      "p10": 11,
+      "p90": 22,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 5,
+      "actual": 9,
+      "mean": 6.6071,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 5,
+      "actual": 5,
+      "mean": 8.75,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 5,
+      "actual": 25,
+      "mean": 12.6786,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 5,
+      "actual": 14,
+      "mean": 11.25,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 5,
+      "actual": 17,
+      "mean": 11.9435,
+      "p10": 7,
+      "p90": 17,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 5,
+      "actual": 5,
+      "mean": 4.8968,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 5,
+      "actual": 1,
+      "mean": 6.33,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 5,
+      "actual": 16,
+      "mean": 9.5548,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-05",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 5,
+      "actual": 7,
+      "mean": 8.3604,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 6,
+      "actual": 19,
+      "mean": 17.7273,
+      "p10": 12,
+      "p90": 24,
+      "traditional": 26
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 6,
+      "actual": 7,
+      "mean": 6.9697,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 6,
+      "actual": 14,
+      "mean": 8.1818,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 6,
+      "actual": 21,
+      "mean": 14.5455,
+      "p10": 9,
+      "p90": 20,
+      "traditional": 25
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 6,
+      "actual": 16,
+      "mean": 11.6667,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 6,
+      "actual": 11,
+      "mean": 12.7644,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 6,
+      "actual": 3,
+      "mean": 5.1057,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 6,
+      "actual": 6,
+      "mean": 6.3311,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 6,
+      "actual": 11,
+      "mean": 10.8242,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-06",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 6,
+      "actual": 10,
+      "mean": 8.4755,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 7,
+      "actual": 22,
+      "mean": 14.3158,
+      "p10": 9,
+      "p90": 20,
+      "traditional": 19
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 7,
+      "actual": 10,
+      "mean": 5.5789,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 7,
+      "actual": 8,
+      "mean": 7.1579,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 7,
+      "actual": 13,
+      "mean": 12.3158,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 21
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 7,
+      "actual": 13,
+      "mean": 9.7895,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 7,
+      "actual": 13,
+      "mean": 10.4232,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 7,
+      "actual": 6,
+      "mean": 4.0974,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 7,
+      "actual": 7,
+      "mean": 4.96,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 7,
+      "actual": 12,
+      "mean": 8.4823,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-07",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 7,
+      "actual": 10,
+      "mean": 6.9009,
+      "p10": 4,
+      "p90": 10,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 8,
+      "actual": 14,
+      "mean": 15.0476,
+      "p10": 10,
+      "p90": 20,
+      "traditional": 22
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 8,
+      "actual": 10,
+      "mean": 6,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 8,
+      "actual": 4,
+      "mean": 7.2381,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 8,
+      "actual": 5,
+      "mean": 12.381,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 8,
+      "actual": 17,
+      "mean": 10.0952,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 8,
+      "actual": 8,
+      "mean": 10.697,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 8,
+      "actual": 8,
+      "mean": 4.2397,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 8,
+      "actual": 3,
+      "mean": 5.0224,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 8,
+      "actual": 1,
+      "mean": 8.7403,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-08",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 8,
+      "actual": 12,
+      "mean": 7.2401,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 9,
+      "actual": 25,
+      "mean": 14.9565,
+      "p10": 10,
+      "p90": 20,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 9,
+      "actual": 4,
+      "mean": 6.3478,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 9,
+      "actual": 13,
+      "mean": 6.9565,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 9,
+      "actual": 17,
+      "mean": 11.7391,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 9,
+      "actual": 7,
+      "mean": 10.6957,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 9,
+      "actual": 19,
+      "mean": 10.6259,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 9,
+      "actual": 2,
+      "mean": 4.4772,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 9,
+      "actual": 9,
+      "mean": 5.0145,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 9,
+      "actual": 12,
+      "mean": 8.3575,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-09",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 9,
+      "actual": 3,
+      "mean": 7.5814,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 10,
+      "actual": 10,
+      "mean": 15.76,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 25
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 10,
+      "actual": 5,
+      "mean": 6.16,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 10,
+      "actual": 8,
+      "mean": 7.44,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 10,
+      "actual": 16,
+      "mean": 12.16,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 10,
+      "actual": 2,
+      "mean": 10.4,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 10,
+      "actual": 6,
+      "mean": 11.0612,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 19
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 10,
+      "actual": 5,
+      "mean": 4.2374,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 10,
+      "actual": 4,
+      "mean": 5.338,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 10,
+      "actual": 8,
+      "mean": 8.8049,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-10",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 10,
+      "actual": 1,
+      "mean": 7.2091,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 11,
+      "actual": 14,
+      "mean": 15.3333,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 11,
+      "actual": 8,
+      "mean": 6.0741,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 11,
+      "actual": 9,
+      "mean": 7.4815,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 11,
+      "actual": 9,
+      "mean": 12.4444,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 11,
+      "actual": 4,
+      "mean": 9.7778,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 11,
+      "actual": 12,
+      "mean": 10.6678,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 11,
+      "actual": 6,
+      "mean": 4.2875,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 11,
+      "actual": 5,
+      "mean": 5.3594,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 11,
+      "actual": 4,
+      "mean": 8.8303,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-11",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 11,
+      "actual": 4,
+      "mean": 6.7375,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 12,
+      "actual": 18,
+      "mean": 19.0517,
+      "p10": 13,
+      "p90": 25,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 12,
+      "actual": 5,
+      "mean": 7.7586,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 12,
+      "actual": 10,
+      "mean": 9.4828,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 12,
+      "actual": 26,
+      "mean": 15.2586,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 12,
+      "actual": 9,
+      "mean": 11.7241,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 12,
+      "actual": 12,
+      "mean": 13.4371,
+      "p10": 9,
+      "p90": 18,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 12,
+      "actual": 2,
+      "mean": 5.5051,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 12,
+      "actual": 4,
+      "mean": 6.8665,
+      "p10": 4,
+      "p90": 10,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 12,
+      "actual": 18,
+      "mean": 10.951,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-12",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 12,
+      "actual": 7,
+      "mean": 8.1688,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 13,
+      "actual": 23,
+      "mean": 18.9683,
+      "p10": 13,
+      "p90": 25,
+      "traditional": 18
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 13,
+      "actual": 10,
+      "mean": 7.5397,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 13,
+      "actual": 16,
+      "mean": 9.5238,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 13,
+      "actual": 21,
+      "mean": 16.1111,
+      "p10": 11,
+      "p90": 22,
+      "traditional": 26
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 13,
+      "actual": 15,
+      "mean": 11.5079,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 13,
+      "actual": 13,
+      "mean": 13.5964,
+      "p10": 9,
+      "p90": 19,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 13,
+      "actual": 7,
+      "mean": 5.3512,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 13,
+      "actual": 8,
+      "mean": 6.9893,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 13,
+      "actual": 10,
+      "mean": 11.6853,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 18
+    },
+    {
+      "date": "2026-12-13",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 13,
+      "actual": 11,
+      "mean": 8.136,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 14,
+      "actual": 20,
+      "mean": 15.4118,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 23
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 14,
+      "actual": 3,
+      "mean": 6.1765,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 14,
+      "actual": 8,
+      "mean": 8,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 14,
+      "actual": 10,
+      "mean": 13.1765,
+      "p10": 9,
+      "p90": 18,
+      "traditional": 21
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 14,
+      "actual": 6,
+      "mean": 9.4118,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 14,
+      "actual": 12,
+      "mean": 10.9925,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 14,
+      "actual": 3,
+      "mean": 4.2749,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 14,
+      "actual": 5,
+      "mean": 5.6591,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 14,
+      "actual": 8,
+      "mean": 9.2012,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-14",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 14,
+      "actual": 3,
+      "mean": 6.6362,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 15,
+      "actual": 9,
+      "mean": 15.6667,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 20
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 15,
+      "actual": 3,
+      "mean": 6,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 15,
+      "actual": 3,
+      "mean": 8,
+      "p10": 4,
+      "p90": 12,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 15,
+      "actual": 14,
+      "mean": 13,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 15,
+      "actual": 13,
+      "mean": 9.2222,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 15,
+      "actual": 9,
+      "mean": 10.8536,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 15,
+      "actual": 1,
+      "mean": 4.2337,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 15,
+      "actual": 1,
+      "mean": 5.6192,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 15,
+      "actual": 10,
+      "mean": 9.1601,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-15",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 15,
+      "actual": 7,
+      "mean": 6.6199,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 16,
+      "actual": 16,
+      "mean": 15.3158,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 16,
+      "actual": 7,
+      "mean": 5.8421,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 16,
+      "actual": 15,
+      "mean": 7.7368,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 16,
+      "actual": 12,
+      "mean": 13.0526,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 16,
+      "actual": 9,
+      "mean": 9.4211,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 16,
+      "actual": 8,
+      "mean": 10.9115,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 16,
+      "actual": 4,
+      "mean": 4.1602,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 16,
+      "actual": 13,
+      "mean": 5.4375,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 16,
+      "actual": 7,
+      "mean": 9.2328,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-16",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 16,
+      "actual": 8,
+      "mean": 6.5688,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 17,
+      "actual": 15,
+      "mean": 15.35,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 17,
+      "actual": 4,
+      "mean": 5.9,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 17,
+      "actual": 9,
+      "mean": 8.1,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 17,
+      "actual": 14,
+      "mean": 13,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 17,
+      "actual": 11,
+      "mean": 9.4,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 17,
+      "actual": 11,
+      "mean": 10.7902,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 17,
+      "actual": 4,
+      "mean": 4.094,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 17,
+      "actual": 5,
+      "mean": 5.7594,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 17,
+      "actual": 8,
+      "mean": 9.2289,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-17",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 17,
+      "actual": 7,
+      "mean": 6.6615,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 18,
+      "actual": 13,
+      "mean": 15.3333,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 18,
+      "actual": 5,
+      "mean": 5.8095,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 18,
+      "actual": 6,
+      "mean": 8.1429,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 18,
+      "actual": 15,
+      "mean": 13.0476,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 18,
+      "actual": 10,
+      "mean": 9.4762,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 18,
+      "actual": 10,
+      "mean": 10.7464,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 18,
+      "actual": 2,
+      "mean": 4.1332,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 18,
+      "actual": 4,
+      "mean": 5.7204,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 18,
+      "actual": 9,
+      "mean": 9.2585,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-18",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 18,
+      "actual": 7,
+      "mean": 6.6793,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 19,
+      "actual": 15,
+      "mean": 19.0341,
+      "p10": 13,
+      "p90": 25,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 19,
+      "actual": 6,
+      "mean": 7.2159,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 19,
+      "actual": 9,
+      "mean": 10.0568,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 19,
+      "actual": 10,
+      "mean": 16.4205,
+      "p10": 11,
+      "p90": 22,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 19,
+      "actual": 14,
+      "mean": 11.875,
+      "p10": 7,
+      "p90": 17,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 19,
+      "actual": 7,
+      "mean": 13.4964,
+      "p10": 9,
+      "p90": 18,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 19,
+      "actual": 4,
+      "mean": 5.0759,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 19,
+      "actual": 5,
+      "mean": 7.122,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 19,
+      "actual": 7,
+      "mean": 11.4896,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-19",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 19,
+      "actual": 12,
+      "mean": 8.3024,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 20,
+      "actual": 29,
+      "mean": 18.8172,
+      "p10": 13,
+      "p90": 25,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 20,
+      "actual": 17,
+      "mean": 7.1505,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 20,
+      "actual": 15,
+      "mean": 10,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 20,
+      "actual": 19,
+      "mean": 16.0753,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 20,
+      "actual": 17,
+      "mean": 11.9892,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 20,
+      "actual": 24,
+      "mean": 13.2293,
+      "p10": 9,
+      "p90": 18,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 20,
+      "actual": 11,
+      "mean": 5.1799,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 20,
+      "actual": 7,
+      "mean": 7.2295,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 20,
+      "actual": 10,
+      "mean": 11.4778,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-20",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 20,
+      "actual": 15,
+      "mean": 8.3848,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 21,
+      "actual": 8,
+      "mean": 15.4694,
+      "p10": 10,
+      "p90": 21,
+      "traditional": 29
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 21,
+      "actual": 5,
+      "mean": 6.1224,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 21,
+      "actual": 11,
+      "mean": 8.2041,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 21,
+      "actual": 12,
+      "mean": 12.9796,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 19
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 21,
+      "actual": 8,
+      "mean": 9.7959,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 21,
+      "actual": 5,
+      "mean": 10.8483,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 24
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 21,
+      "actual": 2,
+      "mean": 4.345,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 21,
+      "actual": 6,
+      "mean": 5.8501,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 21,
+      "actual": 9,
+      "mean": 9.1159,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-21",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 21,
+      "actual": 4,
+      "mean": 6.9293,
+      "p10": 4,
+      "p90": 10,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 22,
+      "actual": 29,
+      "mean": 15.1765,
+      "p10": 10,
+      "p90": 20,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 22,
+      "actual": 4,
+      "mean": 6.0784,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 22,
+      "actual": 4,
+      "mean": 8.3137,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 22,
+      "actual": 15,
+      "mean": 12.9412,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 22,
+      "actual": 12,
+      "mean": 9.7255,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 22,
+      "actual": 21,
+      "mean": 10.7826,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 22,
+      "actual": 3,
+      "mean": 4.2584,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 22,
+      "actual": 3,
+      "mean": 5.8144,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 22,
+      "actual": 10,
+      "mean": 9.1447,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-22",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 22,
+      "actual": 9,
+      "mean": 6.8517,
+      "p10": 4,
+      "p90": 10,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 23,
+      "actual": 16,
+      "mean": 15.6981,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 29
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 23,
+      "actual": 10,
+      "mean": 6,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 23,
+      "actual": 10,
+      "mean": 8.1509,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 4
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 23,
+      "actual": 14,
+      "mean": 13.0189,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 23,
+      "actual": 9,
+      "mean": 9.8113,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 23,
+      "actual": 11,
+      "mean": 11.0634,
+      "p10": 7,
+      "p90": 15,
+      "traditional": 21
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 23,
+      "actual": 5,
+      "mean": 4.3097,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 23,
+      "actual": 8,
+      "mean": 5.7288,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 23,
+      "actual": 11,
+      "mean": 9.1451,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-23",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 23,
+      "actual": 3,
+      "mean": 6.9902,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 24,
+      "actual": 22,
+      "mean": 15.7091,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 24,
+      "actual": 9,
+      "mean": 6.1455,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 24,
+      "actual": 9,
+      "mean": 8.2182,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 24,
+      "actual": 17,
+      "mean": 13.0545,
+      "p10": 8,
+      "p90": 18,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 24,
+      "actual": 3,
+      "mean": 9.7818,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 24,
+      "actual": 15,
+      "mean": 11.1214,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 24,
+      "actual": 7,
+      "mean": 4.332,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 24,
+      "actual": 6,
+      "mean": 5.8014,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 8
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 24,
+      "actual": 11,
+      "mean": 9.2467,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-24",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 24,
+      "actual": 2,
+      "mean": 6.8401,
+      "p10": 4,
+      "p90": 10,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 25,
+      "actual": 13,
+      "mean": 15.9298,
+      "p10": 11,
+      "p90": 21,
+      "traditional": 22
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 25,
+      "actual": 1,
+      "mean": 6.2456,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 25,
+      "actual": 12,
+      "mean": 8.2456,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 25,
+      "actual": 7,
+      "mean": 13.193,
+      "p10": 9,
+      "p90": 18,
+      "traditional": 17
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 25,
+      "actual": 7,
+      "mean": 9.5439,
+      "p10": 6,
+      "p90": 14,
+      "traditional": 3
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 25,
+      "actual": 9,
+      "mean": 11.1998,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 15
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 25,
+      "actual": 1,
+      "mean": 4.3528,
+      "p10": 2,
+      "p90": 7,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 25,
+      "actual": 10,
+      "mean": 5.7955,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 25,
+      "actual": 6,
+      "mean": 9.2191,
+      "p10": 5,
+      "p90": 13,
+      "traditional": 11
+    },
+    {
+      "date": "2026-12-25",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 25,
+      "actual": 7,
+      "mean": 6.6514,
+      "p10": 3,
+      "p90": 10,
+      "traditional": 2
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 26,
+      "actual": 20,
+      "mean": 19.7881,
+      "p10": 14,
+      "p90": 26,
+      "traditional": 13
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 26,
+      "actual": 7,
+      "mean": 7.5847,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 26,
+      "actual": 12,
+      "mean": 10.4661,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 26,
+      "actual": 16,
+      "mean": 16.2288,
+      "p10": 11,
+      "p90": 22,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 26,
+      "actual": 14,
+      "mean": 11.822,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 26,
+      "actual": 14,
+      "mean": 13.9384,
+      "p10": 9,
+      "p90": 19,
+      "traditional": 9
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 26,
+      "actual": 6,
+      "mean": 5.3043,
+      "p10": 2,
+      "p90": 8,
+      "traditional": 1
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 26,
+      "actual": 5,
+      "mean": 7.4849,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 10
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 26,
+      "actual": 14,
+      "mean": 11.3452,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-26",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 26,
+      "actual": 10,
+      "mean": 8.3395,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "00:00",
+      "id": "PROD-01",
+      "closed": 27,
+      "actual": 22,
+      "mean": 19.7967,
+      "p10": 14,
+      "p90": 26,
+      "traditional": 20
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "00:00",
+      "id": "PROD-02",
+      "closed": 27,
+      "actual": 16,
+      "mean": 7.561,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 7
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "00:00",
+      "id": "PROD-03",
+      "closed": 27,
+      "actual": 18,
+      "mean": 10.5285,
+      "p10": 6,
+      "p90": 15,
+      "traditional": 12
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "00:00",
+      "id": "PROD-04",
+      "closed": 27,
+      "actual": 21,
+      "mean": 16.2195,
+      "p10": 11,
+      "p90": 22,
+      "traditional": 16
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "00:00",
+      "id": "PROD-05",
+      "closed": 27,
+      "actual": 18,
+      "mean": 11.9106,
+      "p10": 8,
+      "p90": 17,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "12:25",
+      "id": "PROD-01",
+      "closed": 27,
+      "actual": 11,
+      "mean": 14.0857,
+      "p10": 9,
+      "p90": 19,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "12:25",
+      "id": "PROD-02",
+      "closed": 27,
+      "actual": 8,
+      "mean": 5.4872,
+      "p10": 3,
+      "p90": 9,
+      "traditional": 6
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "12:25",
+      "id": "PROD-03",
+      "closed": 27,
+      "actual": 12,
+      "mean": 7.4954,
+      "p10": 4,
+      "p90": 11,
+      "traditional": 5
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "12:25",
+      "id": "PROD-04",
+      "closed": 27,
+      "actual": 15,
+      "mean": 11.4552,
+      "p10": 7,
+      "p90": 16,
+      "traditional": 14
+    },
+    {
+      "date": "2026-12-27",
+      "clock": "12:25",
+      "id": "PROD-05",
+      "closed": 27,
+      "actual": 11,
+      "mean": 8.4854,
+      "p10": 5,
+      "p90": 12,
+      "traditional": 10
+    }
+  ]
 }

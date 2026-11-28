@@ -42,7 +42,11 @@
           "ingredientId": "INS-10",
           "quantity": 35
         }
-      ]
+      ],
+      "price": 28,
+      "exactCost": 12.52,
+      "exactBaseCost": 11.4,
+      "baseMargin": 59.285714285714285
     },
     {
       "id": "PROD-02",
@@ -85,7 +89,11 @@
           "ingredientId": "INS-10",
           "quantity": 40
         }
-      ]
+      ],
+      "price": 35,
+      "exactCost": 17,
+      "exactBaseCost": 15.4,
+      "baseMargin": 56.00000000000001
     },
     {
       "id": "PROD-03",
@@ -132,7 +140,11 @@
           "ingredientId": "INS-10",
           "quantity": 25
         }
-      ]
+      ],
+      "price": 22,
+      "exactCost": 10.425,
+      "exactBaseCost": 9.545,
+      "baseMargin": 56.61363636363637
     },
     {
       "id": "PROD-04",
@@ -143,7 +155,11 @@
           "ingredientId": "INS-11",
           "quantity": 500
         }
-      ]
+      ],
+      "price": 10,
+      "exactCost": 3.6,
+      "exactBaseCost": 3.6,
+      "baseMargin": 64.0
     },
     {
       "id": "PROD-05",
@@ -154,7 +170,11 @@
           "ingredientId": "INS-12",
           "quantity": 1
         }
-      ]
+      ],
+      "price": 8,
+      "exactCost": 4.5,
+      "exactBaseCost": 4.5,
+      "baseMargin": 43.75
     }
   ],
   "ingredients": [
@@ -165,7 +185,8 @@
       "minStock": 1500,
       "baseUnitCost": 0.048,
       "unitCost": 0.056,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-01"
     },
     {
       "id": "INS-02",
@@ -174,7 +195,8 @@
       "minStock": 2000,
       "baseUnitCost": 0.008,
       "unitCost": 0.008,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-02"
     },
     {
       "id": "INS-03",
@@ -183,7 +205,8 @@
       "minStock": 2500,
       "baseUnitCost": 0.006,
       "unitCost": 0.006,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-03"
     },
     {
       "id": "INS-04",
@@ -192,7 +215,8 @@
       "minStock": 24,
       "baseUnitCost": 0.9,
       "unitCost": 0.9,
-      "unit": "unid"
+      "unit": "unid",
+      "supplierId": "PROV-04"
     },
     {
       "id": "INS-05",
@@ -201,7 +225,8 @@
       "minStock": 800,
       "baseUnitCost": 0.014,
       "unitCost": 0.014,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-05"
     },
     {
       "id": "INS-06",
@@ -210,7 +235,8 @@
       "minStock": 12,
       "baseUnitCost": 1.2,
       "unitCost": 1.2,
-      "unit": "unid"
+      "unit": "unid",
+      "supplierId": "PROV-05"
     },
     {
       "id": "INS-07",
@@ -219,7 +245,8 @@
       "minStock": 1000,
       "baseUnitCost": 0.008,
       "unitCost": 0.008,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-03"
     },
     {
       "id": "INS-08",
@@ -228,7 +255,8 @@
       "minStock": 800,
       "baseUnitCost": 0.007,
       "unitCost": 0.007,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-03"
     },
     {
       "id": "INS-09",
@@ -237,7 +265,8 @@
       "minStock": 200,
       "baseUnitCost": 0.015,
       "unitCost": 0.015,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-03"
     },
     {
       "id": "INS-10",
@@ -246,7 +275,8 @@
       "minStock": 1500,
       "baseUnitCost": 0.016,
       "unitCost": 0.016,
-      "unit": "ml"
+      "unit": "ml",
+      "supplierId": "PROV-02"
     },
     {
       "id": "INS-11",
@@ -255,7 +285,8 @@
       "minStock": 2000,
       "baseUnitCost": 0.0072,
       "unitCost": 0.0072,
-      "unit": "g"
+      "unit": "g",
+      "supplierId": "PROV-06"
     },
     {
       "id": "INS-12",
@@ -264,7 +295,8 @@
       "minStock": 20,
       "baseUnitCost": 4.5,
       "unitCost": 4.5,
-      "unit": "unid"
+      "unit": "unid",
+      "supplierId": "PROV-07"
     },
     {
       "id": "INS-13",
@@ -273,7 +305,8 @@
       "minStock": 30,
       "baseUnitCost": 0.8,
       "unitCost": 0.8,
-      "unit": "unid"
+      "unit": "unid",
+      "supplierId": "PROV-08"
     }
   ],
   "orders": [
@@ -297,7 +330,8 @@
           "quantity": 2,
           "area": "Barra"
         }
-      ]
+      ],
+      "createdAt": "2026-11-28T12:25:00-04:00"
     },
     {
       "businessDay": "2026-11-28",
@@ -319,7 +353,8 @@
           "quantity": 2,
           "area": "Barra"
         }
-      ]
+      ],
+      "createdAt": "2026-11-28T12:20:00-04:00"
     },
     {
       "businessDay": "2026-11-28",
@@ -336,7 +371,8 @@
           "quantity": 4,
           "area": "Barra"
         }
-      ]
+      ],
+      "createdAt": "2026-11-28T12:15:00-04:00"
     },
     {
       "businessDay": "2026-11-27",
@@ -348,7 +384,8 @@
           "quantity": 3,
           "area": "Cocina"
         }
-      ]
+      ],
+      "createdAt": "2026-11-27T13:40:00-04:00"
     },
     {
       "businessDay": "2026-11-27",
@@ -360,7 +397,8 @@
           "quantity": 2,
           "area": "Cocina"
         }
-      ]
+      ],
+      "createdAt": "2026-11-27T13:25:00-04:00"
     },
     {
       "businessDay": "2026-11-27",
@@ -377,8 +415,70 @@
           "quantity": 2,
           "area": "Barra"
         }
-      ]
+      ],
+      "createdAt": "2026-11-27T13:10:00-04:00"
     }
   ],
-  "purchases": []
+  "purchases": [],
+  "closedDays": [
+    "2026-11-27"
+  ],
+  "prices": [
+    {
+      "ingredientId": "INS-01",
+      "date": "2026-11-06",
+      "unitCost": 0.046,
+      "referenceOnly": 0
+    },
+    {
+      "ingredientId": "INS-01",
+      "date": "2026-11-13",
+      "unitCost": 0.048,
+      "referenceOnly": 0
+    },
+    {
+      "ingredientId": "INS-01",
+      "date": "2026-11-20",
+      "unitCost": 0.048,
+      "referenceOnly": 0
+    },
+    {
+      "ingredientId": "INS-01",
+      "date": "2026-11-28T12:00:00-04:00",
+      "unitCost": 0.056,
+      "referenceOnly": 0
+    }
+  ],
+  "wastes": [
+    {
+      "ingredientId": "INS-07",
+      "date": "2026-11-22",
+      "quantity": 250
+    },
+    {
+      "ingredientId": "INS-08",
+      "date": "2026-11-23",
+      "quantity": 180
+    },
+    {
+      "ingredientId": "INS-10",
+      "date": "2026-11-24",
+      "quantity": 350
+    },
+    {
+      "ingredientId": "INS-04",
+      "date": "2026-11-25",
+      "quantity": 2
+    },
+    {
+      "ingredientId": "INS-11",
+      "date": "2026-11-26",
+      "quantity": 400
+    },
+    {
+      "ingredientId": "INS-01",
+      "date": "2026-11-27",
+      "quantity": 180
+    }
+  ]
 }

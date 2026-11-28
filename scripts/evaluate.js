@@ -1,22 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { evaluateLab } from "../web/src/ai/lab.ts";
+
 const result = evaluateLab();
 mkdirSync("docs/evidence", { recursive: true });
 writeFileSync(
   "docs/evidence/evaluacion-ia.json",
-  JSON.stringify(result, null, 2),
+  JSON.stringify(result, null, 2) + "\n",
 );
-console.log(
-  JSON.stringify(
-    {
-      source: result.source,
-      cases: result.points.length,
-      modelMae: result.modelMae,
-      baselineMae: result.baselineMae,
-      improvement: result.improvement,
-      warning: result.warning,
-    },
-    null,
-    2,
-  ),
-);
+console.table(result.rows);

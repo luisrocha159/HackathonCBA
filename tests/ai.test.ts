@@ -2,131 +2,261 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  anomalyPlan,
+  buildPlan,
   forecast,
+  pricePlan,
   recommend,
-  type ModelState,
-} from "../web/src/ai/purchases.ts";
-import { evaluateLab, fitRidge, predictRidge } from "../web/src/ai/lab.ts";
-
-// Official closing balances and orders 98–103 after applying the beef price increase.
-const replay = (): ModelState =>
-  JSON.parse(
+} from "../web/src/ai/plan.ts";
+import { predictive } from "../web/src/ai/demand.ts";
+import { evaluateLab, officialCase } from "../web/src/ai/lab.ts";
+import { median } from "../web/src/ai/anomalies.ts";
+import { serviceStamp, serviceTime } from "../web/src/ai/model-state.ts";
+const at = "2026-11-28T12:25:00-04:00";
+const almost = (a: number, b: number) =>
+  assert.ok(Math.abs(a - b) < 1e-8, a + " ≠ " + b);
+test("prior informativo y jornada viva: usa exactamente la información disponible a las 12:25", () => {
+  const state = officialCase(),
+    base = forecast(state, at),
+    p = base.products[0];
+  assert.deepEqual(base.dates, ["2026-11-27"]);
+  assert.equal(p.sold, 10);
+  assert.equal(p.observed, 2);
+  almost(base.fraction, 0.2 + ((0.43 - 0.2) * 25) / 60);
+  almost(p.alpha, 14 * 2 + 2 + 10);
+  almost(p.beta, 2 + 1 + 1.25 * base.fraction);
+  almost(
+    p.projectedClose,
+    10 + (p.alpha / p.beta) * 1.25 * (1 - base.fraction),
+  );
+  assert.ok(
+    p.remaining.p10 <= p.remaining.mean && p.remaining.mean <= p.remaining.p90,
+  );
+  assert.equal(p.baselineNext, 2);
+  assert.equal(
+    forecast(state, "2026-11-28T12:19:00-04:00").products[0].sold,
+    6,
+  );
+  state.orders.push(
+    {
+      ...state.orders[0],
+      createdAt: "2026-11-28T12:26:00-04:00",
+      items: [{ productId: p.id, area: "Cocina", quantity: 999 }],
+    },
+    { ...state.orders[2], status: "Cancelado" },
+    {
+      ...state.orders[2],
+      businessDay: "2026-11-29",
+      createdAt: "2026-11-29T10:00:00-04:00",
+    },
+  );
+  state.closedDays!.push("2026-11-29");
+  assert.deepEqual(forecast(state, at), base);
+});
+test("jornadas cerradas sin ventas tienen exposición; sin historial queda el prior y la regla comienza en cero", () => {
+  const s = officialCase();
+  s.orders = [];
+  s.closedDays = [];
+  const atOpen = "2026-11-28T00:00:00-04:00";
+  const first = forecast(s, atOpen).products[0];
+  almost(first.remaining.mean, 14 * 1.25);
+  assert.equal(first.baselineRemaining, 0);
+  s.closedDays = ["2026-11-27"];
+  const second = forecast(s, atOpen).products[0];
+  almost(second.remaining.mean, (28 / 3) * 1.25);
+  s.assumptions = [{ key: "base.PROD-01", value: 28 }];
+  almost(
+    forecast(s, atOpen).products[0].remaining.mean,
+    2 * second.remaining.mean,
+  );
+  assert.deepEqual(
+    forecast(s, "2026-11-28T23:59:59-04:00").products[0].remaining,
+    { mean: 0, p10: 0, p90: 0 },
+  );
+});
+test("cuantiles predictivos discretos coinciden con la geométrica y permanecen finitos en gran escala", () => {
+  const geom = predictive(1, 1, 1);
+  assert.equal(geom.quantile(0.5), 0);
+  assert.equal(geom.quantile(0.9), 3);
+  const large = predictive(30000, 60, 5);
+  assert.ok(large.quantile(0.1) < 2500 && large.quantile(0.9) > 2500);
+  assert.equal(predictive(1, 1, 0).quantile(0.9), 0);
+});
+test("newsvendor descuenta órdenes pendientes, aplica cuantil y cota perecedera y excluye futuros precios y referencias", () => {
+  const s = officialCase(),
+    proposal = recommend(s, 1, at),
+    beef = proposal.items[0];
+  assert.equal(beef.stock, 440);
+  assert.equal(beef.traditional, 1060);
+  assert.ok(beef.trend > 0);
+  almost(
+    beef.criticalRatio,
+    (beef.shortageCost + beef.replacementPremium) /
+      (beef.shortageCost + beef.replacementPremium + beef.excessCost),
+  );
+  assert.ok(beef.recommended > 600);
+  s.prices!.push(
+    {
+      date: "2026-11-29",
+      ingredientId: beef.id,
+      unitCost: 100,
+      referenceOnly: 0,
+    },
+    {
+      date: "2026-11-28",
+      ingredientId: beef.id,
+      unitCost: 100,
+      referenceOnly: 1,
+    },
+  );
+  assert.deepEqual(recommend(s, 1, at), proposal);
+  s.purchases = [
+    {
+      id: 1,
+      status: "Pendiente",
+      items: [{ ingredientId: beef.id, quantity: 600 }],
+    },
+    {
+      id: 2,
+      status: "Recibida",
+      items: [{ ingredientId: beef.id, quantity: 1200 }],
+    },
+  ];
+  const second = recommend(s, 1, at);
+  assert.equal(second.items[0].recommended, beef.recommended - 600);
+  assert.equal(second.items[0].traditional, 460);
+  assert.deepEqual(second.purchaseSnapshot, [1]);
+  for (const l of second.items) {
+    assert.ok(l.recommended >= 0 && Number.isInteger(l.recommended));
+    if (l.recommended > 0)
+      assert.ok(l.stock + l.incoming + l.recommended <= l.shelfCap);
+  }
+  s.assumptions = [
+    { key: "life.INS-01", value: 1 },
+    { key: "lead.PROV-01", value: 4 },
+  ];
+  const short = recommend(s, 1, at).items[0];
+  assert.ok(short.shelfCap < beef.shelfCap);
+  assert.ok(short.demand > beef.demand);
+  for (const h of [0, 8, 1.5, NaN]) assert.throws(() => recommend(s, h, at));
+});
+test("precios comparan todas las alternativas, conservan costo exacto del RPC y congelan aumentos repetidos", () => {
+  const state = officialCase(),
+    plan = pricePlan(state, forecast(state, at));
+  assert.deepEqual(
+    plan.map((p) => p.traditional.price),
+    [31, 39, 25],
+  );
+  assert.equal(plan[2].exactCost, 10.425);
+  for (const p of plan) {
+    assert.equal(p.scenarios.length, 5);
+    assert.equal(
+      p.recommended.profit,
+      Math.max(...p.scenarios.map((s) => s.profit)),
+    );
+    assert.ok(
+      p.recommended.profit >= p.recommended.profitLow &&
+        p.recommended.profit <= p.recommended.profitHigh,
+    );
+    almost(p.scenarios[0].units, p.baseUnits);
+  }
+  state.salePrices = [
+    {
+      id: 1,
+      productId: plan[0].id,
+      createdAt: at,
+      exactCost: plan[0].exactCost,
+    },
+  ];
+  state.products[0].price = plan[0].recommended.price;
+  assert.equal(pricePlan(state, forecast(state, at))[0].scenarios.length, 1);
+  state.products[0].exactCost += 0.2;
+  assert.equal(pricePlan(state, forecast(state, at))[0].scenarios.length, 5);
+  state.assumptions = [{ key: "maxIncrease", value: 0 }];
+  assert.ok(
+    pricePlan(state, forecast(state, at)).every(
+      (p) => p.recommended.price === p.currentPrice,
+    ),
+  );
+});
+test("conteos y mermas comparan dispersión pasada y tolerancia; sus resultados no cambian el inventario", () => {
+  const s = officialCase(),
+    beef = s.ingredients[0];
+  const count = {
+    id: 4,
+    ingredientId: beef.id,
+    physical: 300,
+    theoretical: 440,
+    difference: -140,
+    unitCost: 0.056,
+    businessDay: s.businessDay,
+    createdAt: at,
+    status: "Pendiente",
+  };
+  s.counts = [
+    count,
+    { ...count, id: 5, createdAt: "2026-11-28T13:00:00-04:00" },
+  ];
+  const past = anomalyPlan(s, at);
+  assert.equal(past.length, 1);
+  assert.equal(past[0].flagged, true);
+  assert.equal(past[0].traditional, true);
+  almost(past[0].amountBs, 7.84);
+  assert.equal(past[0].portions, 1);
+  assert.equal(past[0].portionProductId, "PROD-01");
+  s.wastes!.push({ ingredientId: beef.id, quantity: 800, date: "2026-11-29" });
+  assert.deepEqual(anomalyPlan(s, at), past);
+  s.wastes!.push(
+    { id: "W-1", ingredientId: beef.id, quantity: 300, date: at },
+    { id: "W-2", ingredientId: beef.id, quantity: 20, date: at },
+  );
+  const waste = anomalyPlan(s, at).find((a) => a.kind === "waste")!;
+  assert.equal(waste.difference, -320);
+  assert.equal(waste.median, 180);
+  assert.equal(waste.mad, 0);
+  assert.ok(waste.flagged);
+  assert.equal(beef.stock, 440);
+  assert.equal(median([4, 12, 3, 5]), 4.5);
+  s.counts[0].createdAt = "2027-01-01T19:30:00-04:00";
+  assert.ok(
+    serviceStamp(s.counts[0].createdAt, s.businessDay).startsWith(
+      "2026-11-28T19:30:",
+    ),
+  );
+  assert.ok(serviceTime(s) >= "2026-11-28T19:30:00-04:00");
+});
+test("las métricas y el plan local se reproducen exactamente, sin ajustes a posteriori de casos", () => {
+  const s = officialCase();
+  assert.deepEqual(buildPlan(s, at), buildPlan(s, at));
+  const evaluation = evaluateLab();
+  const evidence = JSON.parse(
     readFileSync(
-      new URL("./fixtures/compra-oficial.json", import.meta.url),
+      new URL("../docs/evidence/evaluacion-ia.json", import.meta.url),
       "utf8",
     ),
   );
-
-test("el pronóstico excluye pedidos de hoy y posteriores", () => {
-  const state = replay();
-  const expected = forecast(state);
-  assert.deepEqual(expected.dates, ["2026-11-27"]);
-  assert.equal(expected.days, 1);
-  assert.equal(expected.confidence, "Baja");
+  assert.deepEqual(evaluation, evidence);
+  assert.equal(evaluation.demandCases.length, 280);
+  assert.equal(evaluation.anomalyCases.length, 20);
   assert.deepEqual(
-    expected.products.map((p) => p.mean),
-    [1.5, 1.5, 2, 1.5, 0.5],
+    evaluation.buying.model.map((d) => d.requested),
+    evaluation.buying.traditional.map((d) => d.requested),
   );
-  state.orders.push({
-    businessDay: "2026-11-29",
-    status: "Entregado",
-    mode: "mesa",
-    items: [{ productId: "PROD-01", area: "Cocina", quantity: 99 }],
-  });
-  assert.deepEqual(forecast(state), expected);
-  state.orders = state.orders.filter((o) => o.businessDay < state.businessDay);
-  assert.deepEqual(forecast(state), expected);
-});
-
-test("el modelo local y la regla al mínimo conservan el caso oficial", () => {
-  const state = replay();
-  const proposal = recommend(state, 1);
-  assert.equal(proposal.businessDay, "2026-11-28");
-  assert.deepEqual(
-    proposal.items
-      .filter((i) => i.recommended > 0)
-      .map((i) => [i.id, i.traditional, i.recommended, i.urgency]),
-    [
-      ["INS-01", 1060, 2970, "Hoy"],
-      ["INS-03", 0, 620, "Próxima jornada"],
-      ["INS-11", 1500, 3500, "Hoy"],
-    ],
-  );
-  assert.equal(proposal.total, 195.24);
-  assert.deepEqual(
-    proposal.snapshot,
-    state.ingredients.map((i) => [i.id, i.stock, i.unitCost]),
-  );
-  assert.match(proposal.warning, /insuficiente/);
-  assert.ok(
-    proposal.items.every(
-      (i) => Number.isInteger(i.recommended) && i.recommended >= 0,
-    ),
-  );
-});
-
-test("ambas reglas descuentan únicamente las compras pendientes", () => {
-  const state = replay();
-  state.purchases = [
-    {
-      id: 2,
-      status: "Pendiente",
-      items: [{ ingredientId: "INS-01", quantity: 600 }],
-    },
-    {
-      id: 1,
-      status: "Recibida",
-      items: [{ ingredientId: "INS-01", quantity: 500 }],
-    },
-  ];
-  const proposal = recommend(state);
-  const beef = proposal.items.find((i) => i.id === "INS-01")!;
-  assert.equal(beef.incoming, 600);
-  assert.equal(beef.traditional, 460);
-  assert.equal(beef.recommended, 2370);
-  assert.deepEqual(proposal.purchaseSnapshot, [2]);
-  for (const bad of [0, 8, 1.1, NaN])
-    assert.throws(() => recommend(state, bad));
-});
-
-test("las métricas del pronóstico conservan el bloque oficial de hora pico", () => {
-  const state = replay(),
-    prediction = forecast(state);
-  for (const [field, expected] of [
-    ["mean", 4.4],
-    ["baseline", 4.2],
-  ] as const) {
-    const absolute = prediction.products.map((p) => {
-      const real = state.orders
-        .filter((o) => o.businessDay === state.businessDay)
-        .flatMap((o) => o.items)
-        .filter((i) => i.productId === p.id)
-        .reduce((n, i) => n + i.quantity, 0);
-      return Math.abs(real - p[field]);
-    });
-    assert.equal(absolute.reduce((a, b) => a + b) / absolute.length, expected);
+  for (const method of ["model", "traditional"] as const) {
+    assert.equal(evaluation.buying[method].length, 28);
+    for (const day of evaluation.buying[method]) {
+      assert.equal(
+        day.requested,
+        day.sold + day.stockoutPlates + day.stockoutDrinks,
+      );
+      almost(day.totalCostBs, day.lostMargin + day.expiryBs);
+    }
   }
-});
-
-test("ridge ajusta una señal lineal y el laboratorio conserva el protocolo sintético", () => {
-  const xs = Array.from({ length: 30 }, (_, i) => [1, i / 30]);
-  const ys = xs.map((x) => 3 + 5 * x[1]);
-  const weights = fitRidge(xs, ys, 0.00001);
-  assert.ok(Math.abs(predictRidge(weights, [1, 0.5]) - 5.5) < 0.001);
-  const lab = evaluateLab();
-  assert.equal(lab.source, "sintético");
-  assert.deepEqual(
-    [
-      lab.trainDays,
-      lab.testDays,
-      lab.seed,
-      lab.coefficients.length,
-      lab.points.length,
-    ],
-    [56, 28, 20261128, 5, 140],
+  assert.equal(
+    evaluation.rows.find((r) => r.metric === "coverage")!.traditional,
+    null,
   );
-  assert.equal(lab.points[0].dayIndex, 56);
-  assert.ok(Math.abs(lab.modelMae - 1.3318798184237441) < 1e-10);
-  assert.ok(Math.abs(lab.baselineMae - 2.3826530612244885) < 1e-10);
-  assert.deepEqual(evaluateLab(), lab);
+  assert.ok(
+    evaluation.rows.some((r) => r.metric === "grossLow" && r.difference! < 0),
+  );
 });
