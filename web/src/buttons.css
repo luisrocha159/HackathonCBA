@@ -94,14 +94,14 @@
 .ui-button[aria-busy="true"] > svg { display: none; }
 @keyframes button-spin { to { rotate: 1turn; } }
 
-:is(.dark-station, .ops-kds) .ui-button:not(.rail-control, .languages .ui-button, .ui-primary) {
+:is(.dark-station, .ops-kds) .ui-button:not(.rail-control, .ui-primary) {
   --button-bg: var(--station-surface);
   --button-ink: var(--station-ink);
   --button-edge: var(--station-control);
   --button-shade: var(--station-base);
   --button-focus: var(--station-accent);
 }
-:is(.dark-station, .ops-kds) .ui-segment:is([aria-pressed="true"], [aria-current="page"]):not(.languages .ui-button) {
+:is(.dark-station, .ops-kds) .ui-segment:is([aria-pressed="true"], [aria-current="page"]) {
   --button-bg: var(--station-action);
   --button-ink: var(--on-station-action);
 }

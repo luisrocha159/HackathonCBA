@@ -108,17 +108,35 @@ svg {
   letter-spacing: 0.06em;
 }
 .languages {
-  display: flex;
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--control);
-  border-radius: var(--radius-pill);
-  padding: 2px;
-  color: var(--action-ink);
+  --language-inset: 3px;
+  --language-radius: 22px;
+  --language-edge: var(--control);
+  --language-ink: var(--action-ink);
+  --language-active: var(--primary-language-active);
+  --language-focus: var(--focus);
+  display: inline-grid;
+  grid-template-columns: repeat(2, 44px);
+  border: 1px solid var(--language-edge);
+  border-radius: calc(var(--language-radius) + var(--language-inset) + 1px);
+  padding: var(--language-inset);
 }
 .languages button {
-  width: 45px;
+  height: 44px;
   padding: 0;
+  border: 0;
+  border-radius: var(--language-radius);
+  background: transparent;
+  color: var(--language-ink);
+  font: 600 14px/1 var(--type-body);
+}
+.languages button[aria-pressed="true"] {
+  background: var(--language-active);
+  color: var(--on-primary-language);
+}
+.languages button:focus-visible {
+  outline-color: var(--language-focus);
+  outline-offset: 0;
+  z-index: 1;
 }
 .entry-layout {
   width: min(1240px, 92%);
@@ -453,9 +471,6 @@ svg {
   color: var(--success-connection);
   font-size: 13px;
 }
-.topline .languages button {
-  min-height: 44px;
-}
 #work {
   padding: var(--space-workspace-inset);
   min-width: 0;
@@ -493,6 +508,13 @@ svg {
   background: var(--station-surface);
   color: var(--station-ink-header);
   border-color: var(--station-line);
+}
+.dark-station .languages {
+  --language-edge: var(--station-control);
+  --language-ink: var(--station-ink-header);
+  --language-active: color-mix(in srgb, var(--primary-language-active), var(--station-action) 27%);
+  --language-focus: var(--station-accent);
+  background: var(--station-base);
 }
 .dark-station .top-end time,
 .dark-station .crumb > span,
