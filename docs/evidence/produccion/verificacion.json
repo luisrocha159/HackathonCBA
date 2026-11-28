@@ -1,0 +1,142 @@
+{
+  "origen": "https://el-valle-cba.vercel.app",
+  "inicio": "2026-11-28T10:29:35.742Z",
+  "roles": [
+    "admin",
+    "caja",
+    "cocina",
+    "barra"
+  ],
+  "erroresCsp": [],
+  "erroresPagina": [],
+  "navegador": "Google Chrome 158.0.8127.88",
+  "ventanaPrivada": {
+    "http": 200,
+    "accesoSinSesionVercel": true
+  },
+  "pwa": {
+    "alcance": "https://el-valle-cba.vercel.app/",
+    "activo": "activated",
+    "script": "https://el-valle-cba.vercel.app/sw.js",
+    "instalabilidadChromium": [],
+    "perfil": "normal nuevo",
+    "manifiesto": "https://el-valle-cba.vercel.app/manifest.webmanifest",
+    "display": "standalone"
+  },
+  "pedidoDesdeCaja": {
+    "numero": 101,
+    "ventaBs": 36,
+    "carneConsumidaG": 140,
+    "sodasConsumidas": 1,
+    "areas": [
+      "Cocina",
+      "Barra"
+    ]
+  },
+  "escenarioOficial": {
+    "saldos": {
+      "INS-01": 440,
+      "INS-11": 500,
+      "INS-12": 44,
+      "INS-13": 92
+    },
+    "ventasBs": 504,
+    "costosBs": [
+      12.52,
+      17,
+      10.43
+    ],
+    "margenesPorcentaje": [
+      55.3,
+      51.4,
+      52.6
+    ],
+    "caidasPp": [
+      -4,
+      -4.6,
+      -4
+    ],
+    "trancapechoExacto": [
+      9.545,
+      10.425
+    ],
+    "comandas": 6
+  },
+  "turnosEnLaUltimaHoraAntesDeConsulta": 19,
+  "copiloto": {
+    "pregunta": "What was sold at table 1 in order #103?",
+    "peticionesDesdeLaInterfaz": 1,
+    "http": 200,
+    "origenPermitido": "https://el-valle-cba.vercel.app",
+    "modelo": "deepseek/deepseek-v4.1-flash",
+    "modo": "llm",
+    "causa": "verified",
+    "latenciaMs": 5432,
+    "textoVisible": "At Table 1 in order #103 on Nov 28, 2026 at 12:25, the items sold were Trancapecho 2 units, Jugo de Naranja 2 units, and Soda Personal 2 units. The order total was Bs 80.00.",
+    "intentos": [
+      {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "reason": "disallowed_number",
+        "cost": 0.00037735
+      },
+      {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "reason": "verified",
+        "cost": 0.000114932
+      }
+    ],
+    "hechosDelPedido": [
+      {
+        "key": "PED-103.total",
+        "value": 80
+      },
+      {
+        "key": "PED-103.time",
+        "value": 1795883100000
+      },
+      {
+        "key": "PED-103.date",
+        "value": 1795883100000
+      },
+      {
+        "key": "PED-103.PROD-03",
+        "value": 2
+      },
+      {
+        "key": "PED-103.PROD-04",
+        "value": 2
+      },
+      {
+        "key": "PED-103.PROD-05",
+        "value": 2
+      }
+    ],
+    "cifrasVerificadas": true
+  },
+  "rutasInternas": {
+    "/#costs": 200,
+    "/reference.html": 200,
+    "serviceWorkerOmitido": true
+  },
+  "recargaSinConexion": {
+    "cacheServiceWorker": true,
+    "http": 200,
+    "puesto": "caja"
+  },
+  "restauracion": {
+    "jornada": "2026-11-28",
+    "ventas": 0,
+    "pedidosNuevos": 0,
+    "comandas": 0,
+    "insumosConSaldoInicial": 13,
+    "carneBsKg": 48
+  },
+  "video": {
+    "segundos": 173.999,
+    "bytes": 4882638,
+    "ancho": 1440,
+    "alto": 988,
+    "tomas": 10
+  },
+  "fin": "2026-11-28T10:35:29.433Z"
+}

@@ -1,0 +1,36 @@
+{
+  "origen": "https://el-valle-cba.vercel.app",
+  "hora": "2026-11-28T10:30:38.511Z",
+  "filasCostos": [
+    {
+      "producto": "PROD-01",
+      "fila": "Silpancho Clásico\nPROD-01\n\tBs 28,00\tBs 11,40\tBs 12,52\t59,3%\t55,3%\t−4,0 pp"
+    },
+    {
+      "producto": "PROD-02",
+      "fila": "Silpancho Especial\nPROD-02\n\tBs 35,00\tBs 15,40\tBs 17,00\t56,0%\t51,4%\t−4,6 pp"
+    },
+    {
+      "producto": "PROD-03",
+      "fila": "Trancapecho\nPROD-03\n\tBs 22,00\tBs 9,55\tBs 10,43\t56,6%\t52,6%\t−4,0 pp"
+    }
+  ],
+  "saldos": [
+    {
+      "insumo": "INS-01",
+      "saldo": "440 g"
+    },
+    {
+      "insumo": "INS-11",
+      "saldo": "500 g"
+    },
+    {
+      "insumo": "INS-12",
+      "saldo": "44 unid"
+    },
+    {
+      "insumo": "INS-13",
+      "saldo": "92 unid"
+    }
+  ]
+}
