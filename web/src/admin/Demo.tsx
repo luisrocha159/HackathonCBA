@@ -1,0 +1,235 @@
+import { useState } from "react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  Circle,
+  ClipboardCheck,
+  LayoutDashboard,
+  Play,
+  Presentation,
+  RotateCcw,
+  TrendingUp,
+} from "lucide-react";
+import type { PageProps } from "./settings";
+import { cash, itemName, quantity } from "./localize";
+import { translator } from "./messages";
+import { Audit } from "./Panel";
+import { Heading, Modal, Notice, Section } from "./ui";
+import { MarketArt } from "./MarketArt";
+
+export function Demo({ state, lang, mutate }: PageProps) {
+  const t = translator(lang),
+    [resetting, setResetting] = useState(false),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const hasOrders = state.orders.some((o) => !o.historical);
+  const beef = state.ingredients.find((i) => i.id === "INS-01")!;
+  const increased = beef.unitCost === 0.056;
+  async function action(path: string, body: object = {}) {
+    setBusy(true);
+    setError("");
+    try {
+      await mutate(path, body);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("failure"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const checklist = [
+    { id: "INS-01", target: 440 },
+    { id: "INS-11", target: 500 },
+    { id: "INS-13", target: 92 },
+  ].map(({ id, target }) => {
+    const i = state.ingredients.find((i) => i.id === id)!;
+    return {
+      id,
+      name: itemName(lang, id, i.name),
+      value: quantity(lang, i.stock, i.unit),
+      target: quantity(lang, target, i.unit),
+      ok: i.stock === target,
+    };
+  });
+  checklist.push({
+    id: "sales",
+    name: t("sales"),
+    value: cash(lang, state.summary.sales),
+    target: cash(lang, 504),
+    ok: state.summary.sales === 504,
+  });
+  return (
+    <>
+      <Heading title={t("demo")} description={t("demoIntro")}>
+        <a className="adm-btn adm-primary" href="#command">
+          <LayoutDashboard />
+          {t("dashboard")}
+        </a>
+      </Heading>
+      <section className="adm-demo-banner">
+        <div>
+          <h2>{t("scenario")}</h2>
+          <p>{t("scenarioIntro")}</p>
+        </div>
+        <MarketArt />
+      </section>
+      {error && <Notice text={error} error />}
+      <div className="adm-two">
+        <Section
+          title={t("market")}
+          subtitle={t("increaseText")}
+          tools={<TrendingUp size={20} />}
+        >
+          <div className="adm-demo-price">
+            <small>{t("priced")}</small>
+            <strong>
+              {cash(lang, beef.unitCost * 1000)}
+              <small> / kg</small>
+            </strong>
+          </div>
+          <button
+            className="adm-btn adm-primary"
+            data-testid="demo-price"
+            disabled={increased || busy}
+            onClick={() => action("/api/demo/price")}
+          >
+            {increased ? <Check /> : <TrendingUp />}
+            {t(increased ? "raised" : "raise")}
+          </button>
+        </Section>
+        <Section title={t("officialOrders")}>
+          <ol className="adm-scenario-orders">
+            <li>
+              <b>#101</b>
+              <span>
+                {t("table")} 3
+                <small>
+                  6 {t("classic")} + 4 {t("juice")}
+                </small>
+              </span>
+            </li>
+            <li>
+              <b>#102</b>
+              <span>
+                {t("takeaway")}
+                <small>
+                  4 {t("classic")} + 4 trancapechos + 2 {t("soda")}
+                </small>
+              </span>
+            </li>
+            <li>
+              <b>#103</b>
+              <span>
+                {t("table")} 1
+                <small>
+                  2 trancapechos + 2 {t("juice")} + 2 {t("soda")}
+                </small>
+              </span>
+            </li>
+          </ol>
+          <div className="adm-buttons">
+            <button
+              className="adm-btn"
+              data-testid="demo-orders"
+              disabled={busy || hasOrders}
+              onClick={() => action("/api/demo/orders")}
+            >
+              <Play />
+              {t("quickLoad")}
+            </button>
+            <button
+              className="adm-link"
+              disabled={busy || hasOrders}
+              onClick={() =>
+                action("/api/demo/orders", { referenceStates: true })
+              }
+            >
+              {t("snapshot")}
+            </button>
+          </div>
+        </Section>
+      </div>
+      <Section title={t("verify")} tools={<ClipboardCheck size={20} />}>
+        <div className="adm-checks">
+          {checklist.map((c) => (
+            <div
+              key={c.id}
+              data-testid={"demo-check-" + c.id}
+              data-complete={c.ok}
+            >
+              <span
+                className={"adm-check-mark " + (c.ok ? "is-done" : "")}
+                aria-label={t(c.ok ? "check" : "pendingCheck")}
+              >
+                {c.ok ? <Check size={17} /> : <Circle size={13} />}
+              </span>
+              <div>
+                <small>{c.name}</small>
+                <strong>{c.value}</strong>
+                <small>
+                  {t("target")} · {c.target}
+                </small>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section title={t("resources")}>
+        <div className="adm-resources">
+          <a className="adm-btn" href="/reference.html">
+            <BookOpen />
+            {t("referencePack")}
+            <ArrowUpRight />
+          </a>
+          <a
+            className="adm-btn"
+            href="/presentation.html"
+            target="_blank"
+            rel="noopener"
+          >
+            <Presentation />
+            {t("slides")}
+            <ArrowUpRight />
+          </a>
+          <a className="adm-btn" href="/api/export" download>
+            <ArrowDownToLine />
+            {t("backup")}
+          </a>
+          <button className="adm-btn" onClick={() => setResetting(true)}>
+            <RotateCcw />
+            {t("reset")}
+          </button>
+        </div>
+      </Section>
+      <Section title={t("audit")}>
+        <Audit state={state} lang={lang} limit={14} />
+      </Section>
+      {resetting && (
+        <Modal
+          lang={lang}
+          title={t("reset")}
+          help={t("resetHelp")}
+          submitLabel={t("reset")}
+          danger
+          onClose={() => setResetting(false)}
+          onSubmit={async (data) => {
+            await mutate("/api/demo/reset", {
+              confirm: String(data.get("confirm")),
+            });
+          }}
+        >
+          <label className="adm-field">
+            {t("typeReset")}
+            <input
+              name="confirm"
+              pattern="RESTAURAR"
+              required
+              autoComplete="off"
+            />
+          </label>
+        </Modal>
+      )}
+    </>
+  );
+}

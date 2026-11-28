@@ -1,6 +1,6 @@
 // La página de ayuda se puede abrir tras perder el servidor. Los datos de la
 // jornada y las operaciones de la API siempre pasan por el servidor local.
-const cacheName = "el-valle-ayuda-v1";
+const cacheName = "el-valle-ayuda-v2";
 const assets = ["/offline.html", "/offline.js", "/styles.css", "/assets/brand.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

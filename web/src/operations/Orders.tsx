@@ -1,0 +1,316 @@
+import { useEffect, useId, useRef, useState } from "react";
+import {
+  Banknote,
+  Check,
+  ChefHat,
+  ClipboardList,
+  CupSoda,
+  X,
+} from "lucide-react";
+import {
+  boliviaTime,
+  copy,
+  destination,
+  money,
+  productName,
+  statusName,
+  type Language,
+} from "./copy";
+import type { OperationProps, Order } from "./shared";
+
+type Action = { order: Order; kind: "pay" | "cancel" };
+function OrderDialog({
+  action,
+  lang,
+  busy,
+  close,
+  submit,
+  error,
+}: {
+  action: Action;
+  lang: Language;
+  busy: boolean;
+  error: string;
+  close: () => void;
+  submit: (body: object) => void;
+}) {
+  const t = copy[lang],
+    heading = useId();
+  const ref = useRef<HTMLDialogElement>(null);
+  const [value, setValue] = useState(action.kind === "pay" ? "efectivo" : "");
+  const pay = action.kind === "pay";
+  useEffect(() => {
+    const el = ref.current;
+    el?.showModal();
+    return () => el?.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="ops-dialog"
+      aria-labelledby={heading}
+      onCancel={(e) => {
+        e.preventDefault();
+        if (!busy) close();
+      }}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!busy) submit(pay ? { method: value } : { reason: value.trim() });
+        }}
+      >
+        <div className="ops-dialog-head">
+          <h2 id={heading}>
+            {pay ? t.pay : t.cancel} #{action.order.id}
+          </h2>
+          <button
+            type="button"
+            disabled={busy}
+            aria-label={t.back}
+            onClick={close}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        {pay ? (
+          <>
+            <strong className="ops-pay-total">
+              {money(action.order.total, lang)}
+            </strong>
+            <label>
+              {t.method}
+              <select value={value} onChange={(e) => setValue(e.target.value)}>
+                <option value="efectivo">{t.cashMethod}</option>
+                <option value="qr">{t.qrMethod}</option>
+                <option value="tarjeta">{t.cardMethod}</option>
+              </select>
+            </label>
+          </>
+        ) : (
+          <>
+            <p>{t.cancelNote}</p>
+            <label>
+              {t.reason}
+              <textarea
+                autoFocus
+                required
+                minLength={3}
+                maxLength={500}
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+              />
+            </label>
+          </>
+        )}
+        {error && (
+          <p role="alert" className="ops-dialog-error">
+            {error}
+          </p>
+        )}
+        <div className="ops-dialog-foot">
+          <button
+            type="button"
+            className="ops-outline"
+            disabled={busy}
+            onClick={close}
+          >
+            {t.back}
+          </button>
+          <button
+            type="submit"
+            className={pay ? "ops-primary" : "ops-danger"}
+            disabled={busy || (!pay && value.trim().length < 3)}
+          >
+            {busy ? t.saving : pay ? t.register : t.cancel}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+export function Orders({
+  state,
+  lang,
+  mutate,
+  notify,
+}: Pick<OperationProps, "state" | "lang" | "mutate"> & {
+  notify: (msg: string) => void;
+}) {
+  const t = copy[lang];
+  const [filter, setFilter] = useState<"active" | "unpaid" | "closed">(
+    "active",
+  );
+  const [action, setAction] = useState<Action | null>(null);
+  const [dialogError, setDialogError] = useState("");
+  const lock = useRef(false),
+    [busy, setBusy] = useState(false);
+  const isActive = (o: Order) =>
+    !o.historical && !["Entregado", "Cancelado"].includes(o.status);
+  const active = state.orders.filter(isActive);
+  const groups = {
+    active,
+    unpaid: active.filter((o) => !o.paid),
+    closed: state.orders.filter((o) => !isActive(o)),
+  };
+  async function run(
+    order: Order,
+    kind: "pay" | "deliver" | "cancel",
+    body: object = {},
+  ) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setDialogError("");
+    try {
+      const result = await mutate("/orders/" + order.id + "/" + kind, body);
+      if (!result) return;
+      setAction(null);
+      notify(
+        (kind === "deliver"
+          ? t.delivered
+          : kind === "pay"
+            ? t.paymentSaved
+            : t.cancelled) +
+          " #" +
+          order.id,
+      );
+    } catch (err) {
+      const message = err instanceof Error ? err.message : t.loadingError;
+      if (action) setDialogError(message);
+      else notify(message);
+    } finally {
+      lock.current = false;
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="ops-orders">
+      <div className="ops-orders-tools">
+        <div className="ops-filters" role="group" aria-label={t.order}>
+          {(["active", "unpaid", "closed"] as const).map((key) => (
+            <button
+              key={key}
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+            >
+              {t[key]} <b>{groups[key].length}</b>
+            </button>
+          ))}
+        </div>
+        <span>
+          {t.collected} <strong>{money(state.summary.collected, lang)}</strong>
+        </span>
+      </div>
+      {groups[filter].map((o) => (
+        <article key={o.id} className="ops-order-row">
+          <header>
+            <h3>#{o.id}</h3>
+            <strong>{destination(t, o)}</strong>
+            <time dateTime={o.createdAt}>{boliviaTime(o.createdAt, lang)}</time>
+            {o.historical && <small>{t.historical}</small>}
+          </header>
+          <div className="ops-order-info">
+            <div>
+              <p>
+                {o.items
+                  .map((i) => i.quantity + " × " + productName(t, i))
+                  .join(" · ")}
+              </p>
+              <div className="ops-statuses">
+                {state.tickets
+                  .filter((ticket) => ticket.orderId === o.id)
+                  .map((ticket) => (
+                    <span key={ticket.id} data-status={ticket.status}>
+                      {ticket.area === "Cocina" ? (
+                        <ChefHat size={15} />
+                      ) : (
+                        <CupSoda size={15} />
+                      )}
+                      {ticket.area === "Cocina" ? t.kitchen : t.bar} ·{" "}
+                      {statusName(t, ticket.status)}
+                    </span>
+                  ))}
+                {o.status === "Entregado" && (
+                  <span>
+                    <Check size={14} />
+                    {t.deliveredState}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className="ops-order-cost">
+              <b>{money(o.total, lang)}</b>
+              <small>
+                {o.paid
+                  ? t.paid
+                  : o.status === "Cancelado"
+                    ? t.cancelledState
+                    : t.unpaid}
+              </small>
+            </div>
+          </div>
+          {isActive(o) && (
+            <div className="ops-order-actions">
+              {!o.paid && (
+                <button
+                  className="ops-primary"
+                  disabled={busy}
+                  onClick={() => setAction({ order: o, kind: "pay" })}
+                >
+                  <Banknote size={16} />
+                  {t.pay}
+                </button>
+              )}
+              {o.status === "Listo" && o.paid && (
+                <button
+                  className="ops-primary"
+                  disabled={busy}
+                  onClick={() => run(o, "deliver")}
+                >
+                  <Check size={16} />
+                  {t.deliver}
+                </button>
+              )}
+              {o.status === "Pendiente" && !o.paid && (
+                <button
+                  className="ops-outline"
+                  disabled={busy}
+                  onClick={() => setAction({ order: o, kind: "cancel" })}
+                >
+                  {t.cancel}
+                </button>
+              )}
+            </div>
+          )}
+        </article>
+      ))}
+      {!groups[filter].length && (
+        <div className="ops-blank">
+          <ClipboardList size={28} />
+          <h3>
+            {filter === "active"
+              ? t.emptyOrders
+              : filter === "unpaid"
+                ? t.emptyUnpaid
+                : t.emptyClosed}
+          </h3>
+          <p>{t.firstOrder}</p>
+        </div>
+      )}
+      {action && (
+        <OrderDialog
+          action={action}
+          lang={lang}
+          busy={busy}
+          error={dialogError}
+          close={() => {
+            setAction(null);
+            setDialogError("");
+          }}
+          submit={(body) => run(action.order, action.kind, body)}
+        />
+      )}
+    </section>
+  );
+}

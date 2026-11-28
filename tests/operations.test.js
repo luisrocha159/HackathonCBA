@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { commitAndSync, operationKey } from "../public/operations.js";
+import { commitAndSync, operationKey } from "../web/src/shared/operations.js";
 
 test("un pedido confirmado sigue siendo éxito si falla refrescar la pantalla", async () => {
   let commits = 0;
