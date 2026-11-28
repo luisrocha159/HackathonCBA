@@ -1,13 +1,224 @@
 import { useEffect, useState } from "react";
-import { Check, Clock3, Maximize2, Minimize2, TrendingUp } from "lucide-react";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  CircleAlert,
+  Clock3,
+  Flame,
+  Maximize2,
+  Minimize2,
+  TrendingUp,
+} from "lucide-react";
 import { CommandPlan } from "./admin/PlanHeadlines";
-import { Admin } from "./admin";
-import { cash, number, pct, quantity } from "./i18n";
-import { Cash, Kitchen } from "./operations";
+import {
+  auditDetail,
+  cash,
+  dateLabel,
+  itemName,
+  number,
+  pct,
+  quantity,
+  strings,
+} from "./i18n";
 import { messages } from "./messages";
+import { destination, statusName } from "./operations/copy";
 import type { OperationProps } from "./operations/shared";
-import type { Lang, State } from "./types";
+import type { Area, Lang, Order, State, Ticket } from "./types";
 import "./command.css";
+
+const serviceIngredients = new Set(["INS-01", "INS-11", "INS-12", "INS-13"]);
+const areas: Area[] = ["Cocina", "Barra"];
+const newestFirst = (
+  a: { createdAt: string; id: number },
+  b: { createdAt: string; id: number },
+) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || b.id - a.id;
+
+function OrderCard({
+  order,
+  tickets,
+  lang,
+}: {
+  order: Order;
+  tickets: Ticket[];
+  lang: Lang;
+}) {
+  const m = messages[lang];
+  const ops = strings(lang).ops;
+  const steps: {
+    area: string;
+    status: string;
+    icon: typeof Check;
+    tone: string;
+    testId?: string;
+  }[] = [
+    { area: m.cash, status: m.commandRegistered, icon: Check, tone: "done" },
+    ...areas.flatMap((area) => {
+      const ticket = tickets.find((item) => item.area === area);
+      if (!ticket) return [];
+      return [
+        {
+          area: area === "Cocina" ? m.kitchen : m.bar,
+          status: statusName(ops, ticket.status),
+          icon:
+            ticket.status === "Listo"
+              ? Check
+              : ticket.status === "En preparación"
+                ? Flame
+                : Clock3,
+          tone:
+            ticket.status === "Listo"
+              ? "done"
+              : ticket.status === "En preparación"
+                ? "working"
+                : "waiting",
+          testId: `ticket-${area}-${order.id}`,
+        },
+      ];
+    }),
+    {
+      area: m.commandDelivery,
+      status:
+        order.status === "Listo"
+          ? statusName(ops, order.status)
+          : m.commandAwaiting,
+      icon: order.status === "Listo" ? Check : Clock3,
+      tone: order.status === "Listo" ? "done" : "waiting",
+    },
+  ];
+
+  return (
+    <article className="cmd-order">
+      <header>
+        <h3>
+          #{order.id} <span>{destination(ops, order)}</span>
+        </h3>
+        <time dateTime={order.createdAt}>
+          {dateLabel(lang, order.createdAt, true)}
+        </time>
+        <strong>{cash(lang, order.total)}</strong>
+      </header>
+      <ul className="cmd-order-products" role="list">
+        {order.items.map((item) => (
+          <li key={item.productId}>
+            <b>{number(lang, item.quantity)}×</b>{" "}
+            {itemName(lang, item.productId, item.name)}
+          </li>
+        ))}
+      </ul>
+      <ol className="cmd-order-steps" role="list">
+        {steps.map(({ area, status, icon: Icon, tone, testId }, index) => (
+          <li key={area} data-testid={testId}>
+            {index > 0 && (
+              <ChevronRight className="cmd-step-arrow" aria-hidden="true" />
+            )}
+            <span className="cmd-step-symbol" data-tone={tone}>
+              <Icon aria-hidden="true" />
+            </span>
+            <span>
+              <b>{area}</b>
+              <small>{status}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </article>
+  );
+}
+
+function movementReference(lang: Lang, reference: string) {
+  const match = /^(PED|OC)-(\d+)$/.exec(reference);
+  if (!match) return auditDetail(lang, reference);
+  const m = messages[lang];
+  return `${match[1] === "PED" ? m.commandOrderRef : m.commandPurchaseRef} #${match[2]}`;
+}
+
+function CommandInventory({ state, lang }: { state: State; lang: Lang }) {
+  const m = messages[lang];
+  const { admin } = strings(lang);
+  const ingredients = state.ingredients.filter(
+    (ingredient) =>
+      serviceIngredients.has(ingredient.id) || ingredient.belowMinimum,
+  );
+  const movements = [...state.movements].sort(newestFirst).slice(0, 5);
+  return (
+    <div className="cmd-inventory">
+      <section className="cmd-stock" aria-labelledby="command-stock-title">
+        <h2 id="command-stock-title">{m.commandStock}</h2>
+        <ul role="list">
+          {ingredients.map((ingredient) => (
+            <li key={ingredient.id} data-low={ingredient.belowMinimum}>
+              <div className="cmd-stock-value">
+                <b>{itemName(lang, ingredient.id, ingredient.name)}</b>
+                <strong>
+                  {quantity(lang, ingredient.stock, ingredient.unit)}
+                </strong>
+              </div>
+              <div className="cmd-stock-track" aria-hidden="true">
+                <span style={{ width: `${ingredient.stockPercent}%` }} />
+                <i
+                  style={{ insetInlineStart: `${ingredient.minimumPercent}%` }}
+                />
+              </div>
+              <div className="cmd-stock-caption">
+                <span>
+                  {ingredient.belowMinimum ? (
+                    <CircleAlert aria-hidden="true" />
+                  ) : (
+                    <Check aria-hidden="true" />
+                  )}
+                  {ingredient.belowMinimum ? admin.low : admin.enough}
+                </span>
+                <span>
+                  {admin.minimum}{" "}
+                  {quantity(lang, ingredient.minStock, ingredient.unit)}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section
+        className="cmd-movements"
+        aria-labelledby="command-movements-title"
+      >
+        <h2 id="command-movements-title">{m.commandMovements}</h2>
+        {movements.length === 0 ? (
+          <p>{m.commandMovementsEmpty}</p>
+        ) : (
+          <ol role="list">
+            {movements.map((movement) => {
+              const outgoing = movement.quantity < 0;
+              const Icon = outgoing ? ArrowDownLeft : ArrowUpRight;
+              const reference = movementReference(lang, movement.reference);
+              return (
+                <li key={movement.id}>
+                  <Icon className="cmd-movement-icon" aria-hidden="true" />
+                  <span>
+                    <b>
+                      {outgoing ? "−" : "+"}
+                      {quantity(
+                        lang,
+                        Math.abs(movement.quantity),
+                        movement.unit,
+                      )}
+                    </b>{" "}
+                    {itemName(lang, movement.ingredientId, movement.name)}
+                    {reference && <small>{reference}</small>}
+                  </span>
+                  <time dateTime={movement.createdAt}>
+                    {dateLabel(lang, movement.createdAt, true)}
+                  </time>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </section>
+    </div>
+  );
+}
 
 function CommandTargets({ state, lang }: { state: State; lang: Lang }) {
   const m = messages[lang];
@@ -81,16 +292,21 @@ export function Command(props: OperationProps) {
   const dayOrders = state.orders.filter(
     (order) => !order.historical && order.businessDay === state.businessDay,
   );
-  const activeIds = new Set(
-    dayOrders
-      .filter(
-        (order) => order.status !== "Entregado" && order.status !== "Cancelado",
-      )
-      .map((order) => order.id),
-  );
-  const pending = state.tickets.filter(
-    (ticket) => activeIds.has(ticket.orderId) && ticket.status === "Pendiente",
-  );
+  const active = dayOrders
+    .filter(
+      (order) => order.status !== "Entregado" && order.status !== "Cancelado",
+    )
+    .sort(newestFirst);
+  const activeIds = new Set(active.map((order) => order.id));
+  const activeTickets = new Map<number, Ticket[]>();
+  const pending = { Cocina: 0, Barra: 0 };
+  for (const ticket of state.tickets) {
+    if (!activeIds.has(ticket.orderId)) continue;
+    const tickets = activeTickets.get(ticket.orderId) ?? [];
+    tickets.push(ticket);
+    activeTickets.set(ticket.orderId, tickets);
+    if (ticket.status === "Pendiente") pending[ticket.area]++;
+  }
   const classic = state.products.find((product) => product.id === "PROD-01");
   const raised =
     state.ingredients.find((i) => i.id === "INS-01")?.unitCost === 0.056;
@@ -149,7 +365,7 @@ export function Command(props: OperationProps) {
       <dl className="cmd-indicators">
         <div>
           <dt>{m.commandSales}</dt>
-          <dd>{cash(lang, state.summary.sales)}</dd>
+          <dd data-testid="admin-sales">{cash(lang, state.summary.sales)}</dd>
         </div>
         <div>
           <dt>{m.commandOrders}</dt>
@@ -159,16 +375,10 @@ export function Command(props: OperationProps) {
           <dt>{m.commandTickets}</dt>
           <dd className="cmd-ticket-count">
             <span>
-              {m.kitchen}{" "}
-              <b>
-                {pending.filter((ticket) => ticket.area === "Cocina").length}
-              </b>
+              {m.kitchen} <b>{number(lang, pending.Cocina)}</b>
             </span>
             <span>
-              {m.bar}{" "}
-              <b>
-                {pending.filter((ticket) => ticket.area === "Barra").length}
-              </b>
+              {m.bar} <b>{number(lang, pending.Barra)}</b>
             </span>
           </dd>
         </div>
@@ -187,20 +397,25 @@ export function Command(props: OperationProps) {
         </div>
       </dl>
       <CommandPlan state={state} lang={lang} />
-      <div className="cmd-grid">
-        <article>
-          <Cash {...props} compact />
-        </article>
-        <article>
-          <Kitchen {...props} area="Cocina" compact />
-        </article>
-        <article>
-          <h2 className="cmd-admin-title">{m.admin}</h2>
-          <Admin {...props} view="panel" compact />
-        </article>
-        <article>
-          <Kitchen {...props} area="Barra" compact />
-        </article>
+      <div className="cmd-live">
+        <section className="cmd-stream" aria-labelledby="command-stream-title">
+          <h2 id="command-stream-title">{m.commandOrders}</h2>
+          {active.length === 0 ? (
+            <p className="cmd-empty">{m.commandOrderEmpty}</p>
+          ) : (
+            <div className="cmd-orders">
+              {active.map((order) => (
+                <OrderCard
+                  key={order.id}
+                  order={order}
+                  tickets={activeTickets.get(order.id) ?? []}
+                  lang={lang}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+        <CommandInventory state={state} lang={lang} />
       </div>
       {dayOrders.some((order) => order.officialDemo) && (
         <CommandTargets state={state} lang={lang} />
