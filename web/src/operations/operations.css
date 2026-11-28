@@ -1329,6 +1329,10 @@
 .ops-cash-actions {
   justify-self: end;
 }
+.ops-collection-button b {
+  font-size: 12px;
+  white-space: nowrap;
+}
 .ops-shift-count {
   display: flex;
   align-items: center;
@@ -1355,7 +1359,7 @@
   justify-content: flex-start;
   gap: 6px;
 }
-@container operations (max-width: 800px) {
+@container operations (max-width: 1050px) {
   .ops-cash:not(.ops-compact) .ops-cash-header {
     grid-template-columns: minmax(0, 1fr) auto;
   }

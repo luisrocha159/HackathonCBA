@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BellRing, ClipboardList, ShoppingBasket, X } from "lucide-react";
+import { Banknote, BellRing, ClipboardList, ShoppingBasket, X } from "lucide-react";
 import { boliviaDate, boliviaTime, cashCopy, copy, destination, money, quantityText, type Labels } from "./copy";
 import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu, MenuFilters, type MenuArea } from "./Menu";
 import { Cart } from "./Cart";
-import { Orders } from "./Orders";
+import { isPendingCollection, Orders, type OrdersFilter } from "./Orders";
 import type { OperationProps } from "./shared";
 
 import type { Quote } from "../data/api";
@@ -36,12 +36,26 @@ export function Cash({
     [busy, setBusy] = useState(false);
   const [message, notify] = useState<Notice | null>(null);
   const [area, setArea] = useState<MenuArea>("all");
+  const [ordersFilter, setOrdersFilter] = useState<OrdersFilter>("active");
   const [now, setNow] = useState(() => new Date().toISOString());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date().toISOString()), 1000);
     return () => window.clearInterval(timer);
   }, []);
   const active = state.summary.active;
+  const collections = state.orders.filter(isPendingCollection);
+  const pendingTables = new Set(
+    collections.flatMap((order) => order.mode === "mesa" && order.table !== null ? [order.table] : []),
+  ).size;
+  const pendingTakeaways = collections.filter((order) => order.mode === "llevar").length;
+  const collectionCount = [
+    labels.tablesToCollect(pendingTables),
+    pendingTakeaways > 0 ? labels.takeawaysToCollect(pendingTakeaways) : null,
+  ].filter(Boolean).join(" · ");
+  function openOrders(filter: OrdersFilter) {
+    setOrdersFilter(filter);
+    ordersDialog.current?.showModal();
+  }
   const shiftOrders = state.orders.filter(
     (order) => !order.historical && order.businessDay === state.businessDay,
   );
@@ -241,11 +255,17 @@ export function Cash({
             className="ui-button ui-segment"
             data-testid="cash-active"
             aria-haspopup="dialog"
-            onClick={() => ordersDialog.current?.showModal()}
+            onClick={() => openOrders("active")}
           >
             <ClipboardList size={16} />
             {t.active}
             <b>{active}</b>
+          </button>
+          <button type="button" className={"ui-button ops-collection-button " + (collections.length ? "ui-primary" : "ui-segment")}
+            data-testid="cash-collections" aria-haspopup="dialog"
+            onClick={() => openOrders("unpaid")}>
+            <Banknote size={16} />
+            {t.unpaid} <b>{collectionCount}</b>
           </button>
         </div>
       </header>
@@ -281,6 +301,8 @@ export function Cash({
           actions={actions}
           offline={offline}
           notify={notify}
+          filter={ordersFilter}
+          setFilter={setOrdersFilter}
           acknowledgedReady={new Set(readyOrders.filter((order) => receivedIds.has(readyKey(order))).map((order) => order.id))}
         />
       </dialog>

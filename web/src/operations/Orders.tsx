@@ -19,9 +19,13 @@ import {
   type Language,
 } from "./copy";
 import type { OperationProps, Order } from "./shared";
+import { apiMessage } from "../errors";
 
 import type { Notice } from "./Cash";
 type Action = { order: Order; kind: "pay" | "cancel" };
+export type OrdersFilter = "active" | "unpaid" | "closed";
+export const isPendingCollection = (order: Order) =>
+  !order.historical && order.status === "Entregado" && !order.paid;
 function OrderDialog({
   action,
   lang,
@@ -144,17 +148,19 @@ export function Orders({
   offline,
   notify,
   acknowledgedReady,
+  filter,
+  setFilter,
 }: Pick<OperationProps, "state" | "lang" | "actions" | "offline"> & {
   notify: (msg: Notice) => void;
   acknowledgedReady: ReadonlySet<number>;
+  filter: OrdersFilter;
+  setFilter: (filter: OrdersFilter) => void;
 }) {
   const t = copy[lang];
   const canCancel = state.role === "admin";
-  const [filter, setFilter] = useState<"active" | "unpaid" | "closed">(
-    "active",
-  );
   const [action, setAction] = useState<Action | null>(null);
   const [dialogError, setDialogError] = useState("");
+  const [orderError, setOrderError] = useState("");
   const lock = useRef(false),
     [sending, setSending] = useState<number | null>(null);
   const busy = sending !== null;
@@ -163,7 +169,7 @@ export function Orders({
   const active = state.orders.filter(isActive);
   const groups = {
     active,
-    unpaid: active.filter((o) => !o.paid),
+    unpaid: active.filter(isPendingCollection),
     closed: state.orders.filter((o) => !isActive(o)),
   };
   async function run(
@@ -175,6 +181,7 @@ export function Orders({
     lock.current = true;
     setSending(order.id);
     setDialogError("");
+    setOrderError("");
     try {
       if (kind === "deliver") await actions.entregarPedido({ id: order.id });
       if (kind === "pay")
@@ -195,7 +202,7 @@ export function Orders({
     } catch (err) {
       const message = err instanceof Error ? err.message : t.loadingError;
       if (action) setDialogError(message);
-      else notify({ error: message });
+      else setOrderError(apiMessage(message, lang));
     } finally {
       lock.current = false;
       setSending(null);
@@ -220,6 +227,7 @@ export function Orders({
           {t.collected} <strong>{money(state.summary.collected, lang)}</strong>
         </span>
       </div>
+      {orderError && <p className="ops-dialog-error" role="alert">{orderError}</p>}
       {groups[filter].map((o) => (
         <article key={o.id} className="ops-order-row">
           <header>
@@ -320,7 +328,7 @@ export function Orders({
             {filter === "active"
               ? t.emptyOrders
               : filter === "unpaid"
-                ? t.emptyUnpaid
+                ? cashCopy[lang].noPendingCollections
                 : t.emptyClosed}
           </h3>
           <p>{t.firstOrder}</p>

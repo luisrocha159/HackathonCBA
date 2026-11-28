@@ -12,6 +12,9 @@ export const cashCopy = {
     readyForDelivery: "Listo para entregar",
     acknowledgeReady: "Aceptar",
     readyAcknowledged: "Aviso recibido",
+    tablesToCollect: (count: number) => count === 1 ? "1 mesa" : `${number("es", count)} mesas`,
+    takeawaysToCollect: (count: number) => `${number("es", count)} para llevar`,
+    noPendingCollections: "Sin pedidos entregados por cobrar",
   },
   en: {
     shiftOrders: "Shift tickets",
@@ -22,6 +25,9 @@ export const cashCopy = {
     readyForDelivery: "Ready for handoff",
     acknowledgeReady: "Acknowledge",
     readyAcknowledged: "Alert acknowledged",
+    tablesToCollect: (count: number) => count === 1 ? "1 table" : `${number("en", count)} tables`,
+    takeawaysToCollect: (count: number) => `${number("en", count)} takeaway`,
+    noPendingCollections: "No delivered orders awaiting payment",
   },
 };
 export const stationStates = ["Pendiente", "En preparación", "Listo"] as const;
