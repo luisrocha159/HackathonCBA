@@ -21,9 +21,16 @@ const evidence = new URL(
 );
 const original = JSON.parse(await readFile(evidence));
 assert.deepEqual(cases, original.cases);
-const screenshots = new URL("../docs/evidence/fase4b/", import.meta.url);
-const checkpoint = new URL("../tmp/copiloto-flujo-4b.json", import.meta.url);
-const budget = 0.03;
+const screenshots = new URL("../docs/evidence/fase5/", import.meta.url);
+const checkpoint = new URL("../tmp/copiloto-flujo-5.json", import.meta.url);
+const budget = 0.02;
+const appOrigin = process.env.COPILOT_APP_ORIGIN;
+if (appOrigin) {
+  const u = new URL(appOrigin);
+  assert.ok(u.origin === appOrigin && u.protocol === "https:" && u.hostname.endsWith(".vercel.app"),
+    "COPILOT_APP_ORIGIN debe ser el origen https exacto de Vercel.");
+}
+const edgeEndpoint = process.env.VITE_SUPABASE_URL + "/functions/v1/copiloto";
 let client;
 async function persist(path, value) {
   const temp = new URL(path.href + ".partial");
@@ -92,26 +99,19 @@ async function measure(snapshot) {
   const fingerprint = createHash("sha256")
     .update(JSON.stringify([cases, original.asOf, facts]))
     .digest("hex");
-  const ledger = process.argv.includes("--resume")
-    ? JSON.parse(await readFile(checkpoint))
-    : {
-        startedAt: new Date().toISOString(),
-        fingerprint,
-        pending: null,
-        runs: [],
-      };
+  const ledger = JSON.parse(await readFile(checkpoint));
+  if (ledger.fingerprint === null) ledger.fingerprint = fingerprint;
   assert.equal(ledger.fingerprint, fingerprint);
-  assert.equal(
-    ledger.pending,
-    null,
-    "Conciliar el intento pendiente con el registro de uso antes de repetir.",
-  );
-  const app = await preview({
+  const app = appOrigin ? null : await preview({
     configFile: "web/vite.config.ts",
     preview: { port: 0, host: "127.0.0.1" },
     logLevel: "error",
   });
-  const origin = "http://127.0.0.1:" + app.httpServer.address().port;
+  const origin = appOrigin ?? ("http://127.0.0.1:" + app.httpServer.address().port);
+  ledger.frontendOrigin ??= appOrigin ?? "localhost";
+  assert.equal(ledger.frontendOrigin, appOrigin ?? "localhost");
+  ledger.edgeEndpoint = edgeEndpoint;
+  await persist(checkpoint, ledger);
   let browser;
   try {
     try {
@@ -157,6 +157,7 @@ async function measure(snapshot) {
         if (route.request().method() !== "POST") return route.continue();
         const body = route.request().postDataJSON();
         try {
+          assert.equal(route.request().url(), edgeEndpoint);
           assert.equal(body.version, snapshot.version);
           assert.equal(body.lang, c.lang);
           assert.equal(body.question, c.question);
@@ -176,7 +177,7 @@ async function measure(snapshot) {
       await persist(checkpoint, ledger);
       const start = performance.now();
       await ask.click();
-      await expect(ask).toBeEnabled({ timeout: 18000 });
+      await expect(ask).toBeEnabled({ timeout: 26000 });
       const browserMs = Math.round(performance.now() - start);
       await page.unroute(endpoint);
       if (payloadError)
@@ -236,7 +237,7 @@ async function measure(snapshot) {
         conservativeSpendUsd: conservative,
         attempts,
       };
-      if (verified && ["pedido-mesa", "order-time", "table"].includes(c.id)) {
+      if (verified) {
         run.renderedSummary = await page
           .getByTestId("copilot-summary")
           .innerText();
@@ -268,7 +269,7 @@ async function measure(snapshot) {
     }
   } finally {
     await browser?.close();
-    await app.close();
+    await app?.close();
   }
   ledger.finishedAt ??= new Date().toISOString();
   await persist(checkpoint, ledger);
@@ -303,7 +304,12 @@ async function publish(ledger) {
       ]),
     );
   }
-  const combinedFlow = {
+  const phase5Flow = {
+    frontendOrigin: ledger.frontendOrigin,
+    edgeEndpoint: ledger.edgeEndpoint,
+    edgeDeadlineMs: 20000,
+    browserDeadlineMs: 22000,
+    fallbackReserveMs: 7000,
     asOf: original.asOf,
     startedAt: ledger.startedAt,
     measuredAt: ledger.finishedAt,
@@ -327,11 +333,22 @@ async function publish(ledger) {
     runs,
   };
   assert.ok(spend(ledger) < budget);
-  await persist(evidence, { ...original, combinedFlow });
+  await persist(evidence, { ...original, phase5Flow });
 }
 if (process.argv.includes("--finalize")) {
   await publish(JSON.parse(await readFile(checkpoint)));
   process.exit(0);
+}
+assert.equal(original.phase5Flow, undefined, "El ensayo de fase 5 ya está publicado.");
+await mkdir(new URL(".", checkpoint), { recursive: true });
+if (process.argv.includes("--resume")) {
+  const ledger = JSON.parse(await readFile(checkpoint));
+  assert.equal(ledger.pending, null,
+    "Conciliar el turno pendiente con el registro de uso antes de continuar.");
+} else {
+  const ledger = { startedAt: new Date().toISOString(), fingerprint: null, pending: null, runs: [] };
+  // La creación exclusiva impide iniciar por accidente una segunda medición facturada.
+  await writeFile(checkpoint, JSON.stringify(ledger, null, 2) + "\n", { flag: "wx" });
 }
 client = await station("admin");
 const initial = await state(client);
@@ -348,7 +365,6 @@ assert.ok(
   "La medición requiere la demo restaurada.",
 );
 await mkdir(screenshots, { recursive: true });
-await mkdir(new URL(".", checkpoint), { recursive: true });
 try {
   await rpc(client, "aplicar_alza_demo", {});
   await rpc(client, "cargar_pedidos_demo", { referenceStates: true });
