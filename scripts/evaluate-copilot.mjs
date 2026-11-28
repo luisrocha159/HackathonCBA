@@ -4,6 +4,7 @@ import { station, state } from "./test-client.mjs";
 import { buildPlan } from "../web/src/ai/plan.ts";
 import {
   factsFor,
+  localPlan,
   validPlan,
 } from "../supabase/functions/copiloto/contract.ts";
 import { defaultModels } from "../supabase/functions/copiloto/provider.ts";
@@ -35,6 +36,22 @@ const headlines = {
 };
 async function run(model, c) {
   const facts = factsFor(s, headlines, c.lang);
+  if (model === "local") {
+    const started = performance.now();
+    const valid = validPlan(localPlan(c.lang, c.question), facts);
+    const elapsed = performance.now() - started;
+    return {
+      case: c.id,
+      requested: model,
+      responded: "local",
+      verified: valid,
+      result: valid ? "verified" : "invalid_output",
+      ms: elapsed,
+      usd: 0,
+      inputTokens: 0,
+      outputTokens: 0,
+    };
+  }
   const { data, error } = await client.functions.invoke("copiloto", {
     body: {
       version: s.version,
@@ -54,7 +71,10 @@ async function run(model, c) {
         error.context?.status +
         ")",
     );
-  if (data.mode === "llm") assert.ok(validPlan(data.plan, facts));
+  if (data.mode === "llm") {
+    assert.equal(data.model, model);
+    assert.ok(validPlan(data.plan, facts));
+  }
   return {
     case: c.id,
     requested: model,
@@ -74,7 +94,7 @@ function median(values) {
     : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
 }
 const groups = await Promise.all(
-  defaultModels.map(async (model) => {
+  [...defaultModels, "local"].map(async (model) => {
     const runs = [];
     for (const c of cases) runs.push(await run(model, c));
     const costs = runs.map((r) => r.usd);
@@ -91,10 +111,25 @@ const groups = await Promise.all(
     };
   }),
 );
+const ranked = groups
+  .filter((g) => g.model !== "local" && g.verified > 0)
+  .sort(
+    (a, b) =>
+      b.verifiedRate - a.verifiedRate ||
+      a.medianMs - b.medianMs ||
+      (a.meanUsd ?? Infinity) - (b.meanUsd ?? Infinity),
+  );
 const result = {
   source:
-    "Consultas reales a la Edge Function publicada. Escenario oficial inicial; tres preguntas fijas por modelo. Costos incluyen reintentos con uso reportado. Tasas posteriores a la validación y su posible reintento.",
+    "Escenario oficial inicial. Cada opción usa las mismas tres preguntas y hechos. Latencia remota medida en la Edge durante la consulta al proveedor, incluida la validación y posibles reintentos. Costo remoto en USD según usage.cost. Un costo desconocido se conserva como null. El modo local mide generación y validación de plantillas en Node, sin red ni tokens.",
   asOf: cutoff,
+  measuredAt: new Date().toISOString(),
+  cases,
+  recommendation: {
+    model: ranked[0]?.model ?? null,
+    criterion:
+      "Mayor tasa de validación; en caso de empate, menor latencia mediana para la demo y luego menor costo medio.",
+  },
   models: groups,
 };
 await writeFile(

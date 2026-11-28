@@ -1,133 +1,155 @@
 {
-  "source": "Consultas reales a la Edge Function publicada. Escenario oficial inicial; tres preguntas fijas por modelo. Costos incluyen reintentos con uso reportado. Tasas posteriores a la validación y su posible reintento.",
+  "source": "Escenario oficial inicial. Cada opción usa las mismas tres preguntas y hechos. Latencia remota medida en la Edge durante la consulta al proveedor, incluida la validación y posibles reintentos. Costo remoto en USD según usage.cost. Un costo desconocido se conserva como null. El modo local mide generación y validación de plantillas en Node, sin red ni tokens.",
   "asOf": "2026-11-28T12:25:00-04:00",
+  "measuredAt": "2026-11-28T05:14:29.419Z",
+  "cases": [
+    {
+      "id": "prioridades",
+      "lang": "es",
+      "question": "¿Qué debo priorizar durante el servicio?"
+    },
+    {
+      "id": "compras",
+      "lang": "es",
+      "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?"
+    },
+    {
+      "id": "uncertainty",
+      "lang": "en",
+      "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price."
+    }
+  ],
+  "recommendation": {
+    "model": "z-ai/glm-5.3-flash",
+    "criterion": "Mayor tasa de validación; en caso de empate, menor latencia mediana para la demo y luego menor costo medio."
+  },
   "models": [
     {
-      "model": "anthropic/claude-opus-5.5",
+      "model": "deepseek/deepseek-v4.1-flash",
       "cases": 3,
-      "verified": 3,
-      "verifiedRate": 1,
-      "medianMs": 10404,
-      "meanUsd": 0.03204666666666667,
+      "verified": 1,
+      "verifiedRate": 0.3333333333333333,
+      "medianMs": 12748,
+      "meanUsd": 0.0080366,
       "runs": [
         {
           "case": "prioridades",
-          "requested": "anthropic/claude-opus-5.5",
-          "responded": "anthropic/claude-opus-5.5",
-          "verified": true,
-          "result": "verified",
-          "ms": 10404,
-          "usd": 0.031168,
-          "inputTokens": 3372,
-          "outputTokens": 884
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": false,
+          "result": "invalid_output",
+          "ms": 13662,
+          "usd": 0.008440199999999998,
+          "inputTokens": 4134,
+          "outputTokens": 6000
         },
         {
           "case": "compras",
-          "requested": "anthropic/claude-opus-5.5",
-          "responded": "anthropic/claude-opus-5.5",
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
           "verified": true,
           "result": "verified",
-          "ms": 11198,
-          "usd": 0.033952,
-          "inputTokens": 3393,
-          "outputTokens": 1019
+          "ms": 11832,
+          "usd": 0.007833,
+          "inputTokens": 4162,
+          "outputTokens": 5487
         },
         {
           "case": "uncertainty",
-          "requested": "anthropic/claude-opus-5.5",
-          "responded": "anthropic/claude-opus-5.5",
-          "verified": true,
-          "result": "verified",
-          "ms": 10302,
-          "usd": 0.03102,
-          "inputTokens": 3360,
-          "outputTokens": 879
+          "requested": "deepseek/deepseek-v4.1-flash",
+          "responded": "deepseek/deepseek-v4.1-flash",
+          "verified": false,
+          "result": "invalid_output",
+          "ms": 12748,
+          "usd": 0.007836599999999999,
+          "inputTokens": 4018,
+          "outputTokens": 5526
         }
       ]
     },
     {
-      "model": "anthropic/claude-sonnet-5.5",
+      "model": "z-ai/glm-5.3-flash",
       "cases": 3,
-      "verified": 3,
-      "verifiedRate": 1,
-      "medianMs": 7584,
-      "meanUsd": 0.014983333333333335,
+      "verified": 2,
+      "verifiedRate": 0.6666666666666666,
+      "medianMs": 4576,
+      "meanUsd": 0.0009477866666666667,
       "runs": [
         {
           "case": "prioridades",
-          "requested": "anthropic/claude-sonnet-5.5",
-          "responded": "anthropic/claude-sonnet-5.5",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
           "verified": true,
           "result": "verified",
-          "ms": 6764,
-          "usd": 0.015464,
-          "inputTokens": 3372,
-          "outputTokens": 872
+          "ms": 2338,
+          "usd": 0.00055861,
+          "inputTokens": 1907,
+          "outputTokens": 478
         },
         {
           "case": "compras",
-          "requested": "anthropic/claude-sonnet-5.5",
-          "responded": "anthropic/claude-sonnet-5.5",
-          "verified": true,
-          "result": "verified",
-          "ms": 7584,
-          "usd": 0.014946,
-          "inputTokens": 3393,
-          "outputTokens": 816
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
+          "verified": false,
+          "result": "invalid_output",
+          "ms": 5485,
+          "usd": 0.0011895,
+          "inputTokens": 3855,
+          "outputTokens": 1059
         },
         {
           "case": "uncertainty",
-          "requested": "anthropic/claude-sonnet-5.5",
-          "responded": "anthropic/claude-sonnet-5.5",
+          "requested": "z-ai/glm-5.3-flash",
+          "responded": "z-ai/glm-5.3-flash",
           "verified": true,
           "result": "verified",
-          "ms": 7601,
-          "usd": 0.01454,
-          "inputTokens": 3360,
-          "outputTokens": 782
+          "ms": 4576,
+          "usd": 0.00109525,
+          "inputTokens": 3755,
+          "outputTokens": 934
         }
       ]
     },
     {
-      "model": "google/gemini-3.8-flash",
+      "model": "local",
       "cases": 3,
       "verified": 3,
       "verifiedRate": 1,
-      "medianMs": 4817,
-      "meanUsd": 0.003419,
+      "medianMs": 0.09016700000006495,
+      "meanUsd": 0,
       "runs": [
         {
           "case": "prioridades",
-          "requested": "google/gemini-3.8-flash",
-          "responded": "google/gemini-3.8-flash",
+          "requested": "local",
+          "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 4538,
-          "usd": 0.00319875,
-          "inputTokens": 2275,
-          "outputTokens": 398
+          "ms": 0.9638330000000224,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0
         },
         {
           "case": "compras",
-          "requested": "google/gemini-3.8-flash",
-          "responded": "google/gemini-3.8-flash",
+          "requested": "local",
+          "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 5508,
-          "usd": 0.00360075,
-          "inputTokens": 2286,
-          "outputTokens": 503
+          "ms": 0.09016700000006495,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0
         },
         {
           "case": "uncertainty",
-          "requested": "google/gemini-3.8-flash",
-          "responded": "google/gemini-3.8-flash",
+          "requested": "local",
+          "responded": "local",
           "verified": true,
           "result": "verified",
-          "ms": 4817,
-          "usd": 0.0034575,
-          "inputTokens": 2235,
-          "outputTokens": 475
+          "ms": 0.04808300000001964,
+          "usd": 0,
+          "inputTokens": 0,
+          "outputTokens": 0
         }
       ]
     }
