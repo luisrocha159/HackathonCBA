@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+import { priceNotes, wasteReasons } from "./reference.js";
 import {
   BUSINESS_DAY,
   suppliers,
@@ -351,6 +352,7 @@ class Store {
       createdAt: o.created_at,
       businessDay: o.business_day,
       historical: !!o.historical,
+      officialDemo: o.idempotency === "demo-" + o.id,
       total: money(o.total_units),
       cost: money(o.cost_units),
       consumption: JSON.parse(o.consumption),
@@ -412,15 +414,25 @@ class Store {
       return this.menu();
     });
   }
-  demoOrders() {
+  demoOrders({ referenceStates = false } = {}) {
     return this.atomic(() => {
       if (this.get("SELECT id FROM orders WHERE historical=0 LIMIT 1"))
         throw new Error(
           "El escenario ya fue ejecutado o existen pedidos nuevos. Restaura la demo antes de repetir.",
         );
-      return demoOrders.map((o) =>
-        this.createOrder(o, "demo-" + o.id, { id: o.id }),
-      );
+      const day = this.get("SELECT value FROM meta WHERE key='businessDay'").value;
+      return demoOrders.map((o) => {
+        const created = this.createOrder(o, "demo-" + o.id, {
+          id: o.id,
+          at: day === BUSINESS_DAY ? o.at : undefined,
+        });
+        if (!referenceStates || o.referenceStatus === "Pendiente") return created;
+        for (const ticket of this.all("SELECT id FROM tickets WHERE order_id=?", o.id)) {
+          this.advanceTicket(ticket.id, "En preparación");
+          if (o.referenceStatus === "Listo") this.advanceTicket(ticket.id, "Listo");
+        }
+        return this.order(o.id);
+      });
     });
   }
   advanceTicket(id, next) {
@@ -721,10 +733,10 @@ class Store {
       alerts: ins.filter((i) => i.stock < i.minStock),
       prices: this.all(
         "SELECT id,ingredient_id AS ingredientId,supplier_id AS supplierId,date,cost_units/10000.0 AS unitCost,reference_only AS referenceOnly FROM prices ORDER BY date DESC",
-      ),
+      ).map((p) => ({ ...p, note: priceNotes.get(p.id) ?? "" })),
       wastes: this.all(
         "SELECT w.id,w.ingredient_id AS ingredientId,i.name,i.unit,w.quantity,w.reason,w.date,w.historical,w.cost_units/10000.0 AS cost FROM wastes w JOIN ingredients i ON i.id=w.ingredient_id ORDER BY w.date DESC",
-      ),
+      ).map((w) => ({ ...w, reason: (w.historical && wasteReasons.get(w.id)) || w.reason })),
       movements: this.all(
         "SELECT m.id,m.ingredient_id AS ingredientId,i.name,i.unit,m.quantity,m.type,m.reference,m.created_at AS createdAt FROM movements m JOIN ingredients i ON i.id=m.ingredient_id ORDER BY m.id DESC LIMIT 500",
       ),

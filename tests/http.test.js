@@ -51,6 +51,11 @@ test("sesión, PIN y permisos se aplican en servidor", async (t) => {
   const caja = await login("caja", "1111");
   assert.ok(caja);
   assert.equal((await request("/api/demo/price", {}, caja)).status, 403);
+  assert.equal((await request("/api/reference", undefined, caja, "GET")).status, 403);
+  const admin = await login("admin", "1234");
+  const reference = await request("/api/reference", undefined, admin, "GET");
+  assert.equal(reference.status, 200);
+  assert.deepEqual(reference.data.map(table => table.rows.length), [5, 30, 13, 10, 13, 12, 6]);
   const state = await request("/api/state", undefined, caja, "GET");
   assert.equal(state.status, 200);
   assert.equal(state.data.audit.length, 0);

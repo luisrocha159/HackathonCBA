@@ -390,10 +390,10 @@ document.addEventListener("click", async (e) => {
         {},
         "Carne actualizada a 56 Bs/kg. Costos recalculados.",
       );
-    else if (a === "demo-orders")
+    else if (a === "demo-orders" || a === "demo-reference-orders")
       await mutate(
         "/demo/orders",
-        {},
+        { referenceStates: a === "demo-reference-orders" },
         "Pedidos #101, #102 y #103 registrados.",
       );
     else if (a === "reset")

@@ -16,7 +16,7 @@ export const num = (v) =>
 export const date = (v) =>
   new Intl.DateTimeFormat("es-BO", {
     dateStyle: "medium",
-    timeZone: "America/La_Paz",
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(v) ? "UTC" : "America/La_Paz",
   }).format(new Date(v));
 export const time = (v) =>
   new Intl.DateTimeFormat("es-BO", {

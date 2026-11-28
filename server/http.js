@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { forecast, recommend, evaluateLab } from "./intelligence.js";
+import { tables } from "./reference.js";
 
 const publicRoot = path.resolve(
   fileURLToPath(new URL("../public/", import.meta.url)),
@@ -224,6 +225,8 @@ export function createApp({ store, pins = {} }) {
         }
         if (pathname === "/api/state" && req.method === "GET")
           return send(res, 200, redact(store.state(), role));
+        if (pathname === "/api/reference" && req.method === "GET")
+          return admin ? send(res, 200, tables) : deny();
         if (pathname === "/api/forecast" && req.method === "GET")
           return admin ? send(res, 200, forecast(store.state())) : deny();
         if (pathname === "/api/lab" && req.method === "GET")
@@ -330,7 +333,7 @@ export function createApp({ store, pins = {} }) {
         if (pathname === "/api/demo/price" && req.method === "POST")
           return send(res, 200, store.changePrice("INS-01", 0.056, "PROV-01"));
         if (pathname === "/api/demo/orders" && req.method === "POST")
-          return send(res, 200, store.demoOrders());
+          return send(res, 200, store.demoOrders({ referenceStates: body.referenceStates === true }));
         if (pathname === "/api/day/close" && req.method === "POST")
           return send(res, 200, store.closeDay());
         if (pathname === "/api/demo/reset" && req.method === "POST") {

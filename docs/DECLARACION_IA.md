@@ -12,6 +12,8 @@ El software incorpora dos modelos estadísticos locales: Gamma-Poisson para apre
 
 ## Aportaciones del equipo
 
+En la revisión del paquete, Codex cotejó las siete tablas con los registros operativos, preparó las pruebas adicionales y automatizó la grabación del navegador con los datos del caso. El video muestra una ejecución del prototipo.
+
 La solicitud inicial y el documento del desafío fueron proporcionados por el usuario. La implementación y sus decisiones técnicas se generaron con asistencia de Codex. Los participantes deben revisar, comprender y explicar las reglas de negocio, la arquitectura, las pruebas y las limitaciones antes de presentar el proyecto.
 
 Registrar aquí, de forma veraz, nombres, pruebas realizadas personalmente, decisiones modificadas y componentes trabajados por cada integrante. No afirmar que código generado fue implementado manualmente.

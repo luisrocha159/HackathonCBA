@@ -4,7 +4,7 @@ Se ejecutaron pruebas sobre la implementación en esta carpeta. Fecha de trabajo
 
 ## Automatizadas
 
-`npm test`: **26 pruebas aprobadas, 0 fallidas**. Incluye:
+`npm test` ejecutó **32 pruebas con 32 aprobadas**. Incluye:
 
 - Escenario oficial, unidades, costos y alertas.
 - Rollback por stock insuficiente y concurrencia por HTTP.
@@ -18,6 +18,9 @@ Se ejecutaron pruebas sobre la implementación en esta carpeta. Fecha de trabajo
 - Entrenamiento local, comparación temporal, muestra oficial escasa y propuestas desactualizadas.
 - Escritura confirmada con lectura posterior fallida.
 - Claves para navegador en HTTP local sin `crypto.randomUUID`.
+- Cotejo de las siete tablas con la base de datos, incluidos subtotales de las 30 líneas de receta, las observaciones de precios y los motivos de merma.
+- Reproducción de las horas y estados publicados, con los 13 saldos finales y las 12 líneas de venta verificadas.
+- Conversión de fechas civiles en Bolivia y comprobación del pronóstico con el bloque oficial reservado.
 
 `npm run check`: sintaxis de JavaScript y balance de llaves CSS. No es una auditoría exhaustiva ni un analizador de accesibilidad.
 
@@ -48,5 +51,7 @@ HTML con cinco secciones y PDF exportado con cinco páginas. Se renderizaron y r
 Revisión independiente en modo lectura encontró dos P2: datos privados en respuestas de mutación y éxito de pedido condicionado a una lectura posterior. Ambos fueron corregidos con pruebas de regresión y comprobación de navegador. No quedaron hallazgos bloqueantes de esa revisión.
 
 ## Límites de la evidencia
+
+En la segunda revisión se volvió a ejecutar el recorrido en navegador con cuatro perfiles y una base temporal. También se abrieron las siete tablas desde administración y se reprodujo la opción de estados oficiales. El navegador del administrador tuvo bloqueados los destinos ajenos al servidor local. El [video de respaldo](El-Valle-demo.webm) registra la aplicación en ejecución con datos de demostración. Se decodificaron sus 1.191 cuadros a 25 fps, 1.440 × 900, y se inspeccionaron imágenes de seis momentos de la grabación.
 
 No se realizó piloto con clientes reales, prueba prolongada de carga, auditoría de producción ni validación estadística con semanas reales de ventas. El bono offline se refiere a ausencia de internet manteniendo encendido el servidor local; otros equipos requieren red local hasta el anfitrión. El repositorio remoto y el formulario de entrega siguen sin publicarse/enviarse.

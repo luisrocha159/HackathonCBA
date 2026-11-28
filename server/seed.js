@@ -1,3 +1,5 @@
+import { priceRows, saleRows, wasteRows } from "./reference.js";
+
 // Transcripción del paquete oficial. Importes internos en diezmilésimas de Bs.
 export const BUSINESS_DAY = "2026-11-28";
 export const suppliers = [
@@ -74,80 +76,26 @@ export const recipeQuantities = [
   { 11: 500 },
   { 12: 1 },
 ];
-export const priceHistory = [
-  ["PH-01", "INS-01", "PROV-01", "2026-11-06", 460],
-  ["PH-02", "INS-01", "PROV-01", "2026-11-13", 480],
-  ["PH-03", "INS-01", "PROV-01", "2026-11-20", 480],
-  // PH-04 es un evento de la demo: se conserva como referencia, no se activa al iniciar.
-  ["PH-04", "INS-01", "PROV-01", "2026-11-27", 560],
-  ["PH-05", "INS-03", "PROV-03", "2026-11-10", 55],
-  ["PH-06", "INS-03", "PROV-03", "2026-11-20", 60],
-  ["PH-07", "INS-04", "PROV-04", "2026-11-12", 8500],
-  ["PH-08", "INS-04", "PROV-04", "2026-11-22", 9000],
-  ["PH-09", "INS-10", "PROV-02", "2026-11-15", 160],
-  ["PH-10", "INS-11", "PROV-06", "2026-11-15", 72],
-];
-export const historicalOrders = [
-  {
-    id: 98,
-    mode: "mesa",
-    table: 2,
-    at: "2026-11-27T13:10:00-04:00",
-    items: [
-      { productId: "PROD-01", quantity: 2 },
-      { productId: "PROD-04", quantity: 2 },
-    ],
-  },
-  {
-    id: 99,
-    mode: "llevar",
-    table: null,
-    at: "2026-11-27T13:25:00-04:00",
-    items: [{ productId: "PROD-02", quantity: 2 }],
-  },
-  {
-    id: 100,
-    mode: "mesa",
-    table: 4,
-    at: "2026-11-27T13:40:00-04:00",
-    items: [{ productId: "PROD-03", quantity: 3 }],
-  },
-];
-export const demoOrders = [
-  {
-    id: 101,
-    mode: "mesa",
-    table: 3,
-    items: [
-      { productId: "PROD-01", quantity: 6 },
-      { productId: "PROD-04", quantity: 4 },
-    ],
-  },
-  {
-    id: 102,
-    mode: "llevar",
-    items: [
-      { productId: "PROD-01", quantity: 4 },
-      { productId: "PROD-03", quantity: 4 },
-      { productId: "PROD-05", quantity: 2 },
-    ],
-  },
-  {
-    id: 103,
-    mode: "mesa",
-    table: 1,
-    items: [
-      { productId: "PROD-03", quantity: 2 },
-      { productId: "PROD-04", quantity: 2 },
-      { productId: "PROD-05", quantity: 2 },
-    ],
-  },
-];
-export const historicalWastes = [
-  ["MER-01", "2026-11-22", "INS-07", 250, "Tomate sobremaduro"],
-  ["MER-02", "2026-11-23", "INS-08", 180, "Capas externas dañadas"],
-  ["MER-03", "2026-11-24", "INS-10", 350, "Recambio de aceite quemado"],
-  ["MER-04", "2026-11-25", "INS-04", 2, "Huevos quebrados en recepción"],
-  ["MER-05", "2026-11-26", "INS-11", 400, "Naranjas con daño en cáscara"],
-  ["MER-06", "2026-11-27", "INS-01", 180, "Recorte de nervios y grasa"],
-];
+export const priceHistory = priceRows.map(([id, ins, supplier, date, cost]) =>
+  [id, ins, supplier, date, Math.round(Number(cost) * 10000)]
+);
+export const historicalWastes = wasteRows.map(([id, date, ins, , quantity, , reason]) =>
+  [id, date, ins, Number(quantity), reason]
+);
+
+const orders = new Map();
+for (const [id, localTime, mode, productId, quantity, , , status] of saleRows) {
+  if (!orders.has(id)) {
+    orders.set(id, {
+      id: Number(id.slice(4)),
+      mode: mode === "Para llevar" ? "llevar" : "mesa",
+      table: mode === "Para llevar" ? null : Number(mode.split(" ")[1]),
+      at: localTime.replace(" ", "T") + ":00-04:00",
+      referenceStatus: status,
+      items: [],
+    });
+  }
+  orders.get(id).items.push({ productId, quantity: Number(quantity) });
+}
+export const historicalOrders = [...orders.values()].filter((o) => o.at.slice(0, 10) < BUSINESS_DAY);
+export const demoOrders = [...orders.values()].filter((o) => o.at.slice(0, 10) === BUSINESS_DAY);

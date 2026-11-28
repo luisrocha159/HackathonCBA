@@ -7,8 +7,10 @@
 3. En Demo del jurado, restaurar escribiendo `RESTAURAR`. Hacerlo **antes** de comenzar el pitch.
 4. Abrir en otra pestaña la presentación: http://127.0.0.1:3000/presentation.html. Flechas para navegar; P para imprimir. Hay exactamente cinco diapositivas.
 5. Abrir cocina y barra en pestañas. Para mostrar permisos de perfiles independientes, usar ventanas privadas o navegadores separados: la cookie se comparte entre pestañas del mismo navegador.
-6. Tener disponibles la presentación PDF y las capturas en `docs/evidence/` por si falla la proyección o el navegador.
+6. Tener disponibles la presentación PDF, las capturas y el [video de respaldo de 48 segundos](evidence/El-Valle-demo.webm) por si falla la conexión o el navegador.
 7. No recibir compras ni registrar mermas antes de mostrar los valores finales oficiales.
+
+Para cotejar los datos ante el jurado, abrir **Demo del jurado → Consultar paquete oficial**. Desde una instancia inicial, **Ingresar los tres pedidos** permite preparar las seis comandas en vivo. **Ingresar con los estados del paquete** utiliza las mismas cantidades, mesas y horas, y avanza las comandas hasta el estado publicado de cada pedido. Los dos recorridos dejan las mismas ventas, costos y existencias.
 
 ## Pitch de tres minutos
 

@@ -104,6 +104,7 @@ public/                 Interfaz y presentación offline
 server/http.js          Rutas HTTP, sesiones, validación de origen y permisos
 server/store.js         Dominio y transacciones SQLite
 server/seed.js          Datos oficiales y escenario de demostración
+server/reference.js     Lectura de las tablas del documento oficial incluido en docs/sources/
 server/intelligence.js  Gamma-Poisson, recomendaciones, ridge y evaluación
 tests/                  Pruebas de dominio, IA y HTTP
 scripts/                Verificación y evaluación reproducible
@@ -116,10 +117,12 @@ Importes internos en diezmilésimas de boliviano y cantidades enteras normalizad
 ## Entregables y fuentes
 
 - [Análisis y trazabilidad de requisitos](docs/REQUISITOS.md).
+- En **Demo del jurado → Consultar paquete oficial** se pueden cotejar las siete tablas sin internet. **Ingresar los tres pedidos** reproduce la llegada a cocina y barra. **Ingresar con los estados del paquete** reproduce el corte publicado a las 12:15, 12:20 y 12:25. Cada modalidad aplica el consumo una sola vez.
 - [Guion de 3 minutos y defensa técnica](docs/DEMO.md).
 - [Declaración de uso de IA](docs/DECLARACION_IA.md).
 - [Presentación de cinco diapositivas](http://127.0.0.1:3000/presentation.html), imprimible y disponible localmente en `public/presentation.html`.
 - [Presentación PDF para respaldo](output/pdf/El-Valle-presentacion.pdf), cinco páginas verificadas.
+- [Video de respaldo de la aplicación](docs/evidence/El-Valle-demo.webm), 48 segundos desde el cambio de precio hasta la revisión de la compra. Se puede reproducir sin internet.
 - [Viabilidad y plan de adopción](docs/VIABILIDAD.md).
 - [Datos oficiales](https://docs.google.com/document/d/101Ppich2-ihLZGy35lj7LO6UvwGwXWLHfP6CC2SGboU/edit) y [reglamento](https://docs.google.com/document/d/1bSqyQmUu3POTQRNZLrNkJIHCr6jijMFFxgH5A6tNgjU/edit), con copias textuales atribuidas en `docs/sources/`.
 
