@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { actionConfirmation, followConfirmation, purchaseCard, verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../tmp/verificacion-ultima-local/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-integracion-local/", import.meta.url);
 const expect = playwrightExpect.configure({ timeout: 18_000 });
 const api = await apiStation("admin");
 const app = await preview({
@@ -155,6 +155,12 @@ async function online() {
     ],
     "208,00",
   );
+  const tableThree = cash.getByTestId("table-3");
+  await expect(tableThree).toHaveAttribute("data-table-status", "delivery");
+  await expect(tableThree).toHaveAccessibleName(/^Mesa 3 · Por entregar · \d{2,}:[0-5]\d$/);
+  const timer = tableThree.locator("small");
+  const elapsed = await timer.innerText();
+  await expect(timer).not.toHaveText(elapsed);
   await place(
     cash,
     cook,
@@ -181,11 +187,17 @@ async function online() {
     ],
     "80,00",
   );
+  const tableOne = cash.getByTestId("table-1");
+  const collections = cash.getByTestId("cash-collections");
+  await expect(tableOne).toHaveAttribute("data-table-status", "delivery");
+  await expect(collections).toHaveAccessibleName("Por cobrar 0 mesas");
   await switchLanguage(cash, "ES", "EN");
   await expect(
     cash.getByText("Order confirmed #103", { exact: true }),
   ).toBeVisible();
+  await expect(tableThree).toHaveAccessibleName(/^Table 3 · Awaiting delivery · \d{2,}:[0-5]\d$/);
   await switchLanguage(cash, "EN", "ES");
+  await capture(cash, "recorrido-mesas-ocupadas", tableThree.locator("../.."));
   for (const [page, es, en] of [
     [admin, "Centro de mando", "Command center"],
     [cook, "Cocina", "Kitchen"],
@@ -257,40 +269,73 @@ async function online() {
     }
   }
   await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
-  const ready = cash.getByTestId("cash-ready-alert");
-  for (const id of orderIds) {
-    await expect(ready.getByRole("alert")).toContainText("Pedido #" + id);
-    await ready.getByRole("button", { name: "Aceptar", exact: true }).click();
-  }
-  await expect(ready).toHaveCount(0);
-  await cash.getByTestId("cash-active").click();
   await admin.goto(origin + "/#command");
+  const ready = cash.getByTestId("cash-ready-alert");
+  await expect(ready.getByRole("alert")).toContainText("Pedido #101 · Mesa 3");
+  await switchLanguage(cash, "ES", "EN");
+  await expect(ready.getByRole("alert")).toContainText("Order #101 · Table 3");
+  await expect(ready.getByRole("button", { name: "Accept and mark delivered", exact: true })).toBeEnabled();
+  await switchLanguage(cash, "EN", "ES");
+  await ready.getByRole("button", { name: "Aceptar y entregar", exact: true }).click();
+  await expect(cash.getByText("Pedido entregado #101", { exact: true })).toBeVisible();
+  await expect(tableThree).toHaveAttribute("data-table-status", "payment");
+  await expect(tableThree).toHaveAccessibleName(/^Mesa 3 · Por cobrar · \d{2,}:[0-5]\d$/);
+  await expect(tableOne).toHaveAttribute("data-table-status", "delivery");
+  await expect(collections).toHaveAccessibleName("Por cobrar 1 mesa");
+  await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toBeVisible();
+  const delivered = await state(api);
+  const order101 = delivered.orders.find((order) => order.id === 101);
+  assert.equal(order101.status, "Entregado");
+  assert.equal(order101.paid, false);
+  assert.equal(delivered.summary.collected, 0);
+
+  await expect(ready.getByRole("alert")).toContainText("Pedido #102 · Para llevar");
+  await ready.getByRole("button", { name: "Aceptar y entregar", exact: true }).click();
+  await expect(cash.getByText("Pedido entregado #102", { exact: true })).toBeVisible();
+  await expect(collections).toHaveAccessibleName("Por cobrar 1 mesa · 1 para llevar");
+  await switchLanguage(cash, "ES", "EN");
+  await expect(collections).toHaveAccessibleName("Unpaid 1 table · 1 takeaway");
+  await switchLanguage(cash, "EN", "ES");
+
+  await collections.click();
+  const unpaid = cashOrders.getByRole("button", { name: "Por cobrar 2", pressed: true, exact: true });
+  await expect(unpaid).toBeVisible();
   const cashOrder = (id) => cashOrders.locator(".ops-order-row").filter({
     has: cash.getByRole("heading", { name: "#" + id, exact: true }),
   });
-  for (const id of orderIds) {
-    const row = cashOrder(id);
-    if (id === 101) {
-      await row.getByRole("button", { name: "Entregar", exact: true }).click();
-      await expect(row.getByText("Entregado", { exact: true })).toBeVisible();
-      await expect(row.getByText("Por cobrar", { exact: true })).toBeVisible();
-      await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toBeVisible();
-      const delivered = await state(api);
-      assert.equal(delivered.orders.find((order) => order.id === id).paid, false);
-      assert.equal(delivered.summary.collected, 0);
-      await capture(cash, "recorrido-entregado-por-cobrar", row);
-    }
-    await row.getByRole("button", { name: "Cobrar" }).click();
+  await expect(cashOrder(103)).toHaveCount(0);
+  await expect(cashOrder(101).getByText("Entregado", { exact: true })).toBeVisible();
+  await expect(cashOrder(101).getByText("Por cobrar", { exact: true })).toBeVisible();
+  await capture(cash, "recorrido-entregado-por-cobrar", cashOrder(101));
+  await capture(cash, "recorrido-cobros-pendientes", cashOrders);
+
+  async function collect(id, total) {
+    await cashOrder(id).getByRole("button", { name: "Cobrar", exact: true }).click();
     const payment = cash.getByRole("dialog", { name: "Cobrar #" + id, exact: true });
+    await expect(payment).toContainText("Bs " + total);
     await payment.locator("select").selectOption("qr");
     await payment.locator("[type=submit]").click();
     await expect(payment).toHaveCount(0);
-    if (id !== 101) await row.getByRole("button", { name: "Entregar" }).click();
-    await expect(row).toHaveCount(0);
-    if (id === 101) await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toHaveCount(0);
   }
+  await collect(101, "208,00");
+  await expect(cashOrder(101)).toHaveCount(0);
+  await expect(tableThree).toHaveAccessibleName("Mesa 3");
+  await expect(collections).toHaveAccessibleName("Por cobrar 0 mesas · 1 para llevar");
+  await collect(102, "216,00");
+  await expect(cashOrder(102)).toHaveCount(0);
+  await expect(cashOrders.getByText("Sin pedidos entregados por cobrar", { exact: true })).toBeVisible();
+  await expect(admin.getByText("Entregado · Por cobrar", { exact: true })).toHaveCount(0);
+  await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
+  await expect(collections).toHaveAccessibleName("Por cobrar 0 mesas");
+
+  await cash.getByTestId("cash-active").click();
+  await collect(103, "80,00");
+  await cashOrder(103).getByRole("button", { name: "Entregar", exact: true }).click();
+  await expect(cashOrder(103)).toHaveCount(0);
   await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
   await expect(cashOrders).toHaveCount(0);
+  await expect(tableOne).toHaveAccessibleName("Mesa 1");
+  await expect(ready).toHaveCount(0);
   await admin.goto(origin + "/#intelligence");
   await admin.waitForFunction(() => !!navigator.serviceWorker.controller);
   await expect
@@ -406,6 +451,9 @@ async function online() {
     idiomas_por_puesto: ["admin", "caja", "cocina", "barra"],
     pedidos_verificados: orderIds,
     entregado_antes_del_cobro: 101,
+    entregados_desde_aviso: [101, 102],
+    mesas_con_cronometro: [1, 3],
+    cobros_pendientes: { mesas: [3], para_llevar: [102] },
     propuesta_generada_sin_red: true,
     puestos_con_cache: ["admin", "caja", "cocina", "barra"],
     ventas: result.summary.sales,
@@ -468,15 +516,14 @@ try {
   const result = onlyOffline ? {} : await online();
   Object.assign(result, await offline());
   assert.deepEqual(errors, []);
-  if (!onlyOffline)
-    await writeFile(
-      new URL("verificacion-ui.json", evidence),
-      JSON.stringify(
-        { ...result, errores: 0, navegador: browser.version() },
-        null,
-        2,
-      ) + "\n",
-    );
+  await writeFile(
+    new URL(onlyOffline ? "verificacion-offline.json" : "verificacion-ui.json", evidence),
+    JSON.stringify(
+      { ...result, errores: 0, navegador: browser.version() },
+      null,
+      2,
+    ) + "\n",
+  );
   console.log("UI verificada.", result);
 } finally {
   if (errors.length) console.error(errors);
