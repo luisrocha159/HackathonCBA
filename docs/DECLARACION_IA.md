@@ -22,13 +22,12 @@ El equipo eligió una PWA con Supabase y Vercel, y decidió reutilizar y limpiar
 
 El equipo escogió los cuatro módulos de demanda, compras, precios y anomalías. Fijó un tope editable de Bs 2 por alza para cuidar la relación con el cliente. Para el copiloto, limitó el gasto con una clave de crédito acotado y una lista de dos modelos económicos. Tras el ensayo individual pasó a DeepSeek como primera opción. DeepSeek validó 8 de 10 respuestas y GLM, 4 de 10. [Supuestos editables](../web/src/ai/assumptions.json) · [Medición individual de fase 4](evidence/copiloto-modelos.json)
 
-Cada integrante completa su fila con su nombre y su aportación real. Omitir las filas que no correspondan al equipo.
+Cada integrante confirma su aporte personal antes de la entrega.
 
 | Nombre del integrante | Decisión, diseño, implementación o prueba que realizó personalmente |
 | --- | --- |
-| [completar] | [completar] |
-| [completar] | [completar] |
-| [completar] | [completar] |
+| Luis Santiago Rocha Mejia | [completar] |
+| Carla Andrea Camacho Sanizo | [completar] |
 
 ## 4. Riesgos y mitigaciones
 
