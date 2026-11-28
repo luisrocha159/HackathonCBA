@@ -117,7 +117,7 @@ Como comprobación adicional se entrenó el pronóstico operativo con los pedido
 
 ## Entregables
 
-Código y repositorio local, README, declaración, guion, presentación de cinco diapositivas, capturas de respaldo y evaluación reproducible. Publicar el repositorio, compartir acceso con el jurado y enviar el formulario son pasos externos pendientes del propietario. No se fabrican enlaces ni historial anterior al trabajo realizado.
+El repositorio público incluye el historial de desarrollo, README, declaración, guion, presentación de cinco diapositivas, capturas, video de respaldo y evaluación reproducible. El representante del equipo debe completar los datos de participación y enviar el formulario oficial.
 
 ### Comprobación del formulario y del reglamento
 
@@ -125,9 +125,9 @@ Código y repositorio local, README, declaración, guion, presentación de cinco
 | --- | --- |
 | Nombre del equipo, cantidad y nombres completos de integrantes | Pendientes de los participantes. El reglamento admite de una a tres personas. |
 | WhatsApp del representante y correo | Pendientes del representante. |
-| Enlace al repositorio público o accesible | Hay historial local de avances. Falta una URL con acceso para el jurado. |
-| Enlace a aplicación desplegada, demo en línea o video de respaldo | Hay aplicación y [video local de respaldo de 48 segundos](evidence/El-Valle-demo.webm). Falta compartir una de las tres alternativas mediante una URL accesible. |
-| Enlace a la presentación de hasta cinco diapositivas | El PDF tiene cinco páginas con contenido. Falta compartir su enlace. |
+| Enlace al repositorio público o accesible | [Repositorio en GitHub con historial de commits](https://github.com/luisrocha159/HackatonCBA). |
+| Enlace a aplicación desplegada, demo en línea o video de respaldo | [Video de 48 segundos](https://github.com/luisrocha159/HackatonCBA/blob/main/docs/evidence/El-Valle-demo.webm). |
+| Enlace a la presentación de hasta cinco diapositivas | [Presentación de cinco páginas en PDF](https://github.com/luisrocha159/HackatonCBA/blob/main/output/pdf/El-Valle-presentacion.pdf). |
 | Declaración de uso de IA | Documento local con herramientas, finalidades, límites y mitigaciones. Faltan las contribuciones reales de cada integrante. El formulario solicita texto. |
 | Lectura y aceptación del reglamento | Decisión personal del representante. El formulario no se ha enviado durante esta revisión. |
 
