@@ -3,6 +3,30 @@ import { quantity, number } from "./format.ts";
 import { ingredientIds, itemName } from "./catalog.ts";
 import type { Lang } from "../types.ts";
 const english: Record<string, string> = {
+  "Conteo desactualizado o ya revisado.":
+    "This count has changed or has already been reviewed. Record a new count.",
+  "Conteo físico inválido.": "Enter a valid physical count.",
+  "Conteo ya revisado.": "This count has already been reviewed.",
+  "El perfil horario debe ser acumulativo.":
+    "The hourly demand share must increase or stay level throughout the day.",
+  "Escenario de precio inválido.": "Choose a valid price scenario.",
+  "Incremento de precio inválido.":
+    "The price increase exceeds the allowed steps or limit.",
+  "La elasticidad debe estar dentro de su rango.":
+    "Central elasticity must lie between its lower and upper bounds.",
+  "Merma no encontrada en esta jornada.":
+    "This waste record could not be found for the current shift.",
+  "Para aprobar un precio usa la acción de precio de venta.":
+    "Approve this change through the selling price review.",
+  "Propuesta desactualizada. Actualiza el estado y vuelve a calcular.":
+    "This proposal is stale. Refresh the shift and recalculate.",
+  "Propuesta desactualizada. Recalcula la compra.":
+    "This purchase proposal is stale. Generate a new one.",
+  "Selecciona un conteo o una merma.": "Select a count or a waste record.",
+  "Supuesto inválido.": "Choose a valid assumption and value.",
+  "Tipo de recomendación inválido.": "Choose a valid recommendation type.",
+  "Valor fuera del rango del supuesto.":
+    "Enter a value within the assumption’s allowed range.",
   "Esta acción requiere conexión.": "Reconnect to make this change.",
   "Puesto sin autorización.": "This account has no assigned station.",
   "Permiso denegado.": "This station does not have permission for that action.",

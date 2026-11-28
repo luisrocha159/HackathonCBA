@@ -1,3 +1,4 @@
+import { auditDetail } from "../i18n";
 import { useState } from "react";
 import {
   ArrowDownLeft,
@@ -174,7 +175,7 @@ function MovementTable({ state, lang }: { state: State; lang: Language }) {
                 {quantity(lang, m.quantity, m.unit)}
               </td>
               <td>{term(lang, m.type)}</td>
-              <td>{m.reference}</td>
+              <td>{auditDetail(lang, m.reference)}</td>
               <td>
                 {dateLabel(lang, m.createdAt)} ·{" "}
                 {dateLabel(lang, m.createdAt, true)}

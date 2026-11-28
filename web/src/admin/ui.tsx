@@ -95,6 +95,7 @@ export function Modal({
   onSubmit,
   children,
   danger = false,
+  submitDisabled = false,
 }: {
   title: string;
   help: string;
@@ -104,6 +105,7 @@ export function Modal({
   onSubmit: (data: FormData) => Promise<void>;
   children?: ReactNode;
   danger?: boolean;
+  submitDisabled?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { offline, saved } = useAdminStatus();
@@ -118,7 +120,7 @@ export function Modal({
   }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (offline || lock.current) return;
+    if (offline || submitDisabled || lock.current) return;
     const data = new FormData(e.currentTarget);
     lock.current = true;
     setBusy(true);
@@ -177,7 +179,7 @@ export function Modal({
           </button>
           <button
             className={"adm-btn " + (danger ? "adm-danger" : "adm-primary")}
-            disabled={offline || busy}
+            disabled={offline || submitDisabled || busy}
             type="submit"
           >
             {busy ? t("load") : submitLabel}

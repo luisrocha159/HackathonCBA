@@ -21,6 +21,9 @@ const catalog: Record<string, string> = {
   "PROD-05": "Personal soda",
 };
 const vocabulary: Record<string, string> = {
+  ajuste: "Adjustment",
+  conteo: "Physical count",
+  supuesto: "Assumption",
   Pendiente: "Pending",
   "En preparación": "Preparing",
   Listo: "Ready",
@@ -81,6 +84,34 @@ export function auditDetail(lang: Language, text: string) {
   if (lang === "es") return text;
   if (vocabulary[text]) return vocabulary[text];
   return text
+    .replace(
+      /^(compras|precios|demanda|anomalías) (\d+) guardada para revisión\.$/,
+      (_, m, id) =>
+        (({
+          compras: "Purchasing",
+          precios: "Pricing",
+          demanda: "Demand",
+          anomalías: "Anomalies",
+        })[m as "compras" | "precios" | "demanda" | "anomalías"] ?? m) +
+        " " +
+        id +
+        " saved for review.",
+    )
+    .replace(
+      /^(compras|precios|demanda|anomalías) (\d+):/,
+      (_, m, id) =>
+        (({
+          compras: "Purchasing",
+          precios: "Pricing",
+          demanda: "Demand",
+          anomalías: "Anomalies",
+        })[m as "compras" | "precios" | "demanda" | "anomalías"] ?? m) +
+        " " +
+        id +
+        ":",
+    )
+    .replace(/^Conteo (\d+) \/ propuesta (\d+)/, "Count $1 / proposal $2")
+    .replace(/: físico ([-\d.]+), teórico ([-\d.]+)/, ": physical $1, book $2")
     .replace(
       /^Propuesta (\d+) generada, requiere revisión\.$/,
       "Proposal $1 generated for review.",

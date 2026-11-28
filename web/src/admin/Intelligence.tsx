@@ -1,531 +1,605 @@
-import { apiMessage } from "../errors";
-import { useMemo, useState } from "react";
-import {
-  BadgeCheck,
-  Check,
-  ClipboardList,
-  FlaskConical,
-  Info,
-  Leaf,
-  Play,
-  Sprout,
-  TriangleAlert,
-  X,
-} from "lucide-react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import type { Forecast, Recommendation } from "../types";
+import { useMemo, useRef, useState, type ReactNode } from "react";
+import { Check, Plus, X } from "lucide-react";
+import { buildPlan } from "../ai/plan";
+import { Copilot } from "../copilot/Copilot";
+import type { PlanRecommendation } from "../data/api";
 import {
   cash,
   dateLabel,
   itemName,
   number,
-  pct,
   quantity,
   term,
-} from "./localize";
-import { translator, type Language } from "./messages";
+  translator,
+} from "../i18n";
+import { planText, type PlanWord } from "../i18n/plan";
+import { Assumptions } from "./Assumptions";
 import {
-  DataTable,
-  Empty,
-  Heading,
-  Modal,
-  Notice,
-  ReasonField,
-  Section,
-} from "./ui";
-import { forecast, recommend } from "../ai/purchases";
-import { evaluateLab } from "../ai/lab";
-import { useAdminStatus, type PageProps } from "./settings";
+  AnomalyDetails,
+  DemandDetails,
+  PriceDetails,
+  PurchaseDetails,
+} from "./PlanDetails";
+import { PlanEvidence, UsageLog } from "./PlanEvidence";
+import {
+  headlineDisplay,
+  headlineValues,
+  icons,
+  labels,
+  type Module,
+} from "./PlanHeadlines";
+import { PurchaseReview, type Decision } from "./PurchaseReview";
+import type { PageProps } from "./settings";
+import { DataTable, Heading, Modal, ReasonField, Section } from "./ui";
+import "./plan.css";
 
-function ForecastView({ lang, data }: { lang: Language; data: Forecast }) {
-  const t = translator(lang);
-  return (
-    <Section
-      title={t("forecast")}
-      subtitle={t("sampleNote")}
-      tools={<Sprout size={21} />}
-    >
-      <div className="adm-forecast-meta">
-        <span>
-          {t("days")} <b>{data.days}</b>
-        </span>
-        <span className="adm-chip is-amber">
-          {t("confidence")} · {term(lang, data.confidence)}
-        </span>
-      </div>
-      <DataTable
-        label={t("forecast")}
-        columns={[t("product"), t("observed"), t("predicted")]}
-      >
-        {data.products.map((p) => (
-          <tr key={p.id}>
-            <th scope="row">{itemName(lang, p.id, p.name)}</th>
-            <td>{number(lang, p.observed)}</td>
-            <td>
-              <strong>{number(lang, p.mean, 1)}</strong>
-            </td>
-          </tr>
-        ))}
-      </DataTable>
-    </Section>
-  );
-}
-function LabView({ lang }: { lang: Language }) {
-  const t = translator(lang);
-  const [data, setData] = useState<ReturnType<typeof evaluateLab> | null>(null);
-  return (
-    <Section
-      title={t("lab")}
-      subtitle={t("labIntro")}
-      tools={
-        <span className="adm-chip is-amber">
-          <FlaskConical size={15} />
-          {t("synthetic")}
-        </span>
-      }
-    >
-      {data ? (
-        <>
-          <div className="adm-lab-stats">
-            <div>
-              <span>
-                {t("mae")} · {t("model")}
-              </span>
-              <b>{number(lang, data.modelMae, 2)}</b>
-            </div>
-            <div>
-              <span>
-                {t("mae")} · {t("rule")}
-              </span>
-              <b>{number(lang, data.baselineMae, 2)}</b>
-            </div>
-            <div>
-              <span>{t("improvement")}</span>
-              <b>{pct(lang, data.improvement)}</b>
-            </div>
-          </div>
-          <p className="adm-note">
-            {t("cases")} {data.points.length} · {t("seed")} {data.seed}
-          </p>
-          <h3>{itemName(lang, "PROD-01", "Silpancho Clásico")}</h3>
-          <div className="adm-legend">
-            <span>
-              <i />
-              {t("actual")}
-            </span>
-            <span>
-              <i />
-              {t("trained")}
-            </span>
-          </div>
-          <ResponsiveContainer
-            initialDimension={{ width: 340, height: 150 }}
-            minWidth={0}
-            width="100%"
-            height={150}
-          >
-            <LineChart
-              data={data.points
-                .filter((p) => p.product === "Silpancho Clásico")
-                .map((p) => ({ ...p, day: p.dayIndex + 1 }))}
-              margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
-            >
-              <CartesianGrid
-                vertical={false}
-                strokeDasharray="3 4"
-                stroke="#deded5"
-              />
-              <XAxis dataKey="day" name={t("day")} tick={{ fontSize: 11 }} />
-              <YAxis width={32} tick={{ fontSize: 11 }} />
-              <Tooltip labelFormatter={(v) => t("day") + " " + v} />
-              <Line
-                name={t("actual")}
-                dataKey="actual"
-                stroke="#a8751b"
-                dot={false}
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-              <Line
-                name={t("trained")}
-                dataKey="predicted"
-                stroke="#265f47"
-                dot={false}
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-          <p className="adm-note">{t("syntheticNote")}</p>
-        </>
-      ) : (
-        <button className="adm-btn" onClick={() => setData(evaluateLab())}>
-          <Play />
-          {t("run")}
-        </button>
-      )}
-    </Section>
-  );
-}
-type Decision = "Aprobada" | "Rechazada";
-type Review = (id: number, decision: Decision) => void;
-function Proposal({
-  r,
-  data,
+type Tab = "plan" | "assumptions" | "comparison" | "usage";
+type Review = {
+  id?: number;
+  module: Module;
+  decision: Decision;
+  detail: string;
+  help: string;
+  payload?: PlanRecommendation;
+};
+const traditional = {
+  demand: "repeat",
+  purchases: "minimum",
+  prices: "passThrough",
+  anomalies: "tenPercent",
+} as const;
+const assumptions = {
+  demand: "assumptionsDemand",
+  purchases: "assumptionsPurchases",
+  prices: "assumptionsPrices",
+  anomalies: "assumptionsAnomalies",
+} as const;
+const moduleName = {
+  demanda: "demand",
+  compras: "purchases",
+  precios: "prices",
+  anomalías: "anomalies",
+} as const;
+const tabs: Tab[] = ["plan", "assumptions", "comparison", "usage"];
+
+function DecisionForm({
+  review,
   lang,
-  onReview,
-  offline,
-  onSave,
-}: {
-  r?: Recommendation;
-  data: Recommendation["data"];
-  lang: Language;
-  onReview: Review;
-  offline: boolean;
-  onSave?: () => void;
+  actions,
+  onClose,
+}: Pick<PageProps, "lang" | "actions"> & {
+  review: Review;
+  onClose: () => void;
 }) {
   const t = translator(lang),
-    lines = data.items.filter((i) => i.recommended || i.traditional);
+    text = planText(lang);
+  const savedId = useRef(review.id);
+  const approve = review.decision === "Aprobada";
   return (
-    <Section
-      title={r ? t("proposal") + " #" + r.id : t("localProposal")}
-      subtitle={
-        dateLabel(lang, data.businessDay) +
-        " · " +
-        t("horizon") +
-        " " +
-        data.horizon
+    <Modal
+      lang={lang}
+      title={t(approve ? "approve" : "reject") + " · " + text(review.module)}
+      help={review.help}
+      onClose={onClose}
+      submitLabel={
+        review.module === "purchases" && approve
+          ? t("approveGo")
+          : t(approve ? "approve" : "reject")
       }
-      tools={
-        <span className="adm-chip is-green">
-          {r ? term(lang, r.status) : t("draftStatus")}
-        </span>
-      }
+      onSubmit={async (form) => {
+        if (!savedId.current && review.payload)
+          savedId.current = (await actions.guardarDecision(review.payload)).id;
+        const id = savedId.current;
+        if (!id) throw new Error(t("failure"));
+        const reason = String(form.get("reason"));
+        if (approve && review.module === "prices")
+          await actions.cambiarPrecioVenta({ id, reason });
+        else
+          await actions.revisarRecomendacion({
+            id,
+            decision: review.decision,
+            reason,
+          });
+      }}
     >
-      <p className="adm-info">
-        <TriangleAlert size={18} />
-        {t(data.forecast.days < 14 ? "risk" : "regularRisk")}
+      <p>
+        <b>{review.detail}</b>
       </p>
-      {lines.length ? (
-        <DataTable
-          label={t("proposal")}
-          columns={[
-            t("ingredient"),
-            t("onHand"),
-            t("incoming"),
-            t("minRule"),
-            t("suggested"),
-            t("estimate"),
-          ]}
-        >
-          {lines.map((i) => (
-            <tr key={i.id}>
-              <th scope="row">
-                {itemName(lang, i.id, i.name)}
-                <details className="adm-explanation">
-                  <summary>{t("explain")}</summary>
-                  <p>
-                    {t("demand")} {quantity(lang, i.demand, i.unit)} +{" "}
-                    {t("reserve")} {number(lang, i.minStock)} − {t("onHand")}{" "}
-                    {number(lang, i.stock)} − {t("incoming")}{" "}
-                    {number(lang, i.incoming)}
-                  </p>
-                  {i.priceChange > 0.01 && (
-                    <p>
-                      {t("impact")} +{pct(lang, i.priceChange)}
-                    </p>
-                  )}
-                </details>
-              </th>
-              <td>{quantity(lang, i.stock, i.unit)}</td>
-              <td>{quantity(lang, i.incoming, i.unit)}</td>
-              <td>{quantity(lang, i.traditional, i.unit)}</td>
-              <td>
-                <strong>{quantity(lang, i.recommended, i.unit)}</strong>
-                <small>{term(lang, i.urgency)}</small>
-              </td>
-              <td>{cash(lang, i.estimatedCost)}</td>
-            </tr>
-          ))}
-        </DataTable>
-      ) : (
-        <Empty>{t("noBuy")}</Empty>
-      )}
-      <div className="adm-proposal-foot">
-        <div>
-          <small>{t("estimate")}</small>
-          <strong>{cash(lang, data.total)}</strong>
-        </div>
-        {!r ? (
-          <div>
-            <p>{t("draftHelp")}</p>
-            <button
-              className="adm-btn adm-primary"
-              disabled={offline || !onSave}
-              onClick={onSave}
-            >
-              {t("saveProposal")}
-            </button>
-          </div>
-        ) : r.status === "Pendiente" ? (
-          <div className="adm-buttons">
-            <button
-              className="adm-btn"
-              disabled={offline}
-              onClick={() => onReview(r.id, "Rechazada")}
-            >
-              <X />
-              {t("reject")}
-            </button>
-            <button
-              className="adm-btn adm-primary"
-              disabled={offline || !data.items.some((i) => i.recommended > 0)}
-              onClick={() => onReview(r.id, "Aprobada")}
-            >
-              <Check />
-              {t("approve")}
-            </button>
-          </div>
-        ) : (
-          <span>{r.reviewNote}</span>
-        )}
-      </div>
-      <details className="adm-detail">
-        <summary>{t("how")}</summary>
-        <p>{t("method")}</p>
-        <p>
-          {t("takeawayShare")} · {pct(lang, data.takeawayShare)}
-        </p>
-      </details>
-    </Section>
+      <ReasonField lang={lang} />
+    </Modal>
   );
 }
-type Draft = { version: number; proposal: ReturnType<typeof recommend> };
-const draftKey = "valle-purchase-preview";
-function readDraft(state: PageProps["state"]): Draft | null {
-  try {
-    const record = JSON.parse(sessionStorage.getItem(draftKey) || "null");
-    if (
-      record?.version === state.version &&
-      record.day === state.businessDay &&
-      Number.isInteger(record.horizon)
-    ) {
-      return {
-        version: state.version,
-        proposal: recommend(state, record.horizon),
-      };
-    }
-  } catch {
-    /* Storage may be unavailable in private browsing. */
-  }
-  return null;
-}
-function PurchasePlanning({ state, lang, actions, offline }: PageProps) {
-  const t = translator(lang),
-    { saved } = useAdminStatus();
-  const [draft, setDraft] = useState<Draft | null>(() => readDraft(state));
-  const [horizon, setHorizon] = useState(draft?.proposal.horizon ?? 1);
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
-  const [review, setReview] = useState<{
-    id: number;
-    decision: Decision;
-  } | null>(null);
-  const onReview: Review = (id, decision) => setReview({ id, decision });
-  const purchases = state.recommendations.filter(
-    (row) => row.type === "compras",
-  );
-  const proposal = purchases[0];
-  const history = draft ? purchases : purchases.slice(1);
-  const prediction = useMemo(() => forecast(state), [state]);
-  function keepDraft(next: Draft | null) {
-    setDraft(next);
-    try {
-      if (next)
-        sessionStorage.setItem(
-          draftKey,
-          JSON.stringify({
-            version: next.version,
-            day: next.proposal.businessDay,
-            horizon: next.proposal.horizon,
-          }),
-        );
-      else sessionStorage.removeItem(draftKey);
-    } catch {
-      /* The draft still works in memory. */
-    }
-  }
-  async function saveProposal(next: Draft) {
-    setBusy(true);
-    setError("");
-    try {
-      await actions.guardarRecomendacion({
-        horizon: next.proposal.horizon,
-        proposal: next.proposal,
-        version: next.version,
-      });
-      keepDraft(null);
-      saved();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t("failure"));
-    } finally {
-      setBusy(false);
-    }
-  }
-  function generate() {
-    const next = {
-      version: state.version,
-      proposal: recommend(state, horizon),
-    };
-    setError("");
-    keepDraft(next);
-    if (!offline) void saveProposal(next);
-  }
+function CountForm({
+  state,
+  lang,
+  actions,
+  onClose,
+  onRecorded,
+}: PageProps & { onClose: () => void; onRecorded: (id: number) => void }) {
+  const t = planText(lang),
+    [version] = useState(state.version),
+    [id, setId] = useState("INS-01");
+  const ingredient = state.ingredients.find((i) => i.id === id)!;
   return (
-    <>
-      <section className="adm-model-intro">
-        <span className="adm-model-icon">
-          <Sprout size={38} />
+    <Modal
+      lang={lang}
+      title={t("count")}
+      help={t("countHelp")}
+      submitLabel={t("count")}
+      onClose={onClose}
+      onSubmit={async (form) => {
+        const r = await actions.registrarConteo({
+          ingredientId: id,
+          physical: Number(form.get("quantity")),
+          version,
+        });
+        onRecorded(r.id);
+      }}
+    >
+      <label className="adm-field">
+        {t("ingredient")}
+        <select
+          name="ingredientId"
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+        >
+          {state.ingredients.map((i) => (
+            <option key={i.id} value={i.id}>
+              {itemName(lang, i.id, i.name)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p>
+        {t("book")} · {quantity(lang, ingredient.stock, ingredient.unit)}
+      </p>
+      <label className="adm-field">
+        {t("physical")} (
+        {ingredient.unit === "unid" ? t("units") : ingredient.unit})
+        <input
+          name="quantity"
+          type="number"
+          min="0"
+          max="10000000"
+          step="1"
+          required
+        />
+      </label>
+    </Modal>
+  );
+}
+function ModuleCard({
+  module,
+  lang,
+  headline,
+  caption,
+  rule,
+  detail,
+  onAssumptions,
+  children,
+}: {
+  module: Module;
+  lang: PageProps["lang"];
+  headline: string;
+  caption: string;
+  rule: string;
+  detail: ReactNode;
+  onAssumptions: () => void;
+  children: ReactNode;
+}) {
+  const t = planText(lang),
+    Icon = icons[module];
+  return (
+    <article className="plan-card" data-testid={"ai-card-" + module}>
+      <header>
+        <span className="plan-icon">
+          <Icon size={22} aria-hidden="true" />
         </span>
-        <div>
-          <span className="adm-model-tag">
-            <Leaf size={14} />
-            {t("modelLocal")}
-          </span>
-          <h2>{t("buyModule")}</h2>
-          <p>{t("modelRuleInfo")}</p>
-        </div>
-        <div className="adm-model-controls">
-          <label>
-            {t("horizon")}
-            <select
-              value={horizon}
-              onChange={(e) => setHorizon(Number(e.target.value))}
-            >
-              {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="adm-btn adm-gold"
-            disabled={busy}
-            onClick={generate}
-          >
-            <ClipboardList />
-            {busy ? t("load") : t("generate")}
+        <h2>{t(module)}</h2>
+      </header>
+      <div className="plan-result">
+        <strong data-testid={"ai-headline-" + module}>{headline}</strong>
+        <span>{caption}</span>
+      </div>
+      <p className="plan-rule">
+        <b>{t("traditional")}</b> {t(traditional[module])} {rule}
+      </p>
+      {children}
+      <details className="plan-detail" data-testid={"ai-detail-" + module}>
+        <summary>{t("calculations")}</summary>
+        <div className="plan-detail-body">
+          {detail}
+          <p>
+            <b>{t("assumptions")}</b> · {t(assumptions[module])}
+          </p>
+          <button className="adm-link" onClick={onAssumptions}>
+            {t("sensitivityLink")}
           </button>
         </div>
-      </section>
-      {error && <Notice text={apiMessage(error, lang)} error />}
-      {draft || proposal ? (
-        <Proposal
-          r={draft ? undefined : proposal}
-          data={draft?.proposal ?? proposal.data}
-          lang={lang}
-          onReview={onReview}
-          offline={offline}
-          onSave={draft && !busy ? () => void saveProposal(draft) : undefined}
-        />
-      ) : (
-        <Section title={t("moduleIntro")}>
-          <div className="adm-compare">
-            <div>
-              <ClipboardList />
-              <h3>{t("minRule")}</h3>
-              <p>{t("minRuleInfo")}</p>
-            </div>
-            <div>
-              <BadgeCheck />
-              <h3>{t("modelRule")}</h3>
-              <p>{t("modelRuleInfo")}</p>
-            </div>
-          </div>
-          <p className="adm-info">
-            <Info size={17} />
-            {t("firstProposal")}
-          </p>
-        </Section>
-      )}
-      <div className="adm-two">
-        <ForecastView lang={lang} data={prediction} />
-        <LabView lang={lang} />
-      </div>
-      {history.length > 0 && (
-        <Section title={t("history")}>
-          {history.map((r) => (
-            <div className="adm-list-row" key={r.id}>
-              <span>
-                <strong>
-                  {t("proposal")} #{r.id} · {cash(lang, r.data.total)}
-                </strong>
-                <small>
-                  {dateLabel(lang, r.data.businessDay || r.createdAt)} ·{" "}
-                  {term(lang, r.status)} {r.reviewNote}
-                </small>
-              </span>
-              {r.status === "Pendiente" && (
-                <button
-                  className="adm-btn"
-                  disabled={offline}
-                  onClick={() => onReview(r.id, "Rechazada")}
-                >
-                  {t("reject")}
-                </button>
-              )}
-            </div>
-          ))}
-        </Section>
-      )}
-      {review && (
-        <Modal
-          lang={lang}
-          title={
-            t(review.decision === "Aprobada" ? "approveTitle" : "rejectTitle") +
-            " #" +
-            review.id
-          }
-          help={t(
-            review.decision === "Aprobada" ? "approveInfo" : "rejectInfo",
-          )}
-          submitLabel={t(
-            review.decision === "Aprobada" ? "approveGo" : "reject",
-          )}
-          onClose={() => setReview(null)}
-          onSubmit={async (form) => {
-            await actions.revisarRecomendacion({
-              id: review.id,
-              decision: review.decision,
-              reason: String(form.get("reason")),
-            });
-          }}
-        >
-          <ReasonField lang={lang} />
-        </Modal>
-      )}
-    </>
+      </details>
+    </article>
   );
 }
-// The hub only mounts implemented modules. Future modules can join this registry.
-const intelligenceModules = [{ id: "purchases", Component: PurchasePlanning }];
+function DecisionButtons({
+  module,
+  lang,
+  disabled,
+  onDecide,
+}: {
+  module: Module;
+  lang: PageProps["lang"];
+  disabled: boolean;
+  onDecide: (v: Decision) => void;
+}) {
+  const t = translator(lang),
+    name = planText(lang)(module);
+  return (
+    <div className="adm-buttons plan-decide">
+      {(["Aprobada", "Rechazada"] as const).map((d) => {
+        const approve = d === "Aprobada",
+          text = t(approve ? "approve" : "reject");
+        return (
+          <button
+            className={"adm-btn" + (approve ? " adm-primary" : "")}
+            key={d}
+            aria-label={text + " · " + name}
+            data-testid={
+              "ai-" + (approve ? "approve" : "reject") + "-" + module
+            }
+            disabled={disabled}
+            onClick={() => onDecide(d)}
+          >
+            {approve ? <Check size={16} /> : <X size={16} />} {text}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 export function Intelligence(props: PageProps) {
-  const t = translator(props.lang);
+  const { state, lang, offline } = props,
+    t = planText(lang),
+    legacy = translator(lang);
+  const [tab, setTab] = useState<Tab>("plan");
+  const [review, setReview] = useState<Review | null>(null),
+    [countOpen, setCountOpen] = useState(false);
+  const [productId, setProductId] = useState("PROD-01"),
+    [anomalyId, setAnomalyId] = useState("");
+  const plan = useMemo(() => buildPlan(state), [state]);
+  const values = useMemo(() => headlineValues(plan, state), [plan, state]);
+  const display = headlineDisplay(values, lang);
+  const price = plan.prices.find((p) => p.id === productId) ?? plan.prices[0];
+  const anomaly =
+    plan.anomalies.find((a) => a.id === anomalyId) ??
+    plan.anomalies.find((a) => a.flagged && a.status === "Pendiente") ??
+    plan.anomalies[0];
+  const waste = anomaly?.wasteId ?? undefined;
+  const classic = plan.demand.products.find((p) => p.id === "PROD-01"),
+    beef = plan.purchases.items.find((i) => i.id === "INS-01");
+  const records = state.recommendations.filter(
+    (r) => r.businessDay === state.businessDay,
+  );
+  const labelAnomaly = (a: (typeof plan.anomalies)[number]) => {
+    const i = state.ingredients.find((i) => i.id === a.ingredientId)!;
+    return (
+      itemName(lang, i.id, i.name) +
+      " · " +
+      t(a.kind === "count" ? "counted" : "waste") +
+      " · " +
+      quantity(lang, a.difference, i.unit) +
+      (a.countId ? " #" + a.countId : "")
+    );
+  };
+  function decide(module: Exclude<Module, "purchases">, decision: Decision) {
+    let payload: PlanRecommendation, detail: string, help: PlanWord;
+    if (module === "prices" && price) {
+      payload = {
+        type: "precios",
+        version: state.version,
+        productId: price.id,
+        newPrice: price.recommended.price,
+        analysis: price,
+      };
+      detail =
+        itemName(lang, price.id, price.name) +
+        " · " +
+        cash(lang, price.currentPrice) +
+        " → " +
+        cash(lang, price.recommended.price);
+      help = "priceReview";
+    } else if (module === "anomalies" && anomaly) {
+      payload = {
+        type: "anomalías",
+        version: state.version,
+        ...(anomaly.countId
+          ? { countId: anomaly.countId }
+          : { wasteId: waste }),
+        analysis: anomaly,
+      };
+      detail = labelAnomaly(anomaly);
+      help = anomaly.kind === "count" ? "adjustReview" : "wasteReview";
+    } else if (module === "demand") {
+      payload = {
+        type: "demanda",
+        version: state.version,
+        analysis: plan.demand,
+      };
+      detail = t("nextClassic") + " · " + display.demand;
+      help = "demandReview";
+    } else return;
+    setReview({
+      module,
+      decision,
+      payload,
+      detail,
+      help: decision === "Rechazada" ? legacy("rejectInfo") : t(help),
+    });
+  }
+  const edit = () => setTab("assumptions");
   return (
     <>
-      <Heading title={t("intelligence")} description={t("intelligenceIntro")} />
-      {intelligenceModules.map(({ id, Component }) => (
-        <Component key={id} {...props} />
-      ))}
+      <Heading title={t("plan")} description={t("intro")} />
+      <nav className="adm-tabs plan-tabs" aria-label={t("tabLabel")}>
+        {tabs.map((v) => (
+          <button
+            className={tab === v ? "selected" : ""}
+            aria-current={tab === v ? "page" : undefined}
+            key={v}
+            data-testid={"ai-tab-" + v}
+            onClick={() => setTab(v)}
+          >
+            {t(v)}
+          </button>
+        ))}
+      </nav>
+      {tab === "assumptions" && <Assumptions {...props} plan={plan} />}
+      {tab === "comparison" && <PlanEvidence lang={lang} />}
+      {tab === "usage" && (
+        <UsageLog state={state} lang={lang} offline={offline} />
+      )}
+      {tab === "plan" && (
+        <div className="plan-day" data-testid="plan-day">
+          <Copilot
+            state={state}
+            lang={lang}
+            offline={offline}
+            headlines={values}
+          />
+          <p className="plan-cutoff">
+            {t("asOf")} · {dateLabel(lang, plan.asOf)} ·{" "}
+            {dateLabel(lang, plan.asOf, true)} ({t("cutoffHelp")})
+          </p>
+          <div className="plan-cards">
+            <ModuleCard
+              module="demand"
+              lang={lang}
+              headline={display.demand}
+              caption={t(labels.demand)}
+              rule={
+                classic
+                  ? number(lang, classic.baselineNext) + " " + t("units") + "."
+                  : ""
+              }
+              detail={<DemandDetails plan={plan} lang={lang} />}
+              onAssumptions={edit}
+            >
+              <DecisionButtons
+                module="demand"
+                lang={lang}
+                disabled={offline}
+                onDecide={(d) => decide("demand", d)}
+              />
+            </ModuleCard>
+            <ModuleCard
+              module="purchases"
+              lang={lang}
+              headline={display.purchases}
+              caption={t(labels.purchases)}
+              rule={
+                beef ? quantity(lang, beef.traditional, beef.unit) + "." : ""
+              }
+              detail={<PurchaseDetails data={plan.purchases} lang={lang} />}
+              onAssumptions={edit}
+            >
+              <PurchaseReview
+                {...props}
+                plan={plan}
+                onReview={(id, decision) =>
+                  setReview({
+                    id,
+                    module: "purchases",
+                    decision,
+                    detail: legacy("proposal") + " #" + id,
+                    help: legacy(
+                      decision === "Aprobada" ? "approveInfo" : "rejectInfo",
+                    ),
+                  })
+                }
+              />
+            </ModuleCard>
+            <ModuleCard
+              module="prices"
+              lang={lang}
+              headline={
+                price ? cash(lang, price.recommended.price) : display.prices
+              }
+              caption={
+                price
+                  ? itemName(lang, price.id, price.name)
+                  : t("priceUnchanged")
+              }
+              rule={price ? cash(lang, price.traditional.price) + "." : ""}
+              detail={<PriceDetails row={price} lang={lang} />}
+              onAssumptions={edit}
+            >
+              {price && (
+                <label className="plan-select">
+                  {t("productReview")}
+                  <select
+                    value={price.id}
+                    data-testid="ai-price-product"
+                    onChange={(e) => setProductId(e.target.value)}
+                  >
+                    {plan.prices.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {itemName(lang, p.id, p.name)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <DecisionButtons
+                module="prices"
+                lang={lang}
+                disabled={offline || !price}
+                onDecide={(d) => decide("prices", d)}
+              />
+            </ModuleCard>
+            <ModuleCard
+              module="anomalies"
+              lang={lang}
+              headline={display.anomalies}
+              caption={t(labels.anomalies)}
+              rule={
+                anomaly
+                  ? t("ruleAlert") +
+                    " · " +
+                    t(anomaly.traditional ? "yes" : "no") +
+                    "."
+                  : ""
+              }
+              detail={
+                <AnomalyDetails row={anomaly} lang={lang} state={state} />
+              }
+              onAssumptions={edit}
+            >
+              <button
+                className="adm-btn"
+                data-testid="ai-register-count"
+                disabled={offline}
+                onClick={() => setCountOpen(true)}
+              >
+                <Plus size={16} />
+                {t("count")}
+              </button>
+              {anomaly ? (
+                <label className="plan-select">
+                  {t("countPick")}
+                  <select
+                    value={anomaly.id}
+                    onChange={(e) => setAnomalyId(e.target.value)}
+                  >
+                    {plan.anomalies.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {labelAnomaly(a)}
+                      </option>
+                    ))}
+                  </select>
+                  <small>
+                    {t(anomaly.flagged ? "flagged" : "normal")} ·{" "}
+                    {cash(lang, anomaly.amountBs)}
+                  </small>
+                </label>
+              ) : (
+                <p>{t("noCounts")}</p>
+              )}
+              <DecisionButtons
+                module="anomalies"
+                lang={lang}
+                disabled={
+                  offline ||
+                  !anomaly ||
+                  (anomaly.kind === "count"
+                    ? anomaly.status !== "Pendiente"
+                    : !waste)
+                }
+                onDecide={(d) => decide("anomalies", d)}
+              />
+            </ModuleCard>
+          </div>
+          {records.length > 0 && (
+            <Section title={t("log")}>
+              <DataTable
+                label={t("log")}
+                columns={[t("model"), t("status"), legacy("reason"), t("date")]}
+              >
+                {records.map((r) => (
+                  <tr key={r.id}>
+                    <th scope="row">
+                      {t(moduleName[r.type])} #{r.id}
+                    </th>
+                    <td>
+                      {term(lang, r.status)}
+                      {r.status === "Pendiente" && (
+                        <button
+                          className="adm-link"
+                          aria-label={legacy("reject") + " #" + r.id}
+                          disabled={offline}
+                          onClick={() =>
+                            setReview({
+                              id: r.id,
+                              module: moduleName[r.type],
+                              decision: "Rechazada",
+                              detail: legacy("proposal") + " #" + r.id,
+                              help: legacy("rejectInfo"),
+                            })
+                          }
+                        >
+                          {legacy("reject")}
+                        </button>
+                      )}
+                    </td>
+                    <td className="plan-prose">{r.reviewNote ?? "—"}</td>
+                    <td>{dateLabel(lang, r.createdAt, true)}</td>
+                  </tr>
+                ))}
+              </DataTable>
+            </Section>
+          )}
+          {Boolean(state.salePrices?.length) && (
+            <Section title={t("saleLog")}>
+              <DataTable
+                label={t("saleLog")}
+                columns={[t("product"), t("before"), t("next"), t("date")]}
+              >
+                {state.salePrices.map((p) => (
+                  <tr key={p.id}>
+                    <th scope="row">
+                      {itemName(
+                        lang,
+                        p.productId,
+                        state.products.find((x) => x.id === p.productId)
+                          ?.name ?? p.productId,
+                      )}
+                    </th>
+                    <td>{cash(lang, p.oldPrice)}</td>
+                    <td>{cash(lang, p.newPrice)}</td>
+                    <td>
+                      {dateLabel(lang, p.createdAt)} ·{" "}
+                      {dateLabel(lang, p.createdAt, true)}
+                    </td>
+                  </tr>
+                ))}
+              </DataTable>
+            </Section>
+          )}
+        </div>
+      )}
+      {review && (
+        <DecisionForm
+          review={review}
+          lang={lang}
+          actions={props.actions}
+          onClose={() => setReview(null)}
+        />
+      )}
+      {countOpen && (
+        <CountForm
+          {...props}
+          onClose={() => setCountOpen(false)}
+          onRecorded={(id) => setAnomalyId("count-" + id)}
+        />
+      )}
     </>
   );
 }

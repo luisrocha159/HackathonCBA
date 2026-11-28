@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, Circle, Maximize2, Minimize2, TrendingUp } from "lucide-react";
+import { CommandPlan } from "./admin/PlanHeadlines";
 import { Admin } from "./admin";
 import { Cash, Kitchen } from "./operations";
 import { messages } from "./messages";
@@ -85,6 +86,7 @@ export function Command(props: OperationProps) {
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
+      <CommandPlan state={state} lang={lang} />
       <div className="cmd-grid">
         <article>
           <Cash {...props} compact />
