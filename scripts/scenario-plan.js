@@ -27,20 +27,32 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
         numbers.format(row.traditional),
       );
   }
-  await capture(admin, "ia-vs-tradicional");
   await admin.getByTestId("ai-tab-assumptions").click();
   await admin.getByTestId("ai-assumption-base.PROD-01").click();
   const simulation = admin.getByRole("dialog");
   await simulation.getByTestId("ai-assumption-value").fill("20");
   await expect(simulation.getByRole("table")).toBeVisible();
-  await capture(admin, "supuestos");
   await admin.keyboard.press("Escape");
   await admin.getByTestId("ai-tab-plan").click();
   const before = await readState();
   assert.equal(before.summary.sales, 504);
   const priceText = await admin.getByTestId("ai-headline-prices").innerText();
   const newPrice = Number(priceText.match(/([\d.]+),\d+/)?.[1]);
-  assert.ok(newPrice > 28);
+  assert.equal(newPrice, 30);
+  const cap = admin.getByTestId("ai-price-cap");
+  await expect(cap).toContainText("Bs 48,00");
+  await capture(admin, "precios", admin.getByTestId("ai-card-prices"));
+  await admin.getByTestId("ai-tab-impact").click();
+  await expect(admin.getByTestId("ai-impact-total")).toBeVisible();
+  await expect(admin.getByTestId("ai-impact-inventory")).toContainText("7,84");
+  await expect(admin.getByTestId("ai-impact-pilot")).toBeVisible();
+  await capture(admin, "impacto");
+  await admin.getByTestId("ai-tab-usage").click();
+  const cost = admin.getByTestId("operating-cost");
+  await expect(cost.getByRole("table").locator("tbody tr")).toHaveCount(2);
+  await cost.locator("summary").click();
+  await capture(admin, "costo-de-operar", cost.locator(".."));
+  await admin.getByTestId("ai-tab-plan").click();
   await admin.getByTestId("ai-approve-prices").click();
   async function confirm(reason) {
     const d = admin.getByRole("dialog");
@@ -64,7 +76,6 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
     await detail.locator("summary").click();
   await expect(row).toContainText("140");
   await row.scrollIntoViewIfNeeded();
-  await capture(admin, "anomalia");
   const counted = await readState();
   assert.equal(counted.ingredients[0].stock, 440);
   assert.equal(counted.counts[0].difference, -140);
@@ -92,9 +103,8 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
       "Cifras verificadas",
       { timeout: 45000 },
     );
+    await capture(admin, "plan-del-dia");
   }
-  await admin.evaluate(() => window.scrollTo(0, 0));
-  await capture(admin, "plan-del-dia");
   await cash.getByTestId("cash-new").click();
   await cash.getByTestId("add-PROD-01").click();
   await expect(cash.getByTestId("cart-total")).toContainText(

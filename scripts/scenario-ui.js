@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../docs/evidence/fase3/", import.meta.url);
+const evidence = new URL("../docs/evidence/fase4/", import.meta.url);
 const api = await apiStation("admin");
 const app = await preview({
   configFile: "web/vite.config.ts",
@@ -19,14 +19,14 @@ const errors = [],
   signals = new Map();
 const supabaseHost = new URL(process.env.VITE_SUPABASE_URL).host;
 let browser, disconnected;
-async function capture(page, name) {
+async function capture(page, name, target) {
+  const path = new URL(name + ".png", evidence).pathname;
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({
-    path: new URL(name + ".png", evidence).pathname,
-    fullPage: ["centro-de-mando", "plan-del-dia", "ia-vs-tradicional"].includes(
-      name,
-    ),
-  });
+  if (target) await target.screenshot({ path });
+  else {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path, fullPage: true });
+  }
 }
 async function station(role, pin) {
   const context = await browser.newContext({
@@ -167,7 +167,6 @@ async function online() {
   await expect(admin.getByTestId("admin-sales")).toHaveText("Bs 504,00");
   await expect(admin.locator(".cmd-grid")).toContainText("−4,6 pp");
   await expect(admin.getByTestId("ai-command-strip")).toBeVisible();
-  await capture(admin, "centro-de-mando");
   await admin.goto(origin + "/#inventory");
   for (const [id, balance] of [
     ["01", "440 g"],
