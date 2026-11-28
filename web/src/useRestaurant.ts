@@ -240,6 +240,7 @@ export function useRestaurant() {
       guardarRecomendacion: bind(onlineWrites.guardarRecomendacion),
       guardarDecision: bind(onlineWrites.guardarDecision),
       editarSupuesto: bind(onlineWrites.editarSupuesto),
+      registrarTiempoPedido: bind(onlineWrites.registrarTiempoPedido),
       registrarConteo: bind(onlineWrites.registrarConteo),
       cambiarPrecioVenta: bind(onlineWrites.cambiarPrecioVenta),
       revisarRecomendacion: bind(onlineWrites.revisarRecomendacion),

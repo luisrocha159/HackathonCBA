@@ -114,6 +114,8 @@ export const editarSupuesto = (payload: {
   value: number;
   version: number;
 }) => rpc<AdminReceipt>("editar_supuesto", payload);
+export const registrarTiempoPedido = (payload: { seconds: number }) =>
+  rpc<{ seconds: number; recordedAt: string }>("registrar_tiempo_pedido", payload);
 export const registrarConteo = (payload: {
   ingredientId: string;
   physical: number;
@@ -146,6 +148,7 @@ export const onlineWrites = {
   guardarDecision,
   editarSupuesto,
   registrarConteo,
+  registrarTiempoPedido,
   cambiarPrecioVenta,
   revisarRecomendacion,
   cerrarJornada,

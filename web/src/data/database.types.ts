@@ -112,18 +112,24 @@ export type Database = {
         Row: {
           id: number
           jornada: string
+          piloto_medido_en: string | null
+          piloto_segundos: number | null
           siguiente_pedido: number
           zona: string
         }
         Insert: {
           id: number
           jornada: string
+          piloto_medido_en?: string | null
+          piloto_segundos?: number | null
           siguiente_pedido: number
           zona?: string
         }
         Update: {
           id?: number
           jornada?: string
+          piloto_medido_en?: string | null
+          piloto_segundos?: number | null
           siguiente_pedido?: number
           zona?: string
         }
@@ -692,6 +698,7 @@ export type Database = {
           creado_en: string
           finalizado_en: string | null
           id: string
+          intentos: Json
           latencia_ms: number | null
           modelo: string | null
           tokens_entrada: number | null
@@ -704,6 +711,7 @@ export type Database = {
           creado_en?: string
           finalizado_en?: string | null
           id?: string
+          intentos?: Json
           latencia_ms?: number | null
           modelo?: string | null
           tokens_entrada?: number | null
@@ -716,6 +724,7 @@ export type Database = {
           creado_en?: string
           finalizado_en?: string | null
           id?: string
+          intentos?: Json
           latencia_ms?: number | null
           modelo?: string | null
           tokens_entrada?: number | null
@@ -749,6 +758,7 @@ export type Database = {
       recibir_compra: { Args: { payload: Json }; Returns: Json }
       registrar_conteo: { Args: { payload: Json }; Returns: Json }
       registrar_merma: { Args: { payload: Json }; Returns: Json }
+      registrar_tiempo_pedido: { Args: { payload: Json }; Returns: Json }
       reservar_consulta_copiloto: { Args: never; Returns: Json }
       restaurar_escenario: { Args: { payload: Json }; Returns: Json }
       revisar_recomendacion: { Args: { payload: Json }; Returns: Json }

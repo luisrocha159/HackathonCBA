@@ -175,6 +175,17 @@ export interface CopilotUsage {
   cost: number | null;
   latencyMs: number | null;
   validation: string;
+  attempts?: {
+    requestedModel: string;
+    model: string | null;
+    reason: string;
+    finishReason: string | null;
+    cost: number | null;
+    latencyMs: number;
+    inputTokens: number | null;
+    outputTokens: number | null;
+    status: number | null;
+  }[];
 }
 export interface PurchaseLine {
   ingredientId: string;
@@ -250,6 +261,7 @@ export interface State {
     createdAt: string;
   }[];
   copilotUsage: CopilotUsage[];
+  orderTimePilot?: { seconds: number; recordedAt: string } | null;
   audit: {
     id: number;
     action: string;

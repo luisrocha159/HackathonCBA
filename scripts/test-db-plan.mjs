@@ -12,13 +12,13 @@ export async function planPermissions({ anonymous, admin, cash, cook, bar }) {
       id: "00000000-0000-0000-0000-000000000000", validation: "falso",
     }), /42501/);
     if (client === admin) continue;
-    for (const name of ["editar_supuesto", "registrar_conteo", "cambiar_precio_venta",
+    for (const name of ["registrar_tiempo_pedido", "editar_supuesto", "registrar_conteo", "cambiar_precio_venta",
       "guardar_recomendacion", "revisar_recomendacion", "reservar_consulta_copiloto"]) {
       await assert.rejects(rpc(client, name, name === "reservar_consulta_copiloto" ? undefined : {}), /42501/);
     }
     if (client === anonymous) continue;
     const s = await state(client);
-    for (const key of ["assumptions", "counts", "salePrices", "copilotUsage", "closedDays"])
+    for (const key of ["assumptions", "counts", "salePrices", "copilotUsage", "closedDays", "orderTimePilot"])
       assert.equal(s[key], undefined, key);
     assert.ok(s.products.every((p) => !Object.hasOwn(p, "originalPrice")));
   }
@@ -47,6 +47,12 @@ export async function planDecisions(admin, cash) {
   assert.deepEqual(before.closedDays, ["2026-11-27"]);
   assert.equal(before.summary.sales, 504);
   assert.equal(before.ingredients[0].stock, 440);
+  assert.equal(before.orderTimePilot, null);
+  await assert.rejects(rpc(admin, "registrar_tiempo_pedido", { seconds: 0 }));
+  const pilot = await rpc(admin, "registrar_tiempo_pedido", { seconds: 48.5 });
+  const measuredTime = (await latest()).orderTimePilot;
+  assert.equal(measuredTime.seconds, 48.5);
+  assert.equal(Date.parse(measuredTime.recordedAt), Date.parse(pilot.recordedAt));
   await edit("weekend", 1.5);
   assert.equal((await latest()).assumptions.find((s) => s.key === "weekend").value, 1.5);
   await assert.rejects(edit("elasticityLow", 0));

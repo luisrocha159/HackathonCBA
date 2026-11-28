@@ -318,4 +318,5 @@ try {
   assert.equal(restored.products[0].price, 28);
   assert.deepEqual(restored.counts, []);
   assert.deepEqual(restored.salePrices, []);
+  assert.equal(restored.orderTimePilot, null);
 }
