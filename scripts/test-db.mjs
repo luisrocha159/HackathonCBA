@@ -1,5 +1,6 @@
 // Pruebas de integración con sesiones reales. El finally restaura la jornada oficial.
 import assert from "node:assert/strict";
+import { planDecisions, planPermissions } from "./test-db-plan.mjs";
 import { publicClient, station, rpc, reset, state } from "./test-client.mjs";
 import { recommend } from "../web/src/ai/purchases.ts";
 
@@ -297,6 +298,9 @@ try {
   await reset(admin);
   await official();
   await permissions();
+  await planPermissions({ anonymous, admin, cash, cook, bar });
+  await planDecisions(admin, cash);
+  console.log("Supuestos, revisión única y permisos del plan: OK");
   console.log("Escenario oficial, valores exactos y permisos: OK");
   await reset(admin);
   await race();
@@ -309,5 +313,9 @@ try {
   console.log("Recepción única y propuesta desactualizada: OK");
 } finally {
   await reset(admin);
-  assert.equal((await state(admin)).summary.orders, 0);
+  const restored = await state(admin);
+  assert.equal(restored.summary.orders, 0);
+  assert.equal(restored.products[0].price, 28);
+  assert.deepEqual(restored.counts, []);
+  assert.deepEqual(restored.salePrices, []);
 }
