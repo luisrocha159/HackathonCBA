@@ -194,7 +194,7 @@ const settingsGroups = [
   "prices",
   "anomalies",
   "impact",
-  "chefcitoUsage",
+  "chefcitoQueries",
 ] as const;
 type SettingsGroup = (typeof settingsGroups)[number];
 
@@ -209,7 +209,7 @@ function settingsGroup(key: string): SettingsGroup {
     ["tolerance", "madMultiplier", "inventoryEventsPerMonth"].includes(prefix)
   )
     return "anomalies";
-  return prefix === "queriesPerDay" ? "chefcitoUsage" : "impact";
+  return prefix === "queriesPerDay" ? "chefcitoQueries" : "impact";
 }
 
 const searchable = (value: string) =>

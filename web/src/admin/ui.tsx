@@ -96,6 +96,7 @@ export function Modal({
   children,
   danger = false,
   submitDisabled = false,
+  notifySaved = true,
 }: {
   title: string;
   help: string;
@@ -106,6 +107,7 @@ export function Modal({
   children?: ReactNode;
   danger?: boolean;
   submitDisabled?: boolean;
+  notifySaved?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { offline, saved } = useAdminStatus();
@@ -127,7 +129,7 @@ export function Modal({
     setError("");
     try {
       await onSubmit(data);
-      saved();
+      if (notifySaved) saved();
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : t("failure"));

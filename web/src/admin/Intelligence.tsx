@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Check, Plus, X } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Plus, X } from "lucide-react";
 import { buildPlan } from "../ai/plan";
 import { Copilot } from "../copilot/Copilot";
 import type { PlanRecommendation } from "../data/api";
@@ -23,7 +23,6 @@ import {
   PriceDetails,
   PurchaseDetails,
 } from "./PlanDetails";
-import { PlanEvidence, UsageLog } from "./PlanEvidence";
 import {
   headlineDisplay,
   headlineValues,
@@ -36,7 +35,6 @@ import type { PageProps } from "./settings";
 import { DataTable, Heading, Modal, ReasonField, Section } from "./ui";
 import "./plan.css";
 
-type Tab = "plan" | "assumptions" | "comparison" | "impact" | "usage";
 type Review = {
   id?: number;
   module: Module;
@@ -44,6 +42,7 @@ type Review = {
   detail: string;
   help: string;
   payload?: PlanRecommendation;
+  priceChanged?: boolean;
 };
 const traditional = {
   demand: "repeat",
@@ -63,21 +62,32 @@ const moduleName = {
   precios: "prices",
   anomalías: "anomalies",
 } as const;
-const tabs: Tab[] = ["plan", "assumptions", "comparison", "impact", "usage"];
+const tabs = ["plan", "assumptions", "impact"] as const;
+type Tab = (typeof tabs)[number];
 
 const tabLabels = {
   plan: "plan",
   assumptions: "businessSettings",
-  comparison: "comparison",
   impact: "impact",
-  usage: "chefcitoUsage",
 } as const;
 const tabDescriptions = {
   plan: "tabToday",
   assumptions: "tabSettings",
-  comparison: "tabCompare",
   impact: "tabSavings",
-  usage: "tabUsage",
+} as const;
+
+const confirmationMessages = {
+  demand: "preparationApproved",
+  purchases: "purchaseCreated",
+  prices: "priceApproved",
+  anomalies: "differenceRecorded",
+} as const satisfies Record<Module, PlanWord>;
+
+const confirmationLinks = {
+  demand: null,
+  purchases: { href: "#inventory/purchases", label: "viewPurchases" },
+  prices: { href: "#costs", label: "viewCosts" },
+  anomalies: { href: "#inventory/moves", label: "viewMovements" },
 } as const;
 
 function DecisionForm({
@@ -85,14 +95,21 @@ function DecisionForm({
   lang,
   actions,
   onClose,
+  onConfirmed,
 }: Pick<PageProps, "lang" | "actions"> & {
   review: Review;
   onClose: () => void;
+  onConfirmed: (module: Module) => void;
 }) {
   const t = translator(lang),
     text = planText(lang);
   const savedId = useRef(review.id);
   const approve = review.decision === "Aprobada";
+  const showsConfirmation =
+    approve &&
+    (review.module === "demand" ||
+      review.module === "purchases" ||
+      review.priceChanged === true);
   return (
     <Modal
       lang={lang}
@@ -100,6 +117,7 @@ function DecisionForm({
       help={review.help}
       danger={!approve}
       onClose={onClose}
+      notifySaved={!showsConfirmation}
       submitLabel={
         review.module === "purchases" && approve
           ? t("approveGo")
@@ -119,6 +137,7 @@ function DecisionForm({
             decision: review.decision,
             reason,
           });
+        if (showsConfirmation) onConfirmed(review.module);
       }}
     >
       <p>
@@ -146,6 +165,7 @@ function CountForm({
       help={t("countHelp")}
       submitLabel={t("count")}
       onClose={onClose}
+      notifySaved={false}
       onSubmit={async (form) => {
         const r = await actions.registrarConteo({
           ingredientId: id,
@@ -256,26 +276,27 @@ function ModuleCard({
   lang,
   headline,
   why,
-  comparison,
+  baseline,
+  confirmed,
   note,
   status,
   detail,
-  onAssumptions,
   children,
 }: {
   module: Module;
   lang: PageProps["lang"];
   headline: string;
   why: string;
-  comparison: string;
+  baseline: string;
+  confirmed: boolean;
   note?: ReactNode;
   status: string;
   detail: ReactNode;
-  onAssumptions: () => void;
   children: ReactNode;
 }) {
   const t = planText(lang),
     Icon = icons[module];
+  const link = confirmationLinks[module];
   const tone =
     status === "Aprobada"
       ? " is-green"
@@ -295,20 +316,13 @@ function ModuleCard({
         </span>
         <h2>{t(questions[module])}</h2>
       </header>
-      <dl className="plan-choice">
-        <div>
-          <dt>{t("planAdvice")}</dt>
-          <dd>
-            <strong data-testid={"ai-headline-" + module}>{headline}</strong>
-          </dd>
-        </div>
-        <div>
-          <dt>{t("usualRule")}</dt>
-          <dd>
-            <strong>{comparison}</strong>
-          </dd>
-        </div>
-      </dl>
+      <div className="plan-result plan-recommendation">
+        <span>{t("planAdvice")}</span>
+        <strong data-testid={"ai-headline-" + module}>{headline}</strong>
+      </div>
+      <p className="plan-rule" data-testid="ai-usual-rule">
+        {t("usualRule")} <strong>{baseline}</strong>
+      </p>
       <p className="plan-why">{why}</p>
       {note}
       <div className="plan-actions">
@@ -317,19 +331,33 @@ function ModuleCard({
         </span>
         {children}
       </div>
+      <div
+        className={"plan-action-status" + (confirmed ? " adm-notice" : "")}
+        data-testid={confirmed ? "ai-action-confirmation" : undefined}
+        role="status"
+      >
+        {confirmed && (
+          <>
+            <span>
+              <CheckCircle2 size={17} aria-hidden="true" />
+              {t(confirmationMessages[module])}
+            </span>
+            {link && (
+              <a className="ui-button ui-text" href={link.href}>
+                {t(link.label)} <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            )}
+          </>
+        )}
+      </div>
       <details className="plan-detail" data-testid={"ai-detail-" + module}>
         <summary>{t("showMath")}</summary>
         <div className="plan-detail-body">
           {detail}
-          <p>
-            <b>{t("usualRule")}</b> {t(traditional[module])}
-          </p>
+          <p>{t(traditional[module])}</p>
           <p>
             <b>{t("assumptions")}</b> · {t(assumptions[module])}
           </p>
-          <button className="ui-button ui-text" onClick={onAssumptions}>
-            {t("sensitivityLink")}
-          </button>
         </div>
       </details>
     </article>
@@ -378,6 +406,7 @@ export function Intelligence(props: PageProps) {
   const [tab, setTab] = useState<Tab>("plan");
   const [review, setReview] = useState<Review | null>(null),
     [countOpen, setCountOpen] = useState(false);
+  const [confirmation, setConfirmation] = useState<Module | null>(null);
   const [productId, setProductId] = useState("PROD-01"),
     [anomalyId, setAnomalyId] = useState("");
   const plan = useMemo(() => buildPlan(state), [state]);
@@ -494,13 +523,21 @@ export function Intelligence(props: PageProps) {
       detail = t("nextClassic") + " · " + display.demand;
       help = "demandReview";
     } else return;
-    setReview({
+    openReview({
       module,
       decision,
       payload,
       detail,
       help: decision === "Rechazada" ? legacy("rejectInfo") : t(help),
+      priceChanged:
+        module === "prices" &&
+        price !== undefined &&
+        price.recommended.price !== price.currentPrice,
     });
+  }
+  function openReview(next: Review) {
+    setConfirmation(null);
+    setReview(next);
   }
   const edit = () => setTab("assumptions");
   return (
@@ -523,10 +560,6 @@ export function Intelligence(props: PageProps) {
       {tab === "assumptions" && <Assumptions {...props} plan={plan} />}
       {tab === "impact" && (
         <Impact {...props} asOf={plan.asOf} onAssumptions={edit} />
-      )}
-      {tab === "comparison" && <PlanEvidence lang={lang} />}
-      {tab === "usage" && (
-        <UsageLog state={state} lang={lang} offline={offline} />
       )}
       {tab === "plan" && (
         <div className="plan-day" data-testid="plan-day">
@@ -551,24 +584,15 @@ export function Intelligence(props: PageProps) {
               lang={lang}
               headline={display.demand}
               why={t("whyDemand")}
-              comparison={classic ? number(lang, classic.baselineNext) : "—"}
+              baseline={classic ? number(lang, classic.baselineNext) : "—"}
+              confirmed={confirmation === "demand"}
               status={decisionStatus.demand}
               note={
                 partialBaseline && (
-                  <div className="plan-partial">
-                    <p>{t("partialOfficialDay")}</p>
-                    <button
-                      type="button"
-                      className="ui-button ui-text"
-                      onClick={() => setTab("comparison")}
-                    >
-                      {t("comparison")}
-                    </button>
-                  </div>
+                  <p className="plan-partial">{t("partialOfficialDay")}</p>
                 )
               }
               detail={<DemandDetails plan={plan} lang={lang} />}
-              onAssumptions={edit}
             >
               <DecisionButtons
                 module="demand"
@@ -582,18 +606,18 @@ export function Intelligence(props: PageProps) {
               lang={lang}
               headline={display.purchases}
               why={t("whyPurchase")}
-              comparison={
+              baseline={
                 beef ? quantity(lang, beef.traditional, beef.unit) : "—"
               }
+              confirmed={confirmation === "purchases"}
               status={decisionStatus.purchases}
               detail={<PurchaseDetails data={plan.purchases} lang={lang} />}
-              onAssumptions={edit}
             >
               <PurchaseReview
                 {...props}
                 plan={plan}
                 onReview={(id, decision) =>
-                  setReview({
+                  openReview({
                     id,
                     module: "purchases",
                     decision,
@@ -616,9 +640,10 @@ export function Intelligence(props: PageProps) {
                   ? itemName(lang, price.id, price.name) + " · " + t("whyPrice")
                   : t("priceUnchanged")
               }
-              comparison={
+              baseline={
                 price ? cash(lang, price.traditional.price) : display.prices
               }
+              confirmed={confirmation === "prices"}
               status={decisionStatus.prices}
               detail={
                 <>
@@ -678,7 +703,6 @@ export function Intelligence(props: PageProps) {
                   )}
                 </>
               }
-              onAssumptions={edit}
             >
               {price && (
                 <label className="plan-select">
@@ -708,15 +732,15 @@ export function Intelligence(props: PageProps) {
               lang={lang}
               headline={display.anomalies}
               why={t("whyAnomaly")}
-              comparison={number(
+              baseline={number(
                 lang,
                 plan.anomalies.filter((row) => row.traditional).length,
               )}
+              confirmed={confirmation === "anomalies"}
               status={decisionStatus.anomalies}
               detail={
                 <AnomalyDetails row={anomaly} lang={lang} state={state} />
               }
-              onAssumptions={edit}
             >
               {anomaly && (
                 <label className="plan-select">
@@ -742,7 +766,10 @@ export function Intelligence(props: PageProps) {
                   className="ui-button"
                   data-testid="ai-register-count"
                   disabled={offline}
-                  onClick={() => setCountOpen(true)}
+                  onClick={() => {
+                    setConfirmation(null);
+                    setCountOpen(true);
+                  }}
                 >
                   <Plus size={16} />
                   {t("count")}
@@ -791,7 +818,7 @@ export function Intelligence(props: PageProps) {
                             aria-label={legacy("reject") + " #" + r.id}
                             disabled={offline}
                             onClick={() =>
-                              setReview({
+                              openReview({
                                 id: r.id,
                                 module: moduleName[r.type],
                                 decision: "Rechazada",
@@ -847,13 +874,17 @@ export function Intelligence(props: PageProps) {
           lang={lang}
           actions={props.actions}
           onClose={() => setReview(null)}
+          onConfirmed={setConfirmation}
         />
       )}
       {countOpen && (
         <CountForm
           {...props}
           onClose={() => setCountOpen(false)}
-          onRecorded={(id) => setAnomalyId("count-" + id)}
+          onRecorded={(id) => {
+            setAnomalyId("count-" + id);
+            setConfirmation("anomalies");
+          }}
         />
       )}
     </>

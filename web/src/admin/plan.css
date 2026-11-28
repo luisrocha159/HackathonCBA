@@ -46,15 +46,9 @@
   letter-spacing: -0.045em;
   line-height: 1.1;
 }
-.plan-result > span,
-.plan-rule {
+.plan-result > span {
   font-size: 14px;
 }
-.plan-rule b {
-  display: block;
-  color: var(--ink-comparison);
-}
-.plan-rule,
 .plan-detail p,
 .plan-hypotheses p {
   max-width: 70ch;
@@ -75,9 +69,6 @@
   cursor: pointer;
   color: var(--primary);
   font-weight: 700;
-}
-.plan-detail-body .ui-text {
-  justify-self: start;
 }
 .plan-line {
   font-size: 13px;
@@ -279,48 +270,52 @@
 }
 .plan-card > header h2 { font-size: clamp(20px, 1.8vw, 25px); }
 .plan-card > header .plan-icon { flex: none; }
-.plan-card .plan-choice {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.plan-choice > div {
-  min-width: 0;
-  padding: 8px 9px;
-  border-radius: var(--radius-control);
-  background: var(--surface-tint);
-}
-.plan-choice > div + div { background: var(--surface-tint-empty); }
-.plan-choice dt {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.plan-choice dd {
-  margin: 2px 0 0;
+.plan-card .plan-recommendation {
   color: var(--ink);
   overflow-wrap: anywhere;
-  line-height: 1.12;
 }
-.plan-choice dd strong {
-  font-family: var(--type-display);
-  font-size: clamp(22px, 2.3vw, 34px);
-  font-variant-numeric: tabular-nums;
-}
-.plan-choice > div + div dd strong { font-size: clamp(20px, 2vw, 29px); }
-.plan-card .plan-why { font-size: 14px; }
-.plan-partial {
-  padding: 7px 9px 2px;
-  background: var(--warning-soft-chip);
-  border-radius: var(--radius-control);
+.plan-card .plan-rule {
+  color: var(--muted-selector);
   font-size: 13px;
 }
-.plan-partial p { color: var(--warning-chip); }
+.plan-rule strong {
+  margin-inline-start: 4px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.plan-card .plan-why { font-size: 14px; }
+.plan-partial {
+  padding: 7px 9px;
+  background: var(--warning-soft-chip);
+  border-radius: var(--radius-control);
+  color: var(--warning-chip);
+  font-size: 13px;
+}
 .plan-actions {
   display: grid;
   justify-items: start;
   align-content: start;
   gap: 7px;
+}
+.plan-action-status:empty { position: absolute; }
+.plan-action-status.adm-notice {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding-block: 4px;
+}
+.plan-action-status > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-weight: 700;
+}
+.plan-action-status > span > svg { flex: none; }
+.plan-action-status > a {
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
 }
 .plan-history > summary {
   min-height: 44px;
@@ -383,18 +378,9 @@
   cursor: pointer;
 }
 .plan-disclosure > .plan-day { margin-top: 5px; }
-.plan-loss > td:last-child { background: var(--warning-soft-chip); color: var(--warning-chip); font-weight: 700; }
 
 @media (max-width: 760px) {
   .plan-setting-row { grid-template-columns: minmax(0, 1fr); }
-}
-
-.adm .plan-compare-loss {
-  margin-bottom: 12px;
-  padding: 8px 10px;
-  background: var(--warning-soft-chip);
-  color: var(--warning-chip);
-  border-radius: var(--radius-control);
 }
 
 .plan-quick .plan-cutoff { margin-top: 12px; }
@@ -403,14 +389,4 @@
   align-items: start;
   gap: 8px;
   flex-wrap: wrap;
-}
-@media (min-width: 1100px) {
-  .plan-partial {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    padding-block: 5px;
-  }
-  .plan-partial .ui-button { flex: none; }
 }

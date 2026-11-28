@@ -3,8 +3,10 @@ import type { RestaurantActions } from "../data/api";
 import type { State } from "../types";
 import type { Language } from "./messages";
 export type AdminView = "panel" | "inventory" | "costs" | "intelligence";
+export type InventoryTab = "stock" | "moves" | "waste" | "purchases";
 export interface AdminProps {
   view: AdminView;
+  inventoryTab?: InventoryTab;
   state: State;
   lang: Language;
   actions: RestaurantActions;

@@ -17,6 +17,7 @@ const pages = {
 
 export function Admin({
   view,
+  inventoryTab,
   state,
   lang,
   actions,
@@ -47,6 +48,7 @@ export function Admin({
           </div>
         )}
         <Page
+          inventoryTab={inventoryTab}
           state={state}
           lang={lang}
           actions={actions}

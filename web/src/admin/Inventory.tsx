@@ -34,10 +34,9 @@ import {
 } from "./localize";
 import { inventoryText, translator, type Language } from "./messages";
 import { PurchaseSuggestion } from "./PurchaseReview";
-import type { PageProps } from "./settings";
+import type { InventoryTab as Tab, PageProps } from "./settings";
 import { DataTable, Empty, Heading, Modal, ReasonField, Section } from "./ui";
 
-type Tab = "stock" | "moves" | "waste" | "purchases";
 type FormKind = "waste" | "purchase";
 type OpenForm = (kind: FormKind, ingredientId?: string) => void;
 type Movement = State["movements"][number];
@@ -926,16 +925,18 @@ function StockForm({
   );
 }
 export function Inventory(props: PageProps) {
-  const { state, lang, actions, offline } = props;
+  const { state, lang, actions, offline, inventoryTab: tab = "stock" } = props;
   const t = translator(lang),
     labels = inventoryText(lang);
-  const [tab, setTab] = useState<Tab>("stock");
   const [onlyLow, setOnlyLow] = useState(false);
   const [form, setForm] = useState<{
     kind: FormKind;
     ingredientId?: string;
   } | null>(null);
   const [receiving, setReceiving] = useState<number | null>(null);
+  const setTab = (id: Tab) => {
+    location.hash = id === "stock" ? "#inventory" : `#inventory/${id}`;
+  };
   const openForm: OpenForm = (kind, ingredientId) =>
     setForm({ kind, ingredientId });
   const todayWastes = state.wastes.filter(

@@ -92,16 +92,29 @@ export default function App() {
   }
   const m = messages[lang],
     role = api.user?.role,
-    allowed = role ? pages[role] : [],
-    view = allowed.includes(hash as View) ? (hash as View) : allowed[0];
+    allowed = role ? pages[role] : [];
+  const inventoryTab =
+    hash === "inventory/moves"
+      ? "moves"
+      : hash === "inventory/purchases"
+        ? "purchases"
+        : hash === "inventory/waste"
+          ? "waste"
+          : undefined;
+  const requested = inventoryTab ? "inventory" : (hash as View);
+  const view = allowed.includes(requested) ? requested : allowed[0];
   useEffect(() => {
-    const route = () => {
+    const route = (event?: HashChangeEvent) => {
       if (location.hash === "#demo") {
         history.replaceState(history.state, "", "#panel");
       }
       setHash(location.hash.slice(1));
       setMenu(false);
-      window.scrollTo(0, 0);
+      const previousPage = event && new URL(event.oldURL).hash.split("/")[0];
+      const currentPage = location.hash.split("/")[0];
+      if (previousPage !== "#inventory" || currentPage !== "#inventory") {
+        window.scrollTo(0, 0);
+      }
     };
     if (location.hash === "#demo") route();
     window.addEventListener("hashchange", route);
@@ -328,7 +341,12 @@ export default function App() {
                 area={view === "kitchen" ? "Cocina" : "Barra"}
               />
             ) : (
-              <Admin key={view} {...content} view={view} />
+              <Admin
+                key={view}
+                {...content}
+                view={view}
+                inventoryTab={inventoryTab}
+              />
             )}
           </Suspense>
         </main>

@@ -39,6 +39,19 @@ const copy = {
   planAdvice: ["Chefcito", "Chefcito"],
   usualRule: ["Regla de siempre", "Usual rule"],
   showMath: ["Ver cálculo", "See calculation"],
+  preparationApproved: [
+    "Plan de preparación aprobado para la próxima jornada",
+    "Preparation plan approved for the next shift",
+  ],
+  purchaseCreated: ["Orden de compra creada", "Purchase order created"],
+  priceApproved: [
+    "Nuevo precio vigente desde el próximo pedido",
+    "New price applies starting with the next order",
+  ],
+  differenceRecorded: ["Diferencia registrada", "Discrepancy recorded"],
+  viewPurchases: ["Ver compras", "View purchases"],
+  viewCosts: ["Ver costos y márgenes", "View costs and margins"],
+  viewMovements: ["Ver movimientos", "View movements"],
   latestData: ["Datos hasta las", "Data through"],
   latestDataHelp: [
     "(hora de Bolivia) · se recalcula con la hora y cada venta",
@@ -53,43 +66,27 @@ const copy = {
   likelyTo: ["y", "to"],
 
   businessSettings: ["Ajustes del negocio", "Business settings"],
-  chefcitoUsage: ["Uso y costo de Chefcito", "Chefcito usage and cost"],
+  chefcitoQueries: ["Consultas de Chefcito", "Chefcito queries"],
   tabToday: ["Qué hacer hoy", "What to do today"],
   tabSettings: [
     "Los valores que usa Chefcito, editables por el dueño.",
     "The values Chefcito uses, editable by the owner.",
   ],
-  tabCompare: [
-    "¿Chefcito decide mejor que la regla de siempre?",
-    "Does Chefcito make better decisions than the usual rule?",
-  ],
-  centralPriceLoss: [
-    "En el escenario central de precios, el margen de Chefcito quedó por debajo de la regla de siempre.",
-    "In the central pricing scenario, Chefcito’s margin was below the usual rule.",
-  ],
   tabSavings: [
     "Cuánto podría ahorrar el local",
     "How much the restaurant could save",
-  ],
-  tabUsage: [
-    "Cuántas consultas hace Chefcito y cuánto cuesta operarlo.",
-    "How many queries Chefcito handles and what it costs to run.",
   ],
   searchSettings: ["Buscar un ajuste", "Search settings"],
   noMatchingSettings: [
     "No hay ajustes que coincidan con la búsqueda.",
     "No settings match the search.",
   ],
-  usageLog: ["Registro de consultas", "Query log"],
-  showUsageLog: ["Ver consultas e intentos", "See queries and attempts"],
-  registeredQueries: ["Consultas registradas", "Recorded queries"],
   intro: [
     "Decide qué preparar, qué comprar y qué revisar en esta jornada.",
     "Decide what to prepare, what to buy and what to check this shift.",
   ],
   assumptions: ["Supuestos", "Assumptions"],
   assumption: ["Supuesto", "Assumption"],
-  comparison: ["IA vs tradicional", "AI vs traditional"],
   impact: ["Impacto", "Impact"],
   capDefines: [
     "El tope comercial (supuesto) define esta recomendación.",
@@ -106,7 +103,6 @@ const copy = {
   recommendedMargin: ["Margen recomendado", "Recommended margin"],
   previousMargin: ["Margen base", "Base margin"],
   traditionalMargin: ["Margen tradicional", "Traditional margin"],
-  usage: ["Uso del copiloto", "Copilot usage"],
   demand: ["Demanda", "Demand"],
   purchases: ["Compras", "Purchasing"],
   prices: ["Precios", "Pricing"],
@@ -124,8 +120,8 @@ const copy = {
   ],
   traditional: ["Regla tradicional", "Traditional rule"],
   partialOfficialDay: [
-    "Jornada anterior incompleta en los datos oficiales. La muestra del 27/11 abarca de 13:10 a 13:40. Ver la comparación sobre los mismos casos:",
-    "The official data cover only part of the previous shift, from 13:10 to 13:40 on Nov 27. Compare both methods on the same cases:",
+    "Jornada anterior incompleta en los datos oficiales. La muestra del 27/11 abarca de 13:10 a 13:40.",
+    "The official data cover only part of the previous shift, from 13:10 to 13:40 on Nov 27.",
   ],
   repeat: [
     "Repetir las ventas de la jornada anterior.",
@@ -266,8 +262,8 @@ const copy = {
   ],
   productReview: ["Plato a revisar", "Dish to review"],
   demandReview: [
-    "La decisión registra el pronóstico de preparación para esta jornada.",
-    "This decision records the preparation forecast for this shift.",
+    "La decisión registra el pronóstico de preparación para la próxima jornada.",
+    "This decision records the preparation forecast for the next shift.",
   ],
   priceReview: [
     "Al aprobar, el nuevo precio se aplicará a los próximos pedidos. Los anteriores conservan el precio registrado.",
@@ -292,71 +288,10 @@ const copy = {
   tabLabel: ["Vistas de inteligencia", "Intelligence views"],
   shift: ["Jornada", "Shift"],
   asOf: ["Corte de datos", "Data cutoff"],
-  map: ["Mapa de IA", "AI map"],
-  mapComponent: ["Componente", "Component"],
-  mapDecision: ["Método y motivo", "Method and rationale"],
-  mapDemand: [
-    "Gamma–Poisson estima el ritmo de ventas y la incertidumbre con pocas jornadas.",
-    "Gamma–Poisson estimates sales pace and uncertainty with few observed shifts.",
-  ],
-  mapPurchases: [
-    "Newsvendor equilibra faltantes y excedentes con demanda incierta.",
-    "Newsvendor balances shortages and surplus under uncertain demand.",
-  ],
-  mapPrices: [
-    "La elasticidad compara la ganancia esperada bajo distintos precios.",
-    "Elasticity compares expected profit at different selling prices.",
-  ],
-  mapAnomalies: [
-    "Mediana y MAD destacan diferencias inusuales para revisión humana.",
-    "Median and MAD highlight unusual differences for human review.",
-  ],
-  mapCopilot: [
-    "El LLM explica los hechos verificados. Sin conexión, las plantillas usan esos mismos hechos.",
-    "The LLM explains verified facts. Offline templates use the same facts.",
-  ],
-  deterministic: ["Determinista", "Deterministic"],
-  inventory: ["Inventario", "Inventory"],
-  costs: ["Costos y totales", "Costs and totals"],
-  routing: ["Enrutamiento", "Routing"],
-  states: ["Estados", "States"],
-  mapInventory: [
-    "Postgres aplica gramos y unidades de receta en una transacción.",
-    "Postgres applies recipe grams and units in one transaction.",
-  ],
-  mapCosts: [
-    "Postgres calcula el costo exacto, el margen y el total con precios registrados.",
-    "Postgres calculates exact cost, margin and total using recorded prices.",
-  ],
-  mapRouting: [
-    "El área del producto envía cada comanda a cocina o barra.",
-    "The product’s station sends each ticket to kitchen or bar.",
-  ],
-  mapStates: [
-    "Postgres valida el rol y cada transición del pedido.",
-    "Postgres validates the role and each order transition.",
-  ],
-  compareIntro: [
-    "Ambos métodos resuelven los mismos casos. La diferencia se calcula como IA menos tradicional antes de redondear. El informe JSON conserva la precisión de la evaluación.",
-    "Both methods run on the same cases. The difference is AI minus traditional before rounding. The JSON report preserves the evaluation precision.",
-  ],
-  cases: ["Casos", "Cases"],
   metric: ["Métrica", "Metric"],
   baseline: ["Tradicional", "Traditional"],
-  na: ["Sin intervalo", "No interval"],
-  emptyUsage: [
-    "Todavía no hay consultas registradas.",
-    "No queries recorded yet.",
-  ],
   date: ["Fecha y hora", "Date and time"],
   model: ["Modelo", "Model"],
-  tokensIn: ["Tokens de entrada", "Input tokens"],
-  tokensOut: ["Tokens de salida", "Output tokens"],
-  cost: ["Costo real (USD)", "Actual cost (USD)"],
-  latency: ["Latencia (ms)", "Latency (ms)"],
-  validator: ["Validador", "Validator"],
-  local: ["Modo local", "Local mode"],
-  ai: ["IA", "AI"],
   log: ["Decisiones de la jornada", "Shift decisions"],
   noLog: [
     "Aún no hay decisiones para esta jornada.",
@@ -365,10 +300,6 @@ const copy = {
   missing: [
     "Sin supuestos disponibles. Conecta el puesto para recibir el estado del restaurante.",
     "No assumptions available. Reconnect to retrieve restaurant data.",
-  ],
-  sensitivityLink: [
-    "Simular cambios en Ajustes del negocio",
-    "Simulate changes in Business settings",
   ],
   saleLog: ["Cambios de precio aprobados", "Approved selling price changes"],
   modelBadge: ["Modelo local", "Local model"],
@@ -394,10 +325,6 @@ const copy = {
     "Replacement premium per unit",
   ],
   stockValue: ["Valor de la diferencia", "Value of difference"],
-  evaluationLimits: [
-    "El caso oficial mide el bloque de hora pico. Las ganancias de los tres platos son proyecciones con elasticidad supuesta. Las demás series de evaluación son sintéticas.",
-    "The official case measures the peak-hour block. Profit for the three dishes is projected under assumed elasticity. The other evaluation series are synthetic.",
-  ],
   status: ["Estado", "Status"],
   changedBy: ["Cantidad que cambia", "Amount changed"],
   historical: ["Unidades históricas", "Historical units"],
