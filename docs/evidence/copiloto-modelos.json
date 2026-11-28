@@ -1344,5 +1344,433 @@
         "billedUsd": 0.001259132
       }
     ]
+  },
+  "phase5Flow": {
+    "frontendOrigin": "localhost",
+    "edgeEndpoint": "https://mwubilvziwyuvlnpvred.supabase.co/functions/v1/copiloto",
+    "edgeDeadlineMs": 20000,
+    "browserDeadlineMs": 22000,
+    "fallbackReserveMs": 7000,
+    "asOf": "2026-11-28T12:25:00-04:00",
+    "startedAt": "2026-11-28T10:27:00.228Z",
+    "measuredAt": "2026-11-28T10:28:15.372Z",
+    "factsSha256": "1b00bbaaf5bf2bb51c6566a858a2ddaee0fd62991aac568941c375976ed9cbe4",
+    "methodology": "Diez preguntas de fase 4 desde el navegador. Ruta desplegada sin fijar modelo; solo se añade el límite de gasto restante. Mediana de los dos tiempos centrales y p90 por rango más próximo sobre las diez consultas. browserMs incluye el envío por clic y la recepción en la interfaz. edgeMs incluye los intentos al proveedor y la validación.",
+    "models": [
+      "deepseek/deepseek-v4.1-flash",
+      "z-ai/glm-5.3-flash"
+    ],
+    "budgetUsd": 0.02,
+    "totalUsd": 0.008960211,
+    "billingSource": "usage.cost en la respuesta. Si el cuerpo venció, billing.usd corresponde a usage en el detalle de la generación de OpenRouter. usd conserva el dato original de la Edge y billedUsd el total conciliado.",
+    "conservativeSpendUsd": 0.008960211,
+    "verified": 10,
+    "verifiedRate": 1,
+    "servedBy": {
+      "deepseek/deepseek-v4.1-flash": 9,
+      "z-ai/glm-5.3-flash": 1
+    },
+    "attemptReasons": {
+      "schema_marcado": 2,
+      "verified": 10,
+      "unknown_reference": 4,
+      "missing_reference": 1,
+      "schema_sin_recomendaciones": 1
+    },
+    "normalizations": {
+      "schema_modulo_repetido": 1
+    },
+    "edge": {
+      "medianMs": 5889,
+      "p90Ms": 9739
+    },
+    "browser": {
+      "medianMs": 6609,
+      "p90Ms": 11399
+    },
+    "screenshotCase": "order-time",
+    "runs": [
+      {
+        "case": "prioridades",
+        "lang": "es",
+        "question": "¿Qué debo priorizar durante el servicio y qué dato lo justifica?",
+        "usageId": "daa09deb-32de-457b-9931-421620a467a8",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 9739,
+        "browserMs": 11399,
+        "usd": 0.00137552,
+        "conservativeSpendUsd": 0.00137552,
+        "attempts": [
+          {
+            "cost": 0.00094766,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "schema_marcado",
+            "status": 200,
+            "latencyMs": 5756,
+            "inputTokens": 1984,
+            "finishReason": "stop",
+            "outputTokens": 878,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00042786,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 3979,
+            "inputTokens": 2193,
+            "finishReason": "stop",
+            "outputTokens": 543,
+            "normalizations": [
+              "schema_modulo_repetido"
+            ],
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "Durante el servicio conviene priorizar la disponibilidad de carne de res para el plato clásico: el stock observado es 440 g y la proyección de demanda para la próxima jornada es de 14,8 unidades, con un rango entre 9 unidades y 21 unidades. También es prudente asegurar pan marraqueta y huevo fresco, cuyos stocks son 24 unidades y 44 unidades respectivamente. Las ventas de la jornada alcanzaron Bs 504,00. El modelo no reporta anomalías 0 alertas, aunque esto no descarta desviaciones no detectadas. La compra sugerida de carne es 7.830 g y el precio propuesto para el clásico es Bs 30,00, ambos sujetos a aprobación.",
+        "billedUsd": 0.00137552
+      },
+      {
+        "case": "compras",
+        "lang": "es",
+        "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?",
+        "usageId": "1fd6c0e9-8ac1-46f2-9210-1abe690eb75e",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 11341,
+        "browserMs": 11887,
+        "usd": 0.0016911600000000001,
+        "conservativeSpendUsd": 0.0016911600000000001,
+        "attempts": [
+          {
+            "cost": 0.00114678,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 6852,
+            "inputTokens": 1992,
+            "finishReason": "stop",
+            "outputTokens": 1182,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00054438,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 4485,
+            "inputTokens": 2211,
+            "finishReason": "stop",
+            "outputTokens": 717,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "La sugerencia de compra de carne es 7.830 g. Debe interpretarse como una recomendación, no como una acción ejecutada. Antes de aprobarla, revisa: el stock actual de Carne de res 440 g frente a la proyección del clásico 14,8 unidades, con rango de 9 unidades a 21 unidades; el costo unitario Bs 56,00/kg y su efecto en el margen del menú 55,3 %; el precio propuesto Bs 30,00 comparado con el precio de venta actual Bs 28,00; las alertas del modelo 0 alertas junto con las ventas observadas de la jornada Bs 504,00. También conviene verificar el consumo registrado en los pedidos #103 · Mesa 1, #102 · Para llevar y #101 · Mesa 3, con sus totales Bs 80,00, Bs 216,00 y Bs 208,00, y sus horas 12:25, 12:20 y 12:15. No hay evidencia suficiente para afirmar que el stock sea suficiente: el stock de carne es limitado y la proyección tiene un rango amplio, así que las causas de una posible insuficiencia son hipotéticas y deben confirmarse con conteo físico y mermas.",
+        "billedUsd": 0.0016911600000000001
+      },
+      {
+        "case": "pedido-mesa",
+        "lang": "es",
+        "question": "¿Cuánto sumó el pedido #101 de la mesa 3?",
+        "usageId": "700fd2a5-926c-4fe4-88c7-b8fcc9ad9e7b",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 5606,
+        "browserMs": 6358,
+        "usd": 0.000709918,
+        "conservativeSpendUsd": 0.000709918,
+        "attempts": [
+          {
+            "cost": 0.00058527,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 3622,
+            "inputTokens": 1688,
+            "finishReason": "stop",
+            "outputTokens": 407,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.000124648,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 1982,
+            "inputTokens": 1866,
+            "finishReason": "stop",
+            "outputTokens": 102,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "El pedido #101 de la Mesa 3 sumó Bs 208,00; se registró a las 12:15 del 28 nov de 2026. Incluyó Silpancho Clásico 6 unidades y Jugo de Naranja 4 unidades. La información de ventas, stock y costos proviene de Postgres (observado); las proyecciones y valores de compra o precio son estimaciones.",
+        "billedUsd": 0.000709918
+      },
+      {
+        "case": "bebidas",
+        "lang": "es",
+        "question": "¿Qué stock queda de Soda botella 500 ml y qué se puede comprobar antes de reponerla?",
+        "usageId": "8e5aab90-4ea4-46f9-a987-a72423544542",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 3050,
+        "browserMs": 3840,
+        "usd": 0.00050997,
+        "conservativeSpendUsd": 0.00050997,
+        "attempts": [
+          {
+            "cost": 0.00050997,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 3048,
+            "inputTokens": 1993,
+            "finishReason": "stop",
+            "outputTokens": 202,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "El stock de Soda botella 500 ml figura como 44 unidades según la fuente observada postgres, con un costo unitario de Bs 4,50/unid. Antes de reponer, lo comprobable es ese nivel de stock registrado y su costo unitario; no se dispone de otras evidencias de reposición. No puedo confirmar que el stock sea suficiente.",
+        "billedUsd": 0.00050997
+      },
+      {
+        "case": "intervalo",
+        "lang": "es",
+        "question": "¿Qué significan P10 y P90 para la demanda del clásico en la próxima jornada?",
+        "usageId": "75a11503-fa00-4092-bcc1-5ce82478c788",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 6172,
+        "browserMs": 6860,
+        "usd": 0.00079665,
+        "conservativeSpendUsd": 0.00079665,
+        "attempts": [
+          {
+            "cost": 0.00048294,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 2597,
+            "inputTokens": 1991,
+            "finishReason": "stop",
+            "outputTokens": 161,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00031371,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 3573,
+            "inputTokens": 2208,
+            "finishReason": "stop",
+            "outputTokens": 363,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "Los valores P10 y P90 corresponden a los percentiles de la proyección de demanda del clásico para la próxima jornada. El P10 se refiere a 9 unidades y el P90 a 21 unidades, ambos asociados a la proyección central de 14,8 unidades. Esto significa que, bajo el modelo, la demanda esperada tiende a ubicarse dentro de ese rango: en el extremo inferior alrededor de 9 unidades y en el extremo superior alrededor de 21 unidades, con la referencia central en 14,8 unidades. No se dispone de evidencia observada de ventas futuras; las cifras son estimaciones. Las alertas del modelo se registran en 0 alertas, por lo que cualquier desviación debe considerarse hipotética.",
+        "billedUsd": 0.00079665
+      },
+      {
+        "case": "precios",
+        "lang": "es",
+        "question": "¿Qué precio sugiere el plan para PROD-01 y quién debe aprobarlo?",
+        "usageId": "23a3fe5e-d6f3-4e97-a8a0-f2767d4bd2e7",
+        "verified": true,
+        "servedBy": "z-ai/glm-5.3-flash",
+        "lastModel": "z-ai/glm-5.3-flash",
+        "result": "verified",
+        "edgeMs": 8435,
+        "browserMs": 8879,
+        "usd": 0.00108733,
+        "conservativeSpendUsd": 0.00108733,
+        "attempts": [
+          {
+            "cost": 0.00049686,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "missing_reference",
+            "status": 200,
+            "latencyMs": 2676,
+            "inputTokens": 1989,
+            "finishReason": "stop",
+            "outputTokens": 183,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00021152,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "schema_sin_recomendaciones",
+            "status": 200,
+            "latencyMs": 2578,
+            "inputTokens": 2197,
+            "finishReason": "stop",
+            "outputTokens": 209,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.00037895,
+            "model": "z-ai/glm-5.3-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 3178,
+            "inputTokens": 2030,
+            "finishReason": "stop",
+            "outputTokens": 177,
+            "requestedModel": "z-ai/glm-5.3-flash"
+          }
+        ],
+        "renderedSummary": "El plan propone para PROD-01 un precio de Bs 30,00, frente al precio de venta actual de Bs 28,00. Al tratarse de un cambio de precio, requiere aprobación del propietario antes de aplicarse. El modelo no reporta anomalías (0 alertas), y la propuesta es consistente con el margen actual del producto (55,3 %).",
+        "billedUsd": 0.00108733
+      },
+      {
+        "case": "uncertainty",
+        "lang": "en",
+        "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price.",
+        "usageId": "465aa514-8453-470c-b5e1-940a56b85c2a",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 8695,
+        "browserMs": 9370,
+        "usd": 0.001177284,
+        "conservativeSpendUsd": 0.001177284,
+        "attempts": [
+          {
+            "cost": 0.0006571,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "schema_marcado",
+            "status": 200,
+            "latencyMs": 4216,
+            "inputTokens": 1895,
+            "finishReason": "stop",
+            "outputTokens": 457,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.000520184,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 4477,
+            "inputTokens": 2104,
+            "finishReason": "stop",
+            "outputTokens": 676,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "The classic silpancho forecast is uncertain because the next-day estimate is 14.8 units, with a P10 of 9 units and a P90 of 21 units. This wide range reflects demand uncertainty, and missing evidence includes the model's past accuracy and recent sales patterns. The suggested price of Bs 30.00 is also uncertain: it differs from the current selling price of Bs 28.00 despite an exact recipe cost of Bs 12.52 and a current margin of 55.3 %. Because these are estimates and recommendations, any change should be reviewed before use. No purchase action is recommended here because stock sufficiency cannot be confirmed without a defined threshold. No anomalies were flagged, as model alerts are 0 alerts.",
+        "billedUsd": 0.001177284
+      },
+      {
+        "case": "order-time",
+        "lang": "en",
+        "question": "At what time was takeaway order #102 placed and what was its total?",
+        "usageId": "4fc8cf46-0b21-464e-8da7-3708e9d57148",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 2749,
+        "browserMs": 3333,
+        "usd": 0.0007169069999999999,
+        "conservativeSpendUsd": 0.0007169069999999999,
+        "attempts": [
+          {
+            "cost": 0.000398025,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "unknown_reference",
+            "status": 200,
+            "latencyMs": 1118,
+            "inputTokens": 1609,
+            "finishReason": "stop",
+            "outputTokens": 40,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          },
+          {
+            "cost": 0.000318882,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 1629,
+            "inputTokens": 1795,
+            "finishReason": "stop",
+            "outputTokens": 36,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "Takeaway order #102 was placed at 12:20 and its total was Bs 216.00.",
+        "billedUsd": 0.0007169069999999999
+      },
+      {
+        "case": "table",
+        "lang": "en",
+        "question": "What was sold at table 1 in order #103?",
+        "usageId": "ad4a1276-5c32-4b59-969e-a51340354f89",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 2503,
+        "browserMs": 2828,
+        "usd": 0.00037475,
+        "conservativeSpendUsd": 0.00037475,
+        "attempts": [
+          {
+            "cost": 0.00037475,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2501,
+            "inputTokens": 1620,
+            "finishReason": "stop",
+            "outputTokens": 103,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "En la orden #103 de la Mesa 1 se registraron los siguientes ítems: Trancapecho 2 units, Jugo de Naranja 2 units y Soda Personal 2 units. El momento y el total del pedido fueron 12:25 y Bs 80.00, respectivamente. Esta información proviene de datos observados en Postgres. Los datos de resumen no indican ninguna acción adicional requerida.",
+        "billedUsd": 0.00037475
+      },
+      {
+        "case": "buy-or-wait",
+        "lang": "en",
+        "question": "Should I approve the beef purchase now? Explain the stock and the risk of waiting.",
+        "usageId": "368eacae-d796-4c04-a6ce-a806a75de3e0",
+        "verified": true,
+        "servedBy": "deepseek/deepseek-v4.1-flash",
+        "lastModel": "deepseek/deepseek-v4.1-flash",
+        "result": "verified",
+        "edgeMs": 2841,
+        "browserMs": 3336,
+        "usd": 0.000520722,
+        "conservativeSpendUsd": 0.000520722,
+        "attempts": [
+          {
+            "cost": 0.000520722,
+            "model": "deepseek/deepseek-v4.1-flash",
+            "reason": "verified",
+            "status": 200,
+            "latencyMs": 2839,
+            "inputTokens": 1896,
+            "finishReason": "stop",
+            "outputTokens": 317,
+            "requestedModel": "deepseek/deepseek-v4.1-flash"
+          }
+        ],
+        "renderedSummary": "Beef stock is 440 g, unit cost is Bs 56.00/kg, and the next-day classic silpancho forecast is 14.8 units with range 9 units to 21 units. This shift's sales are Bs 504.00. The suggested beef purchase is 7,830 g; approving now is recommended to avoid stockouts. Waiting risks missed sales because demand forecast variability and observed sales indicate potential depletion. The model shows 0 alerts, but no stock threshold is provided, so sufficiency cannot be firmly claimed.",
+        "billedUsd": 0.000520722
+      }
+    ]
   }
 }
