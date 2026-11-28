@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createStore } from "../server/store.js";
 import { createApp } from "../server/http.js";
 
-async function setup(t) {
+async function setup(t, dist) {
   const store = createStore(),
-    server = createApp({ store });
+    server = createApp({ store, dist });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(async () => {
@@ -120,12 +123,33 @@ test("protección origen y recursos privados", async (t) => {
   assert.equal((await fetch(url + "/server/store.js")).status, 404);
 });
 test("sirve interfaz y módulos estáticos sin exponer archivos del servidor", async (t) => {
-  const { url } = await setup(t);
-  for (const file of ["/", "/app.js", "/styles.css", "/assets/plate.svg"]) {
+  const dist = await mkdtemp(join(tmpdir(), "el-valle-build-"));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  const { url } = await setup(t, dist);
+  const missing = await fetch(url + "/");
+  assert.equal(missing.status, 503);
+  assert.match(await missing.text(), /npm run build/);
+  await mkdir(join(dist, "assets"));
+  const files = [
+    ["index.html", '<html><script src="/assets/index-hash.js"></script></html>', "text/html"],
+    ["assets/index-hash.js", 'console.log("El Valle")', "text/javascript"],
+    ["assets/index-hash.css", "body {color: green}", "text/css"],
+    ["assets/local.woff2", "fuente empaquetada", "font/woff2"],
+  ];
+  for (const [name, contents, type] of files) {
+    await writeFile(join(dist, name), contents);
+    const r = await fetch(url + (name === "index.html" ? "/" : "/" + name));
+    assert.equal(r.status, 200, name);
+    assert.equal(r.headers.get("content-type").split(";")[0], type);
+    assert.equal(await r.text(), contents);
+  }
+  for (const file of ["/presentation.html", "/reference.html", "/presentation.css",
+    "/reference.js", "/styles.css", "/ui.js", "/assets/plate.svg", "/assets/brand.svg"]) {
     const r = await fetch(url + file);
     assert.equal(r.status, 200, file);
-    assert.ok((await r.text()).length > 100);
+    assert.ok((await r.text()).length > 100, file);
   }
+  assert.equal((await fetch(url + "/app.js")).status, 404);
 });
 test("mutaciones respetan confidencialidad de costos y área de preparación", async (t) => {
   const { request, login } = await setup(t),
@@ -157,4 +181,68 @@ test("mutaciones respetan confidencialidad de costos y área de preparación", a
   assert.equal(advanced.status, 200);
   assert.equal(advanced.data.cost, undefined);
   assert.ok(advanced.data.items.every((i) => i.area === "Cocina"));
+});
+
+test("SSE exige sesión, sincroniza versiones entre puestos y cierra al salir", { timeout: 8000 }, async (t) => {
+  const { url, request, login } = await setup(t);
+  assert.equal((await fetch(url + "/api/events")).status, 401);
+  const admin = await login("admin", "1234");
+  const cook = await login("cocina", "2222");
+
+  async function connect(cookie, lastId) {
+    const controller = new AbortController();
+    const response = await fetch(url + "/api/events", {
+      headers: { cookie, ...(lastId === undefined ? {} : { "Last-Event-ID": String(lastId) }) },
+      signal: controller.signal,
+    });
+    assert.match(response.headers.get("content-type"), /^text\/event-stream/);
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    return {
+      close: () => controller.abort(),
+      async nextVersion() {
+        while (true) {
+          const boundary = buffer.indexOf("\n\n");
+          if (boundary < 0) {
+            const chunk = await reader.read();
+            if (chunk.done) return undefined;
+            buffer += chunk.value;
+            continue;
+          }
+          const event = buffer.slice(0, boundary);
+          buffer = buffer.slice(boundary + 2);
+          if (!event.includes("event: change")) continue;
+          const id = Number(/^id: (\d+)$/m.exec(event)[1]);
+          assert.deepEqual(JSON.parse(/^data: (.+)$/m.exec(event)[1]), { version: id });
+          return id;
+        }
+      },
+    };
+  }
+
+  const stream = await connect(cook);
+  let resumed;
+  try {
+    const initial = await stream.nextVersion();
+    assert.equal((await request("/api/demo/price", {}, cook)).status, 403);
+    const failed = await request("/api/prices", { ingredientId: "INS-01", unitCost: -1, supplierId: "PROV-01" }, admin);
+    assert.equal(failed.status, 400);
+    assert.equal((await request("/api/demo/orders", {}, admin)).status, 200);
+    const updated = await stream.nextVersion();
+    assert.equal(updated, initial + 1);
+    const state = (await request("/api/state", undefined, cook, "GET")).data;
+    assert.equal(state.version, updated);
+    assert.equal(state.tickets.length, 3);
+    assert.ok(state.tickets.every((ticket) => ticket.area === "Cocina" && ticket.receivedAt));
+    assert.deepEqual(state.ingredients, []);
+    stream.close();
+    await request("/api/demo/reset", { confirm: "RESTAURAR" }, admin);
+    resumed = await connect(cook, updated);
+    assert.equal(await resumed.nextVersion(), updated + 1);
+    await request("/api/logout", {}, cook);
+    assert.equal(await resumed.nextVersion(), undefined);
+  } finally {
+    stream.close();
+    resumed?.close();
+  }
 });

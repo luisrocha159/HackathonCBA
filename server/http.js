@@ -2,6 +2,8 @@ import http from "node:http";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { forecast, recommend, evaluateLab } from "./intelligence.js";
 import { tables } from "./reference.js";
+import { boliviaTimestamp } from "./time.js";
+import { createEventStream } from "./events.js";
 import { buildRoot, serveStatic } from "./static.js";
 
 const roleNames = {
@@ -100,7 +102,8 @@ export function createApp({ store, pins = {}, dist = buildRoot }) {
     if (token) sessions.delete(token);
     return null;
   };
-  return http.createServer(async (req, res) => {
+  const events = createEventStream(store, sessions);
+  const server = http.createServer(async (req, res) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "same-origin");
     res.setHeader("X-Frame-Options", "DENY");
@@ -203,12 +206,15 @@ export function createApp({ store, pins = {}, dist = buildRoot }) {
           });
         if (pathname === "/api/logout" && req.method === "POST") {
           sessions.delete(s.token);
+          events.logout(s.token);
           res.setHeader(
             "Set-Cookie",
             "valle_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0",
           );
           return send(res, 200, { ok: true });
         }
+        if (pathname === "/api/events" && req.method === "GET")
+          return events.open(res, s.token);
         if (pathname === "/api/state" && req.method === "GET")
           return send(res, 200, redact(store.state(), role));
         if (pathname === "/api/reference" && req.method === "GET")
@@ -224,9 +230,9 @@ export function createApp({ store, pins = {}, dist = buildRoot }) {
             'attachment; filename="el-valle-respaldo.json"',
           );
           return send(res, 200, {
-            exportedAt: new Date().toISOString(),
-            version: 1,
             ...store.state(),
+            exportedAt: boliviaTimestamp(),
+            version: 1,
           });
         }
         if (pathname === "/api/orders" && req.method === "POST") {
@@ -341,4 +347,6 @@ export function createApp({ store, pins = {}, dist = buildRoot }) {
       });
     }
   });
+  server.on("close", () => events.close());
+  return server;
 }

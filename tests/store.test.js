@@ -170,3 +170,58 @@ test("persistencia: reiniciar base conserva pedidos, precios e idempotencia", (t
     second.close();
   }
 });
+
+test("las comandas guardan la hora real de recepción, independiente de las horas del paquete", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-28T03:59:59.400Z") });
+  const store = open(t);
+  store.demoOrders();
+  const { orders, tickets } = store.state();
+  assert.equal(orders.find((o) => o.id === 101).createdAt, "2026-11-28T12:15:00-04:00");
+  assert.equal(tickets.length, 6);
+  assert.ok(tickets.every((t) => t.receivedAt === "2026-11-27T23:59:59.400-04:00"));
+  t.mock.timers.tick(1000);
+  store.advanceTicket(tickets[0].id, "En preparación");
+  const advanced = store.state().tickets.find((t) => t.id === tickets[0].id);
+  assert.equal(advanced.receivedAt, tickets[0].receivedAt);
+  assert.equal(advanced.updatedAt, "2026-11-28T00:00:00.400-04:00");
+});
+
+test("el historial muestra el alza aplicada una vez y conserva los cambios posteriores", (t) => {
+  const store = open(t);
+  const increases = () => store.state().prices.filter((p) => p.ingredientId === "INS-01" && p.unitCost === 0.056);
+  assert.deepEqual(increases().map((p) => [p.id, p.referenceOnly]), [["PH-04", 1]]);
+  store.changePrice("INS-01", 0.056, "PROV-01");
+  const version = store.version;
+  store.changePrice("INS-01", 0.056, "PROV-01");
+  assert.equal(store.version, version);
+  assert.deepEqual(increases().map((p) => p.referenceOnly), [0]);
+  store.changePrice("INS-01", 0.05, "PROV-01");
+  store.changePrice("INS-01", 0.056, "PROV-01");
+  assert.equal(increases().length, 2);
+});
+
+test("migrar una base existente recupera la llegada desde los descuentos y conserva los pedidos", (t) => {
+  const filename = join(tmpdir(), `el-valle-migracion-${crypto.randomUUID()}.sqlite`);
+  t.after(() => {
+    for (const suffix of ["", "-wal", "-shm"])
+      if (existsSync(filename + suffix)) unlinkSync(filename + suffix);
+  });
+  const old = createStore(filename);
+  old.demoOrders();
+  const original = old.state();
+  old.db.exec("ALTER TABLE tickets DROP COLUMN received_at");
+  old.close();
+  const migrated = createStore(filename);
+  try {
+    const state = migrated.state();
+    assert.deepEqual(state.orders, original.orders);
+    assert.deepEqual(state.ingredients, original.ingredients);
+    for (const t of state.tickets) {
+      const first = original.movements.filter((m) => m.reference === "PED-" + t.orderId).at(-1);
+      assert.equal(t.receivedAt, first.createdAt);
+    }
+    assert.ok(state.version > original.version);
+  } finally {
+    migrated.close();
+  }
+});

@@ -40,10 +40,12 @@ app.on("error", (error) => {
   store.close();
   process.exitCode = 1;
 });
-const stop = () =>
+const stop = () => {
   app.close(() => {
     store.close();
     process.exit(0);
   });
+  app.closeAllConnections();
+};
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);

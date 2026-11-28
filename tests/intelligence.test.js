@@ -85,3 +85,16 @@ test("laboratorio identifica datos sintéticos, evalúa corte temporal e incluye
   assert.equal(r.points[0].dayIndex, 56);
   assert.ok(r.coefficients.length === 5);
 });
+
+test("las propuestas conservan la jornada operativa aunque el reloj en Bolivia marque el día anterior", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-28T03:55:00Z") });
+  const s = createStore();
+  t.after(() => s.close());
+  s.saveRecommendation(recommend(s.state(), 1));
+  const proposal = s.state().recommendations[0];
+  assert.equal(proposal.businessDay, "2026-11-28");
+  assert.equal(proposal.data.businessDay, proposal.businessDay);
+  assert.equal(proposal.createdAt, "2026-11-27T23:55:00.000-04:00");
+  s.closeDay();
+  assert.equal(s.state().recommendations[0].businessDay, proposal.businessDay);
+});

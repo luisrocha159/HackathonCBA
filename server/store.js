@@ -1,4 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
+import { EventEmitter } from "node:events";
+import { boliviaTimestamp as now } from "./time.js";
 import { priceNotes, wasteReasons } from "./reference.js";
 import {
   BUSINESS_DAY,
@@ -14,7 +16,6 @@ import {
 
 export const money = (units) =>
   Math.round((units / 10000 + Number.EPSILON) * 100) / 100;
-const now = () => new Date().toISOString();
 const quantity = (value) => {
   if (!Number.isSafeInteger(value) || value <= 0 || value > 10000000)
     throw new Error("Cantidad inválida: ingresa un entero positivo.");
@@ -32,6 +33,7 @@ const note = (value) => {
 
 class Store {
   constructor(filename) {
+    this.changes = new EventEmitter();
     this.db = new DatabaseSync(filename);
     this.db
       .exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;
@@ -43,13 +45,22 @@ class Store {
       CREATE TABLE IF NOT EXISTS prices(id TEXT PRIMARY KEY,ingredient_id TEXT REFERENCES ingredients(id),supplier_id TEXT REFERENCES suppliers(id),date TEXT NOT NULL,cost_units INTEGER NOT NULL,reference_only INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT,idempotency TEXT UNIQUE NOT NULL,fingerprint TEXT NOT NULL,mode TEXT NOT NULL,table_number INTEGER,status TEXT NOT NULL,paid INTEGER DEFAULT 0,payment_method TEXT,created_at TEXT NOT NULL,business_day TEXT NOT NULL,historical INTEGER DEFAULT 0,total_units INTEGER NOT NULL,cost_units INTEGER NOT NULL,consumption TEXT NOT NULL,cancel_reason TEXT);
       CREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY,order_id INTEGER REFERENCES orders(id),product_id TEXT REFERENCES products(id),quantity INTEGER NOT NULL,price_units INTEGER NOT NULL,cost_units INTEGER NOT NULL);
-      CREATE TABLE IF NOT EXISTS tickets(id INTEGER PRIMARY KEY,order_id INTEGER REFERENCES orders(id),area TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(order_id,area));
+      CREATE TABLE IF NOT EXISTS tickets(id INTEGER PRIMARY KEY,order_id INTEGER REFERENCES orders(id),area TEXT NOT NULL,status TEXT NOT NULL,updated_at TEXT NOT NULL,received_at TEXT NOT NULL,UNIQUE(order_id,area));
       CREATE TABLE IF NOT EXISTS movements(id INTEGER PRIMARY KEY,ingredient_id TEXT REFERENCES ingredients(id),quantity INTEGER NOT NULL,type TEXT NOT NULL,reference TEXT NOT NULL,created_at TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS wastes(id TEXT PRIMARY KEY,ingredient_id TEXT REFERENCES ingredients(id),quantity INTEGER NOT NULL,reason TEXT NOT NULL,date TEXT NOT NULL,historical INTEGER DEFAULT 0,cost_units INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS purchases(id INTEGER PRIMARY KEY,items TEXT NOT NULL,reason TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL,received_at TEXT,source_id INTEGER UNIQUE);
       CREATE TABLE IF NOT EXISTS recommendations(id INTEGER PRIMARY KEY,data TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT NOT NULL,review_note TEXT);
       CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,action TEXT NOT NULL,detail TEXT NOT NULL,actor TEXT NOT NULL,created_at TEXT NOT NULL);
     `);
+    if (!this.all("PRAGMA table_info(tickets)").some((c) => c.name === "received_at")) {
+      // El primer descuento guarda el instante real incluso para la carga con horas oficiales.
+      this.atomic(() => {
+        this.db.exec(`ALTER TABLE tickets ADD COLUMN received_at TEXT;
+          UPDATE tickets SET received_at=COALESCE(
+            (SELECT created_at FROM movements WHERE type='venta' AND reference='PED-' || tickets.order_id ORDER BY id LIMIT 1),
+            (SELECT created_at FROM orders WHERE id=tickets.order_id))`);
+      });
+    }
     if (!this.get("SELECT value FROM meta WHERE key=?", "seeded")) this.seed();
   }
   all(sql, ...params) {
@@ -61,20 +72,31 @@ class Store {
   run(sql, ...params) {
     return this.db.prepare(sql).run(...params);
   }
+  get version() {
+    return Number(this.get("SELECT value FROM meta WHERE key='version'")?.value ?? 0);
+  }
   atomic(fn) {
     if (this.inTransaction) return fn();
     this.db.exec("BEGIN IMMEDIATE");
     this.inTransaction = true;
+    let result, nextVersion;
     try {
-      const result = fn();
+      const previous = this.version;
+      const before = this.get("SELECT total_changes() AS n").n;
+      result = fn();
+      if (this.get("SELECT total_changes() AS n").n !== before) {
+        nextVersion = previous + 1;
+        this.run("INSERT OR REPLACE INTO meta(key,value) VALUES('version',?)", String(nextVersion));
+      }
       this.db.exec("COMMIT");
-      return result;
     } catch (error) {
       this.db.exec("ROLLBACK");
       throw error;
     } finally {
       this.inTransaction = false;
     }
+    if (nextVersion !== undefined) this.changes.emit("change", nextVersion);
+    return result;
   }
   audit(action, detail, actor = "sistema") {
     this.run(
@@ -320,13 +342,15 @@ class Store {
           line.costUnits,
         );
       if (!options.historical) {
+        const receivedAt = now();
         for (const area of new Set(lines.map((l) => l.product.area)))
           this.run(
-            "INSERT INTO tickets(order_id,area,status,updated_at) VALUES(?,?,?,?)",
+            "INSERT INTO tickets(order_id,area,status,updated_at,received_at) VALUES(?,?,?,?,?)",
             id,
             area,
             "Pendiente",
-            at,
+            receivedAt,
+            receivedAt,
           );
         for (const [ins, q] of Object.entries(consumption))
           this.move(ins, -q, "venta", `PED-${id}`);
@@ -397,6 +421,7 @@ class Store {
           "Precio inválido. Debe ser positivo con hasta 4 decimales.",
         );
       const units = Math.round(value * 10000);
+      if (i.cost_units === units) return this.menu();
       this.run("UPDATE ingredients SET cost_units=? WHERE id=?", units, id);
       this.run(
         "INSERT INTO prices VALUES(?,?,?,?,?,0)",
@@ -589,17 +614,19 @@ class Store {
     });
   }
   saveRecommendation(data) {
-    const r = this.run(
-      "INSERT INTO recommendations(data,status,created_at) VALUES(?,'Pendiente',?)",
-      JSON.stringify(data),
-      now(),
-    );
-    this.audit(
-      "recomendación",
-      `Propuesta ${r.lastInsertRowid} generada, requiere revisión.`,
-      "IA local",
-    );
-    return { id: Number(r.lastInsertRowid), ...data };
+    return this.atomic(() => {
+      const r = this.run(
+        "INSERT INTO recommendations(data,status,created_at) VALUES(?,'Pendiente',?)",
+        JSON.stringify(data),
+        now(),
+      );
+      this.audit(
+        "recomendación",
+        `Propuesta ${r.lastInsertRowid} generada, requiere revisión.`,
+        "IA local",
+      );
+      return { id: Number(r.lastInsertRowid), ...data };
+    });
   }
   reviewRecommendation(id, decision, reason) {
     return this.atomic(() => {
@@ -704,6 +731,7 @@ class Store {
           area: t.area,
           status: t.status,
           updatedAt: t.updated_at,
+          receivedAt: t.received_at,
           mode: o.mode,
           table: o.table,
           createdAt: o.createdAt,
@@ -723,8 +751,8 @@ class Store {
       sales = live.reduce((s, o) => s + o.total, 0),
       cost = live.reduce((s, o) => s + o.cost, 0);
     return {
-      businessDay: this.get("SELECT value FROM meta WHERE key='businessDay'")
-        .value,
+      businessDay,
+      version: this.version,
       products,
       ingredients: ins,
       suppliers: this.all("SELECT * FROM suppliers"),
@@ -732,7 +760,12 @@ class Store {
       tickets,
       alerts: ins.filter((i) => i.stock < i.minStock),
       prices: this.all(
-        "SELECT id,ingredient_id AS ingredientId,supplier_id AS supplierId,date,cost_units/10000.0 AS unitCost,reference_only AS referenceOnly FROM prices ORDER BY date DESC",
+        `SELECT id,ingredient_id AS ingredientId,supplier_id AS supplierId,date,
+          cost_units/10000.0 AS unitCost,reference_only AS referenceOnly
+         FROM prices p WHERE reference_only=0 OR NOT EXISTS (
+           SELECT 1 FROM prices applied WHERE applied.reference_only=0 AND applied.id NOT LIKE 'PH-%'
+             AND applied.ingredient_id=p.ingredient_id AND applied.supplier_id=p.supplier_id AND applied.cost_units=p.cost_units
+         ) ORDER BY date DESC`,
       ).map((p) => ({ ...p, note: priceNotes.get(p.id) ?? "" })),
       wastes: this.all(
         "SELECT w.id,w.ingredient_id AS ingredientId,i.name,i.unit,w.quantity,w.reason,w.date,w.historical,w.cost_units/10000.0 AS cost FROM wastes w JOIN ingredients i ON i.id=w.ingredient_id ORDER BY w.date DESC",
@@ -753,13 +786,14 @@ class Store {
       ),
       recommendations: this.all(
         "SELECT * FROM recommendations ORDER BY id DESC",
-      ).map((r) => ({
-        id: r.id,
-        data: JSON.parse(r.data),
-        status: r.status,
-        createdAt: r.created_at,
-        reviewNote: r.review_note,
-      })),
+      ).map((r) => {
+        const data = JSON.parse(r.data);
+        return {
+          id: r.id, data, status: r.status, createdAt: r.created_at,
+          businessDay: data.businessDay ?? now(new Date(r.created_at)).slice(0, 10),
+          reviewNote: r.review_note,
+        };
+      }),
       audit: this.all("SELECT * FROM audit ORDER BY id DESC LIMIT 100"),
       summary: {
         sales: Math.round(sales * 100) / 100,
