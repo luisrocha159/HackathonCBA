@@ -13,10 +13,10 @@ El recorrido parte de la jornada inicial del 28/11/2026. Con los demás puestos 
 | Tiempo | En pantalla | Qué decir |
 | --- | --- | --- |
 | 0:00–0:20 | Administración, **Demo del jurado → Aplicar alza de la carne** | «En El Valle, caja vende mientras cocina y barra preparan. Hoy la carne pasó de Bs 48 a Bs 56 el kilo. ¿Qué podemos servir y a qué margen?» |
-| 0:20–0:40 | Laptop · **Cargar solo #101 y #102**. Abrir **Centro de mando** y dejarlo proyectado. | «Ya están la mesa 3 y el retiro. Ahora atenderemos una mesa desde caja.» |
+| 0:20–0:40 | Laptop · **Cargar solo #101 y #102**. Abrir **Centro de mando → Pantalla completa** y dejarlo proyectado. | «Ya están la mesa 3 y el retiro. Ahora atenderemos una mesa desde caja.» |
 | 0:40–1:05 | Celular · elegir mesa 1, añadir dos trancapechos, dos jugos y dos sodas. Mostrar Bs 80 y confirmar una vez. | «Estoy registrando el #103. Cocina y barra recibirán sus líneas a la hora real de esta venta.» |
-| 1:05–1:15 | Laptop · señalar cómo aparece el **#103** en cocina y en barra en el Centro de mando. | «Cocina ve sus platos, barra sus bebidas y caja sigue el estado. El descuento de ingredientes ya se confirmó junto con el pedido.» |
-| 1:15–1:35 | Mostrar ventas e inventario. | «Son Bs 504,00 en ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El costo del clásico subió a Bs 12,52 y su margen bajó a 55,3 %.» |
+| 1:05–1:15 | Laptop · señalar el **#103** en **Pedidos en curso** y seguir su recorrido **Caja ✓ → Cocina → Barra → Entrega**. Mostrar las líneas de ese pedido en **Últimos movimientos**. | «Cocina ve sus platos, barra sus bebidas y caja sigue el estado. El descuento de ingredientes ya se confirmó junto con el pedido.» |
+| 1:15–1:35 | Mostrar **Ventas de la jornada** e **Inventario en vivo**. Si hace falta, cotejar los saldos con **Metas del caso oficial**. | «Son Bs 504,00 en ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El costo del clásico subió a Bs 12,52 y su margen bajó a 55,3 %.» |
 | 1:35–2:05 | **Inteligencia → Plan del día**. Enviar la pregunta en inglés del #103 indicada abajo. | «El plan local aparece de inmediato. El copiloto solo puede reemplazarlo si pasa la validación. En la mesa 1 pidieron dos trancapechos, dos jugos y dos sodas.» |
 | 2:05–2:35 | **IA vs tradicional**. Señalar la fila de compras y la de precios. | «En 28 jornadas sintéticas quedaron 219 platos sin servir con la propuesta de compras, frente a 638 con reposición al mínimo. En precios gana la regla tradicional por Bs 6,67 en el escenario central.» |
 | 2:35–3:00 | **Impacto** y **Uso del copiloto → Costo de operar**. Mostrar la revisión humana. | «La proyección de precios recuperaría Bs 336,96 al mes con nuestros supuestos. Falta validarla con ventas reales. Un local se presupuesta en USD 45,20 mensuales. El dueño revisa y decide antes de que cambien los precios o el stock.» |
@@ -37,7 +37,8 @@ La fase 5 validó 10/10 consultas en total, nueve con DeepSeek y una con GLM. Hu
 
 1. **Video.** Si falla el acceso al servicio o se agota el tiempo de preparación, abre la copia local del video y continúa con la explicación. El video muestra la grabación de fase 5 con los tres pedidos precargados. En la defensa en vivo, caja ingresa el tercero. El PDF permite detenerse en los resultados y sus supuestos.
 2. **Modo sin conexión.** En la sesión de caja previamente sincronizada, corta la red y recarga. Muestra la hora de la última copia. Si el celular pierde la red, encola el mismo pedido de mesa 1 y muestra su estado pendiente. Mantén esa sesión abierta. Administración puede consultar la última vista y calcular propuestas locales.
-3. **Hotspot.** Conecta el celular a un hotspot con salida a internet. Espera a que se vacíe la cola y aparezca el #103 en la laptop. Si la red sigue caída, reproduce el video local y deja el pedido en cola. Evita volver a ingresarlo en otro puesto. Si Postgres rechaza el pedido, enseña el motivo que ve caja antes de reintentar o descartar.
+3. **Un solo equipo.** Si el celular no está disponible desde el inicio, abre **Nuevo pedido** en Centro de mando, toma el pedido en el panel de Caja y ciérralo para mostrar su recorrido.
+4. **Hotspot.** Conecta el celular a un hotspot con salida a internet. Espera a que se vacíe la cola y aparezca el #103 en la laptop. Si la red sigue caída, reproduce el video local y deja el pedido en cola. Evita volver a ingresarlo en otro puesto. Si Postgres rechaza el pedido, enseña el motivo que ve caja antes de reintentar o descartar.
 
 ## Preguntas probables del jurado
 

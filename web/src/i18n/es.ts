@@ -66,6 +66,7 @@ export default {
     "commandRegistered": "Registrado",
     "commandDelivery": "Entrega",
     "commandAwaiting": "En espera",
+    "commandReadyDelivery": "Lista para entregar",
     "commandStock": "Inventario en vivo",
     "commandMovements": "Últimos movimientos",
     "commandMovementsEmpty": "Aquí aparecen los descuentos de inventario al registrar un pedido.",

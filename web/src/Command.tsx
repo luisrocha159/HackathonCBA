@@ -9,6 +9,7 @@ import {
   Flame,
   Maximize2,
   Minimize2,
+  PackageCheck,
   Plus,
   TrendingUp,
   X,
@@ -25,7 +26,7 @@ import {
   strings,
 } from "./i18n";
 import { messages } from "./messages";
-import { Cash } from "./operations/Cash";
+import { Cash } from "./operations";
 import { destination, statusName } from "./operations/copy";
 import type { OperationProps } from "./operations/shared";
 import type { Area, Lang, Order, State, Ticket } from "./types";
@@ -83,18 +84,19 @@ function OrderCard({
     {
       area: m.commandDelivery,
       status:
-        order.status === "Listo"
-          ? statusName(ops, order.status)
-          : m.commandAwaiting,
-      icon: order.status === "Listo" ? Check : Clock3,
+        order.status === "Listo" ? m.commandReadyDelivery : m.commandAwaiting,
+      icon: order.status === "Listo" ? PackageCheck : Clock3,
       tone: order.status === "Listo" ? "done" : "waiting",
     },
   ];
 
   return (
-    <article className="cmd-order">
+    <article
+      className="cmd-order"
+      aria-labelledby={`command-order-${order.id}`}
+    >
       <header>
-        <h3>
+        <h3 id={`command-order-${order.id}`}>
           #{order.id} <span>{destination(ops, order)}</span>
         </h3>
         <time dateTime={order.createdAt}>
@@ -430,6 +432,9 @@ export function Command(props: OperationProps) {
               {m.kitchen} <b>{number(lang, pending.Cocina)}</b>
             </span>
             <span>
+              <span className="cmd-ticket-divider" aria-hidden="true">
+                ·
+              </span>
               {m.bar} <b>{number(lang, pending.Barra)}</b>
             </span>
           </dd>
@@ -444,11 +449,10 @@ export function Command(props: OperationProps) {
             {classic
               ? `${pct(lang, classic.baseMargin)} → ${pct(lang, classic.margin)}`
               : "—"}
+            <small>{m.commandMarginBasis}</small>
           </dd>
-          <small>{m.commandMarginBasis}</small>
         </div>
       </dl>
-      <CommandPlan state={state} lang={lang} />
       <div className="cmd-live">
         <section className="cmd-stream" aria-labelledby="command-stream-title">
           <h2 id="command-stream-title">{m.commandOrders}</h2>
@@ -469,6 +473,7 @@ export function Command(props: OperationProps) {
         </section>
         <CommandInventory state={state} lang={lang} />
       </div>
+      <CommandPlan state={state} lang={lang} />
       {dayOrders.some((order) => order.officialDemo) && (
         <CommandTargets state={state} lang={lang} />
       )}

@@ -66,6 +66,7 @@ export default {
     "commandRegistered": "Recorded",
     "commandDelivery": "Delivery",
     "commandAwaiting": "Waiting",
+    "commandReadyDelivery": "Ready to deliver",
     "commandStock": "Live inventory",
     "commandMovements": "Latest stock movements",
     "commandMovementsEmpty": "Stock deductions appear here when an order is placed.",

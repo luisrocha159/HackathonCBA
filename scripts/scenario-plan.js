@@ -124,7 +124,9 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(
     admin.getByRole("heading", { name: "Daily plan", exact: true }),
   ).toBeVisible();
-  await expect(admin.getByTestId("copilot-mode")).toHaveText("Local mode");
+  await expect(admin.getByTestId("copilot-mode")).toHaveText(
+    "Quick answer calculated on this device",
+  );
   await expect(admin.getByTestId("copilot-summary")).toContainText(
     "Shift sales",
   );

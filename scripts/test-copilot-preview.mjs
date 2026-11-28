@@ -36,7 +36,9 @@ export async function verifyCopilotPreview(page) {
       lang,
     );
     expect(immediateSummary).toBe(expected);
-    await expect(mode).toHaveText("Modo local");
+    await expect(mode).toHaveText(
+      "Respuesta rápida calculada en este dispositivo",
+    );
     return { expected, facts };
   }
   const verified = (fact) => ({
@@ -71,12 +73,14 @@ export async function verifyCopilotPreview(page) {
     await expect(panel.getByRole("status")).toContainText(
       "referencia inexistente",
     );
-    await expect(mode).toHaveText("Modo local");
+    await expect(mode).toHaveText(
+      "Respuesta rápida calculada en este dispositivo",
+    );
     await expect(summary).toHaveText(expected);
 
     await submit(first);
     await page.getByRole("button", { name: "EN", exact: true }).click();
-    await expect(mode).toHaveText("Local mode");
+    await expect(mode).toHaveText("Quick answer calculated on this device");
     await page.getByRole("button", { name: "ES", exact: true }).click();
     const stale = route;
     const next = await submit(second);
@@ -86,7 +90,9 @@ export async function verifyCopilotPreview(page) {
     });
     await expect(panel.getByRole("status")).toContainText("tiempo de espera");
     await expect(summary).toHaveText(next.expected);
-    await expect(mode).toHaveText("Modo local");
+    await expect(mode).toHaveText(
+      "Respuesta rápida calculada en este dispositivo",
+    );
     const start = performance.now();
     await submit(second);
     await expect(ask).toBeEnabled({ timeout: 24_000 });

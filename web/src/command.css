@@ -77,11 +77,19 @@
   font: 700 clamp(20px, 1.9vw, 29px)/1.15 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
+.cmd-indicators dd small {
+  display: block;
+  margin: 3px 0 0;
+  font: 650 13px/1.3 var(--font-sans);
+}
 .cmd-indicators .cmd-ticket-count {
   display: flex;
-  gap: 0 12px;
+  gap: 0 8px;
   flex-wrap: wrap;
   font-size: clamp(15px, 1.4vw, 22px);
+}
+.cmd-ticket-divider {
+  margin-inline-end: 8px;
 }
 .cmd-targets h2,
 .cmd-stream h2,
@@ -144,8 +152,7 @@
   .cmd-indicators dd {
     margin: 0;
   }
-  .cmd-indicators small {
-    width: 100%;
+  .cmd-indicators dd small {
     text-align: end;
   }
 }
@@ -392,6 +399,9 @@ body:has(.cmd-drawer[open]) {
 }
 .cmd-drawer-body {
   min-height: 100%;
+}
+.cmd-drawer-body > .ops-root {
+  padding: clamp(10px, 1.4vw, 20px);
 }
 .cmd-drawer-header {
   position: sticky;
