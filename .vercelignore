@@ -2,8 +2,14 @@
 env.local
 .git
 data/
-docs/evidence/
+docs/evidence/*
+!docs/evidence/evaluacion-ia.json
 tmp/
 node_modules/
 web/dist/
-supabase/
+supabase/*
+!supabase/functions/
+supabase/functions/*
+!supabase/functions/copiloto/
+supabase/functions/copiloto/*
+!supabase/functions/copiloto/contract.ts

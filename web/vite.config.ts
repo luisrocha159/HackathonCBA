@@ -15,7 +15,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: "supabase", test: /node_modules\/@supabase\// }],
+          groups: [{ name: "supabase", test: /node_modules\/@supabase\// }, { name: "graficos", test: /node_modules\/recharts\// }],
         },
       },
     },
