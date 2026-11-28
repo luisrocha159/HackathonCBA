@@ -1,49 +1,44 @@
 # Declaración de uso de inteligencia artificial
 
-**Proyecto:** El Valle · Gestión inteligente para Silpanchería El Valle.
+Proyecto **El Valle**, Hackathon Cochabamba 2026.
 
-**Equipo y participantes:** completar por los participantes antes de entregar. Este documento describe el trabajo asistido observable y no atribuye aportaciones humanas sin confirmar.
+## 1. Herramientas utilizadas
 
-## Herramientas y finalidades
+El equipo trabajó con **OpenAI Codex** y **Claude Code con Claude Opus 5.5** durante el desarrollo. La aplicación utiliza **OpenRouter** con **DeepSeek V4.1 Flash** y **GLM 5.3 Flash** para el copiloto de administración.
 
-Se utilizó **OpenAI Codex** como asistente para leer y analizar el PDF, consultar fuentes oficiales enlazadas, proponer arquitectura, generar y revisar código, desarrollar pruebas, crear ilustraciones SVG mediante código, elaborar documentación y apoyar la preparación del pitch. Se utilizó una segunda instancia de revisión de código como parte del proceso de verificación. Las capturas proceden de la aplicación ejecutada en el navegador.
+## 2. Qué hizo cada herramienta
 
-El Plan del día combina Gamma–Poisson, compras newsvendor, escenarios con elasticidad y un detector robusto de discrepancias. Los cuatro módulos se ejecutan en TypeScript en el dispositivo. El copiloto usa OpenRouter desde una Edge Function de Supabase y se limita a redactar recomendaciones con referencias verificadas. El prompt que utiliza, las pruebas de rechazo y el uso real del proveedor están versionados. [Prompt](../supabase/functions/copiloto/prompt.ts) · [Pruebas del validador](../tests/copiloto.test.ts) · [Costos observados](evidence/copiloto-modelos.json)
-
-Para la demo de fase 4B, la Edge consulta primero DeepSeek V4.1 Flash (razonamiento `none`) y usa GLM 5.3 Flash (`low`) de respaldo. En las diez preguntas fijas de fase 4, DeepSeek validó 8 con una latencia mediana de 1,692 s. GLM validó 4 con una mediana de 2,832 s. Las pruebas automatizadas miden conformidad con el contrato de hechos y aprobación. El dueño evalúa la pertinencia de las explicaciones antes de actuar. [Evidencia por pregunta e intento](evidence/copiloto-modelos.json)
-
-## Aportaciones del equipo
-
-En la revisión del paquete, Codex cotejó las siete tablas con los registros operativos, preparó las pruebas adicionales y automatizó la grabación del navegador con los datos del caso. El video muestra una ejecución del prototipo.
-
-La solicitud inicial y el documento del desafío fueron proporcionados por el usuario. La implementación y sus decisiones técnicas se generaron con asistencia de Codex. Los participantes deben revisar, comprender y explicar las reglas de negocio, la arquitectura, las pruebas y las limitaciones antes de presentar el proyecto.
-
-Registrar aquí, de forma veraz, nombres, pruebas realizadas personalmente, decisiones modificadas y componentes trabajados por cada integrante. No afirmar que código generado fue implementado manualmente.
-
-## Datos y recursos
-
-- Datos del reto aportados por la organización, con fuentes preservadas en `docs/sources/`.
-- Menú, recetas, proveedores, inventario, ventas y mermas oficiales.
-- Datos del laboratorio generados artificialmente con semilla `20261128`, señalados como sintéticos en interfaz y documentación.
-- Ilustraciones vectoriales creadas para el proyecto; no son fotografías del restaurante.
-- No se recopilaron datos de clientes, cuentas bancarias ni información personal. Mesas y pedidos usan identificadores operativos.
-
-## Riesgos identificados y mitigación
-
-| Riesgo | Medida |
+| Herramienta | Uso en el proyecto |
 | --- | --- |
-| Código incorrecto generado por IA | Pruebas de dominio y HTTP, caso oficial y revisión en navegador |
-| Confundir reglas con IA | Descuento de stock, cálculo de costos y estados identificados como deterministas |
-| Inferencias con pocos datos | Tamaño de muestra y baja confianza visibles; no se afirma mejora real |
-| Presentar un ensayo artificial como éxito real | Laboratorio separado, datos sintéticos etiquetados y métricas contextualizadas |
-| Uso de datos futuros al evaluar | Corte temporal y entrenamiento sólo con observaciones anteriores |
-| Compras innecesarias o caducidad | Aprobación humana con motivo; reserva y plazos declarados como supuestos |
-| Propuesta antigua después de nuevos movimientos | Validación de stock, precio, compras pendientes y jornada antes de aprobar |
-| Doble descuento o cobro | Idempotencia, transacciones y validación de estados |
-| Uso indebido de perfiles | Supabase Auth, rol de personal verificado en Postgres, RLS y PIN de demo |
+| OpenAI Codex | Implementación y revisión de código, pruebas reproducibles, documentación, capturas de navegador y trabajo de despliegue asistido con los MCP de Supabase y Vercel. |
+| Claude Code con Claude Opus 5.5 | Análisis del reglamento y la rúbrica, plan por fases, redacción de las órdenes para Codex y revisión independiente de pruebas, código y evidencia de cada fase. |
+| OpenRouter con DeepSeek y GLM | Redacción del copiloto en producción a partir de hechos identificados. Los saldos y costos proceden de Postgres. Los pronósticos y las propuestas se calculan en cuatro módulos locales. |
 
-## Supervisión humana y límites
+El repositorio conserva el prompt, las restricciones del proveedor, las preguntas de prueba y las respuestas de validación por intento. [Prompt del copiloto](../supabase/functions/copiloto/prompt.ts) · [Configuración](../supabase/functions/copiloto/provider.ts) · [Preguntas](../tests/fixtures/casos-ia/copiloto.json) · [Registro de evaluación](evidence/copiloto-modelos.json)
 
-La propuesta no compra, paga ni contacta a proveedores. El administrador revisa y decide; la recepción de insumos requiere una segunda acción. Una predicción es una estimación, no una garantía. Los datos oficiales no permiten validar estadísticamente el comportamiento en varias semanas; se requiere un piloto real.
+## 3. Decisiones y aportes humanos
 
-El equipo debe mantener un historial real de desarrollo y respetar los horarios del evento. No se han alterado fechas de commits ni inventado atribuciones o métricas de negocio.
+El equipo eligió una PWA con Supabase y Vercel, y decidió reutilizar y limpiar el proyecto de demo **llajta-pass**. Una primera versión de un integrante fue reemplazada. El trabajo se organizó por fases, con revisión antes de cada push.
+
+El equipo escogió los cuatro módulos de demanda, compras, precios y anomalías. Fijó un tope editable de Bs 2 por alza para cuidar la relación con el cliente. Para el copiloto, limitó el gasto con una clave de crédito acotado y una lista de dos modelos económicos. Tras el ensayo individual pasó a DeepSeek como primera opción. DeepSeek validó 8 de 10 respuestas y GLM, 4 de 10. [Supuestos editables](../web/src/ai/assumptions.json) · [Medición individual de fase 4](evidence/copiloto-modelos.json)
+
+Cada integrante completa su fila con su nombre y su aportación real. Omitir las filas que no correspondan al equipo.
+
+| Nombre del integrante | Decisión, diseño, implementación o prueba que realizó personalmente |
+| --- | --- |
+| [completar] | [completar] |
+| [completar] | [completar] |
+| [completar] | [completar] |
+
+## 4. Riesgos y mitigaciones
+
+| Riesgo | Medida adoptada |
+| --- | --- |
+| Cifras o referencias inventadas | La Edge verifica el rol y coteja hechos con el estado autorizado. El validador rechaza cifras o referencias ajenas. El plan local sigue visible si falla la respuesta remota. |
+| Gasto inesperado | Dos modelos permitidos, precio máximo de USD 0,30/1,20 por millón de tokens de entrada/salida, 1.200 tokens de salida por intento, cupo horario y límite de crédito de la clave. |
+| Privacidad | Se envían preguntas operativas y hechos del caso. La demo utiliza datos sin información personal de clientes. El proveedor debe aceptar retención cero (ZDR) y recolección desactivada. Los casos sintéticos se etiquetan y se publican por separado de los oficiales. |
+| Pocos datos o supuestos inciertos | El administrador consulta el origen y la justificación de cada supuesto, puede editar su valor y examinar la sensibilidad. La evaluación usa cortes temporales e incluye las pérdidas frente a la regla tradicional. |
+| Aplicación de una recomendación incorrecta | Una persona revisa la propuesta. Postgres valida su vigencia y registra la decisión en una transacción. Una compra aprobada queda pendiente de recepción. |
+| Falta de internet | La PWA conserva la última vista autorizada. Caja encola pedidos con su clave, informa rechazos al reconectar y el plan local sigue disponible. Guardar y aprobar requieren conexión. |
+
+[Fuentes del caso](sources/) · [Casos sintéticos](../tests/fixtures/casos-ia/) · [Pruebas de referencias y cifras](../tests/copiloto.test.ts)

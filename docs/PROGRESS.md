@@ -1,17 +1,11 @@
-# Progreso
+# Evolución del prototipo
 
-- Análisis: leído PDF completo, paquete de datos oficial y reglamento. Carpeta inicialmente vacía.
-- Decisión: implementación local sin servicios externos; autorización del usuario para proyecto completo.
-- Dominio: transacciones, datos oficiales, precios y recetas, cancelaciones, mermas y recepción implementados.
-- IA: Gamma-Poisson con muestra e incertidumbre visibles; ridge y evaluación temporal sintética reproducible.
-- HTTP: sesiones, perfiles, permisos en lectura y escritura, protección de origen y archivos privados.
-- Interfaz: todos los módulos, diseño adaptable, diagramas operativos y presentación local.
-- Revisión independiente: dos hallazgos P2 corregidos con pruebas que fallaron primero y luego pasaron (proyección de datos privados en mutaciones; confirmación de pedido independiente de refresco posterior).
-- La primera entrega pasó 26 pruebas. La revisión del paquete añadió seis pruebas de cotejo y repitió el recorrido de navegador con cuatro perfiles, interrupción de conexión, cierre de jornada y compras.
-- Se contrastaron los campos del formulario con los entregables, se hizo consultable la muestra completa desde la demo y se grabó el video local de respaldo.
-- Persistencia: prueba sobre archivo temporal comprueba reinicio, precios, costo histórico e idempotencia.
-- Compatibilidad: generador de claves funciona en HTTP local sin randomUUID de contexto seguro.
-- Entregables: README, trazabilidad, declaración, defensa, viabilidad, capturas y PDF de 5 páginas revisado.
-- La primera entrega quedó en el repositorio local. Después se publicó el proyecto con su historial en GitHub a solicitud del equipo. El envío del formulario sigue pendiente.
+| Etapa | Cambio que puede revisar el jurado |
+| --- | --- |
+| Primer prototipo | Se construyó el recorrido del paquete oficial. El historial de Git conserva la versión que ejecutaba el servidor y SQLite en un equipo local. |
+| Operación en Supabase | Se trasladaron las transacciones y los permisos a Postgres. Cada puesto pasó a sincronizar su estado desde la PWA. [Verificación de los cuatro puestos](evidence/fase2/) |
+| Plan del día | Se incorporaron cuatro módulos locales, revisión humana, supuestos editables y comparación reproducible con reglas tradicionales. [Evidencia](evidence/fase3/) |
+| Impacto y copiloto | Se separaron datos, hipótesis y simulaciones. La evaluación individual de los modelos y el ensayo con respaldo quedaron registrados por separado. [Impacto](IMPACTO.md) · [Fase 4B](evidence/fase4b/) |
+| Entrega para el jurado | La demo usa la PWA en Vercel. En el ensayo de fase 5, diez de diez consultas obtuvieron respuesta remota validada, con ocho intentos rechazados. [Medición](evidence/copiloto-modelos.json) · [Guion y materiales vigentes](DEMO.md) |
 
-Se revisaron los recorridos de los cuatro puestos, se actualizaron capturas y video, y se verificó en navegador la operación local, la recarga sin servidor y la confirmación única del borrador al reconectar.
+Antes de enviar el formulario, los integrantes completan sus nombres y aportes en la declaración. El representante confirma el acceso del jurado al repositorio, completa los datos de contacto y presenta el formulario. [Declaración de IA](DECLARACION_IA.md) · [Reglamento](sources/reglamento.txt)
