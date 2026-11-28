@@ -19,8 +19,8 @@ En la laptop de Caja, las teclas **1**, **2**, **3**, **4** y **5** añaden, res
 | 0:40–1:00 | Carla · laptop de Caja | Registra **#102, para llevar**, con 4 clásicos, 4 trancapechos y 2 sodas. Confirma **Bs 216**. |
 | 1:00–1:20 | Carla · laptop de Caja | Registra **#103, mesa 1**, con 2 trancapechos, 2 jugos y 2 sodas. Confirma **Bs 80**. Luis señala cómo aparece el pedido y sus descuentos en **Últimos movimientos**. |
 | 1:20–1:40 | Carla · Cocina y Barra · celulares o perfiles separados | Inicia las dos comandas del #102 y deja así el pedido. Inicia las dos del #103 y márcalas listas. Luis muestra **Caja ✓ → Cocina → Barra → Entrega** en el proyector. |
-| 1:40–2:00 | Luis · proyector · **Centro de mando** y **Costos y márgenes** | «Son Bs 504 de ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El margen del clásico bajó a 55,3 %.» |
-| 2:00–2:30 | Luis · proyector · **Inteligencia → Plan del día** | Pregunta a Chefcito qué se vendió en el #103. Muestra la respuesta y el enlace al pedido. |
+| 1:40–2:00 | Luis · proyector · **Centro de mando** y **Costos y márgenes** | Sal de pantalla completa para volver a navegar. «Son Bs 504 de ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El margen del clásico bajó a 55,3 %.» |
+| 2:00–2:30 | Luis · proyector · **Inteligencia → Plan del día** | Pregunta a Chefcito qué se vendió en el #103. Muestra la respuesta con el número de pedido y los productos. |
 | 2:30–3:00 | Luis · proyector · **IA vs tradicional** e **Impacto** | Muestra la sugerencia de compras, la revisión humana y la pérdida de Bs 6,67 de la propuesta de precios en el escenario central. |
 
 Después del pitch, reconecta los puestos, deja que se envíen sus colas y vuelve a ejecutar `npm run restaurar`. Comprueba Bs 0 en ventas y los saldos iniciales que enumera el comando.
