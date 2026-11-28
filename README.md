@@ -4,15 +4,22 @@ Aplicación funcional para el reto **Hackathon Cochabamba 2026: Silpanchería El
 
 ## Iniciar en un minuto
 
-Requisito: **Node.js 24 o superior**, con su módulo integrado `node:sqlite`. No necesitas Python, Docker, una base de datos externa, claves de IA ni instalar paquetes para ejecutar la aplicación.
+Instala **Node.js 24 o superior** con npm. Desde la raíz del repositorio, prepara la interfaz una vez con acceso a internet:
 
-Desde esta carpeta:
+```sh
+npm install
+npm run build
+```
 
-```powershell
+Para cada demo, ejecuta:
+
+```sh
 npm start
 ```
 
-Abre **http://127.0.0.1:3000**. En Windows también puedes hacer doble clic en `iniciar.cmd`. Mantén el servidor encendido mientras uses la aplicación. Para detenerlo: `Ctrl+C`.
+Abre **http://127.0.0.1:3000**. El servidor Node sirve la aplicación compilada y la API local. Las fuentes, los íconos y los gráficos están empaquetados. En Windows también puedes abrir `iniciar.cmd` después de compilar. Mantén el servidor encendido durante el servicio y usa Ctrl+C para detenerlo.
+
+Para desarrollar, `npm run dev` levanta Node y Vite con recarga automática. Abre la dirección que imprime Vite (normalmente http://127.0.0.1:5173). El proxy conecta la interfaz con la API en el puerto de Node. Después de editar la interfaz, vuelve a ejecutar `npm run build` antes de iniciar la demo.
 
 | Perfil | PIN de demostración | Acceso |
 | --- | --- | --- |
@@ -30,7 +37,9 @@ Estos accesos son públicos para el prototipo. Configura PIN propios antes de us
 3. Pulsa **Aplicar alza de la carne**: pasa de 48 a 56 Bs/kg.
 4. Pulsa **Ingresar los tres pedidos**. El lote #101–103 se registra en una transacción; platos van a Cocina y bebidas a Barra.
 5. Comprueba las existencias y abre **Costos y márgenes**.
-6. En **Sugerencias de compra**, genera una propuesta y compárala con reponer al mínimo. Aprobar exige una justificación y crea una compra pendiente. **No** aumenta existencias ni envía mensajes al proveedor. Confirma la recepción desde Compras cuando corresponda.
+6. En **Inteligencia**, genera una propuesta y compárala con reponer al mínimo. Aprobar exige una justificación y crea una compra pendiente. **No** aumenta existencias ni envía mensajes al proveedor. Confirma la recepción desde Inventario → Compras cuando corresponda.
+
+Para la demostración manual, abre **Centro de mando**. Los cuatro paneles comparten la jornada en vivo. Usa los controles de caja o ingresa desde otra tablet con el PIN de caja. Los atajos 1–5 añaden productos y Ctrl+Enter confirma el pedido. La lista de comprobación se actualiza cuando coinciden las existencias y las ventas.
 
 | Resultado | Esperado |
 | --- | ---: |
@@ -54,12 +63,12 @@ Si se pierde el servidor mientras la pantalla está abierta, un aviso indica có
 ## Uso cotidiano
 
 - **Pedidos y caja:** selecciona los cinco productos oficiales, cantidades y mesa o llevar. Confirma, registra pago recibido y entrega cuando ambas áreas estén listas. QR y tarjeta son registros de un cobro recibido; no integran una pasarela bancaria.
-- **Cocina / Barra:** avance por área `Pendiente → En preparación → Listo`. Cambiar estado no vuelve a descontar inventario. Las pantallas consultan novedades cada tres segundos.
+- **Cocina / Barra:** avance por área `Pendiente → En preparación → Listo`. Cambiar estado no vuelve a descontar inventario. El servidor avisa por SSE cuando cambia la versión. Cada puesto vuelve a pedir su vista autorizada; si el canal se interrumpe, reintenta y consulta cada tres segundos. El cronómetro cuenta desde la llegada real de la comanda.
 - **Cancelación:** sólo antes de preparar y cobrar. Devuelve exactamente los consumos guardados, una sola vez.
 - **Inventario:** existencias, mínimos, proveedores y movimientos. Las mermas nuevas descuentan stock y conservan motivo y costo.
 - **Costos:** desglose de recetas y cambios del proveedor en Bs/kg, Bs/litro o Bs/unidad. Las ventas anteriores conservan su precio y costo originales.
 - **Compras:** órdenes manuales o aprobadas desde IA; la recepción suma existencias una sola vez. Las cantidades se ingresan en g, ml o unidades, según el insumo.
-- **Cerrar jornada:** desde Inicio, con todos los pedidos terminados o cancelados. Avanza la fecha operativa, conserva el historial y permite que el modelo aprenda de las ventas entregadas del día anterior. El prototipo inicia el 28/11/2026 para reproducir el caso oficial.
+- **Cerrar jornada:** desde Panel, con todos los pedidos terminados o cancelados. Avanza la fecha operativa, conserva el historial y permite que el modelo aprenda de las ventas entregadas del día anterior. El prototipo inicia el 28/11/2026 para reproducir el caso oficial.
 - **Respaldo:** descarga el JSON de consulta desde Demo del jurado. Para recuperar íntegramente la instancia, detén el servidor y copia `data/el-valle.sqlite`; con el servidor detenido no quedan escrituras activas. El JSON exportado no es un importador automático ni sustituye la copia de SQLite.
 
 ## Qué usa IA
@@ -80,7 +89,13 @@ Descontar recetas, calcular costos, enrutamiento, alertas y estados son reglas d
 npm test
 npm run check
 npm run evaluate
+npm run build
+npm run test:ui
+npm run test:operations:ui
+npm run test:offline
 ```
+
+Para la prueba visual usa Chrome local o instala Chromium con `npx playwright install chromium` antes de desconectarte. El guion abre una base temporal, ingresa los tres pedidos a través de caja y guarda capturas y resultados en [docs/evidence/ui-v2](docs/evidence/ui-v2).
 
 `node:test` comprueba escenario oficial, validación, rollback, idempotencia, estados, cancelación, mermas, recepción, cierre de jornada, permisos por HTTP, concurrencia, protección de origen, datos privados, modelos y propuestas desactualizadas. `check` valida sintaxis de JavaScript y balance de llaves CSS; no sustituye pruebas visuales ni es un linter completo.
 
@@ -106,7 +121,11 @@ Para despliegue público se necesita un host Node 24 con **disco persistente**, 
 ## Arquitectura
 
 ```text
-public/                 Interfaz y presentación offline
+web/src/                Aplicación React y TypeScript, acceso y centro de mando
+web/src/operations/     Caja, carrito, pedidos y comandas por área
+web/src/admin/          Panel, inventario, costos, compras inteligentes y demo
+web/dist/               Aplicación compilada y recursos locales
+public/                 Presentación, paquete oficial y recuperación sin servidor
 server/http.js          Rutas HTTP, sesiones, validación de origen y permisos
 server/store.js         Dominio y transacciones SQLite
 server/seed.js          Datos oficiales y escenario de demostración

@@ -1,0 +1,103 @@
+{
+  "browser": "158.0.8127.88",
+  "orders": [
+    {
+      "order": 101,
+      "arrivalMs": 91
+    },
+    {
+      "order": 102,
+      "arrivalMs": 51,
+      "entryMs": 414
+    },
+    {
+      "order": 103,
+      "arrivalMs": 49
+    }
+  ],
+  "sales": 504,
+  "collected": 504,
+  "stock": {
+    "meat": 440,
+    "orange": 500,
+    "soda": 44,
+    "containers": 92
+  },
+  "costs": [
+    12.52,
+    17,
+    10.43
+  ],
+  "margins": [
+    55.3,
+    51.4,
+    52.6
+  ],
+  "checks": [
+    "4 perfiles independientes",
+    "ES/EN",
+    "SSE sin recargas",
+    "6 comandas listas",
+    "3 cobros QR y entregas",
+    "propuesta aprobada",
+    "recuperación del borrador",
+    "sin recursos externos ni errores de consola/CSP",
+    "sin desbordamiento horizontal"
+  ],
+  "screenshots": [
+    "1440x900/01-ingreso.png",
+    "1024x768/01-ingreso.png",
+    "390x844/01-ingreso.png",
+    "1440x900/02-pin.png",
+    "1024x768/02-pin.png",
+    "390x844/02-pin.png",
+    "1440x900/03-caja.png",
+    "1024x768/03-caja.png",
+    "390x844/03-caja.png",
+    "1440x900/04-cocina.png",
+    "1024x768/04-cocina.png",
+    "390x844/04-cocina.png",
+    "1440x900/05-barra.png",
+    "1024x768/05-barra.png",
+    "390x844/05-barra.png",
+    "1440x900/06-centro-de-mando.png",
+    "1024x768/06-centro-de-mando.png",
+    "390x844/06-centro-de-mando.png",
+    "1440x900/07-pedidos-activos.png",
+    "1024x768/07-pedidos-activos.png",
+    "390x844/07-pedidos-activos.png",
+    "1440x900/08-panel.png",
+    "1024x768/08-panel.png",
+    "390x844/08-panel.png",
+    "1440x900/09-inventario.png",
+    "1024x768/09-inventario.png",
+    "390x844/09-inventario.png",
+    "1440x900/10-movimientos.png",
+    "1024x768/10-movimientos.png",
+    "390x844/10-movimientos.png",
+    "1440x900/11-mermas.png",
+    "1024x768/11-mermas.png",
+    "390x844/11-mermas.png",
+    "1440x900/12-costos.png",
+    "1024x768/12-costos.png",
+    "390x844/12-costos.png",
+    "1440x900/13-inteligencia.png",
+    "1024x768/13-inteligencia.png",
+    "390x844/13-inteligencia.png",
+    "1440x900/14-compras.png",
+    "1024x768/14-compras.png",
+    "390x844/14-compras.png",
+    "1440x900/15-demo.png",
+    "1024x768/15-demo.png",
+    "390x844/15-demo.png",
+    "1440x900/16-presentacion.png",
+    "1024x768/16-presentacion.png",
+    "390x844/16-presentacion.png",
+    "1440x900/17-referencia.png",
+    "1024x768/17-referencia.png",
+    "390x844/17-referencia.png",
+    "1440x900/18-recuperacion.png",
+    "1024x768/18-recuperacion.png",
+    "390x844/18-recuperacion.png"
+  ]
+}
