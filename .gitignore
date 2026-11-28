@@ -5,3 +5,5 @@ tmp/
 test-results/
 playwright-report/
 .playwright-mcp/
+
+web/dist/

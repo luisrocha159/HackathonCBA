@@ -1,11 +1,15 @@
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { networkInterfaces } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createStore } from "./store.js";
 import { createApp } from "./http.js";
+import { buildRoot } from "./static.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+if (!existsSync(path.join(buildRoot, "index.html"))) {
+  console.warn("Falta la interfaz compilada. Ejecuta npm run build para generar web/dist.");
+}
 const dbPath =
   process.env.DB_PATH || path.join(root, "data", "el-valle.sqlite");
 mkdirSync(path.dirname(dbPath), { recursive: true });

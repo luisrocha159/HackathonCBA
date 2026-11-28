@@ -1,23 +1,9 @@
 import http from "node:http";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { forecast, recommend, evaluateLab } from "./intelligence.js";
 import { tables } from "./reference.js";
+import { buildRoot, serveStatic } from "./static.js";
 
-const publicRoot = path.resolve(
-  fileURLToPath(new URL("../public/", import.meta.url)),
-);
-const types = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".json": "application/json; charset=utf-8",
-  ".webmanifest": "application/manifest+json",
-};
 const roleNames = {
   admin: "Administrador",
   caja: "Mesero / Caja",
@@ -81,7 +67,7 @@ function redact(state, role) {
   };
 }
 
-export function createApp({ store, pins = {} }) {
+export function createApp({ store, pins = {}, dist = buildRoot }) {
   const sessions = new Map(),
     attempts = new Map();
   const credentials = Object.fromEntries(
@@ -343,34 +329,7 @@ export function createApp({ store, pins = {} }) {
         }
         return send(res, 404, { error: "Ruta no encontrada." });
       }
-      if (!["GET", "HEAD"].includes(req.method))
-        return send(res, 405, { error: "Método no permitido." });
-      let relative;
-      try {
-        relative = decodeURIComponent(pathname);
-      } catch {
-        return send(res, 400, { error: "Ruta inválida." });
-      }
-      const filename = path.resolve(
-        publicRoot,
-        "." + (relative === "/" ? "/index.html" : relative),
-      );
-      if (
-        !filename.startsWith(publicRoot + path.sep) ||
-        relative.includes("\\")
-      )
-        return send(res, 404, { error: "Archivo no encontrado." });
-      try {
-        const data = await readFile(filename);
-        res.writeHead(200, {
-          "Content-Type":
-            types[path.extname(filename)] || "application/octet-stream",
-          "Cache-Control": "no-cache",
-        });
-        res.end(req.method === "HEAD" ? undefined : data);
-      } catch {
-        return send(res, 404, { error: "Archivo no encontrado." });
-      }
+      return await serveStatic(req, res, pathname, dist, send);
     } catch (error) {
       const internal =
         error.code?.startsWith("SQLITE") || error instanceof TypeError;
