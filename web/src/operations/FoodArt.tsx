@@ -306,11 +306,17 @@ function Soda() {
     </g>
   );
 }
+const productArtViewBoxes: Record<string, string> = {
+  "PROD-03": "38 9 170 105",
+  "PROD-04": "66 1 108 108",
+  "PROD-05": "82 5 80 105",
+};
+
 export function FoodArt({ id }: { id: string }) {
   return (
     <svg
       className="ops-food-art"
-      viewBox="0 0 240 119"
+      viewBox={productArtViewBoxes[id] ?? "26 20 188 101"}
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
