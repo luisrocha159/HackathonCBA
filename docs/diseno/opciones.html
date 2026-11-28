@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuatro direcciones para El Valle · Comparador de diseño</title>
+  <style>
+    :root { color-scheme:light; --paper:#faf9f5; --card:#fffefa; --ink:#222b26; --sub:#4f5c53; --rule:#c9cec4; --green:#244a38; --fill:#e9eee6; --gold:#d69b3d; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.48 system-ui,sans-serif; }
+    a { color:var(--green); text-underline-offset:.2em; }
+    a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible { outline:3px solid #915d0c; outline-offset:3px; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+    h1 { max-width:18ch; font-size:clamp(2.5rem,5.4vw,5.65rem); line-height:1.02; letter-spacing:-.055em; }
+    h2 { font-size:clamp(1.8rem,3vw,3rem); line-height:1.1; letter-spacing:-.035em; }
+    h3 { font-size:1.18rem; line-height:1.25; }
+    .wrap { width:min(1700px,94%); margin-inline:auto; }
+    .mast { border-bottom:1px solid var(--rule); }
+    .mast-inner { min-height:58px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .mast .brand { font-family:Georgia,serif; font-weight:700; font-size:1.45rem; }
+    .mast nav { display:flex; flex-wrap:wrap; gap:18px; }
+    .mast nav a,.foot a { display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; }
+    .hero { padding:clamp(28px,4vw,60px) 0 24px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr); align-items:end; gap:30px; }
+    .hero p { color:var(--sub); font-size:clamp(1rem,1.4vw,1.2rem); max-width:50ch; }
+    .comparison { border-block:1px solid var(--rule); padding:18px 0 24px; }
+    .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+    .tablist { display:flex; flex-wrap:wrap; gap:4px; }
+    .tablist button { background:transparent; border:1px solid transparent; border-radius:24px; min-height:44px; padding:0 16px; color:var(--ink); font:600 .92rem system-ui,sans-serif; cursor:pointer; }
+    .tablist button:hover { background:var(--fill); }
+    .tablist button[aria-pressed="true"] { background:var(--green); color:white; }
+    .stage-note,.caption { font-size:.84rem; color:var(--sub); }
+    .strip { display:grid; grid-template-columns:repeat(5,minmax(230px,1fr)); gap:12px; overflow-x:auto; padding:4px 3px 12px; scroll-snap-type:x proximity; }
+    .plate { scroll-snap-align:start; display:flex; flex-direction:column; min-width:0; background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--tone); border-radius:7px; overflow:hidden; }
+    .plate .plate-head { padding:11px 11px 10px; display:flex; gap:8px; align-items:baseline; }
+    .letter { font:700 .76rem/1.1 ui-monospace,monospace; color:var(--sub); }
+    .plate strong { font-size:.98rem; }
+    .shot { display:block; color:var(--ink); text-decoration:none; }
+    .shot .frame { display:flex; justify-content:center; align-items:center; background:#e9ebe6; padding:7px; }
+    .shot img { display:block; width:100%; height:auto; border:1px solid #afb6ab; }
+    .mobile .shot img { width:min(100%,185px); }
+    .shot footer { display:flex; justify-content:space-between; gap:6px; align-items:center; min-height:44px; padding:5px 11px; font-size:.8rem; color:var(--green); }
+    .shot:hover footer { text-decoration:underline; }
+    .scene h3 { margin:10px 0; }
+    .scene[hidden],.js .scene h3,[hidden] { display:none; }
+    .section { padding:38px 0; border-bottom:1px solid var(--rule); }
+    .section-lead { display:flex; align-items:baseline; gap:24px; flex-wrap:wrap; margin-bottom:22px; }
+    .section-lead p { color:var(--sub); max-width:70ch; }
+    .profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .profile { background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:clamp(17px,2vw,30px); border-top:5px solid var(--tone); }
+    .profile header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .profile h3 { font:400 clamp(1.5rem,2vw,2rem)/1.12 Georgia,serif; }
+    .profile code,.palette code { font: .8rem ui-monospace,monospace; }
+    .profile > p { margin:.5rem 0; }
+    .palette { display:flex; flex-wrap:wrap; margin:17px 0; gap:5px; }
+    .chip { min-width:78px; flex:1; display:flex; flex-direction:column; gap:2px; font-size:.76rem; }
+    .chip i { height:18px; border:1px solid #0003; border-radius:3px; display:block; background:var(--swatch); }
+    .ratios { display:flex; flex-wrap:wrap; gap:5px 14px; padding:10px 0; border-block:1px solid var(--rule); font-size:.83rem; font-variant-numeric:tabular-nums; }
+    .profile h4 { font-size:.91rem; margin:14px 0 5px; }
+    .profile ul { margin:.3rem 0 0; padding-left:1.25rem; }
+    .profile li { margin:.3rem 0; }
+    .profile .trade { font-size:.91rem; }
+    .baseline { margin-top:18px; background:var(--fill); border:1px solid var(--rule); padding:16px 20px; border-radius:7px; }
+    .baseline summary { font-weight:650; cursor:pointer; min-height:44px; align-content:center; }
+    .baseline p { margin:.4rem 0; }
+    .decision { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:32px; }
+    .decision h2 { margin-bottom:12px; }
+    .decision p { max-width:58ch; }
+    .criteria { display:grid; gap:9px; margin:0; }
+    .criteria div { border-left:3px solid var(--gold); padding-left:12px; }
+    dt { font-weight:650; }
+    dd { margin:0; }
+    .overflow { overflow:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+    th,td { text-align:left; padding:.6rem; border-bottom:1px solid var(--rule); white-space:nowrap; }
+    thead { background:var(--fill); }
+    .method { margin-top:14px; max-width:96ch; color:var(--sub); }
+    .foot { padding:18px 0 36px; display:flex; flex-wrap:wrap; gap:6px 22px; }
+    @media(max-width:760px) { .wrap { width:92%; } .hero,.decision,.profile-grid { grid-template-columns:1fr; } .hero { gap:14px; } .mast-inner { align-items:baseline; } .mast nav { gap:10px; } .strip { grid-template-columns:repeat(5, minmax(245px,76vw)); } .section { padding:28px 0; } }
+    @media print { .mast nav,.tablist,.stage-note,.foot { display:none; } .scene[hidden],.js .scene h3 { display:block; } .strip { grid-template-columns:repeat(5,1fr); gap:4px; overflow:visible; } .wrap { width:100%; } .profile,.scene { break-inside:avoid; } .plate footer { display:none; } }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner wrap"><span class="brand">El Valle</span><nav aria-label="En esta galería"><a href="#fichas">Fichas</a><a href="#decision">Recomendación</a><a href="#medicion">Medición</a></nav></div></header>
+  <main class="wrap">
+    <header class="hero"><h1>Cuatro direcciones para El Valle</h1><p>Compara la misma jornada en cuatro pantallas. El diseño actual abre cada fila. Las propuestas están disponibles solo en la revisión local.</p></header>
+    <section class="comparison" aria-label="Comparador de capturas">
+      <div class="bar"><nav class="tablist" hidden aria-label="Pantalla que se compara"><button type="button" data-view="panel" aria-controls="panel">Panel</button><button type="button" data-view="caja" aria-controls="caja">Caja móvil</button><button type="button" data-view="mando" aria-controls="mando">Centro de mando</button><button type="button" data-view="cocina" aria-controls="cocina">Cocina</button></nav><p class="stage-note">Selecciona una captura para abrirla al tamaño original.</p></div>
+      <section class="scene " id="panel" aria-label="Panel"><h3>Panel</h3>
+        <div class="strip" tabindex="0" aria-label="Cinco diseños de Panel"><figure class="plate" style="--tone:#174b39">
+          <figcaption class="plate-head"><span class="letter" aria-hidden="true">●</span><strong>Actual</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/actual/panel.png" aria-label="Ampliar Panel, Actual, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/actual/panel.png" width="1440" height="900" alt="Panel en el diseño Actual"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#21563d">
+          <figcaption class="plate-head"><span class="letter">A</span><strong>Valle andino renovado</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/a/panel.png" aria-label="Ampliar Panel, A · Valle andino renovado, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/a/panel.png" width="1440" height="900" alt="Panel en el diseño A · Valle andino renovado"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#87381f">
+          <figcaption class="plate-head"><span class="letter">B</span><strong>Mercado cochabambino</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/b/panel.png" aria-label="Ampliar Panel, B · Mercado cochabambino, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/b/panel.png" width="1440" height="900" alt="Panel en el diseño B · Mercado cochabambino"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#c6ed78">
+          <figcaption class="plate-head"><span class="letter">C</span><strong>Servicio nocturno</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/c/panel.png" aria-label="Ampliar Panel, C · Servicio nocturno, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/c/panel.png" width="1440" height="900" alt="Panel en el diseño C · Servicio nocturno"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#244cae">
+          <figcaption class="plate-head"><span class="letter">D</span><strong>Claro y minimal</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/d/panel.png" aria-label="Ampliar Panel, D · Claro y minimal, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/d/panel.png" width="1440" height="900" alt="Panel en el diseño D · Claro y minimal"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure></div>
+      </section>
+      <section class="scene mobile" id="caja" aria-label="Caja móvil"><h3>Caja móvil</h3>
+        <div class="strip" tabindex="0" aria-label="Cinco diseños de Caja móvil"><figure class="plate" style="--tone:#174b39">
+          <figcaption class="plate-head"><span class="letter" aria-hidden="true">●</span><strong>Actual</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/actual/caja.png" aria-label="Ampliar Caja móvil, Actual, 390 por 844 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/actual/caja.png" width="390" height="844" alt="Caja móvil en el diseño Actual"></span><footer><span>390 × 844</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#21563d">
+          <figcaption class="plate-head"><span class="letter">A</span><strong>Valle andino renovado</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/a/caja.png" aria-label="Ampliar Caja móvil, A · Valle andino renovado, 390 por 844 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/a/caja.png" width="390" height="844" alt="Caja móvil en el diseño A · Valle andino renovado"></span><footer><span>390 × 844</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#87381f">
+          <figcaption class="plate-head"><span class="letter">B</span><strong>Mercado cochabambino</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/b/caja.png" aria-label="Ampliar Caja móvil, B · Mercado cochabambino, 390 por 844 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/b/caja.png" width="390" height="844" alt="Caja móvil en el diseño B · Mercado cochabambino"></span><footer><span>390 × 844</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#c6ed78">
+          <figcaption class="plate-head"><span class="letter">C</span><strong>Servicio nocturno</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/c/caja.png" aria-label="Ampliar Caja móvil, C · Servicio nocturno, 390 por 844 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/c/caja.png" width="390" height="844" alt="Caja móvil en el diseño C · Servicio nocturno"></span><footer><span>390 × 844</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#244cae">
+          <figcaption class="plate-head"><span class="letter">D</span><strong>Claro y minimal</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/d/caja.png" aria-label="Ampliar Caja móvil, D · Claro y minimal, 390 por 844 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/d/caja.png" width="390" height="844" alt="Caja móvil en el diseño D · Claro y minimal"></span><footer><span>390 × 844</span><span>Ampliar ↗</span></footer></a>
+        </figure></div>
+      </section>
+      <section class="scene " id="mando" aria-label="Centro de mando"><h3>Centro de mando</h3>
+        <div class="strip" tabindex="0" aria-label="Cinco diseños de Centro de mando"><figure class="plate" style="--tone:#174b39">
+          <figcaption class="plate-head"><span class="letter" aria-hidden="true">●</span><strong>Actual</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/actual/mando.png" aria-label="Ampliar Centro de mando, Actual, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/actual/mando.png" width="1440" height="900" alt="Centro de mando en el diseño Actual"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#21563d">
+          <figcaption class="plate-head"><span class="letter">A</span><strong>Valle andino renovado</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/a/mando.png" aria-label="Ampliar Centro de mando, A · Valle andino renovado, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/a/mando.png" width="1440" height="900" alt="Centro de mando en el diseño A · Valle andino renovado"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#87381f">
+          <figcaption class="plate-head"><span class="letter">B</span><strong>Mercado cochabambino</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/b/mando.png" aria-label="Ampliar Centro de mando, B · Mercado cochabambino, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/b/mando.png" width="1440" height="900" alt="Centro de mando en el diseño B · Mercado cochabambino"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#c6ed78">
+          <figcaption class="plate-head"><span class="letter">C</span><strong>Servicio nocturno</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/c/mando.png" aria-label="Ampliar Centro de mando, C · Servicio nocturno, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/c/mando.png" width="1440" height="900" alt="Centro de mando en el diseño C · Servicio nocturno"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#244cae">
+          <figcaption class="plate-head"><span class="letter">D</span><strong>Claro y minimal</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/d/mando.png" aria-label="Ampliar Centro de mando, D · Claro y minimal, 1440 por 900 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/d/mando.png" width="1440" height="900" alt="Centro de mando en el diseño D · Claro y minimal"></span><footer><span>1440 × 900</span><span>Ampliar ↗</span></footer></a>
+        </figure></div>
+      </section>
+      <section class="scene " id="cocina" aria-label="Cocina"><h3>Cocina</h3>
+        <div class="strip" tabindex="0" aria-label="Cinco diseños de Cocina"><figure class="plate" style="--tone:#174b39">
+          <figcaption class="plate-head"><span class="letter" aria-hidden="true">●</span><strong>Actual</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/actual/cocina.png" aria-label="Ampliar Cocina, Actual, 1024 por 768 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/actual/cocina.png" width="1024" height="768" alt="Cocina en el diseño Actual"></span><footer><span>1024 × 768</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#21563d">
+          <figcaption class="plate-head"><span class="letter">A</span><strong>Valle andino renovado</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/a/cocina.png" aria-label="Ampliar Cocina, A · Valle andino renovado, 1024 por 768 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/a/cocina.png" width="1024" height="768" alt="Cocina en el diseño A · Valle andino renovado"></span><footer><span>1024 × 768</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#87381f">
+          <figcaption class="plate-head"><span class="letter">B</span><strong>Mercado cochabambino</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/b/cocina.png" aria-label="Ampliar Cocina, B · Mercado cochabambino, 1024 por 768 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/b/cocina.png" width="1024" height="768" alt="Cocina en el diseño B · Mercado cochabambino"></span><footer><span>1024 × 768</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#c6ed78">
+          <figcaption class="plate-head"><span class="letter">C</span><strong>Servicio nocturno</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/c/cocina.png" aria-label="Ampliar Cocina, C · Servicio nocturno, 1024 por 768 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/c/cocina.png" width="1024" height="768" alt="Cocina en el diseño C · Servicio nocturno"></span><footer><span>1024 × 768</span><span>Ampliar ↗</span></footer></a>
+        </figure><figure class="plate" style="--tone:#244cae">
+          <figcaption class="plate-head"><span class="letter">D</span><strong>Claro y minimal</strong></figcaption>
+          <a class="shot" href="../evidence/diseno-opciones/d/cocina.png" aria-label="Ampliar Cocina, D · Claro y minimal, 1024 por 768 píxeles"><span class="frame"><img src="../evidence/diseno-opciones/d/cocina.png" width="1024" height="768" alt="Cocina en el diseño D · Claro y minimal"></span><footer><span>1024 × 768</span><span>Ampliar ↗</span></footer></a>
+        </figure></div>
+      </section>
+      <p class="caption">Escenario oficial con el alza de carne y los pedidos #101–103. Ventas de Bs 504,00. En pantallas estrechas, desplaza la fila para comparar las cinco versiones.</p>
+    </section>
+    <section class="section" id="fichas"><div class="section-lead"><h2>Fichas de diseño</h2><p>Las cuatro opciones usan fuentes locales con licencia SIL OFL 1.1. Cada ficha incluye dos mejoras pendientes y una estimación por cambio.</p></div>
+      <div class="profile-grid"><article class="profile" style="--tone:#21563d">
+        <header><h3>A · Valle andino renovado</h3><code>?tema=a</code></header>
+        <p>Verde de hoja y crema, con el mostaza en los puntos de atención.<br>Los grupos de cifras respiran y las tarjetas se separan con una sombra corta.</p>
+        <p><strong>Para quién funciona mejor.</strong> Equipos que alternan entre caja y administración y ya conocen El Valle.</p>
+        <div class="palette"><span class="chip"><i aria-hidden="true" style="--swatch:#f2f2e8"></i>Fondo<code>#F2F2E8</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#fffff8"></i>Superficie<code>#FFFFF8</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#182e25"></i>Tinta<code>#182E25</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#21563d"></i>Primario<code>#21563D</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#e8b852"></i>Acento<code>#E8B852</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#2a463a"></i>Comanda<code>#2A463A</code></span></div>
+        <div class="ratios"><span>Texto / superficie <b>14,36:1</b></span><span>Acción / texto <b>8,48:1</b></span><span>Pedido / tarjeta <b>9,63:1</b></span><span>Campo / superficie <b>4,46:1</b></span></div>
+        <p>DM Sans para leer y Bricolage Grotesque en títulos. Tarjetas de 21 px de radio, sombra suave y 25 px entre grupos de administración.</p>
+        <p class="trade"><b>Ventaja.</b> Conserva el carácter del restaurante y hace fácil reconocer el puesto ilustrado. <b>Riesgo.</b> El espacio extra desplaza contenido hacia abajo en pantalla pequeña.</p>
+        <h4>Mejoras por evaluar</h4>
+        <ul><li>Dar acceso a los insumos en alerta desde los indicadores de ventas (35 min) acortaría el paso de una venta a la reposición.</li><li>Recordar la sección revisada al volver al Panel (25 min) evitaría buscar el punto de lectura en jornadas largas.</li></ul>
+      </article>
+      <article class="profile" style="--tone:#87381f">
+        <header><h3>B · Mercado cochabambino</h3><code>?tema=b</code></header>
+        <p>Terracota, maíz y crema toman el color de un puesto de mercado.<br>El verde hoja acompaña las acciones favorables y las ilustraciones de los platos.</p>
+        <p><strong>Para quién funciona mejor.</strong> Caja de atención al público y presentaciones en las que importa reconocer la identidad cochabambina.</p>
+        <div class="palette"><span class="chip"><i aria-hidden="true" style="--swatch:#fbf1df"></i>Fondo<code>#FBF1DF</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#fffaf0"></i>Superficie<code>#FFFAF0</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#38291e"></i>Tinta<code>#38291E</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#87381f"></i>Primario<code>#87381F</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#f3c354"></i>Acento<code>#F3C354</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#4a3b2c"></i>Comanda<code>#4A3B2C</code></span></div>
+        <div class="ratios"><span>Texto / superficie <b>13,42:1</b></span><span>Acción / texto <b>7,65:1</b></span><span>Pedido / tarjeta <b>9,92:1</b></span><span>Campo / superficie <b>4,19:1</b></span></div>
+        <p>DM Sans y Bricolage Grotesque. Tarjetas de 12 px de radio, sombra cálida de borde marcado y 21 px entre grupos.</p>
+        <p class="trade"><b>Ventaja.</b> Distingue la marca con facilidad y preserva el reconocimiento de las comidas. <b>Riesgo.</b> La terracota se acerca visualmente a algunos avisos. Conviene probar su lectura bajo luz cálida.</p>
+        <h4>Mejoras por evaluar</h4>
+        <ul><li>Añadir un filtro de platos frecuentes en Caja (45 min) reduciría el recorrido del menú durante el almuerzo.</li><li>Mostrar una miniatura junto a cada línea del carrito (30 min) facilitaría revisar el pedido con el cliente.</li></ul>
+      </article>
+      <article class="profile" style="--tone:#c6ed78">
+        <header><h3>C · Servicio nocturno</h3><code>?tema=c</code></header>
+        <p>Grafito en toda la aplicación, lima para actuar y ámbar para el tiempo.<br>Las líneas de producto crecen en las comandas de cocina y barra.</p>
+        <p><strong>Para quién funciona mejor.</strong> Cocina y barra durante el servicio con iluminación tenue.</p>
+        <div class="palette"><span class="chip"><i aria-hidden="true" style="--swatch:#161a1e"></i>Fondo<code>#161A1E</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#23292e"></i>Superficie<code>#23292E</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#f1f5f0"></i>Tinta<code>#F1F5F0</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#c6ed78"></i>Primario<code>#C6ED78</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#f3c568"></i>Acento<code>#F3C568</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#2c343a"></i>Comanda<code>#2C343A</code></span></div>
+        <div class="ratios"><span>Texto / superficie <b>13,35:1</b></span><span>Acción / texto <b>12,39:1</b></span><span>Pedido / tarjeta <b>11,88:1</b></span><span>Campo / superficie <b>5,95:1</b></span></div>
+        <p>DM Sans y Bricolage Grotesque. Tarjetas de 9 px de radio, sin sombra de tarjeta y separación de 20 px en administración. Líneas de producto del tablero de 20–28 px según el ancho.</p>
+        <p class="trade"><b>Ventaja.</b> Las cantidades y acciones destacan en un entorno oscuro. Obtuvo el mayor contraste mínimo de texto normal de las cuatro opciones. <b>Riesgo.</b> La lectura del fondo oscuro con reflejos o sol directo requiere una prueba en el local.</p>
+        <h4>Mejoras por evaluar</h4>
+        <ul><li>Ofrecer un ajuste de tamaño para las comandas por dispositivo (40 min) permitiría adaptar la lectura a la distancia de cada pantalla.</li><li>Recordar el filtro elegido por la estación (25 min) ahorraría volver a seleccionar la columna al recargar.</li></ul>
+      </article>
+      <article class="profile" style="--tone:#244cae">
+        <header><h3>D · Claro y minimal</h3><code>?tema=d</code></header>
+        <p>Blanco, gris y un acento azul para acciones y selección.<br>Tarjetas compactas, cifras tabulares y estaciones de servicio en grafito.</p>
+        <p><strong>Para quién funciona mejor.</strong> Administración e inventario, donde se comparan muchas cifras por jornada.</p>
+        <div class="palette"><span class="chip"><i aria-hidden="true" style="--swatch:#f5f6f8"></i>Fondo<code>#F5F6F8</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#fff"></i>Superficie<code>#FFFFFF</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#1d2530"></i>Tinta<code>#1D2530</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#244cae"></i>Primario<code>#244CAE</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#23499f"></i>Acento<code>#23499F</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#323b47"></i>Comanda<code>#323B47</code></span></div>
+        <div class="ratios"><span>Texto / superficie <b>15,45:1</b></span><span>Acción / texto <b>7,72:1</b></span><span>Pedido / tarjeta <b>10,86:1</b></span><span>Campo / superficie <b>4,08:1</b></span></div>
+        <p>DM Sans en texto y títulos. Tarjetas de 5 px de radio, sin sombra de tarjeta y 13 px entre grupos de administración.</p>
+        <p class="trade"><b>Ventaja.</b> Permite comparar más información en el mismo espacio y reserva el azul para decisiones y navegación. <b>Riesgo.</b> La identidad local resulta más discreta. El texto de menor contraste queda próximo al umbral AA.</p>
+        <h4>Mejoras por evaluar</h4>
+        <ul><li>Fijar los encabezados al desplazar las tablas de inventario (30 min) mantendría visible el significado de cada cifra.</li><li>Permitir ordenar los insumos por distancia al mínimo (45 min) ayudaría a priorizar reposiciones en listas largas.</li></ul>
+      </article></div>
+      <details class="baseline"><summary>Referencia · Diseño actual</summary><p>Crema, verde profundo y mostaza. DM Sans y Bricolage Grotesque, tarjetas de 14 px y 20 px entre grupos de administración. Es el diseño que abre la app de forma predeterminada.</p>
+        <div class="palette"><span class="chip"><i aria-hidden="true" style="--swatch:#faf7ef"></i>Fondo<code>#FAF7EF</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#fffcf3"></i>Superficie<code>#FFFCF3</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#212d24"></i>Tinta<code>#212D24</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#174b39"></i>Primario<code>#174B39</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#e6ad3f"></i>Acento<code>#E6AD3F</code></span><span class="chip"><i aria-hidden="true" style="--swatch:#304137"></i>Comanda<code>#304137</code></span></div><div class="ratios"><span>Texto / superficie <b>13,97:1</b></span><span>Acción / texto <b>9,78:1</b></span><span>Pedido / tarjeta <b>10,11:1</b></span><span>Campo / superficie <b>2,13:1</b></span></div><p>Las dos familias se distribuyen localmente con licencia SIL Open Font License 1.1 en las versiones que usa el proyecto.</p></details>
+    </section>
+    <section class="section decision" id="decision"><div><h2>Elegiría Valle andino renovado</h2><p>Para la siguiente iteración, A conserva la identidad del restaurante y deja más espacio entre grupos. Para la demo de hoy mantendría el diseño actual hasta que el equipo revise las capturas y lo pruebe en sus dispositivos.</p></div>
+    <dl class="criteria">
+      <div><dt>Legibilidad en cocina</dt><dd>C amplía las líneas de producto y ofrece el mayor contraste de comanda entre las cuatro propuestas. A mantiene las cantidades destacadas y los nombres de estado. La lectura a distancia física queda por probar en el local.</dd></div>
+      <div><dt>Identidad local</dt><dd>A conserva el puesto ilustrado, el verde y el mostaza que ya conoce el equipo. B acentúa la referencia al mercado con terracota y maíz.</dd></div>
+      <div><dt>Contraste</dt><dd>Las cuatro propuestas superan los umbrales en la muestra indicada abajo. Se puede decidir por el puesto y el entorno de luz.</dd></div>
+      <div><dt>Riesgo antes de las 12:00</dt><dd>A requiere menos adaptación visual. Cambiar la interfaz el día del pitch añade una decisión y una ronda de pruebas en dispositivos físicos.</dd></div>
+    </dl></section>
+    <section class="section" id="medicion"><div class="section-lead"><h2>Qué se midió</h2><p>Mínimo observado por categoría. Las relaciones de contraste se expresan como x:1 y los tamaños en píxeles CSS.</p></div>
+      <div class="overflow"><table><thead><tr><th>Diseño</th><th>Texto normal</th><th>Texto grande</th><th>Icono de control</th><th>Borde de campo</th><th>Foco</th><th>Gráfico o estado</th><th>Objetivo táctil</th></tr></thead><tbody><tr><th scope="row">Actual</th><td>3,96:1</td><td>8,03:1</td><td>1,13:1</td><td>2,03:1</td><td>2,56:1</td><td>1,94:1</td><td>21,75 px</td></tr>
+<tr><th scope="row">A · Valle andino renovado</th><td>5,88:1</td><td>6,97:1</td><td>5,88:1</td><td>4,46:1</td><td>5,30:1</td><td>4,99:1</td><td>44,00 px</td></tr>
+<tr><th scope="row">B · Mercado cochabambino</th><td>6,03:1</td><td>6,50:1</td><td>6,03:1</td><td>4,19:1</td><td>6,65:1</td><td>5,07:1</td><td>44,00 px</td></tr>
+<tr><th scope="row">C · Servicio nocturno</th><td>7,20:1</td><td>8,32:1</td><td>7,20:1</td><td>5,95:1</td><td>7,40:1</td><td>7,96:1</td><td>44,00 px</td></tr>
+<tr><th scope="row">D · Claro y minimal</th><td>4,53:1</td><td>6,69:1</td><td>6,44:1</td><td>4,08:1</td><td>6,69:1</td><td>4,73:1</td><td>44,00 px</td></tr></tbody></table></div>
+      <p class="method">Playwright leyó colores calculados y fondos compuestos en Chrome con los cuatro roles. El recorrido incluyó las nueve vistas, acceso, PIN, menú, comandas y pestañas de Inteligencia. Se revisaron ES y EN en las nueve vistas. Se aplicó el umbral de 4,5:1 al texto normal y 3:1 al texto grande y a los indicadores de controles. Las columnas del tablero y los estados de cada pedido incluyen texto.</p>
+      <p class="method">La referencia coincidió píxel por píxel en Panel, Caja móvil, Centro de mando, Cocina, Barra, Inventario e Inteligencia antes y después de organizar las variables. El detalle por pantalla indica los casos que quedaron por debajo del umbral en esa referencia. La medición cubre los estados registrados y los fondos sólidos de la interfaz.</p>
+    </section>
+    <footer class="foot"><a href="../evidence/diseno-opciones/comparacion.json">Comparación de píxeles</a><a href="../evidence/diseno-opciones/contraste.json">Mediciones por pantalla</a><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG · texto</a><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">WCAG · controles</a></footer>
+  </main>
+  <script>
+    const buttons = Array.from(document.querySelectorAll('[data-view]'));
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    function select(view) {
+      buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === view)));
+      scenes.forEach(scene => { scene.hidden = scene.id !== view; });
+    }
+    buttons.forEach(button => button.addEventListener('click',() => select(button.dataset.view)));
+    document.querySelector('.tablist').hidden = false;
+    document.documentElement.classList.add('js');
+    select('panel');
+  </script>
+</body>
+</html>
