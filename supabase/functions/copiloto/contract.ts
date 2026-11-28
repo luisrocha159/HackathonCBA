@@ -255,14 +255,21 @@ export function verifyFacts(
     ? expected
     : null;
 }
+const textLimit = 1500;
+const textSchema = { type: "string", minLength: 1, maxLength: textLimit };
 export const planSchema = {
   type: "object",
   additionalProperties: false,
   required: ["summary", "recommendations"],
   properties: {
-    summary: { type: "string" },
+    summary: textSchema,
     recommendations: {
       type: "array",
+      minItems: 0,
+      maxItems: modules.length,
+      uniqueItems: true,
+      description:
+        "At most one recommendation per module. An empty array is allowed only for a factual question answered completely in the summary.",
       items: {
         type: "object",
         additionalProperties: false,
@@ -275,10 +282,13 @@ export const planSchema = {
         ],
         properties: {
           module: { type: "string", enum: modules },
-          action: { type: "string" },
-          justification: { type: "string" },
-          risks: { type: "string" },
-          requiresApproval: { type: "boolean" },
+          action: textSchema,
+          justification: textSchema,
+          risks: textSchema,
+          requiresApproval: {
+            type: "boolean",
+            description: "Always true for purchase, price and anomaly.",
+          },
         },
       },
     },
@@ -297,7 +307,19 @@ export function identifiersFor(facts: Fact[]): string[] {
   return [...new Set(facts.flatMap((fact) => fact.identifiers ?? []))];
 }
 export type ValidationFailure =
-  | "schema"
+  | "schema_campos_plan"
+  | "schema_campos_recomendacion"
+  | "schema_tipo_recomendaciones"
+  | "schema_demasiadas_recomendaciones"
+  | "schema_modulo_desconocido"
+  | "schema_tipo_texto"
+  | "schema_texto_vacio"
+  | "schema_texto_largo"
+  | "schema_marcado"
+  | "schema_sin_recomendaciones"
+  | "schema_aprobacion_incorrecta"
+  | "schema_modulo_repetido"
+  | "missing_relevant_reference"
   | "unknown_reference"
   | "missing_reference"
   | "disallowed_number"
@@ -324,11 +346,20 @@ const misplacedIdentifier = new RegExp(
   "iu",
 );
 
-export function planFailure(
+export type Normalization =
+  "schema_aprobacion_incorrecta" | "schema_modulo_repetido";
+type CheckedPlan =
+  | { failure: ValidationFailure }
+  | { plan: Plan; normalizations: Normalization[] };
+
+function inspectPlan(
   candidate: unknown,
   facts: Fact[],
-): ValidationFailure | null {
-  if (!keys(candidate, ["summary", "recommendations"])) return "schema";
+  question: string,
+  normalize: boolean,
+): CheckedPlan {
+  if (!keys(candidate, ["summary", "recommendations"]))
+    return { failure: "schema_campos_plan" };
   const p = candidate as Plan;
   const known = new Set(facts.map((f) => f.id));
   const identifiers = identifiersFor(facts)
@@ -350,8 +381,15 @@ export function planFailure(
         )
       : null;
   function check(value: unknown, cite = false): ValidationFailure | null {
-    if (typeof value !== "string" || !value.trim() || value.length > 1500)
-      return "schema";
+    if (typeof value !== "string") return "schema_tipo_texto";
+    if (!value.trim()) return "schema_texto_vacio";
+    if (value.length > textLimit) return "schema_texto_largo";
+    if (
+      /[<>`\u0000-\u0008]|\*[^*]+\*|__[^_]+__|\]\(|^\s*(?:#{1,6}\s|[-*]\s)/m.test(
+        value,
+      )
+    )
+      return "schema_marcado";
     if (reversedRange?.test(value)) return "inverted_interval";
     let count = 0,
       unknown = false;
@@ -361,7 +399,6 @@ export function planFailure(
       return " ";
     });
     if (unknown || /[\[\]]/.test(rest)) return "unknown_reference";
-    if (/[<>\u0000-\u0008]/.test(rest)) return "schema";
     if (allowed) rest = rest.replace(allowed, "\u0001");
     if (
       /\p{N}/u.test(rest) ||
@@ -373,15 +410,24 @@ export function planFailure(
       return "disallowed_number";
     return cite && !count ? "missing_reference" : null;
   }
-  if (
-    !Array.isArray(p.recommendations) ||
-    p.recommendations.length < 1 ||
-    p.recommendations.length > 4
-  )
-    return "schema";
+  if (!Array.isArray(p.recommendations))
+    return { failure: "schema_tipo_recomendaciones" };
+  if (p.recommendations.length > modules.length)
+    return { failure: "schema_demasiadas_recomendaciones" };
   const summaryFailure = check(p.summary, true);
-  if (summaryFailure) return summaryFailure;
+  if (summaryFailure) return { failure: summaryFailure };
+  const required = informationalFacts(facts, question);
+  if (!p.recommendations.length && !required.length)
+    return { failure: "schema_sin_recomendaciones" };
+  if (
+    (!p.recommendations.length ||
+      required.some((f) => f.key.startsWith("PED-"))) &&
+    !required.every((f) => p.summary.includes(`[[${f.id}]]`))
+  )
+    return { failure: "missing_relevant_reference" };
   const seen = new Set<Module>();
+  const recommendations: Advice[] = [];
+  const changes = new Set<Normalization>();
   for (const r of p.recommendations) {
     if (
       !keys(r, [
@@ -390,26 +436,57 @@ export function planFailure(
         "justification",
         "risks",
         "requiresApproval",
-      ]) ||
-      !modules.includes(r.module) ||
-      seen.has(r.module) ||
-      typeof r.requiresApproval !== "boolean" ||
-      (r.module !== "demand" && !r.requiresApproval)
+      ])
     )
-      return "schema";
-    seen.add(r.module);
+      return { failure: "schema_campos_recomendacion" };
+    if (!modules.includes(r.module))
+      return { failure: "schema_modulo_desconocido" };
     const failure =
       check(r.action) ?? check(r.justification, true) ?? check(r.risks);
-    if (failure) return failure;
+    if (failure) return { failure };
+    if (typeof r.requiresApproval !== "boolean")
+      return { failure: "schema_aprobacion_incorrecta" };
+    const forceApproval = r.module !== "demand" && !r.requiresApproval;
+    if (forceApproval) {
+      if (!normalize) return { failure: "schema_aprobacion_incorrecta" };
+      changes.add("schema_aprobacion_incorrecta");
+    }
+    if (seen.has(r.module)) {
+      if (!normalize) return { failure: "schema_modulo_repetido" };
+      changes.add("schema_modulo_repetido");
+      continue;
+    }
+    seen.add(r.module);
+    recommendations.push(forceApproval ? { ...r, requiresApproval: true } : r);
   }
-  return null;
+  return {
+    plan: { summary: p.summary, recommendations },
+    normalizations: [...changes],
+  };
 }
 
+// Solo el servidor puede corregir el contrato. El navegador comprueba el resultado estricto.
+export function normalizePlan(
+  candidate: unknown,
+  facts: Fact[],
+  question: string,
+): CheckedPlan {
+  return inspectPlan(candidate, facts, question, true);
+}
+export function planFailure(
+  candidate: unknown,
+  facts: Fact[],
+  question = "",
+): ValidationFailure | null {
+  const result = inspectPlan(candidate, facts, question, false);
+  return "failure" in result ? result.failure : null;
+}
 export function validPlan(
   candidate: unknown,
   facts: Fact[],
+  question = "",
 ): candidate is Plan {
-  return planFailure(candidate, facts) === null;
+  return planFailure(candidate, facts, question) === null;
 }
 
 export function formatFact(f: Fact, lang: Language): string {
@@ -487,10 +564,82 @@ export function ordersForQuestion(facts: Fact[], question: string): Fact[] {
     const [code, property] = f.key.split(".");
     return (
       property === "total" &&
-      (orderCodes.has(code) ||
-        tables.some((table) => f.identifiers?.includes(table)))
+      (orderCodes.size
+        ? orderCodes.has(code)
+        : tables.some((table) => f.identifiers?.includes(table)))
     );
   });
+}
+function orderDetails(facts: Fact[], question: string): Fact[] {
+  const orders = ordersForQuestion(facts, question);
+  const askTime = /\b(time|when|hora|cuándo)\b/i.test(question);
+  const askDate = /\b(date|fecha)\b/i.test(question);
+  const askItems =
+    /\b(sold|items?|products?|vendió|vendieron|productos?|incluy[óe]|contenía)(?!\p{L})/iu.test(
+      question,
+    );
+  const askTotal =
+    /\b(total|importe|monto|cuánto|sumó|how much|amount)(?!\p{L})/iu.test(
+      question,
+    );
+  return orders.slice(0, 3).flatMap((order) => {
+    const code = order.key.split(".")[0];
+    return facts.filter((f) => {
+      const [id, field] = f.key.split(".");
+      return (
+        id === code &&
+        ((askTime && field === "time") ||
+          (askDate && field === "date") ||
+          (askItems && field.startsWith("PROD-")) ||
+          (askTotal && field === "total"))
+      );
+    });
+  });
+}
+
+// La excepción de cero acciones necesita una consulta reconocible y todas sus referencias.
+function informationalFacts(facts: Fact[], question: string): Fact[] {
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const q = normalize(question);
+  if (
+    !q ||
+    /\b(should|recommend|approv|prioriti|replenish|restock|buy|advise|what (?:can|could) i do|what to do|debo|deberi|recomiend|recomend|aprob|priori|repon|conviene|aconsej|planifica|que (?:hago|hacer)|comprar)/.test(
+      q,
+    )
+  )
+    return [];
+  if (/(?:#\d|\b(?:PED-|pedido|order|mesa|table)\s*#?\d)/i.test(question))
+    return orderDetails(facts, question);
+  const keys = new Set<string>();
+  if (/\b(ventas|sales|facturación)\b/i.test(question)) keys.add("sales");
+  if (/\b(P10|P90|intervalo|range|rango|interval)\b/i.test(question)) {
+    keys.add("p10");
+    keys.add("p90");
+  } else if (/\b(pronóstico|forecast|demanda|demand)\b/i.test(question)) {
+    keys.add("demand");
+  }
+  const words = new Set(q.match(/[\p{L}\p{N}]+/gu));
+  const inventory =
+    /\b(stock|cuánto queda|cuánta queda|existencias?|inventario|on hand)\b/i.test(
+      question,
+    );
+  if (inventory) {
+    for (const f of facts.filter((f) => f.key.endsWith(".stock"))) {
+      const names = [f.label.split(" · ").at(-1)!, ...(f.identifiers ?? [])];
+      if (
+        names.some((name) => q.includes(normalize(name))) ||
+        normalize(names[0])
+          .split(" ")
+          .some((word) => word.length >= 4 && words.has(word))
+      ) {
+        keys.add(f.key);
+      }
+    }
+    if (![...keys].some((k) => k.endsWith(".stock"))) return [];
+  }
+  const required = facts.filter((f) => keys.has(f.key));
+  return required.length === keys.size ? required : [];
 }
 export function localPlan(
   lang: Language,
@@ -551,14 +700,14 @@ export function localPlan(
     /anomal|conteo|merma|count|waste/,
   ].findIndex((p) => p.test(question.toLowerCase()));
   if (topic >= 0) order.unshift(...order.splice(topic, 1));
-  const orders = ordersForQuestion(facts, question);
+  const details = orderDetails(facts, question);
+  const orders = details.length
+    ? details
+    : ordersForQuestion(facts, question).slice(0, 3);
   const interval = facts.filter((f) => f.key === "p10" || f.key === "p90");
   let summary;
   if (orders.length) {
-    summary = orders
-      .slice(0, 3)
-      .map((f) => f.label + ": [[" + f.id + "]].")
-      .join(" ");
+    summary = orders.map((f) => f.label + ": [[" + f.id + "]].").join(" ");
   } else if (
     interval.length === 2 &&
     /interval|p10|p90|rango|range/i.test(question)

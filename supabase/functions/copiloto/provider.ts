@@ -3,15 +3,16 @@ import {
   type Language,
   type Plan,
   planSchema,
-  planFailure,
+  normalizePlan,
+  type Normalization,
   identifiersFor,
   ordersForQuestion,
   formatFact,
 } from "./contract.ts";
 import { systemPrompt } from "./prompt.ts";
 export const defaultModels = [
-  "z-ai/glm-5.3-flash",
   "deepseek/deepseek-v4.1-flash",
+  "z-ai/glm-5.3-flash",
 ] as const;
 type Model = (typeof defaultModels)[number];
 export function allowedModel(value: unknown): value is Model {
@@ -41,12 +42,25 @@ export interface Usage {
 }
 export interface Attempt extends Usage {
   requestedModel: Model;
+  normalizations?: Normalization[];
   reason: string;
   status: number | null;
   finishReason: string | null;
   latencyMs: number;
 }
+export const maxAttemptUsd = (12000 * 0.3 + 1200 * 1.2) / 1e6;
+export const providerDeadlineMs = 12_000;
+const fallbackReserveMs = 3_500;
+export function validSpendLimit(limit: unknown): limit is number {
+  return (
+    typeof limit === "number" &&
+    Number.isFinite(limit) &&
+    limit > 0 &&
+    limit <= 0.03
+  );
+}
 export interface Outcome {
+  conservativeSpendUsd: number;
   attempts: Attempt[];
   plan?: Plan;
   reason: string;
@@ -63,6 +77,7 @@ export async function askProvider(
   options: {
     key: string;
     model?: Model;
+    maxSpendUsd?: number;
     referer: string;
     facts: Fact[];
     lang: Language;
@@ -72,7 +87,8 @@ export async function askProvider(
 ): Promise<Outcome> {
   const { key, model, referer, facts, lang, question } = options;
   const models = model === undefined ? defaultModels : [model];
-  const deadline = Date.now() + 20_000;
+  const deadline = Date.now() + providerDeadlineMs;
+  let conservativeSpendUsd = 0;
   const attempts: Attempt[] = [];
   const finish = (reason: string, plan?: Plan): Outcome => {
     const sum = (field: "inputTokens" | "outputTokens" | "cost") =>
@@ -83,6 +99,7 @@ export async function askProvider(
       reason,
       plan,
       attempts,
+      conservativeSpendUsd,
       usage: {
         model: attempts.at(-1)?.model ?? null,
         inputTokens: sum("inputTokens"),
@@ -92,6 +109,11 @@ export async function askProvider(
     };
   };
   if (!models.every(allowedModel)) return finish("provider_error");
+  if (
+    options.maxSpendUsd !== undefined &&
+    !validSpendLimit(options.maxSpendUsd)
+  )
+    return finish("budget_limit");
   const matching = ordersForQuestion(facts, question);
   const orders = matching.length
     ? matching
@@ -107,10 +129,19 @@ export async function askProvider(
     facts: supplied.map((f) => [f.id, f.label, formatFact(f, lang), f.source]),
   });
   for (const requestedModel of models) {
+    const modelDeadline =
+      models.length > 1 && requestedModel === defaultModels[0]
+        ? deadline - fallbackReserveMs
+        : deadline;
     let feedback = "";
     for (let i = 0; i < 2; i++) {
-      const remaining = deadline - Date.now();
-      if (remaining <= 0) return finish("timeout");
+      const remaining = modelDeadline - Date.now();
+      if (remaining <= 0) break;
+      if (
+        options.maxSpendUsd !== undefined &&
+        conservativeSpendUsd + maxAttemptUsd > options.maxSpendUsd
+      )
+        return finish("budget_limit");
       const body = JSON.stringify({
         model: requestedModel,
         provider: {
@@ -121,7 +152,8 @@ export async function askProvider(
           sort: { by: "throughput", partition: "model" },
         },
         reasoning: {
-          effort: requestedModel === defaultModels[0] ? "low" : "none",
+          effort:
+            requestedModel === "deepseek/deepseek-v4.1-flash" ? "none" : "low",
         },
         response_format: {
           type: "json_schema",
@@ -206,8 +238,14 @@ export async function askProvider(
           else {
             try {
               const candidate = JSON.parse(choice?.message?.content);
-              attempt.reason = planFailure(candidate, supplied) ?? "verified";
-              if (attempt.reason === "verified") plan = candidate;
+              const result = normalizePlan(candidate, supplied, question);
+              if ("failure" in result) attempt.reason = result.failure;
+              else {
+                attempt.reason = "verified";
+                plan = result.plan;
+                if (result.normalizations.length)
+                  attempt.normalizations = result.normalizations;
+              }
             } catch {
               attempt.reason = "invalid_json";
             }
@@ -221,20 +259,21 @@ export async function askProvider(
           attempt.reason = "timeout";
       } finally {
         attempt.latencyMs = Math.round(performance.now() - start);
+        conservativeSpendUsd += attempt.cost ?? maxAttemptUsd;
       }
       if (Date.now() >= deadline) return finish("timeout");
       if (plan) return finish("verified", plan);
-      if (attempt.reason === "credits" || attempt.reason === "timeout")
-        return finish(attempt.reason);
-      if (attempt.reason === "provider_error") break;
+      if (attempt.reason === "credits") return finish(attempt.reason);
+      if (attempt.reason === "provider_error" || attempt.reason === "timeout")
+        break;
       if (i === 0 && delay > 0) {
-        if (Date.now() + delay >= deadline) break;
+        if (Date.now() + delay >= modelDeadline) break;
         await new Promise((resolve) => setTimeout(resolve, delay));
       }
       feedback =
         " Previous attempt: " +
         attempt.reason +
-        ". Use one short recommendation and cite only existing references. Express each amount with its reference alone.";
+        ". Correct that issue. Answer with existing references alone in place of values. Include each requested fact.";
     }
   }
   return finish(attempts.at(-1)?.reason ?? "provider_error");

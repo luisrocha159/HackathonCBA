@@ -4,6 +4,8 @@ import {
   factsFor,
   formatFact,
   identifiersFor,
+  normalizePlan,
+  planSchema,
   localPlan,
   planFailure,
   renderFacts,
@@ -14,6 +16,9 @@ import {
   askProvider,
   auditModelConfig,
   defaultModels,
+  maxAttemptUsd,
+  providerDeadlineMs,
+  validSpendLimit,
 } from "../supabase/functions/copiloto/provider.ts";
 const state = {
   version: 4,
@@ -46,6 +51,18 @@ const state = {
     },
   ],
   orders: [
+    {
+      id: 102,
+      table: null,
+      total: 216,
+      historical: false,
+      createdAt: "2026-11-28T12:20:00-04:00",
+      items: [
+        { productId: "PROD-01", name: "Clásico", quantity: 4 },
+        { productId: "PROD-03", name: "Trancapecho", quantity: 4 },
+        { productId: "PROD-05", name: "Soda", quantity: 2 },
+      ],
+    },
     {
       id: 101,
       table: 3,
@@ -180,7 +197,7 @@ test("bloquea valores explícitos, nombres parciales, referencias y códigos inv
   );
   assert.equal(
     planFailure({ ...plan, recommendations: [{}] }, facts),
-    "schema",
+    "schema_campos_recomendacion",
   );
 });
 test("formatea Bs, unidades, alertas, gramos, porcentajes y horas de Bolivia", () => {
@@ -236,7 +253,7 @@ test("repara una respuesta fijada, conserva ambas causas, suma la facturación y
       const b = JSON.parse(String(init!.body));
       assert.equal(b.model, defaultModels[1]);
       assert.equal(b.models, undefined);
-      assert.deepEqual(b.reasoning, { effort: "none" });
+      assert.deepEqual(b.reasoning, { effort: "low" });
       assert.equal(b.max_tokens, 1200);
       assert.equal(b.response_format.json_schema.strict, true);
       assert.deepEqual(b.provider, {
@@ -276,7 +293,7 @@ test("prueba el modelo de respaldo solo después de agotar la reparación del pr
     requests.push(body.model);
     assert.equal(
       body.reasoning.effort,
-      body.model === defaultModels[0] ? "low" : "none",
+      body.model === defaultModels[0] ? "none" : "low",
     );
     return replies.shift()!;
   });
@@ -303,7 +320,7 @@ test("las salidas locales conservan el motivo, el modelo solicitado y las métri
       2,
     ],
     [
-      "schema",
+      "schema_sin_recomendaciones",
       () => answer(JSON.stringify({ ...plan, recommendations: [] })),
       2,
     ],
@@ -330,8 +347,8 @@ test("las salidas locales conservan el motivo, el modelo solicitado y las métri
 });
 test("la lista cerrada niega una configuración o modelo ajeno", async () => {
   assert.deepEqual(defaultModels, [
-    "z-ai/glm-5.3-flash",
     "deepseek/deepseek-v4.1-flash",
+    "z-ai/glm-5.3-flash",
   ]);
   const errors: string[] = [];
   auditModelConfig(
@@ -364,4 +381,185 @@ test("los extremos citados del pronóstico conservan el orden del intervalo", ()
     planFailure({ ...plan, summary: `From [[${lo}]] to [[${hi}]].` }, facts),
     null,
   );
+});
+
+const orderQuestion =
+  "At what time was takeaway order #102 placed and what was its total?";
+const orderFact = (key: string) =>
+  facts.find((f) => f.key === "PED-102." + key)!;
+test("el cuerpo enviado para #102 incluye el identificador, hora y total verificados; ambos deben citarse en el resumen informativo", async () => {
+  const time = orderFact("time"),
+    total = orderFact("total");
+  const factual = {
+    summary: `Order #102 was placed at [[${time.id}]] for [[${total.id}]].`,
+    recommendations: [],
+  };
+  const result = await askProvider(
+    { ...options, lang: "en", question: orderQuestion },
+    async (_, init) => {
+      const b = JSON.parse(String(init?.body));
+      const context = JSON.parse(b.messages[1].content);
+      assert.equal(context.question, orderQuestion);
+      assert.ok(context.allowedIdentifiers.includes("#102"));
+      assert.ok(context.allowedIdentifiers.includes("PED-102"));
+      assert.ok(!context.allowedIdentifiers.includes("#101"));
+      assert.deepEqual(
+        context.facts.find((f: string[]) => f[0] === time.id),
+        [time.id, time.label, "12:20", "postgres"],
+      );
+      assert.deepEqual(
+        context.facts.find((f: string[]) => f[0] === total.id),
+        [total.id, total.label, "Bs 216.00", "postgres"],
+      );
+      return answer(JSON.stringify(factual));
+    },
+  );
+  assert.deepEqual(result.plan, factual);
+  assert.equal(result.attempts.length, 1);
+  assert.ok(validPlan(factual, facts, orderQuestion));
+  for (const summary of ["[[H1]]", `[[${time.id}]]`, `[[${total.id}]]`]) {
+    assert.equal(
+      planFailure({ ...factual, summary }, facts, orderQuestion),
+      "missing_relevant_reference",
+    );
+  }
+  for (const question of [
+    "",
+    "Should I approve order #102?",
+    "¿Qué debo priorizar?",
+  ]) {
+    assert.equal(
+      planFailure(factual, facts, question),
+      "schema_sin_recomendaciones",
+    );
+  }
+  assert.equal(
+    planFailure(
+      { ...factual, summary: factual.summary + " 12:20" },
+      facts,
+      orderQuestion,
+    ),
+    "disallowed_number",
+  );
+  const local = localPlan("en", orderQuestion, facts);
+  assert.ok(
+    local.summary.includes(`[[${time.id}]]`) &&
+      local.summary.includes(`[[${total.id}]]`),
+  );
+});
+
+test("el servidor conserva la primera recomendación, exige aprobación y registra las correcciones en un intento", async () => {
+  for (const module of ["purchase", "price", "anomaly"]) {
+    const original = plan.recommendations.find((r) => r.module === module)!;
+    const first = { ...original, requiresApproval: false };
+    const second = { ...original, action: "Duplicado." };
+    const candidate = { ...plan, recommendations: [first, second] };
+    assert.equal(planFailure(candidate, facts), "schema_aprobacion_incorrecta");
+    assert.equal(
+      planFailure({ ...plan, recommendations: [original, second] }, facts),
+      "schema_modulo_repetido",
+    );
+    const outcome = await askProvider(options, async () =>
+      answer(JSON.stringify(candidate)),
+    );
+    assert.deepEqual(outcome.plan?.recommendations, [original]);
+    assert.equal(outcome.attempts.length, 1);
+    assert.deepEqual(outcome.attempts[0].normalizations, [
+      "schema_aprobacion_incorrecta",
+      "schema_modulo_repetido",
+    ]);
+    assert.ok(validPlan(outcome.plan, facts));
+    assert.equal(first.requiresApproval, false);
+    for (const field of ["action", "justification", "risks"]) {
+      const unsafe = { ...second, [field]: "[[H1]] dos sodas" };
+      assert.deepEqual(
+        normalizePlan({ ...plan, recommendations: [first, unsafe] }, facts, ""),
+        { failure: "disallowed_number" },
+      );
+    }
+  }
+});
+
+test("distingue defectos estructurales y declara los límites de texto y recomendaciones en el esquema enviado", () => {
+  const r = plan.recommendations[0];
+  const examples = [
+    [null, "schema_campos_plan"],
+    [{ ...plan, extra: true }, "schema_campos_plan"],
+    [{ ...plan, recommendations: null }, "schema_tipo_recomendaciones"],
+    [
+      { ...plan, recommendations: Array(5).fill(r) },
+      "schema_demasiadas_recomendaciones",
+    ],
+    [
+      { ...plan, recommendations: [{ ...r, module: "other" }] },
+      "schema_modulo_desconocido",
+    ],
+    [
+      { ...plan, recommendations: [{ ...r, extra: 1 }] },
+      "schema_campos_recomendacion",
+    ],
+    [
+      { ...plan, recommendations: [{ ...r, requiresApproval: "false" }] },
+      "schema_aprobacion_incorrecta",
+    ],
+    [{ ...plan, summary: 1 }, "schema_tipo_texto"],
+    [{ ...plan, summary: "   " }, "schema_texto_vacio"],
+    [{ ...plan, summary: "x".repeat(1501) }, "schema_texto_largo"],
+    [{ ...plan, summary: "<b>[[H1]]</b>" }, "schema_marcado"],
+    [{ ...plan, summary: "**[[H1]]**" }, "schema_marcado"],
+  ] as const;
+  for (const [input, failure] of examples)
+    assert.equal(planFailure(input, facts), failure);
+  const { summary, recommendations } = planSchema.properties;
+  assert.deepEqual([summary.minLength, summary.maxLength], [1, 1500]);
+  assert.deepEqual(
+    [recommendations.minItems, recommendations.maxItems],
+    [0, 4],
+  );
+  assert.match(recommendations.description, /one recommendation per module/);
+});
+
+test("el plazo de doce segundos reserva tiempo para GLM tras un timeout de DeepSeek", async () => {
+  assert.equal(providerDeadlineMs, 12000);
+  const requested: string[] = [];
+  const result = await askProvider(options, async (_, init) => {
+    const { model } = JSON.parse(String(init?.body));
+    requested.push(model);
+    if (model === defaultModels[0])
+      throw new DOMException("test", "TimeoutError");
+    return answer(JSON.stringify(plan), model);
+  });
+  assert.deepEqual(requested, defaultModels);
+  assert.equal(result.reason, "verified");
+  assert.deepEqual(
+    result.attempts.map((a) => a.reason),
+    ["timeout", "verified"],
+  );
+  assert.equal(result.usage.cost, null);
+  assert.equal(result.conservativeSpendUsd, maxAttemptUsd + 0.004);
+});
+
+test("el techo de gasto reserva cada intento y cobra la cota cuando falta el costo", async () => {
+  for (const limit of [null, "0.02", 0, -1, NaN, Infinity, 0.031])
+    assert.equal(validSpendLimit(limit), false);
+  assert.equal(validSpendLimit(0.03), true);
+  let calls = 0;
+  const fail = async () => {
+    calls++;
+    return Response.json({ error: { code: 503 } }, { status: 503 });
+  };
+  const blocked = await askProvider(
+    { ...options, maxSpendUsd: maxAttemptUsd / 2 },
+    fail,
+  );
+  assert.equal(blocked.reason, "budget_limit");
+  assert.equal(blocked.conservativeSpendUsd, 0);
+  assert.equal(calls, 0);
+  const uncertain = await askProvider(
+    { ...options, maxSpendUsd: maxAttemptUsd },
+    fail,
+  );
+  assert.equal(uncertain.reason, "budget_limit");
+  assert.equal(uncertain.conservativeSpendUsd, maxAttemptUsd);
+  assert.equal(calls, 1);
 });

@@ -3,6 +3,7 @@ import {
   allowedModel,
   askProvider,
   auditModelConfig,
+  validSpendLimit,
   type Outcome,
 } from "./provider.ts";
 const env = (k: string) => Deno.env.get(k) || "";
@@ -104,6 +105,8 @@ Deno.serve(async (req) => {
     if (!facts) return reply({ error: "facts" }, 422);
     if (input.model !== undefined && !allowedModel(input.model))
       return reply({ error: "model" }, 400);
+    if (input.maxSpendUsd !== undefined && !validSpendLimit(input.maxSpendUsd))
+      return reply({ error: "budget_limit" }, 400);
     const reservation = await rpc("reservar_consulta_copiloto", {});
     if (!reservation.ok) {
       const msg = await reservation.text();
@@ -119,6 +122,7 @@ Deno.serve(async (req) => {
       ? await askProvider({
           key,
           model: input.model,
+          maxSpendUsd: input.maxSpendUsd,
           referer: allowedOrigin || project,
           lang: input.lang,
           facts,
@@ -126,6 +130,7 @@ Deno.serve(async (req) => {
         })
       : {
           reason: "no_key",
+          conservativeSpendUsd: 0,
           attempts: [],
           usage: {
             model: null,
@@ -153,6 +158,7 @@ Deno.serve(async (req) => {
       mode: result.plan ? "llm" : "local",
       reason: result.reason,
       attempts: result.attempts,
+      conservativeSpendUsd: result.conservativeSpendUsd,
       plan: result.plan || localPlan(input.lang, input.question, facts),
       ...result.usage,
       latencyMs,
