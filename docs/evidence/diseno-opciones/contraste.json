@@ -1,0 +1,6325 @@
+{
+  "navegador": "Chrome 158.0.8127.88, Playwright",
+  "escenario": {
+    "ventasBs": 504,
+    "pedidos": [
+      101,
+      102,
+      103
+    ],
+    "stock": {
+      "carneG": 440,
+      "naranjaG": 500,
+      "sodas": 44,
+      "envases": 92
+    }
+  },
+  "metodo": "Luminancia relativa sRGB según WCAG. Estilos calculados y composición alfa sobre fondos sólidos de ancestros. Texto habilitado visible, incluyendo campos y cifras de gráficos. Umbral de 3 para texto a partir de 24 px o 18,667 px en negrita; 4,5 para el resto. Iconos de controles, bordes de campos, gráficos de barras, estados y foco contra el fondo adyacente con umbral 3. Objetivo mínimo 44 px por lado. Los mínimos se guardan con cuatro decimales después del contraste, y los umbrales se evalúan antes de redondear.",
+  "temas": {
+    "actual": {
+      "nombre": "Actual",
+      "paleta": {
+        "canvas": "#FAF7EF",
+        "surface": "#FFFCF3",
+        "ink": "#212D24",
+        "muted": "#536255",
+        "control-field": "#A4B49E",
+        "primary": "#174B39",
+        "on-primary-action": "#FFFDF0",
+        "accent": "#E6AD3F",
+        "station-ticket": "#304137",
+        "station-ink-order": "#F8F8E8",
+        "station-muted-meta": "#CDDACC",
+        "pending": "#EDC56C",
+        "preparing": "#EAA079",
+        "ready": "#9AD1A4",
+        "sidebar": "#153D30",
+        "sidebar-ink": "#F1F3E5",
+        "focus": "#C17D14"
+      },
+      "contrastesDePaleta": {
+        "Texto / superficie": 13.9682,
+        "Acción / texto": 9.7816,
+        "Pedido / tarjeta": 10.1104,
+        "Campo / superficie": 2.1322
+      },
+      "minimos": {
+        "texto": {
+          "min": 3.9611,
+          "count": 3763,
+          "under": 2
+        },
+        "textoGrande": {
+          "min": 8.0306,
+          "count": 172,
+          "under": 0
+        },
+        "objetivoPx": {
+          "min": 21.75,
+          "count": 673,
+          "under": 6
+        },
+        "icono": {
+          "min": 1.126,
+          "count": 436,
+          "under": 2
+        },
+        "foco": {
+          "min": 2.5645,
+          "count": 697,
+          "under": 86
+        },
+        "contornoCampo": {
+          "min": 2.0306,
+          "count": 17,
+          "under": 12
+        },
+        "grafico": {
+          "min": 1.9377,
+          "count": 42,
+          "under": 6
+        }
+      },
+      "recorrido": [
+        {
+          "rol": "admin",
+          "vista": "panel",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 9.2672,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-en",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 9.2672,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 10.7297,
+              "under": 0
+            },
+            "texto": {
+              "count": 13,
+              "min": 5.4625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 11,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 11,
+              "min": 8.2802,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 5.745,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 8.3571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 5.745,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 3.0738,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 2.5645,
+              "under": 9
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-mode",
+              "detalle": "#cb8926/#f1f0e6",
+              "medida": 2.568
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-stepper",
+              "detalle": "#cb8926/#f2f2e7",
+              "medida": 2.607
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#cb8926/#f1f0e4",
+              "medida": 2.564
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "mando-en",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 5.745,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 8.3571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 5.745,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 3.0738,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 2.5645,
+              "under": 9
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-mode",
+              "detalle": "#cb8926/#f1f0e6",
+              "medida": 2.568
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-stepper",
+              "detalle": "#cb8926/#f2f2e7",
+              "medida": 2.607
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#cb8926/#f1f0e4",
+              "medida": 2.564
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 3.9611,
+              "under": 1
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "texto",
+              "elemento": "INPUT.adm-search",
+              "detalle": "#807f7b/#fffdf6",
+              "medida": 3.961
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario-en",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 3.9611,
+              "under": 1
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "texto",
+              "elemento": "INPUT.adm-search",
+              "detalle": "#807f7b/#fffdf6",
+              "medida": 3.961
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.091,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 21.75,
+              "under": 2
+            },
+            "icono": {
+              "count": 17,
+              "min": 5.8516,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 2.0306,
+              "under": 3
+            },
+            "foco": {
+              "count": 35,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "INPUT",
+              "detalle": "#aab8ac/#fffdf6",
+              "medida": 2.031
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-select",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "43.0×44.0",
+              "medida": 43
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SUMMARY",
+              "detalle": "1255.7×21.8",
+              "medida": 21.75
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-en",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.091,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 21.75,
+              "under": 2
+            },
+            "icono": {
+              "count": 17,
+              "min": 5.8516,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 2.0306,
+              "under": 3
+            },
+            "foco": {
+              "count": 35,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "INPUT",
+              "detalle": "#aab8ac/#fffdf6",
+              "medida": 2.031
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-select",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "43.0×44.0",
+              "medida": 43
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SUMMARY",
+              "detalle": "1255.7×21.8",
+              "medida": 21.75
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "calculo-demanda",
+          "mediciones": {
+            "texto": {
+              "count": 190,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 35,
+              "min": 21.75,
+              "under": 2
+            },
+            "icono": {
+              "count": 17,
+              "min": 5.8516,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 2.0306,
+              "under": 3
+            },
+            "foco": {
+              "count": 36,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "INPUT",
+              "detalle": "#aab8ac/#fffdf6",
+              "medida": 2.031
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-select",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "43.0×44.0",
+              "medida": 43
+            },
+            {
+              "categoria": "objetivoPx",
+              "elemento": "SUMMARY",
+              "detalle": "1255.7×21.8",
+              "medida": 21.75
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-assumptions",
+          "mediciones": {
+            "texto": {
+              "count": 571,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 87,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 80,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 88,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-comparison",
+          "mediciones": {
+            "texto": {
+              "count": 150,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-impact",
+          "mediciones": {
+            "texto": {
+              "count": 189,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 8,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 5.8516,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 2.1222,
+              "under": 1
+            },
+            "foco": {
+              "count": 22,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT.plan-inline-label",
+              "detalle": "#a8b4a3/#fffdf6",
+              "medida": 2.122
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-usage",
+          "mediciones": {
+            "texto": {
+              "count": 749,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 64,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 65,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 1.9377,
+              "under": 3
+            },
+            "foco": {
+              "count": 20,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "grafico",
+              "elemento": "path.recharts-rectangle.recharts-layer recharts-inactive-bar",
+              "detalle": "#dbb365/#fffdf6",
+              "medida": 1.938
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "costos-en",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 5.7293,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 1.9377,
+              "under": 3
+            },
+            "foco": {
+              "count": 20,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "grafico",
+              "elemento": "path.recharts-rectangle.recharts-layer recharts-inactive-bar",
+              "detalle": "#dbb365/#fffdf6",
+              "medida": 1.938
+            }
+          ]
+        },
+        {
+          "rol": "admin",
+          "vista": "demo",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.1302,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 9.2672,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo-en",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.1302,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 9.2672,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9175,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9175,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 10.7297,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 5.4625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.2802,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.9626,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 8.0306,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 5.745,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 2.5645,
+              "under": 26
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-filters",
+              "detalle": "#cb8926/#faf7ef",
+              "medida": 2.745
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-mode",
+              "detalle": "#cb8926/#f1f0e6",
+              "medida": 2.568
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-stepper",
+              "detalle": "#cb8926/#f2f2e7",
+              "medida": 2.607
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#cb8926/#f1f0e4",
+              "medida": 2.564
+            },
+            {
+              "categoria": "foco",
+              "elemento": "INPUT.ops-search",
+              "detalle": "#cb8926/#fffdf7",
+              "medida": 2.889
+            },
+            {
+              "categoria": "foco",
+              "elemento": "SELECT.ops-other-tables",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            }
+          ]
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.9626,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 8.0306,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 5.745,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 2.5645,
+              "under": 26
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-filters",
+              "detalle": "#cb8926/#faf7ef",
+              "medida": 2.745
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-mode",
+              "detalle": "#cb8926/#f1f0e6",
+              "medida": 2.568
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-stepper",
+              "detalle": "#cb8926/#f2f2e7",
+              "medida": 2.607
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#cb8926/#f1f0e4",
+              "medida": 2.564
+            },
+            {
+              "categoria": "foco",
+              "elemento": "INPUT.ops-search",
+              "detalle": "#cb8926/#fffdf7",
+              "medida": 2.889
+            },
+            {
+              "categoria": "foco",
+              "elemento": "SELECT.ops-other-tables",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            }
+          ]
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 10.7297,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 5.4625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 5.8516,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.2802,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "pedidos-activos",
+          "mediciones": {
+            "texto": {
+              "count": 53,
+              "min": 5.7831,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 7,
+              "min": 13.3849,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 1.126,
+              "under": 2
+            },
+            "foco": {
+              "count": 13,
+              "min": 2.5645,
+              "under": 9
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-filters",
+              "detalle": "#cb8926/#faf7ef",
+              "medida": 2.745
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-outline.ops-order-actions",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-primary.ops-order-actions",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#cb8926/#f1f0e4",
+              "medida": 2.564
+            },
+            {
+              "categoria": "icono",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#4c5a4f/#174b39",
+              "medida": 1.371
+            },
+            {
+              "categoria": "icono",
+              "elemento": "BUTTON.ops-tabs",
+              "detalle": "#fffdf6/#f1f0e4",
+              "medida": 1.126
+            }
+          ]
+        },
+        {
+          "rol": "caja",
+          "vista": "cobro",
+          "mediciones": {
+            "textoGrande": {
+              "count": 4,
+              "min": 14.0791,
+              "under": 0
+            },
+            "texto": {
+              "count": 4,
+              "min": 9.8103,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 4,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 12.4952,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 2.2729,
+              "under": 1
+            },
+            "foco": {
+              "count": 4,
+              "min": 2.8875,
+              "under": 4
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "SELECT",
+              "detalle": "#a4ada2/#fffdf6",
+              "medida": 2.273
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-dialog-head",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-outline.ops-dialog-foot",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-primary.ops-dialog-foot",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "SELECT",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            }
+          ]
+        },
+        {
+          "rol": "caja",
+          "vista": "cancelacion",
+          "mediciones": {
+            "textoGrande": {
+              "count": 3,
+              "min": 14.0791,
+              "under": 0
+            },
+            "texto": {
+              "count": 3,
+              "min": 14.0791,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 12.4952,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 2.2729,
+              "under": 1
+            },
+            "foco": {
+              "count": 3,
+              "min": 2.8875,
+              "under": 3
+            }
+          },
+          "fueraDeUmbral": [
+            {
+              "categoria": "contornoCampo",
+              "elemento": "TEXTAREA",
+              "detalle": "#a4ada2/#fffdf6",
+              "medida": 2.273
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-dialog-head",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "BUTTON.ops-outline.ops-dialog-foot",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            },
+            {
+              "categoria": "foco",
+              "elemento": "TEXTAREA",
+              "detalle": "#cb8926/#fffdf6",
+              "medida": 2.888
+            }
+          ]
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9175,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9175,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 3.1582,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 10.7297,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 5.4625,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 5.8516,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.2793,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.2802,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "entrada",
+          "mediciones": {
+            "textoGrande": {
+              "count": 7,
+              "min": 8.3041,
+              "under": 0
+            },
+            "texto": {
+              "count": 10,
+              "min": 5.9232,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 6,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 4,
+              "min": 5.4507,
+              "under": 0
+            },
+            "foco": {
+              "count": 6,
+              "min": 3.0956,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "pin",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 13.9682,
+              "under": 0
+            },
+            "texto": {
+              "count": 14,
+              "min": 6.4037,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 13,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 2,
+              "min": 10.8307,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 3.0099,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 3.2958,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        }
+      ]
+    },
+    "a": {
+      "nombre": "Valle andino renovado",
+      "paleta": {
+        "canvas": "#F2F2E8",
+        "surface": "#FFFFF8",
+        "ink": "#182E25",
+        "muted": "#485C50",
+        "control-field": "#687C6B",
+        "primary": "#21563D",
+        "on-primary-action": "#FFFFF6",
+        "accent": "#E8B852",
+        "station-ticket": "#2A463A",
+        "station-ink-order": "#F8F8E9",
+        "station-muted-meta": "#C6D9C9",
+        "pending": "#F3CA74",
+        "preparing": "#EEA17C",
+        "ready": "#A8DCA6",
+        "sidebar": "#18382C",
+        "sidebar-ink": "#F0F4E6",
+        "focus": "#8A5015"
+      },
+      "contrastesDePaleta": {
+        "Texto / superficie": 14.3588,
+        "Acción / texto": 8.4796,
+        "Pedido / tarjeta": 9.6261,
+        "Campo / superficie": 4.4645
+      },
+      "minimos": {
+        "texto": {
+          "min": 5.8783,
+          "count": 3763,
+          "under": 0
+        },
+        "textoGrande": {
+          "min": 6.9739,
+          "count": 172,
+          "under": 0
+        },
+        "objetivoPx": {
+          "min": 44,
+          "count": 673,
+          "under": 0
+        },
+        "icono": {
+          "min": 5.8783,
+          "count": 436,
+          "under": 0
+        },
+        "foco": {
+          "min": 5.3035,
+          "count": 697,
+          "under": 0
+        },
+        "contornoCampo": {
+          "min": 4.4645,
+          "count": 17,
+          "under": 0
+        },
+        "grafico": {
+          "min": 4.9947,
+          "count": 42,
+          "under": 0
+        }
+      },
+      "recorrido": [
+        {
+          "rol": "admin",
+          "vista": "panel",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 8.8537,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-en",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 8.8537,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.4499,
+              "under": 0
+            },
+            "texto": {
+              "count": 13,
+              "min": 6.2621,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 11,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 11,
+              "min": 9.9631,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.9739,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 5.8783,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.6116,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 5.3035,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando-en",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.9739,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 5.8783,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.6116,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 5.3035,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario-en",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.2621,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-en",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.2621,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "calculo-demanda",
+          "mediciones": {
+            "texto": {
+              "count": 190,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 35,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.2621,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 36,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-assumptions",
+          "mediciones": {
+            "texto": {
+              "count": 571,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 87,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 80,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 88,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-comparison",
+          "mediciones": {
+            "texto": {
+              "count": 150,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-impact",
+          "mediciones": {
+            "texto": {
+              "count": 189,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 8,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.2621,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-usage",
+          "mediciones": {
+            "texto": {
+              "count": 749,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 64,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 65,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 4.9947,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos-en",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 4.9947,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.3792,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.8537,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo-en",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.3792,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.8537,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9609,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.6261,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9609,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.6261,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.4499,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.2621,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.9631,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.9739,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 5.8783,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 5.3035,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.9739,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 5.8783,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 5.3035,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.4499,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.2621,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.2621,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.9631,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "pedidos-activos",
+          "mediciones": {
+            "texto": {
+              "count": 53,
+              "min": 5.8783,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 7,
+              "min": 12.8002,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 5.8783,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 5.3035,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cobro",
+          "mediciones": {
+            "textoGrande": {
+              "count": 4,
+              "min": 14.3588,
+              "under": 0
+            },
+            "texto": {
+              "count": 4,
+              "min": 8.4796,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 4,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 11.7951,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 4,
+              "min": 6.4563,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cancelacion",
+          "mediciones": {
+            "textoGrande": {
+              "count": 3,
+              "min": 14.3588,
+              "under": 0
+            },
+            "texto": {
+              "count": 3,
+              "min": 14.3588,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 11.7951,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 6.4563,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9609,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.6261,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.9609,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.6261,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.4499,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.2621,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.2621,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.0094,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.9631,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "entrada",
+          "mediciones": {
+            "textoGrande": {
+              "count": 7,
+              "min": 8.8537,
+              "under": 0
+            },
+            "texto": {
+              "count": 10,
+              "min": 6.3792,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 6,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 4,
+              "min": 6.707,
+              "under": 0
+            },
+            "foco": {
+              "count": 6,
+              "min": 5.7554,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "pin",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 14.3588,
+              "under": 0
+            },
+            "texto": {
+              "count": 14,
+              "min": 7.156,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 13,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 2,
+              "min": 8.4897,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.4645,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 6.4563,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        }
+      ]
+    },
+    "b": {
+      "nombre": "Mercado cochabambino",
+      "paleta": {
+        "canvas": "#FBF1DF",
+        "surface": "#FFFAF0",
+        "ink": "#38291E",
+        "muted": "#69503F",
+        "control-field": "#907457",
+        "primary": "#87381F",
+        "on-primary-action": "#FFF9EC",
+        "accent": "#F3C354",
+        "station-ticket": "#4A3B2C",
+        "station-ink-order": "#FFF5DE",
+        "station-muted-meta": "#E8D7B9",
+        "pending": "#FFCC63",
+        "preparing": "#F5A57F",
+        "ready": "#C6DD99",
+        "sidebar": "#502C21",
+        "sidebar-ink": "#FFF5E1",
+        "focus": "#794014"
+      },
+      "contrastesDePaleta": {
+        "Texto / superficie": 13.4199,
+        "Acción / texto": 7.6515,
+        "Pedido / tarjeta": 9.9163,
+        "Campo / superficie": 4.1862
+      },
+      "minimos": {
+        "texto": {
+          "min": 6.0326,
+          "count": 3763,
+          "under": 0
+        },
+        "textoGrande": {
+          "min": 6.5037,
+          "count": 172,
+          "under": 0
+        },
+        "objetivoPx": {
+          "min": 44,
+          "count": 673,
+          "under": 0
+        },
+        "icono": {
+          "min": 6.0326,
+          "count": 436,
+          "under": 0
+        },
+        "foco": {
+          "min": 6.6542,
+          "count": 697,
+          "under": 0
+        },
+        "contornoCampo": {
+          "min": 4.1862,
+          "count": 17,
+          "under": 0
+        },
+        "grafico": {
+          "min": 5.0734,
+          "count": 42,
+          "under": 0
+        }
+      },
+      "recorrido": [
+        {
+          "rol": "admin",
+          "vista": "panel",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 8.3117,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-en",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 8.3117,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.2574,
+              "under": 0
+            },
+            "texto": {
+              "count": 13,
+              "min": 6.11,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 11,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 11,
+              "min": 9.4902,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.5037,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 6.0326,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.1572,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 6.6542,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando-en",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.5037,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 6.0326,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.1572,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 6.6542,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario-en",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.11,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-en",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.11,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "calculo-demanda",
+          "mediciones": {
+            "texto": {
+              "count": 190,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 35,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.11,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 36,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-assumptions",
+          "mediciones": {
+            "texto": {
+              "count": 571,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 87,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 80,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 88,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-comparison",
+          "mediciones": {
+            "texto": {
+              "count": 150,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-impact",
+          "mediciones": {
+            "texto": {
+              "count": 189,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 8,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.11,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-usage",
+          "mediciones": {
+            "texto": {
+              "count": 749,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 64,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 65,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 5.0734,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos-en",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 5.0734,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.649,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3117,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo-en",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 6.649,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3117,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2822,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.9163,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.2822,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2822,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.9163,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.2822,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.2574,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.11,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.4902,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.5037,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 6.0326,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 6.6542,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.5037,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 6.0326,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 6.6542,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.2574,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.11,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.11,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.4902,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "pedidos-activos",
+          "mediciones": {
+            "texto": {
+              "count": 53,
+              "min": 6.0326,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 7,
+              "min": 12.4658,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.0326,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 6.6542,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cobro",
+          "mediciones": {
+            "textoGrande": {
+              "count": 4,
+              "min": 13.4199,
+              "under": 0
+            },
+            "texto": {
+              "count": 4,
+              "min": 7.6515,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 4,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 11.3101,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 4,
+              "min": 7.8955,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cancelacion",
+          "mediciones": {
+            "textoGrande": {
+              "count": 3,
+              "min": 13.4199,
+              "under": 0
+            },
+            "texto": {
+              "count": 3,
+              "min": 13.4199,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 11.3101,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 7.8955,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2822,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.9163,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.2822,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2822,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 9.9163,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.2822,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.2574,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 6.11,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 6.11,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 6.4636,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.4902,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "entrada",
+          "mediciones": {
+            "textoGrande": {
+              "count": 7,
+              "min": 8.3117,
+              "under": 0
+            },
+            "texto": {
+              "count": 10,
+              "min": 6.649,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 6,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 4,
+              "min": 6.4073,
+              "under": 0
+            },
+            "foco": {
+              "count": 6,
+              "min": 7.3342,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "pin",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 13.4199,
+              "under": 0
+            },
+            "texto": {
+              "count": 14,
+              "min": 7.1579,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 13,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 2,
+              "min": 7.7169,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.1862,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.8955,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        }
+      ]
+    },
+    "c": {
+      "nombre": "Servicio nocturno",
+      "paleta": {
+        "canvas": "#161A1E",
+        "surface": "#23292E",
+        "ink": "#F1F5F0",
+        "muted": "#BFCCC9",
+        "control-field": "#98A8A7",
+        "primary": "#C6ED78",
+        "on-primary-action": "#172212",
+        "accent": "#F3C568",
+        "station-ticket": "#2C343A",
+        "station-ink-order": "#F5F9F2",
+        "station-muted-meta": "#CBD8D5",
+        "pending": "#F6C568",
+        "preparing": "#F1AB8D",
+        "ready": "#C6ED78",
+        "sidebar": "#101513",
+        "sidebar-ink": "#EEF5E6",
+        "focus": "#F2C467"
+      },
+      "contrastesDePaleta": {
+        "Texto / superficie": 13.346,
+        "Acción / texto": 12.3911,
+        "Pedido / tarjeta": 11.8808,
+        "Campo / superficie": 5.9479
+      },
+      "minimos": {
+        "texto": {
+          "min": 7.1958,
+          "count": 3731,
+          "under": 0
+        },
+        "textoGrande": {
+          "min": 8.3155,
+          "count": 204,
+          "under": 0
+        },
+        "objetivoPx": {
+          "min": 44,
+          "count": 673,
+          "under": 0
+        },
+        "icono": {
+          "min": 7.1958,
+          "count": 436,
+          "under": 0
+        },
+        "foco": {
+          "min": 7.397,
+          "count": 697,
+          "under": 0
+        },
+        "contornoCampo": {
+          "min": 5.9479,
+          "count": 17,
+          "under": 0
+        },
+        "grafico": {
+          "min": 7.9634,
+          "count": 42,
+          "under": 0
+        }
+      },
+      "recorrido": [
+        {
+          "rol": "admin",
+          "vista": "panel",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 12.4313,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-en",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 12.4313,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 16.5443,
+              "under": 0
+            },
+            "texto": {
+              "count": 13,
+              "min": 9.234,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 11,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 11,
+              "min": 15.09,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 9.0749,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 7.2984,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 7.6027,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 7.397,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando-en",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 9.0749,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 7.2984,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 7.6027,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 7.397,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario-en",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 9.234,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-en",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 9.234,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "calculo-demanda",
+          "mediciones": {
+            "texto": {
+              "count": 190,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 35,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 9.234,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 36,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-assumptions",
+          "mediciones": {
+            "texto": {
+              "count": 571,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 87,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 80,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 88,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-comparison",
+          "mediciones": {
+            "texto": {
+              "count": 150,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-impact",
+          "mediciones": {
+            "texto": {
+              "count": 189,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 8,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 9.234,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-usage",
+          "mediciones": {
+            "texto": {
+              "count": 749,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 64,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 65,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 8.8901,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 9.1012,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos-en",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 8.8901,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 9.1012,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 8.8901,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 12.4313,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo-en",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 8.8901,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 12.4313,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra",
+          "mediciones": {
+            "texto": {
+              "count": 44,
+              "min": 8.6312,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3155,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 8.3155,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-en",
+          "mediciones": {
+            "texto": {
+              "count": 44,
+              "min": 8.6312,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3155,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 8.3155,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 16.5443,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 9.234,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 15.09,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 9.0749,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 7.2984,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 7.397,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 7.2984,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 9.0749,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 7.2984,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 7.397,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 16.5443,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 9.234,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 9.234,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 15.09,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "pedidos-activos",
+          "mediciones": {
+            "texto": {
+              "count": 53,
+              "min": 7.1958,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 7,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 7.2984,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.397,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cobro",
+          "mediciones": {
+            "textoGrande": {
+              "count": 4,
+              "min": 13.346,
+              "under": 0
+            },
+            "texto": {
+              "count": 4,
+              "min": 12.3911,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 4,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 10.9566,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 4,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cancelacion",
+          "mediciones": {
+            "textoGrande": {
+              "count": 3,
+              "min": 13.346,
+              "under": 0
+            },
+            "texto": {
+              "count": 3,
+              "min": 13.346,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 10.9566,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina",
+          "mediciones": {
+            "texto": {
+              "count": 44,
+              "min": 8.6312,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3155,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 8.3155,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-en",
+          "mediciones": {
+            "texto": {
+              "count": 44,
+              "min": 8.6312,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 8.3155,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 8.3155,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 16.5443,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 9.234,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 9.234,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 7.9634,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 15.09,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "entrada",
+          "mediciones": {
+            "textoGrande": {
+              "count": 7,
+              "min": 12.4313,
+              "under": 0
+            },
+            "texto": {
+              "count": 10,
+              "min": 8.8901,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 6,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 4,
+              "min": 7.1958,
+              "under": 0
+            },
+            "foco": {
+              "count": 6,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "pin",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 13.346,
+              "under": 0
+            },
+            "texto": {
+              "count": 14,
+              "min": 8.8901,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 13,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 2,
+              "min": 11.0539,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 5.9479,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 9.0101,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        }
+      ]
+    },
+    "d": {
+      "nombre": "Claro y minimal",
+      "paleta": {
+        "canvas": "#F5F6F8",
+        "surface": "#FFFFFF",
+        "ink": "#1D2530",
+        "muted": "#475360",
+        "control-field": "#737F8D",
+        "primary": "#244CAE",
+        "on-primary-action": "#FFFFFF",
+        "accent": "#23499F",
+        "station-ticket": "#323B47",
+        "station-ink-order": "#F8FAFF",
+        "station-muted-meta": "#CAD3E0",
+        "pending": "#E9EDF4",
+        "preparing": "#AAC5FA",
+        "ready": "#9BA6B8",
+        "sidebar": "#EEF1F5",
+        "sidebar-ink": "#263142",
+        "focus": "#244CAE"
+      },
+      "contrastesDePaleta": {
+        "Texto / superficie": 15.4463,
+        "Acción / texto": 7.7206,
+        "Pedido / tarjeta": 10.8571,
+        "Campo / superficie": 4.0782
+      },
+      "minimos": {
+        "texto": {
+          "min": 4.5341,
+          "count": 3763,
+          "under": 0
+        },
+        "textoGrande": {
+          "min": 6.6858,
+          "count": 172,
+          "under": 0
+        },
+        "objetivoPx": {
+          "min": 44,
+          "count": 673,
+          "under": 0
+        },
+        "icono": {
+          "min": 6.4449,
+          "count": 436,
+          "under": 0
+        },
+        "foco": {
+          "min": 6.6858,
+          "count": 697,
+          "under": 0
+        },
+        "contornoCampo": {
+          "min": 4.0782,
+          "count": 17,
+          "under": 0
+        },
+        "grafico": {
+          "min": 4.7333,
+          "count": 42,
+          "under": 0
+        }
+      },
+      "recorrido": [
+        {
+          "rol": "admin",
+          "vista": "panel",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 11.6956,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-en",
+          "mediciones": {
+            "texto": {
+              "count": 96,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 11,
+              "min": 11.6956,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 17,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 15,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 18,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "panel-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.5821,
+              "under": 0
+            },
+            "texto": {
+              "count": 13,
+              "min": 7.7162,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 11,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 11,
+              "min": 8.8571,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.6858,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 6.6858,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.7783,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 6.6858,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "mando-en",
+          "mediciones": {
+            "texto": {
+              "count": 162,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 9,
+              "min": 6.6858,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 33,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 28,
+              "min": 6.6858,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 2,
+              "min": 6.7783,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 34,
+              "min": 6.6858,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 7.1398,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inventario-en",
+          "mediciones": {
+            "texto": {
+              "count": 141,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 18,
+              "min": 7.1398,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 7.7162,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-en",
+          "mediciones": {
+            "texto": {
+              "count": 73,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 34,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 7.7162,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 35,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "calculo-demanda",
+          "mediciones": {
+            "texto": {
+              "count": 190,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 10,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 35,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 7.7162,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 3,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 36,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-assumptions",
+          "mediciones": {
+            "texto": {
+              "count": 571,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 2,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 87,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 80,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 88,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-comparison",
+          "mediciones": {
+            "texto": {
+              "count": 150,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-impact",
+          "mediciones": {
+            "texto": {
+              "count": 189,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 8,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 21,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 7.7162,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 22,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "inteligencia-usage",
+          "mediciones": {
+            "texto": {
+              "count": 749,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 64,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 11,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 65,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 4.7333,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "costos-en",
+          "mediciones": {
+            "texto": {
+              "count": 172,
+              "min": 6.8005,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 5,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 19,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 17,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 6,
+              "min": 4.7333,
+              "under": 0
+            },
+            "foco": {
+              "count": 20,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 7.2623,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 11.6956,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "admin",
+          "vista": "demo-en",
+          "mediciones": {
+            "texto": {
+              "count": 101,
+              "min": 7.2623,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 12,
+              "min": 11.6956,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 18,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 16,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 19,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 10.8571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 10.8571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "barra",
+          "vista": "barra-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.5821,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 7.7162,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.8571,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.4449,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.6858,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 6.4449,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 6.6858,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 6.4449,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 3,
+              "min": 6.6858,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 29,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 13,
+              "min": 6.4449,
+              "under": 0
+            },
+            "foco": {
+              "count": 30,
+              "min": 6.6858,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "caja-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.5821,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 7.7162,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 7.7162,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.8571,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "pedidos-activos",
+          "mediciones": {
+            "texto": {
+              "count": 53,
+              "min": 6.4449,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 7,
+              "min": 14.2843,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 6.8005,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 6.6858,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cobro",
+          "mediciones": {
+            "textoGrande": {
+              "count": 4,
+              "min": 15.4463,
+              "under": 0
+            },
+            "texto": {
+              "count": 4,
+              "min": 7.7206,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 4,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 13.376,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 4,
+              "min": 7.7206,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "caja",
+          "vista": "cancelacion",
+          "mediciones": {
+            "textoGrande": {
+              "count": 3,
+              "min": 15.4463,
+              "under": 0
+            },
+            "texto": {
+              "count": 3,
+              "min": 15.4463,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 1,
+              "min": 13.376,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 7.7206,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 10.8571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-en",
+          "mediciones": {
+            "texto": {
+              "count": 52,
+              "min": 4.5341,
+              "under": 0
+            },
+            "textoGrande": {
+              "count": 4,
+              "min": 10.8571,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 12,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 6,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "cocina",
+          "vista": "cocina-menu-en",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 11.5821,
+              "under": 0
+            },
+            "texto": {
+              "count": 5,
+              "min": 7.7162,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 3,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 3,
+              "min": 7.7162,
+              "under": 0
+            },
+            "grafico": {
+              "count": 3,
+              "min": 5.6449,
+              "under": 0
+            },
+            "foco": {
+              "count": 3,
+              "min": 8.8571,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "entrada",
+          "mediciones": {
+            "textoGrande": {
+              "count": 7,
+              "min": 11.6956,
+              "under": 0
+            },
+            "texto": {
+              "count": 10,
+              "min": 7.2623,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 6,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 4,
+              "min": 8.6819,
+              "under": 0
+            },
+            "foco": {
+              "count": 6,
+              "min": 7.1398,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        },
+        {
+          "rol": "login",
+          "vista": "pin",
+          "mediciones": {
+            "textoGrande": {
+              "count": 1,
+              "min": 15.4463,
+              "under": 0
+            },
+            "texto": {
+              "count": 14,
+              "min": 7.7206,
+              "under": 0
+            },
+            "objetivoPx": {
+              "count": 13,
+              "min": 44,
+              "under": 0
+            },
+            "icono": {
+              "count": 2,
+              "min": 7.7206,
+              "under": 0
+            },
+            "contornoCampo": {
+              "count": 1,
+              "min": 4.0782,
+              "under": 0
+            },
+            "foco": {
+              "count": 13,
+              "min": 7.7206,
+              "under": 0
+            }
+          },
+          "fueraDeUmbral": []
+        }
+      ]
+    }
+  },
+  "comprobaciones": {
+    "comparacionVisual": "comparacion.json",
+    "erroresConsolaEnRecorrido": 0,
+    "galeriaSinServidor": {
+      "protocolo": "file:",
+      "PNGcomprobados": 20,
+      "pantallas": 4,
+      "versiones": 5,
+      "peticionesHTTP": 0,
+      "erroresConsola": 0
+    },
+    "temaPredeterminado": "actual",
+    "consultaNoValidaActivaTema": false,
+    "buildLocalConVariableVERCEL": {
+      "hojaDePropuestasIncluida": false,
+      "selectorDePropuestasIncluido": false
+    },
+    "pruebas": {
+      "npm test": "31 aprobadas",
+      "npm run test:ui": "aprobada",
+      "npm run build": "aprobada"
+    },
+    "restauracionDemo": {
+      "ventasBs": 0,
+      "comandas": 0,
+      "pedidosHistoricos": 3,
+      "pedidosNuevos": 0,
+      "saldosInicialesVerificados": 13
+    }
+  }
+}
