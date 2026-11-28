@@ -103,7 +103,7 @@ export function Menu({
             <div className="ops-product-image">
               <button
                 type="button"
-                className="ui-button ui-text ui-full ops-product-photo"
+                className="ui-button ui-text ui-full ops-product-art-button"
                 data-testid={"add-" + p.id}
                 aria-label={t.add + " " + productName(t, p)}
                 disabled={busy}

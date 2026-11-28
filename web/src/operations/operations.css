@@ -166,24 +166,20 @@
 .ops-art-soda .ops-product-image {
   background: var(--dish-soda);
 }
-.ops-product-image .ops-product-photo {
+.ops-product-image .ops-product-art-button {
   display: flex;
   padding: 0;
   border: 0;
   border-radius: 0;
   overflow: hidden;
 }
-.ops-product-image .ops-product-photo:focus-visible {
+.ops-product-image .ops-product-art-button:focus-visible {
   outline-offset: -4px;
 }
 .ops-food-art {
   display: block;
   width: 100%;
   height: clamp(90px, 12.1cqw, 153px);
-  object-fit: cover;
-}
-.ops-art-soda .ops-food-art {
-  object-fit: contain;
 }
 .ops-product-body {
   padding: var(--space-product-inset);

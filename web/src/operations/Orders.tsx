@@ -67,7 +67,7 @@ function OrderDialog({
       >
         <div className="ops-dialog-head">
           <h2 id={heading}>
-            {pay ? t.pay : t.cancel} #{action.order.shiftNumber ?? action.order.id}
+            {pay ? t.pay : t.cancel} #{action.order.id}
           </h2>
           <button
             type="button"
@@ -187,7 +187,7 @@ export function Orders({
             : kind === "pay"
               ? "paymentSaved"
               : "cancelled",
-        id: order.shiftNumber ?? order.id,
+        id: order.id,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : t.loadingError;
@@ -220,7 +220,7 @@ export function Orders({
       {groups[filter].map((o) => (
         <article key={o.id} className="ops-order-row">
           <header>
-            <h3>#{o.shiftNumber ?? o.id}</h3>
+            <h3>#{o.id}</h3>
             <strong>{destination(t, o)}</strong>
             <time dateTime={o.createdAt}>
               {o.businessDay !== state.businessDay && boliviaDate(o.businessDay, lang) + " · "}
