@@ -6,8 +6,12 @@ import { isSelectableTable, LAST_TABLE, type Draft, type Mode } from "./draft";
 import type { Quote } from "../data/api";
 import type { Product } from "./shared";
 
+export type TableActivity = { since: number; status: "delivery" | "payment" };
+
 export function Cart({
   draft,
+  now,
+  tableActivity,
   products,
   lang,
   setMode,
@@ -22,6 +26,8 @@ export function Cart({
   totalText,
 }: {
   draft: Draft;
+  now: number;
+  tableActivity: ReadonlyMap<number, TableActivity>;
   products: Product[];
   lang: Language;
   setMode: (mode: Mode) => void;
@@ -44,21 +50,33 @@ export function Cart({
 
   const tables = (
     <div className="ops-tables">
-      <span>{t.chooseTable}</span>
+      <span className="ops-tables-label">
+        {t.chooseTable}
+        <span className="ops-table-legend">
+          <small data-table-status="delivery"><i aria-hidden="true" />{labels.tableDelivery}</small>
+          <small data-table-status="payment"><i aria-hidden="true" />{labels.tablePayment}</small>
+        </span>
+      </span>
       <div role="group" aria-label={t.chooseTable}>
-        {Array.from({ length: LAST_TABLE }, (_, i) => i + 1).map((n) => (
-          <button
-            className="ui-button ui-segment"
+        {Array.from({ length: LAST_TABLE }, (_, i) => i + 1).map((n) => {
+          const activity = tableActivity.get(n);
+          const seconds = Math.max(0, Math.floor((now - (activity?.since ?? now)) / 1000));
+          const elapsed = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+          const label = activity?.status === "delivery" ? labels.tableDelivery : labels.tablePayment;
+          return <button
+            className="ui-button ops-table-choice"
             key={n}
             data-testid={"table-" + n}
+            data-table-status={activity?.status}
             disabled={busy}
-            aria-label={t.table + " " + n}
+            aria-label={`${t.table} ${n}${activity ? ` · ${label} · ${elapsed}` : ""}`}
             aria-pressed={draft.table === n}
             onClick={() => setTable(n)}
           >
-            {n}
-          </button>
-        ))}
+            <span className="ops-table-number">{n}</span>
+            {activity && <small>{elapsed}</small>}
+          </button>;
+        })}
       </div>
     </div>
   );
