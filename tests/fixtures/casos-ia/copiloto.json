@@ -2,7 +2,7 @@
   {
     "id": "prioridades",
     "lang": "es",
-    "question": "¿Qué debo priorizar durante el servicio?"
+    "question": "¿Qué debo priorizar durante el servicio y qué dato lo justifica?"
   },
   {
     "id": "compras",
@@ -10,8 +10,43 @@
     "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?"
   },
   {
+    "id": "pedido-mesa",
+    "lang": "es",
+    "question": "¿Cuánto sumó el pedido #101 de la mesa 3?"
+  },
+  {
+    "id": "bebidas",
+    "lang": "es",
+    "question": "¿Qué stock queda de Soda botella 500 ml y qué se puede comprobar antes de reponerla?"
+  },
+  {
+    "id": "intervalo",
+    "lang": "es",
+    "question": "¿Qué significan P10 y P90 para la demanda del clásico en la próxima jornada?"
+  },
+  {
+    "id": "precios",
+    "lang": "es",
+    "question": "¿Qué precio sugiere el plan para PROD-01 y quién debe aprobarlo?"
+  },
+  {
     "id": "uncertainty",
     "lang": "en",
     "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price."
+  },
+  {
+    "id": "order-time",
+    "lang": "en",
+    "question": "At what time was takeaway order #102 placed and what was its total?"
+  },
+  {
+    "id": "table",
+    "lang": "en",
+    "question": "What was sold at table 1 in order #103?"
+  },
+  {
+    "id": "buy-or-wait",
+    "lang": "en",
+    "question": "Should I approve the beef purchase now? Explain the stock and the risk of waiting."
   }
 ]
