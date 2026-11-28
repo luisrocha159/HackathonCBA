@@ -9,6 +9,7 @@ import {
 } from "../supabase/functions/copiloto/contract.ts";
 import {
   askProvider,
+  auditModelConfig,
   defaultModels,
 } from "../supabase/functions/copiloto/provider.ts";
 const state = {
@@ -69,8 +70,6 @@ test("el validador rechaza cifras inventadas, referencias falsas, sintaxis invá
 });
 const options = {
   key: "fake",
-  models: defaultModels,
-  effort: "low",
   referer: "https://local.invalid",
   lang: "es" as const,
   question: "compras",
@@ -78,7 +77,7 @@ const options = {
 };
 const answer = (p: unknown) =>
   Response.json({
-    model: "mock",
+    model: defaultModels[0],
     choices: [{ message: { content: JSON.stringify(p) } }],
     usage: { prompt_tokens: 30, completion_tokens: 10, cost: 0.004 },
   });
@@ -91,7 +90,15 @@ test("OpenRouter respeta Retry-After y repara una respuesta; contabiliza los int
   const result = await askProvider(options, async (_url, init) => {
     const b = JSON.parse(String(init!.body));
     assert.deepEqual(b.models, defaultModels);
-    assert.equal(b.provider.zdr, true);
+    assert.deepEqual(b.provider, {
+      require_parameters: true,
+      data_collection: "deny",
+      zdr: true,
+      max_price: { prompt: 0.3, completion: 1.2 },
+      sort: { by: "throughput", partition: "model" },
+    });
+    assert.deepEqual(b.reasoning, { effort: "low" });
+    assert.equal(b.max_tokens, 3000);
     assert.equal(b.response_format.json_schema.strict, true);
     return replies.shift()!;
   });
@@ -128,4 +135,42 @@ test("crédito insuficiente incluso con HTTP 200, segundo rechazo, saturación y
     ).reason,
     "timeout",
   );
+});
+
+test("la lista cerrada bloquea modelos externos y conserva el orden de respaldo", async () => {
+  assert.deepEqual(defaultModels, [
+    "deepseek/deepseek-v4.1-flash",
+    "z-ai/glm-5.3-flash",
+  ]);
+  const errors: string[] = [];
+  auditModelConfig(
+    [defaultModels[1], "otro/modelo", defaultModels[0], "otro/modelo"].join(
+      ",",
+    ),
+    (...args) => errors.push(args.join(" ")),
+  );
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /otro\/modelo/);
+  let sent = 0;
+  // @ts-expect-error El llamador externo también se comprueba en ejecución.
+  const blocked = await askProvider(
+    { ...options, model: "otro/modelo" },
+    async () => {
+      sent++;
+      return answer(plan);
+    },
+  );
+  assert.equal(sent, 0);
+  assert.equal(blocked.reason, "provider_error");
+  const mismatch = await askProvider(
+    { ...options, model: defaultModels[1] },
+    async (_, init) => {
+      assert.deepEqual(JSON.parse(String(init?.body)).models, [
+        defaultModels[1],
+      ]);
+      return answer(plan);
+    },
+  );
+  assert.equal(mismatch.plan, undefined);
+  assert.equal(mismatch.usage.cost, 0.004);
 });

@@ -7,10 +7,29 @@ import {
 } from "./contract.ts";
 import { systemPrompt } from "./prompt.ts";
 export const defaultModels = [
-  "anthropic/claude-opus-5.5",
-  "anthropic/claude-sonnet-5.5",
-  "google/gemini-3.8-flash",
-];
+  "deepseek/deepseek-v4.1-flash",
+  "z-ai/glm-5.3-flash",
+] as const;
+type Model = (typeof defaultModels)[number];
+export function allowedModel(value: unknown): value is Model {
+  return defaultModels.some((model) => model === value);
+}
+// La configuración externa se audita sin permitir que cambie el respaldo de la demo.
+export function auditModelConfig(raw: string, log = console.error) {
+  for (const id of new Set(
+    raw
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean),
+  )) {
+    if (!allowedModel(id)) {
+      const label = /^[a-z0-9.-]{1,60}\/[a-z0-9.-]{1,100}$/i.test(id)
+        ? id
+        : "(formato inválido)";
+      log("OPENROUTER_MODELS: modelo no permitido, ignorado", label);
+    }
+  }
+}
 export interface Usage {
   model: string | null;
   inputTokens: number | null;
@@ -32,8 +51,7 @@ export function retryDelay(header: string | null) {
 export async function askProvider(
   options: {
     key: string;
-    models: string[];
-    effort: string;
+    model?: Model;
     referer: string;
     facts: Fact[];
     lang: Language;
@@ -41,7 +59,8 @@ export async function askProvider(
   },
   send: typeof fetch = fetch,
 ): Promise<Outcome> {
-  const { key, models, effort, referer, facts, lang, question } = options;
+  const { key, model, referer, facts, lang, question } = options;
+  const models = model === undefined ? defaultModels : [model];
   const deadline = Date.now() + 25000;
   let repaired = false,
     retried = false;
@@ -62,6 +81,7 @@ export async function askProvider(
       },
     };
   };
+  if (!models.every(allowedModel)) return finish("provider_error");
   try {
     while (Date.now() < deadline) {
       const remaining = deadline - Date.now();
@@ -83,8 +103,10 @@ export async function askProvider(
               require_parameters: true,
               data_collection: "deny",
               zdr: true,
+              max_price: { prompt: 0.3, completion: 1.2 },
+              sort: { by: "throughput", partition: "model" },
             },
-            reasoning: { effort },
+            reasoning: { effort: "low" },
             response_format: {
               type: "json_schema",
               json_schema: {
@@ -93,7 +115,7 @@ export async function askProvider(
                 schema: planSchema,
               },
             },
-            max_tokens: 1800,
+            max_tokens: 3000,
             messages: [
               {
                 role: "system",
@@ -131,14 +153,15 @@ export async function askProvider(
         outputTokens: n(json.usage?.completion_tokens),
         cost: n(json.usage?.cost),
       });
+      if (!models.some((sent) => sent === json.model))
+        return finish("provider_error");
       let output;
       try {
         output = JSON.parse(json.choices?.[0]?.message?.content);
       } catch {
         /* La respuesta se somete al mismo validador. */
       }
-      if (json.model && validPlan(output, facts))
-        return finish("verified", output);
+      if (validPlan(output, facts)) return finish("verified", output);
       if (repaired) return finish("invalid_output");
       repaired = true;
     }

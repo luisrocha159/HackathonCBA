@@ -1,8 +1,14 @@
 import { localPlan, verifyFacts } from "./contract.ts";
-import { askProvider, defaultModels, type Outcome } from "./provider.ts";
+import {
+  allowedModel,
+  askProvider,
+  auditModelConfig,
+  type Outcome,
+} from "./provider.ts";
 const env = (k: string) => Deno.env.get(k) || "";
 const project = env("SUPABASE_URL");
 const allowedOrigin = env("COPILOT_ORIGIN");
+auditModelConfig(env("OPENROUTER_MODELS"));
 function permitted(origin: string) {
   try {
     const u = new URL(origin);
@@ -96,11 +102,7 @@ Deno.serve(async (req) => {
     if (state.version !== input.version) return reply({ error: "stale" }, 409);
     const facts = verifyFacts(state, input.facts, input.lang);
     if (!facts) return reply({ error: "facts" }, 422);
-    const models = (env("OPENROUTER_MODELS") || defaultModels.join(","))
-      .split(",")
-      .map((x) => x.trim())
-      .filter(Boolean);
-    if (input.model && !models.includes(input.model))
+    if (input.model !== undefined && !allowedModel(input.model))
       return reply({ error: "model" }, 400);
     const reservation = await rpc("reservar_consulta_copiloto", {});
     if (!reservation.ok) {
@@ -116,8 +118,7 @@ Deno.serve(async (req) => {
     const result: Outcome = key
       ? await askProvider({
           key,
-          models: input.model ? [input.model] : models,
-          effort: env("OPENROUTER_REASONING_EFFORT") || "low",
+          model: input.model,
           referer: allowedOrigin || project,
           lang: input.lang,
           facts,
