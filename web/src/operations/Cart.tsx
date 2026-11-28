@@ -1,6 +1,7 @@
-import { Check, ReceiptText, ShoppingBag, Utensils } from "lucide-react";
+import { Check, ReceiptText, ShoppingBag, Trash2, Utensils } from "lucide-react";
 import { useId } from "react";
-import { copy, money, productName, type Language } from "./copy";
+import { cashCopy, copy, money, productName, quantityText, type Language } from "./copy";
+import { QuantityInput } from "./Menu";
 import { isSelectableTable, LAST_TABLE, type Draft, type Mode } from "./draft";
 import type { Quote } from "../data/api";
 import type { Product } from "./shared";
@@ -11,6 +12,8 @@ export function Cart({
   lang,
   setMode,
   setTable,
+  setQuantity,
+  clearItems,
   busy,
   confirm,
   compact,
@@ -22,6 +25,8 @@ export function Cart({
   lang: Language;
   setMode: (mode: Mode) => void;
   setTable: (n: number) => void;
+  setQuantity: (id: string, quantity: number) => void;
+  clearItems: () => void;
   busy: boolean;
   confirm: () => void;
   compact: boolean;
@@ -30,6 +35,7 @@ export function Cart({
 }) {
   const t = copy[lang],
     heading = useId();
+  const labels = cashCopy[lang];
   const lines = products.filter((p) => draft.cart[p.id] > 0);
   const count = lines.reduce((n, p) => n + draft.cart[p.id], 0);
   const needsTable = draft.mode === "mesa" && !isSelectableTable(draft.table);
@@ -59,7 +65,7 @@ export function Cart({
       <div className="ops-cart-title">
         <ReceiptText size={21} />
         <h2 id={heading}>{t.ticket}</h2>
-        <span>{count}</span>
+        <span>{quantityText(count, lang)}</span>
       </div>
       <div className="ops-cart-content">
         <div className="ops-mode" aria-label={t.location} role="group">
@@ -101,8 +107,7 @@ export function Cart({
         <div className="ops-cart-lines">
           {lines.length ? (
             lines.map((p) => (
-              <div className="ops-cart-line" key={p.id}>
-                <span className="ops-line-qty">{draft.cart[p.id]}×</span>
+              <div className="ops-cart-line ops-editable-line" key={p.id}>
                 <span>{productName(t, p)}</span>
                 <b>
                   {quote
@@ -113,6 +118,15 @@ export function Cart({
                       )
                     : "—"}
                 </b>
+                <div className="ops-line-actions">
+                  <QuantityInput value={draft.cart[p.id]} name={productName(t, p)}
+                    lang={lang} busy={busy} save={(value) => setQuantity(p.id, value)} />
+                  <button type="button" className="ui-button ui-icon ui-reject"
+                    aria-label={labels.removeItem + " " + productName(t, p)}
+                    disabled={busy} onClick={() => setQuantity(p.id, 0)}>
+                    <Trash2 size={16} />
+                  </button>
+                </div>
               </div>
             ))
           ) : (
@@ -122,6 +136,12 @@ export function Cart({
             </p>
           )}
         </div>
+        {!!count && (
+          <button type="button" className="ui-button ui-reject ui-full" disabled={busy} onClick={clearItems}>
+            <Trash2 size={16} />
+            {labels.clearItems}
+          </button>
+        )}
         <div className="ops-cart-total">
           <span>{t.total}</span>
           <strong data-testid="cart-total" aria-live="polite">{totalText ?? "—"}</strong>
@@ -138,7 +158,6 @@ export function Cart({
           <Check size={19} />
           {busy ? t.confirming : t.confirm}
         </button>
-        {!compact && <p className="ops-keyhint">{t.shortcuts}</p>}
       </div>
     </aside>
   );

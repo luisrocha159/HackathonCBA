@@ -2,6 +2,7 @@ import { operationKey } from "../shared/operations.js";
 
 export type Mode = "mesa" | "llevar";
 export const LAST_TABLE = 14;
+export const MAX_ORDER_QUANTITY = 10_000_000;
 
 export function isSelectableTable(table: number) {
   return Number.isInteger(table) && table >= 1 && table <= LAST_TABLE;

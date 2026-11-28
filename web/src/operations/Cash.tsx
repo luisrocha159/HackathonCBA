@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ClipboardList, Plus, ShoppingBasket } from "lucide-react";
-import { copy, money, type Labels } from "./copy";
-import { isSelectableTable, newDraft, readDraft, saveDraft, type Draft } from "./draft";
+import { ClipboardList, ShoppingBasket, Trash2, X } from "lucide-react";
+import { boliviaDate, boliviaTime, cashCopy, copy, money, type Labels } from "./copy";
+import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu } from "./Menu";
 import { Cart } from "./Cart";
 import { Orders } from "./Orders";
@@ -18,12 +18,19 @@ export function Cash({
   compact = false,
 }: OperationProps) {
   const t = copy[lang],
+    labels = cashCopy[lang],
     root = useRef<HTMLElement>(null),
+    ordersDialog = useRef<HTMLDialogElement>(null),
     lock = useRef(false);
   const [draft, setDraft] = useState(readDraft),
     [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<"new" | "orders">("new"),
-    [message, notify] = useState<Notice | null>(null);
+  const [message, notify] = useState<Notice | null>(null);
+  const [lastOrder, setLastOrder] = useState<number | null>(null);
+  const [now, setNow] = useState(() => new Date().toISOString());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date().toISOString()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
   const active = state.summary.active;
   const items = useMemo(
     () =>
@@ -78,15 +85,24 @@ export function Cash({
       return () => window.clearTimeout(timer);
     }
   }, [message]);
-  function change(id: string, amount: number) {
+  function updateQuantity(id: string, update: (previous: number) => number) {
     if (lock.current) return;
     setDraft((prev) => {
       const cart = { ...prev.cart },
-        n = (cart[id] ?? 0) + amount;
+        n = update(cart[id] ?? 0);
+      if (n > MAX_ORDER_QUANTITY || n === (cart[id] ?? 0)) return prev;
       if (n > 0) cart[id] = n;
       else delete cart[id];
       return { ...prev, cart };
     });
+  }
+  const add = (id: string) => updateQuantity(id, (previous) => previous + 1);
+  const setQuantity = (id: string, value: number) => updateQuantity(id, () => value);
+  function clearItems() {
+    if (!lock.current) setDraft((prev) => ({ ...prev, cart: {} }));
+  }
+  function discardDraft() {
+    if (!lock.current) setDraft(newDraft());
   }
   async function confirm() {
     if (lock.current || !quantity) return;
@@ -104,6 +120,7 @@ export function Cash({
       const next = newDraft();
       saveDraft(next);
       setDraft(next);
+      if (result.kind === "confirmed") setLastOrder(result.id);
       notify(
         result.kind === "confirmed"
           ? { key: "confirmed", id: result.id }
@@ -122,7 +139,6 @@ export function Cash({
     function key(e: KeyboardEvent) {
       const target = e.target as HTMLElement;
       if (
-        tab !== "new" ||
         e.defaultPrevented ||
         e.altKey ||
         target.closest(
@@ -142,7 +158,7 @@ export function Cash({
       const product = state.products[Number(e.key) - 1];
       if (product) {
         e.preventDefault();
-        change(product.id, 1);
+        add(product.id);
       }
     }
     window.addEventListener("keydown", key);
@@ -162,26 +178,23 @@ export function Cash({
       className={"ops-root ops-cash" + (compact ? " ops-compact" : "")}
       data-testid="cash"
     >
-      <header className="ops-head">
-        <div>
-          <h1>{compact ? t.cash : t.cashTitle}</h1>
-          {!compact && <p>{t.cashIntro}</p>}
+      <header className="ops-cash-header">
+        <div className="ops-cash-meta">
+          <time dateTime={now}>{boliviaDate(now, lang)} · {boliviaTime(now, lang)}</time>
+          <strong>{labels.ticketPending}</strong>
+          {lastOrder !== null && <span>{labels.latestTicket} #{lastOrder}</span>}
         </div>
-        <div className="ops-tabs" role="group" aria-label={t.cashTitle}>
-          <button
-            className="ui-button ui-segment"
-            data-testid="cash-new"
-            aria-pressed={tab === "new"}
-            onClick={() => setTab("new")}
-          >
-            <Plus size={16} />
-            {t.newOrder}
+        <div className="ops-cash-actions">
+          <button type="button" className="ui-button ui-reject" disabled={!quantity || busy} onClick={discardDraft}>
+            <Trash2 size={16} />
+            {labels.discardDraft}
           </button>
           <button
+            type="button"
             className="ui-button ui-segment"
             data-testid="cash-active"
-            aria-pressed={tab === "orders"}
-            onClick={() => setTab("orders")}
+            aria-haspopup="dialog"
+            onClick={() => ordersDialog.current?.showModal()}
           >
             <ClipboardList size={16} />
             {t.active}
@@ -195,7 +208,14 @@ export function Cash({
             ? apiMessage(message.error, lang)
             : String(t[message.key]) + (message.id ? " #" + message.id : ""))}
       </div>
-      {tab === "orders" ? (
+      <dialog ref={ordersDialog} className="ops-dialog ops-active-dialog" aria-label={t.active}>
+        <div className="ops-dialog-head">
+          <h2>{t.active}</h2>
+          <button type="button" className="ui-button ui-icon" aria-label={t.back}
+            onClick={() => ordersDialog.current?.close()}>
+            <X size={18} />
+          </button>
+        </div>
         <Orders
           state={state}
           lang={lang}
@@ -203,7 +223,7 @@ export function Cash({
           offline={offline}
           notify={notify}
         />
-      ) : (
+      </dialog>
         <div className="ops-pos">
           {quantity > 0 && (
             <button className="ui-button ui-primary ops-cart-jump" onClick={jump}>
@@ -215,7 +235,8 @@ export function Cash({
             products={state.products}
             lang={lang}
             cart={draft.cart}
-            change={change}
+            add={add}
+            setQuantity={setQuantity}
             busy={busy}
             compact={compact}
           />
@@ -227,12 +248,13 @@ export function Cash({
             lang={lang}
             setMode={(mode) => destinationChoice({ mode })}
             setTable={(table) => destinationChoice({ table })}
+            setQuantity={setQuantity}
+            clearItems={clearItems}
             busy={busy}
             compact={compact}
             confirm={confirm}
           />
         </div>
-      )}
     </section>
   );
 }

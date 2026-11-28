@@ -1242,3 +1242,63 @@
 @container operations (max-width: 450px) {
   :is(.ops-tabs, .ops-filters, .ops-k-filters) .ui-button { padding-inline: 8px; }
 }
+
+.ops-cash-header,
+.ops-cash-meta,
+.ops-cash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ops-cash-header {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ops-cash-meta {
+  color: var(--ops-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ops-cash-meta strong {
+  color: var(--ops-ink);
+}
+.ops-active-dialog {
+  width: min(1000px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+}
+.ops-quantity-input {
+  width: 58px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px;
+  border: 1px solid var(--control-field);
+  border-radius: var(--radius-button);
+  background: var(--ops-paper);
+  color: var(--ops-ink);
+  text-align: center;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.ops-quantity-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.ops-compact .ops-product-controls .ops-quantity-input {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.ops-cart-line.ops-editable-line {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ops-border);
+}
+.ops-line-actions {
+  display: flex;
+  gap: 6px;
+  grid-column: 1 / -1;
+}
