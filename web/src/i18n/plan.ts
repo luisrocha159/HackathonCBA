@@ -42,6 +42,10 @@ const copy = {
     "No cost increase to review",
   ],
   traditional: ["Regla tradicional", "Traditional rule"],
+  partialOfficialDay: [
+    "Jornada anterior incompleta en los datos oficiales. La muestra del 27/11 abarca de 13:10 a 13:40. Ver la comparación sobre los mismos casos:",
+    "The official data cover only part of the previous shift, from 13:10 to 13:40 on Nov 27. Compare both methods on the same cases:",
+  ],
   repeat: [
     "Repetir las ventas de la jornada anterior.",
     "Repeat the previous shift’s sales.",

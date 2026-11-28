@@ -13,7 +13,11 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
       "utf8",
     ),
   );
-  await admin.getByTestId("ai-tab-comparison").click();
+  const demandCard = admin.getByTestId("ai-card-demand");
+  await expect(demandCard).toContainText(
+    "Jornada anterior incompleta en los datos oficiales",
+  );
+  await demandCard.getByRole("button", { name: "IA vs tradicional" }).click();
   const report = admin
     .getByRole("region", { name: "IA vs tradicional", exact: true })
     .getByRole("table");

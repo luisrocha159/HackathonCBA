@@ -185,7 +185,7 @@ function ModuleCard({
   lang: PageProps["lang"];
   headline: string;
   caption: string;
-  rule: string;
+  rule: ReactNode;
   detail: ReactNode;
   onAssumptions: () => void;
   children: ReactNode;
@@ -279,6 +279,11 @@ export function Intelligence(props: PageProps) {
   const waste = anomaly?.wasteId ?? undefined;
   const classic = plan.demand.products.find((p) => p.id === "PROD-01"),
     beef = plan.purchases.items.find((i) => i.id === "INS-01");
+  const baselineDay = plan.demand.dates.at(-1);
+  const partialBaseline =
+    plan.demand.fraction < 1 &&
+    baselineDay === "2026-11-27" &&
+    state.orders.some((o) => o.businessDay === baselineDay && o.historical);
   const records = state.recommendations.filter(
     (r) => r.businessDay === state.businessDay,
   );
@@ -382,9 +387,23 @@ export function Intelligence(props: PageProps) {
               headline={display.demand}
               caption={t(labels.demand)}
               rule={
-                classic
-                  ? number(lang, classic.baselineNext) + " " + t("units") + "."
-                  : ""
+                <>
+                  {classic &&
+                    number(lang, classic.baselineNext) + " " + t("units") + "."}
+                  {partialBaseline && (
+                    <>
+                      {" "}
+                      {t("partialOfficialDay")}{" "}
+                      <button
+                        type="button"
+                        className="adm-link"
+                        onClick={() => setTab("comparison")}
+                      >
+                        {t("comparison")}
+                      </button>
+                    </>
+                  )}
+                </>
               }
               detail={<DemandDetails plan={plan} lang={lang} />}
               onAssumptions={edit}
