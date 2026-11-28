@@ -29,6 +29,11 @@ const ui = {
   lab: null,
   busy: false,
   mobileNav: false,
+  orderFilter: "active",
+  ticketFilter: { Cocina: "Todos", Barra: "Todos" },
+  menuQuery: "",
+  stockQuery: "",
+  stockAlertsOnly: false,
 };
 let user = null,
   state = null,
@@ -42,7 +47,7 @@ const nav = [
   ["barra", "Barra", "drink", "admin,barra"],
   ["inventario", "Inventario", "box", "admin"],
   ["costos", "Costos y márgenes", "chart", "admin"],
-  ["inteligencia", "Inteligencia", "spark", "admin"],
+  ["inteligencia", "Sugerencias de compra", "spark", "admin"],
   ["compras", "Compras", "cart", "admin"],
   ["demo", "Demo del jurado", "play", "admin"],
 ];
@@ -68,16 +73,24 @@ const go = (r) => {
 };
 
 async function api(path, body) {
-  const response = await fetch("/api" + path, {
-    ...(body === undefined
-      ? {}
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-    credentials: "same-origin",
-  });
+  let response;
+  try {
+    response = await fetch("/api" + path, {
+      ...(body === undefined
+        ? { signal: AbortSignal.timeout(8000) }
+        : {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          }),
+      credentials: "same-origin",
+    });
+  } catch {
+    connection(false);
+    throw new Error(body === undefined || path === "/login"
+      ? "Comprueba la conexión con el equipo que ejecuta El Valle."
+      : "El servidor no confirmó la operación. Al reconectar, revisa el estado antes de repetirla.");
+  }
   let result;
   try {
     result = await response.json();
@@ -87,11 +100,27 @@ async function api(path, body) {
   if (!response.ok) {
     if (response.status === 401 && path !== "/login") {
       user = null;
+      state = null;
+      lastJSON = "";
+      ui.forecast = null;
+      ui.lab = null;
       render();
     }
     throw new Error(result.error || "No se pudo completar la operación.");
   }
   return result;
+}
+function connection(reachable) {
+  online = reachable;
+  document.getElementById("network-notice").hidden = reachable;
+  const box = document.querySelector(".connection-status");
+  if (box) {
+    box.classList.toggle("disconnected", !reachable);
+    box.querySelector("strong").textContent = reachable ? "Servidor local conectado" : "Sin conexión al servidor";
+    box.querySelector("small").textContent = reachable ? "Funciona sin internet" : "Comprueba la red del restaurante";
+  }
+  const live = document.querySelector(".live-pill");
+  if (live) live.textContent = reachable ? "Actualización automática" : "Últimos datos recibidos";
 }
 function toast(message, error = false) {
   clearTimeout(toastTimer);
@@ -105,7 +134,7 @@ async function refresh(force = false) {
   try {
     const next = await api("/state"),
       json = JSON.stringify(next);
-    online = true;
+    connection(true);
     const changed = json !== lastJSON;
     state = next;
     if (force || changed) {
@@ -118,12 +147,7 @@ async function refresh(force = false) {
         render();
       }
     }
-    document
-      .querySelector(".connection-status")
-      ?.classList.remove("disconnected");
   } catch (error) {
-    online = false;
-    document.querySelector(".connection-status")?.classList.add("disconnected");
     if (force) throw error;
   }
 }
@@ -132,6 +156,10 @@ async function mutate(path, body, message) {
   ui.busy = true;
   document.body.classList.add("busy");
   try {
+    if (!online) {
+      await api("/health");
+      connection(true);
+    }
     const outcome = await commitAndSync(
       () => api(path, body),
       async () => {
@@ -158,19 +186,42 @@ async function mutate(path, body, message) {
 }
 
 function loginView() {
-  return `<main class="login-layout" id="main"><section class="login-story"><a class="login-brand" href="/"><img src="/assets/brand.svg" alt=""><span>El Valle<small>Silpanchería · Cochabamba</small></span></a><div class="login-story-copy"><span class="status-light">Tradición con visión</span><h1>El sabor de siempre.<br>Una nueva forma<br>de gestionar.</h1><p>Tu equipo conectado, desde el primer pedido hasta la próxima compra.</p></div><img class="login-plate" src="/assets/plate.svg" alt="Silpancho cochabambino ilustrado"><div class="login-story-foot">Hecho para el ritmo de nuestra cocina.<span>${icon("leaf")} Inteligencia local</span></div></section><section class="login-form-area"><div class="login-form-wrap"><div class="login-mini-brand"><img src="/assets/brand.svg" alt=""> El Valle</div><p class="welcome-label">Bienvenido al Valle</p><h2>Todo empieza<br>con tu equipo.</h2><p class="login-subtitle">Selecciona tu perfil para comenzar la jornada.</p><form data-form="login"><div class="role-picker">${Object.entries(
-    roles,
-  )
-    .map(
-      ([r, l]) =>
-        `<button type="button" data-action="select-role" data-role="${r}" aria-pressed="${ui.loginRole === r}" class="role-option ${ui.loginRole === r ? "selected" : ""}">${icon({ admin: "chart", caja: "orders", cocina: "kitchen", barra: "drink" }[r])}<span>${l}</span>${ui.loginRole === r ? icon("check") : ""}</button>`,
-    )
-    .join(
-      "",
-    )}</div><label class="field">PIN de acceso<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required maxlength="100" placeholder="Ingresa tu PIN"></label><button class="button primary full" type="submit">Entrar a ${roles[ui.loginRole]} ${icon("arrow")}</button></form><details class="demo-credentials"><summary>Accesos de demostración</summary><p>Administrador: <b>1234</b> · Caja: <b>1111</b><br>Cocina: <b>2222</b> · Barra: <b>3333</b></p><p>Los PIN pueden cambiarse mediante la configuración del servidor.</p></details><div class="login-local">${icon("check")} Funciona sin internet con el servidor local encendido.</div></div></section></main>`;
+  const details = { admin: "Ventas e inventario", caja: "Pedidos y cobros", cocina: "Preparación de platos", barra: "Preparación de bebidas" };
+  return `<main class="login-layout" id="main" tabindex="-1">
+    <section class="login-story"><div class="login-brand"><img src="/assets/brand.svg" alt=""><span>El Valle<small>Cochabamba, Bolivia</small></span></div>
+      <div class="login-story-copy"><div class="restaurant-name">Silpanchería<br>El Valle</div></div><img class="login-plate" src="/assets/plate.svg" alt="Silpancho cochabambino"></section>
+    <section class="login-form-area"><div class="login-form-wrap"><div class="login-mini-brand"><img src="/assets/brand.svg" alt=""> El Valle</div>
+      <h1>Entrar al servicio</h1><p class="login-subtitle">Elige tu puesto e ingresa tu PIN.</p><form data-form="login">
+        <div class="role-picker" role="group" aria-label="Puesto de trabajo">${Object.entries(roles).map(([r, name]) =>
+          `<button type="button" data-action="select-role" data-role="${r}" aria-pressed="${ui.loginRole === r}" class="role-option ${ui.loginRole === r ? "selected" : ""}">
+          ${icon({ admin: "chart", caja: "orders", cocina: "kitchen", barra: "drink" }[r])}<span><strong>${name}</strong><small>${details[r]}</small></span></button>`).join("")}</div>
+        <label class="field">PIN de acceso<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required maxlength="100"></label>
+        <p class="form-error" role="alert"></p><button class="button primary full" type="submit">Entrar · ${roles[ui.loginRole]} ${icon("arrow")}</button></form>
+      <details class="demo-credentials"><summary>Ver PIN de demostración</summary><p>Administrador <b>1234</b> · Caja <b>1111</b><br>Cocina <b>2222</b> · Barra <b>3333</b></p></details>
+      <div class="login-local">${icon("check")} Puedes trabajar sin internet si el servidor local está encendido.</div></div></section></main>`;
 }
 
+const cartVisibility = new IntersectionObserver(([entry]) => {
+  const jump = document.querySelector(".cart-jump");
+  if (jump) jump.hidden = entry.isIntersecting;
+});
 function render() {
+  const previous = document.activeElement;
+  let selector = "";
+  if (root.contains(previous) && previous.dataset.action) {
+    const scope = previous.closest(".product-card") ? ".product-card " : previous.closest(".cart-line") ? ".cart-line " : "";
+    selector = scope + Object.entries(previous.dataset).map(([key, value]) =>
+      `[data-${key.replace(/[A-Z]/g, letter => "-" + letter.toLowerCase())}="${CSS.escape(value)}"]`).join("");
+  } else if (previous?.id && root.contains(previous)) {
+    selector = "#" + CSS.escape(previous.id);
+  }
+  cartVisibility.disconnect();
+  paint();
+  const composer = root.querySelector("#cart-panel");
+  if (composer) cartVisibility.observe(composer);
+  if (selector && !dialog.open) root.querySelector(selector)?.focus({ preventScroll: true });
+}
+function paint() {
   if (!user) {
     root.innerHTML = loginView();
     return;
@@ -194,25 +245,27 @@ function render() {
   };
   const view = {
     dashboard: () => views.dashboard(state),
-    pedidos: () => views.orders(state),
+    pedidos: () => views.orders(state, ui),
     nuevo: () => views.pos(state, ui),
-    cocina: () => views.kitchen(state, "Cocina"),
-    barra: () => views.kitchen(state, "Barra"),
-    inventario: () => views.inventory(state),
+    cocina: () => views.kitchen(state, "Cocina", ui.ticketFilter.Cocina),
+    barra: () => views.kitchen(state, "Barra", ui.ticketFilter.Barra),
+    inventario: () => views.inventory(state, ui),
     costos: () => views.costs(state),
     inteligencia: () => views.intelligence(state, ui),
     compras: () => views.purchases(state),
     demo: () => views.demo(state),
   }[current];
-  root.innerHTML = `<div class="app-shell ${ui.mobileNav ? "nav-open" : ""}"><aside class="sidebar"><a class="brand" href="#${allowed()[0][0]}"><img src="/assets/brand.svg" alt=""><span>El Valle<small>Gestión inteligente</small></span></a><div class="restaurant-label"><span class="restaurant-avatar">EV</span><span><strong>Silpanchería El Valle</strong><small>Cochabamba, Bolivia</small></span></div><nav aria-label="Principal">${allowed()
+  root.innerHTML = `<div class="app-shell ${ui.mobileNav ? "nav-open" : ""}"><aside class="sidebar" id="side-nav"><button class="icon-button drawer-close" data-action="toggle-nav" aria-label="Cerrar menú">${icon("close")}</button><a class="brand" href="#${allowed()[0][0]}"><img src="/assets/brand.svg" alt=""><span>El Valle<small>Silpanchería</small></span></a><nav aria-label="Principal">${allowed()
     .map(
       (n, i) =>
-        `${user.role === "admin" && (i === 0 || i === 4) ? `<p class="nav-group">${i === 0 ? "Tu servicio" : "Tu negocio"}</p>` : ""}<a class="nav-item ${current === n[0] || (current === "nuevo" && n[0] === "pedidos") ? "active" : ""} ${n[0] === "demo" ? "demo-nav" : ""}" href="#${n[0]}" ${current === n[0] ? 'aria-current="page"' : ""}>${icon(n[2])}<span>${n[1]}</span>${n[0] === "inventario" && state.alerts.length ? `<b>${state.alerts.length}</b>` : ""}${n[0] === "inteligencia" ? '<i class="ai-dot"></i>' : ""}</a>`,
+        `${user.role === "admin" && (i === 0 || i === 4) ? `<p class="nav-group">${i === 0 ? "Servicio" : "Administración"}</p>` : ""}<a class="nav-item ${current === n[0] || (current === "nuevo" && n[0] === "pedidos") ? "active" : ""} ${n[0] === "demo" ? "demo-nav" : ""}" href="#${n[0]}" ${current === n[0] ? 'aria-current="page"' : ""}>${icon(n[2])}<span>${n[1]}</span>${n[0] === "inventario" && state.alerts.length ? `<b>${state.alerts.length}</b>` : ""}${n[0] === "inteligencia" ? '<i class="ai-dot"></i>' : ""}</a>`,
     )
     .join(
       "",
-    )}</nav><div class="sidebar-bottom"><div class="connection-status ${online ? "" : "disconnected"}"><span></span><div><strong>${online ? "Servidor local conectado" : "Sin conexión al servidor"}</strong><small>${online ? "Sin dependencia de internet" : "Revisa que el servidor esté encendido"}</small></div></div><div class="profile"><span class="profile-avatar">${user.role === "admin" ? "AD" : user.role.slice(0, 2).toUpperCase()}</span><span><strong>${esc(user.name)}</strong><small>Sesión de demostración</small></span><button class="icon-button" data-action="logout" aria-label="Cerrar sesión">${icon("logout")}</button></div></div></aside><div class="mobile-scrim" data-action="toggle-nav"></div><div class="workspace"><header class="topbar"><button class="icon-button mobile-toggle" data-action="toggle-nav" aria-label="Abrir navegación">${icon("menu")}</button><div class="breadcrumb">El Valle ${icon("chevron")} <strong>${names[current]}</strong></div><div class="topbar-right"><span class="demo-date">Jornada operativa <strong>${new Intl.DateTimeFormat("es-BO", { dateStyle: "medium", timeZone: "America/La_Paz" }).format(new Date(state.businessDay + "T12:00:00Z"))}</strong></span>${user.role === "admin" ? `<a href="#inventario" class="notification" aria-label="${state.alerts.length} alertas de inventario">${icon("bell")}${state.alerts.length ? "<span></span>" : ""}</a>` : ""}<span class="topbar-avatar">${user.role === "admin" ? "AD" : user.role.slice(0, 2).toUpperCase()}</span></div></header><main id="main" class="main-content" tabindex="-1">${view()}</main><footer class="workspace-footer"><span>El Valle · Tradición que avanza</span><span>Hackathon Cochabamba 2026</span></footer></div></div>`;
-  if (current === "inteligencia" && !ui.forecast)
+    )}</nav><div class="sidebar-bottom"><div class="connection-status ${online ? "" : "disconnected"}"><span></span><div><strong>${online ? "Servidor local conectado" : "Sin conexión al servidor"}</strong><small>${online ? "Sin dependencia de internet" : "Revisa que el servidor esté encendido"}</small></div></div><div class="profile"><span class="profile-avatar">${user.role === "admin" ? "AD" : user.role.slice(0, 2).toUpperCase()}</span><span><strong>${esc(user.name)}</strong><small>Sesión de demostración</small></span><button class="icon-button" data-action="logout" aria-label="Cerrar sesión">${icon("logout")}</button></div></div></aside><div class="mobile-scrim" data-action="toggle-nav"></div><div class="workspace" ${ui.mobileNav ? "inert" : ""}><header class="topbar"><button class="icon-button mobile-toggle" data-action="toggle-nav" aria-label="Abrir menú" aria-controls="side-nav" aria-expanded="${ui.mobileNav}">${icon("menu")}</button><div class="breadcrumb">El Valle ${icon("chevron")} <strong>${names[current]}</strong></div><div class="topbar-right"><span class="demo-date">Jornada operativa <strong>${new Intl.DateTimeFormat("es-BO", { dateStyle: "medium", timeZone: "America/La_Paz" }).format(new Date(state.businessDay + "T12:00:00Z"))}</strong></span>${user.role === "admin" ? `<a href="#inventario" class="notification" aria-label="${state.alerts.length} alertas de inventario">${icon("bell")}${state.alerts.length ? "<span></span>" : ""}</a>` : ""}<span class="topbar-avatar">${user.role === "admin" ? "AD" : user.role.slice(0, 2).toUpperCase()}</span></div></header><main id="main" class="main-content" tabindex="-1">${view()}</main><footer class="workspace-footer"><span>Silpanchería El Valle · Cochabamba</span><span>Hackathon Cochabamba 2026</span></footer></div></div>`;
+  applySearch();
+  connection(online);
+  if (current === "inteligencia" && !ui.forecast && online)
     api("/forecast")
       .then((f) => {
         ui.forecast = f;
@@ -230,6 +283,7 @@ const reasonField = (
   placeholder = "Describe brevemente tu decisión",
 ) =>
   `<label class="field">${text}<textarea name="reason" required minlength="3" maxlength="500" rows="3" placeholder="${placeholder}"></textarea></label>`;
+const unitName = unit => ({ g: "gramos", ml: "mililitros", unid: "unidades" })[unit] || unit;
 function priceFields() {
   const i = state.ingredients[0];
   return `<p>El costo del menú se actualiza al guardar el precio del proveedor.</p><label class="field">Insumo<select name="ingredientId" id="price-ingredient">${ingredientOptions(state)}</select></label><label class="field"><span id="price-label">Precio de compra (Bs por kg)</span><input name="price" id="price-value" type="number" min="0.0001" step="0.0001" value="${i.unitCost * 1000}" required></label><p id="price-provider" class="help-text">Proveedor: ${esc(i.supplier)}</p>`;
@@ -245,7 +299,23 @@ document.addEventListener("click", async (e) => {
   const a = el.dataset.action,
     id = el.dataset.id;
   try {
-    if (a === "close-day")
+    if (a === "reconnect") {
+      el.disabled = true;
+      try { await reconnect(); } finally { el.disabled = false; }
+    } else if (a === "order-filter") {
+      ui.orderFilter = el.dataset.filter;
+      render();
+    } else if (a === "ticket-filter") {
+      ui.ticketFilter[route() === "cocina" ? "Cocina" : "Barra"] = el.dataset.filter;
+      render();
+    } else if (a === "stock-filter") {
+      ui.stockAlertsOnly = !ui.stockAlertsOnly;
+      render();
+    } else if (a === "jump-cart") {
+      const cart = document.getElementById("cart-panel");
+      cart.focus({ preventScroll: true });
+      cart.scrollIntoView({ block: "start" });
+    } else if (a === "close-day")
       openDialog(
         "Cerrar jornada",
         "<p>Debes terminar todos los pedidos. Se conserva el historial, se inicia el día siguiente y el modelo aprende de las ventas entregadas.</p>",
@@ -255,9 +325,11 @@ document.addEventListener("click", async (e) => {
     else if (a === "select-role") {
       ui.loginRole = el.dataset.role;
       render();
+      root.querySelector(`[data-role="${ui.loginRole}"]`)?.focus();
     } else if (a === "toggle-nav") {
       ui.mobileNav = !ui.mobileNav;
       render();
+      root.querySelector(ui.mobileNav ? ".drawer-close" : ".mobile-toggle")?.focus();
     } else if (a === "logout") {
       await api("/logout", {});
       user = null;
@@ -299,6 +371,8 @@ document.addEventListener("click", async (e) => {
       const result = await mutate("/orders", payload);
       if (!result) return;
       ui.cart = {};
+      ui.menuQuery = "";
+      ui.orderFilter = "active";
       ui.orderKey = operationKey();
       saveDraft();
       go("pedidos");
@@ -344,14 +418,14 @@ document.addEventListener("click", async (e) => {
     else if (a === "waste")
       openDialog(
         "Registrar merma",
-        `<p>La cantidad se descontará del stock y quedará en el historial.</p><label class="field">Insumo<select name="ingredientId">${ingredientOptions(state)}</select></label><label class="field">Cantidad perdida (en la unidad del insumo)<input name="quantity" type="number" min="1" step="1" required></label>${reasonField("Motivo de la pérdida")}`,
+        `<p>La cantidad se descontará del stock y quedará en el historial.</p><label class="field">Insumo<select name="ingredientId">${ingredientOptions(state)}</select></label><label class="field"><span>Cantidad perdida (<span class="quantity-unit">${unitName(state.ingredients[0].unit)}</span>)</span><input name="quantity" type="number" min="1" step="1" required></label>${reasonField("Motivo de la pérdida")}`,
         "waste",
         "Registrar merma",
       );
     else if (a === "purchase")
       openDialog(
         "Nueva orden de compra",
-        `<p>La orden queda pendiente hasta confirmar la recepción.</p><label class="field">Insumo<select name="ingredientId">${ingredientOptions(state)}</select></label><label class="field">Cantidad (g, ml o unid. según insumo)<input name="quantity" type="number" min="1" step="1" required></label>${reasonField("Motivo de la compra")}`,
+        `<p>La orden queda pendiente hasta confirmar la recepción.</p><label class="field">Insumo<select name="ingredientId">${ingredientOptions(state)}</select></label><label class="field"><span>Cantidad a comprar (<span class="quantity-unit">${unitName(state.ingredients[0].unit)}</span>)</span><input name="quantity" type="number" min="1" step="1" required></label>${reasonField("Motivo de la compra")}`,
         "purchase",
         "Crear orden",
       );
@@ -503,16 +577,16 @@ document.addEventListener("submit", async (e) => {
         "Nueva jornada iniciada. Historial conservado.",
       );
     } else if (kind === "reset") {
-      ui.forecast = null;
-      ui.lab = null;
-      ui.cart = {};
-      ui.orderKey = operationKey();
-      saveDraft();
       await mutate(
         "/demo/reset",
         { confirm: data.confirm },
         "Escenario restaurado con los datos oficiales.",
       );
+      ui.forecast = null;
+      ui.lab = null;
+      ui.cart = {};
+      ui.orderKey = operationKey();
+      saveDraft();
     }
   } catch (error) {
     const box = form.querySelector(".form-error");
@@ -526,6 +600,10 @@ document.addEventListener("change", (e) => {
     ui.table = Number(e.target.value);
     saveDraft();
   }
+  if (e.target.name === "ingredientId" && dialog.open) {
+    const unit = dialog.querySelector(".quantity-unit");
+    if (unit) unit.textContent = unitName(state.ingredients.find(i => i.id === e.target.value).unit);
+  }
   if (e.target.id === "price-ingredient") {
     const i = state.ingredients.find((i) => i.id === e.target.value);
     document.querySelector("#price-value").value =
@@ -536,19 +614,26 @@ document.addEventListener("change", (e) => {
       "Proveedor: " + i.supplier;
   }
 });
+const searchText = value => value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function applySearch() {
+  const menu = route() === "nuevo";
+  const selector = menu ? "[data-product-name]" : "[data-ingredient-name]";
+  const empty = document.getElementById(menu ? "menu-empty" : "stock-empty");
+  if (!empty) return;
+  const query = searchText(menu ? ui.menuQuery : ui.stockQuery);
+  let visible = 0;
+  for (const row of document.querySelectorAll(selector)) {
+    const matches = searchText(menu ? row.dataset.productName : row.dataset.ingredientName).includes(query);
+    row.hidden = !matches || (!menu && ui.stockAlertsOnly && row.dataset.low !== "true");
+    if (!row.hidden) visible++;
+  }
+  empty.hidden = visible !== 0;
+}
 document.addEventListener("input", (e) => {
-  if (e.target.id === "menu-search") {
-    const q = e.target.value.toLocaleLowerCase("es");
-    document
-      .querySelectorAll("[data-product-name]")
-      .forEach((el) => (el.hidden = !el.dataset.productName.includes(q)));
-  }
-  if (e.target.id === "inventory-search") {
-    const q = e.target.value.toLocaleLowerCase("es");
-    document
-      .querySelectorAll("[data-ingredient-name]")
-      .forEach((el) => (el.hidden = !el.dataset.ingredientName.includes(q)));
-  }
+  if (e.target.id === "menu-search") ui.menuQuery = e.target.value;
+  else if (e.target.id === "inventory-search") ui.stockQuery = e.target.value;
+  else return;
+  applySearch();
 });
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
@@ -556,20 +641,41 @@ dialog.addEventListener("click", (e) => {
 window.addEventListener("hashchange", () => {
   ui.mobileNav = false;
   render();
+  document.getElementById("main")?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 });
-setInterval(() => {
-  if (user && !ui.busy) refresh();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && ui.mobileNav) {
+    ui.mobileNav = false;
+    render();
+    root.querySelector(".mobile-toggle")?.focus();
+  }
+});
+matchMedia("(min-width: 761px)").addEventListener("change", e => {
+  if (e.matches && ui.mobileNav) { ui.mobileNav = false; render(); }
+});
+async function reconnect() {
+  if (!user || !state) {
+    const session = await api("/session");
+    user = session.user;
+    if (!user) { connection(true); render(); return; }
+  }
+  await refresh(true);
+}
+let checking = false;
+setInterval(async () => {
+  if (checking || ui.busy || (!user && online)) return;
+  checking = true;
+  try { if (user && state) await refresh(); else await reconnect(); }
+  catch { /* El aviso permite reintentar también a mano. */ }
+  finally { checking = false; }
 }, 3000);
+if (window.isSecureContext && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 try {
-  const session = await api("/session");
-  user = session.user;
-  if (user) await refresh(true);
-  else render();
-} catch (error) {
+  await reconnect();
+} catch {
   render();
-  toast(
-    "No se pudo conectar. Verifica que el servidor local esté encendido.",
-    true,
-  );
+  connection(false);
 }

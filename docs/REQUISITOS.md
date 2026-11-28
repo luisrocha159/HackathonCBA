@@ -48,7 +48,7 @@ Ambas opciones de carga crean los tres pedidos y sus seis comandas a la hora de 
 | Costos y márgenes al cambiar precios | Costo exacto por receta, cálculo dinámico | Prueba de costos 12,52 / 17,00 / 10,43 |
 | Historial de ventas y merma | Datos oficiales de referencia sin reaplicar al stock | Etiquetas y pruebas de stock inicial |
 | Mermas operativas | Registro con motivo, cantidad y costo; descuento único | Inventario, bitácora y pruebas |
-| IA aplicada | Demanda aprendida con Gamma-Poisson y compras por receta | Inteligencia y pruebas del modelo |
+| IA aplicada | Demanda aprendida con Gamma-Poisson y compras por receta | Sugerencias de compra y pruebas del modelo |
 | Comparación sin IA | Regla de reposición al mínimo con la misma existencia | Tabla comparativa por insumo |
 | Evidencia de IA | Advertencia de muestra escasa y laboratorio ridge separado | 140 casos sintéticos, MAE y coeficientes exportables |
 | Supervisión humana | Aprobar/rechazar con motivo; compra y recepción separadas | Pruebas de aprobación, repetición y vigencia |

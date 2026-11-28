@@ -1,5 +1,6 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { networkInterfaces } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createStore } from "./store.js";
 import { createApp } from "./http.js";
@@ -12,11 +13,20 @@ const store = createStore(dbPath),
   app = createApp({ store });
 const host = process.env.HOST || "127.0.0.1",
   port = Number(process.env.PORT || 3000);
-app.listen(port, host, () =>
-  console.log(
-    `El Valle disponible en http://${host}:${port}\nOperación e IA locales. Datos persistentes: ${dbPath}\nPerfiles demo: admin/1234, caja/1111, cocina/2222, barra/3333. Configura los PIN mediante variables de entorno para uso real.`,
-  ),
-);
+app.listen(port, host, () => {
+  const address = app.address();
+  const localHost = host === "0.0.0.0" ? "127.0.0.1" : host.includes(":") ? "[" + host + "]" : host;
+  console.log(`El Valle disponible en http://${localHost}:${address.port}`);
+  if (host === "0.0.0.0") {
+    for (const entries of Object.values(networkInterfaces())) {
+      for (const network of entries || []) {
+        if (network.family === "IPv4" && !network.internal)
+          console.log(`Desde la red del restaurante: http://${network.address}:${address.port}`);
+      }
+    }
+  }
+  console.log(`Operación e IA locales. Datos persistentes: ${dbPath}`);
+});
 app.on("error", (error) => {
   console.error(
     error.code === "EADDRINUSE"

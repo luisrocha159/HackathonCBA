@@ -30,7 +30,7 @@ Estos accesos son públicos para el prototipo. Configura PIN propios antes de us
 3. Pulsa **Aplicar alza de la carne**: pasa de 48 a 56 Bs/kg.
 4. Pulsa **Ingresar los tres pedidos**. El lote #101–103 se registra en una transacción; platos van a Cocina y bebidas a Barra.
 5. Comprueba las existencias y abre **Costos y márgenes**.
-6. En **Inteligencia**, genera una propuesta y compárala con reponer al mínimo. Aprobar exige una justificación y crea una compra pendiente. **No** aumenta existencias ni envía mensajes al proveedor. Confirma la recepción desde Compras cuando corresponda.
+6. En **Sugerencias de compra**, genera una propuesta y compárala con reponer al mínimo. Aprobar exige una justificación y crea una compra pendiente. **No** aumenta existencias ni envía mensajes al proveedor. Confirma la recepción desde Compras cuando corresponda.
 
 | Resultado | Esperado |
 | --- | ---: |
@@ -44,6 +44,12 @@ Estos accesos son públicos para el prototipo. Configura PIN propios antes de us
 | Costo actual del trancapecho | 10,43 Bs |
 
 Las ventas confirmadas incluyen pedidos pendientes de cobro. **Cobrado** es una métrica separada. Los márgenes son brutos de ingredientes y envases; no son utilidad neta y no incluyen salarios, alquiler, impuestos ni otros gastos.
+
+## Trabajar sin internet
+
+En la computadora que ejecuta El Valle, abre `http://127.0.0.1:3000`. Caja, cocina, inventario y sugerencias pueden trabajar sin salida a internet. Para varios puestos en Windows, cierra la instancia local si está abierta y ejecuta `iniciar-en-red.cmd` en el equipo que aloja la base. Desde la misma Wi-Fi o red cableada, abre la dirección que la consola muestra para esa red. Si Windows pide acceso de red, usa la red privada del restaurante. La conexión entre los puestos y ese equipo debe mantenerse disponible.
+
+Si se pierde el servidor mientras la pantalla está abierta, un aviso indica cómo reconectar. Puedes seguir armando el pedido en la misma pestaña. Al volver la conexión, revisa el pedido y confírmalo. El navegador conserva el borrador durante las recargas de esa pestaña. En localhost o HTTPS, después de haber abierto la aplicación con el servidor disponible, también puede mostrar una página de recuperación si recargas mientras el servidor está apagado. Las ventas, cobros y movimientos requieren confirmación del servidor.
 
 ## Uso cotidiano
 

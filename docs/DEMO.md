@@ -22,7 +22,7 @@ Para cotejar los datos ante el jurado, abrir **Demo del jurado → Consultar paq
 | 0:55–1:20 | Demo: ingresar los tres pedidos | “Registramos el caso oficial. Un lote atómico evita un escenario a medias. El sistema también acepta solicitudes concurrentes independientes.” |
 | 1:20–1:45 | Cocina y Barra | Mostrar áreas; comenzar preparación de una comanda y marcarla lista. “Cambiar estado no descuenta insumos otra vez.” |
 | 1:45–2:05 | Demo e Inventario | “Quedan 440 g de carne, 500 g de naranja y 92 envases: ocho consumidos. Ambas alertas aparecen automáticamente. Ventas por 504 Bs.” |
-| 2:05–2:35 | Inteligencia: generar propuesta | “Reponer al mínimo compra según una regla. Nuestro modelo aprende demanda y muestra una propuesta explicada. Hay sólo una jornada oficial: reconocemos baja confianza.” |
+| 2:05–2:35 | Sugerencias de compra · Generar propuesta | “Reponer al mínimo compra según una regla. Nuestro modelo aprende demanda y muestra una propuesta explicada. Hay sólo una jornada oficial: reconocemos baja confianza.” |
 | 2:35–2:50 | Mostrar comparación y laboratorio | “La evaluación separada usa datos sintéticos: MAE 1,33 contra 2,38. Esto demuestra el mecanismo, no un ahorro real. La aprobación humana crea una compra pendiente.” |
 | 2:50–3:00 | Diapositiva 5 | “Todo corre localmente, sin APIs. El siguiente paso es medir cuatro semanas reales antes de confiar en el pronóstico.” |
 

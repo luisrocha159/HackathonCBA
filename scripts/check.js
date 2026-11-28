@@ -8,7 +8,7 @@ function files(dir) {
 }
 const js = ["server", "public", "scripts", "tests"]
   .flatMap(files)
-  .filter((f) => f.endsWith(".js"));
+  .filter((f) => /\.(?:c|m)?js$/.test(f));
 for (const file of js)
   execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
 const css = ["public/styles.css", "public/presentation.css"];

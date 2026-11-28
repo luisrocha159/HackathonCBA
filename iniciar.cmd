@@ -6,6 +6,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Abre http://127.0.0.1:3000 en tu navegador.
 node server/index.js
 pause

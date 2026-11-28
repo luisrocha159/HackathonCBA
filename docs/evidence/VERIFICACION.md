@@ -40,7 +40,15 @@ Resultado observado: todos los flujos concluyeron correctamente, con estas verif
 6. Se registra una merma, se genera una propuesta, se aprueba con motivo y se recibe la compra. El stock aumenta sólo al recibir.
 7. Se restaura el estado inicial al terminar.
 
-Revisión visual: escritorio de 1440 px y móvil de 390 px. En móvil, ancho del documento y cuerpo igual a 390 px; las tablas y columnas de comandas tienen desplazamiento interno. Se revisaron las capturas de cocina, tablero y móvil. Las capturas contienen datos de demostración y no clientes reales.
+Se revisaron las diez pantallas de trabajo en anchos de 320, 390, 820 y 1.440 px. El documento mantuvo el ancho del dispositivo. En móvil los pedidos aparecen como tarjetas y las comandas se pueden filtrar por estado. Las tablas anchas admiten desplazamiento interno y foco de teclado.
+
+También se ejecutó axe-core en Chromium sobre el acceso, las pantallas operativas a 390 y 1.440 px, los formularios de precios, mermas, compras y propuestas, y la consulta del paquete. La ejecución final no reportó infracciones en las reglas automáticas WCAG 2 A/AA y 2.1 AA examinadas. No hubo evaluación con lectores de pantalla o usuarios del restaurante.
+
+## Pérdida de internet y de la red local
+
+El guion opcional `node scripts/verify-offline.cjs` usa una base temporal. Requiere Playwright Core y su Chromium disponibles en el entorno de pruebas. La aplicación del restaurante sólo necesita Node y los archivos del proyecto.
+
+El navegador abrió caja con los destinos externos bloqueados, filtró el menú con “clasico” y mantuvo la selección. Al detener el servidor apareció el aviso de desconexión. La recarga mostró la página de recuperación local y el borrador de una unidad. Tras reconectar se registró exactamente un pedido de 28 Bs. También se probaron el menú móvil con teclado, el filtro de historial, los filtros de inventario y comandas y la unidad de medida en el formulario de mermas. Las operaciones que afectan la base requieren que el servidor local esté disponible.
 
 ## Material de presentación
 
@@ -52,6 +60,6 @@ Revisión independiente en modo lectura encontró dos P2: datos privados en resp
 
 ## Límites de la evidencia
 
-En la segunda revisión se volvió a ejecutar el recorrido en navegador con cuatro perfiles y una base temporal. También se abrieron las siete tablas desde administración y se reprodujo la opción de estados oficiales. El navegador del administrador tuvo bloqueados los destinos ajenos al servidor local. El [video de respaldo](El-Valle-demo.webm) registra la aplicación en ejecución con datos de demostración. Se decodificaron sus 1.191 cuadros a 25 fps, 1.440 × 900, y se inspeccionaron imágenes de seis momentos de la grabación.
+En la segunda revisión se volvió a ejecutar el recorrido en navegador con cuatro perfiles y una base temporal. También se abrieron las siete tablas desde administración y se reprodujo la opción de estados oficiales. El navegador del administrador tuvo bloqueados los destinos ajenos al servidor local. El [video de respaldo](El-Valle-demo.webm) registra la aplicación en ejecución con datos de demostración. Se decodificaron sus 1.211 cuadros a 25 fps, 1.440 × 900, y se inspeccionaron imágenes de seis momentos de la grabación.
 
 No se realizó piloto con clientes reales, prueba prolongada de carga, auditoría de producción ni validación estadística con semanas reales de ventas. El bono offline se refiere a ausencia de internet manteniendo encendido el servidor local; otros equipos requieren red local hasta el anfitrión. El repositorio remoto y el formulario de entrega siguen sin publicarse/enviarse.

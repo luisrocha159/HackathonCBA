@@ -13,3 +13,5 @@
 - Compatibilidad: generador de claves funciona en HTTP local sin randomUUID de contexto seguro.
 - Entregables: README, trazabilidad, declaración, defensa, viabilidad, capturas y PDF de 5 páginas revisado.
 - Decisión: no publicación en cuentas externas ni envío del formulario del concurso; se entrega repositorio local listo para publicar por su propietario.
+
+Se revisaron los recorridos de los cuatro puestos, se actualizaron capturas y video, y se verificó en navegador la operación local, la recarga sin servidor y la confirmación única del borrador al reconectar.
