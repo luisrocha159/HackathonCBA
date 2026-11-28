@@ -244,6 +244,7 @@ export default {
     "logWaste": "Record waste",
     "qty": "Quantity",
     "reason": "Reason",
+    "optionalReason": "Reason (optional)",
     "doWaste": "Deduct from stock",
     "wasteHelp": "The quantity will be deducted from stock and the reason recorded.",
     "purchaseHelp": "The order stays pending until you confirm receipt.",

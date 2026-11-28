@@ -192,11 +192,20 @@ export function Modal({
     </dialog>
   );
 }
-export function ReasonField({ lang }: { lang: Language }) {
+export function ReasonField({
+  lang,
+  optional = false,
+}: { lang: Language; optional?: boolean }) {
   return (
     <label className="adm-field">
-      {translator(lang)("reason")}
-      <textarea name="reason" required minLength={3} maxLength={500} rows={3} />
+      {translator(lang)(optional ? "optionalReason" : "reason")}
+      <textarea
+        name="reason"
+        required={!optional}
+        minLength={3}
+        maxLength={500}
+        rows={3}
+      />
     </label>
   );
 }

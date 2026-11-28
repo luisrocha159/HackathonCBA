@@ -244,6 +244,7 @@ export default {
     "logWaste": "Registrar merma",
     "qty": "Cantidad",
     "reason": "Motivo",
+    "optionalReason": "Motivo (opcional)",
     "doWaste": "Descontar del stock",
     "wasteHelp": "La cantidad se descontará de las existencias y el motivo quedará en el historial.",
     "purchaseHelp": "La compra queda pendiente hasta que confirmes la recepción.",

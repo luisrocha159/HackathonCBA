@@ -56,6 +56,7 @@ const inventory = {
   movesToday: ["Movimientos de la jornada", "Movements this shift"],
   wasteToday: ["Mermas de la jornada", "Waste this shift"],
   pendingPurchases: ["Compras pendientes", "Pending purchases"],
+  noPurchaseReason: ["Sin motivo indicado", "No reason provided"],
   moveIntro: [
     "Entradas y salidas registradas, agrupadas por fecha.",
     "Recorded stock increases and decreases, grouped by date.",

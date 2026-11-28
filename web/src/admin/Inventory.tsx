@@ -42,6 +42,7 @@ type FormKind = "waste" | "purchase";
 type OpenForm = (kind: FormKind, ingredientId?: string) => void;
 type Movement = State["movements"][number];
 type Price = State["prices"][number];
+const noPurchaseReason = inventoryText("es")("noPurchaseReason");
 
 const tabs = [
   { id: "stock", icon: Boxes, summary: "low" },
@@ -858,7 +859,9 @@ function PurchaseList({
                 <strong>
                   {t("total")} · {cash(lang, p.total)}
                 </strong>
-                <p>{p.reason}</p>
+                <p>
+                  {p.reason === noPurchaseReason ? labels("noPurchaseReason") : p.reason}
+                </p>
                 {p.receivedAt && (
                   <small>
                     {term(lang, "Recibida")} · {dateLabel(lang, p.receivedAt)}
@@ -903,13 +906,13 @@ function StockForm({
       onClose={onClose}
       onSubmit={async (data) => {
         const quantity = Number(data.get("quantity")),
-          reason = String(data.get("reason"));
+          reason = String(data.get("reason") ?? "");
         if (waste)
           await actions.registrarMerma({ ingredientId: id, quantity, reason });
         else
           await actions.crearCompra({
             items: [{ ingredientId: id, quantity }],
-            reason,
+            reason: reason.trim() || noPurchaseReason,
           });
       }}
     >
@@ -930,7 +933,7 @@ function StockForm({
           step={1}
         />
       </label>
-      <ReasonField lang={lang} />
+      <ReasonField lang={lang} optional={!waste} />
     </Modal>
   );
 }
