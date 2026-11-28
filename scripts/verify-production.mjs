@@ -1,6 +1,6 @@
 // En la ventana exclusiva, con la jornada inicial restaurada:
 // node scripts/verify-production.mjs https://el-valle-cba.vercel.app
-// El pedido corto queda registrado. Al terminar, ejecutar npm run restaurar.
+// El pedido corto y la orden de compra quedan registrados. Al terminar, ejecutar npm run restaurar.
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,7 @@ assert.equal(
 );
 assert.equal(process.argv.length, 3, "La verificación admite únicamente el origen.");
 const project = "https://mwubilvziwyuvlnpvred.supabase.co";
-const evidence = new URL("../tmp/verificacion-final-produccion/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-ultima-produccion/", import.meta.url);
 const expect = playwrightExpect.configure({ timeout: 14_000 });
 const pins = { admin: "1234", caja: "1111", cocina: "2222", barra: "3333" };
 const roles = Object.keys(pins);
@@ -176,6 +176,8 @@ function verifyInitialState(snapshot) {
   assert.equal(snapshot.summary.sales, 0, "Ejecuta npm run restaurar antes del ensayo.");
   assert.equal(snapshot.orders.filter((order) => !order.historical).length, 0);
   assert.equal(snapshot.tickets.length, 0);
+  assert.equal(snapshot.purchases.length, 0);
+  assert.equal(snapshot.recommendations.length, 0);
   assert.deepEqual(snapshotBalances(snapshot), [2500, 3500, 48, 100]);
   assert.equal(snapshot.ingredients.find((item) => item.id === "INS-01").unitCost, 0.048);
   const recent = snapshot.copilotUsage.filter(
@@ -220,6 +222,7 @@ async function manualOrder(admin, cash, cook, bar, api, before) {
     await expect(next).toHaveText("Marcar listo");
     await capture(page, area === "Cocina" ? "03-cocina" : "04-barra");
     await next.click();
+    await expect(ticket.getByText("Listo", { exact: true })).toBeVisible();
     await expect(command.getByTestId(`ticket-${area}-${id}`)).toContainText("Listo");
   }
   await expect(command).toContainText("Lista para entregar");
@@ -310,8 +313,85 @@ async function askChefcito(page, { id, items }) {
   report.chefcito.cifrasComprobadas = true;
 }
 
-async function verifyRoutes(page) {
+async function verifyPurchase(page, api) {
   await page.getByRole("button", { name: "ES", exact: true }).click();
+  const before = await state(api);
+  const card = page.getByTestId("ai-card-purchases");
+  await card.getByTestId("ai-generate-purchases").click();
+  const [saved] = await Promise.all([
+    page.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/guardar_recomendacion")),
+    card.getByTestId("ai-save-purchases").click(),
+  ]);
+  const proposal = await saved.json();
+  assert.equal(saved.status(), 200, proposal.message ?? "Plan pudo guardar la propuesta de compra");
+  assert.ok(Number.isInteger(proposal.id));
+  const suggested = Object.fromEntries(
+    proposal.items
+      .filter((item) => item.recommended > 0)
+      .map((item) => [item.id, item.recommended]),
+  );
+  assert.ok(Object.keys(suggested).length > 0, "La propuesta contiene insumos para comprar");
+
+  await card.getByTestId("ai-approve-purchases").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText(`Propuesta #${proposal.id}`);
+  const reason = "Verificación de la aprobación de compras.";
+  await dialog.getByLabel("Motivo", { exact: true }).fill(reason);
+  const [approved] = await Promise.all([
+    page.waitForResponse((reply) => isPost(reply, "/rest/v1/rpc/revisar_recomendacion")),
+    dialog.getByRole("button", { name: "Aprobar y crear orden", exact: true }).click(),
+  ]);
+  const approval = await approved.json();
+  assert.equal(approved.status(), 200, approval.message ?? "Plan pudo aprobar la propuesta de compra");
+  assert.equal(approval.id, proposal.id);
+  const purchaseId = approval.purchase?.id;
+  assert.ok(Number.isInteger(purchaseId), "La aprobación devolvió el número de orden");
+
+  const confirmation = page.getByTestId("ai-action-confirmation");
+  await expect(dialog).toBeHidden();
+  await expect(confirmation).toHaveAttribute("role", "status");
+  await expect(confirmation).toContainText("Orden de compra creada");
+  const link = confirmation.getByRole("link");
+  await expect(link).toHaveAttribute("href", "#inventory/purchases");
+  await confirmation.scrollIntoViewIfNeeded();
+  await capture(page, "08-compra-aprobada");
+  await link.click();
+  await expect(page).toHaveURL(origin + "/#inventory/purchases");
+  const order = page.locator(".inventory-purchase").filter({
+    has: page.getByRole("heading", { name: `Orden #${purchaseId}`, exact: true }),
+  });
+  await expect(order).toContainText(`Propuesta #${proposal.id}`);
+  await expect(order.locator('[aria-current="step"]')).toHaveText("Pendiente");
+  await order.scrollIntoViewIfNeeded();
+  await capture(page, "09-compra-pendiente-en-inventario");
+
+  const after = await state(api);
+  assert.equal(after.purchases.length, before.purchases.length + 1);
+  const purchase = after.purchases.find((item) => item.id === purchaseId);
+  assert.ok(purchase, "La orden aparece en el estado de Administración");
+  assert.deepEqual(
+    [purchase.status, purchase.sourceId, purchase.reason, purchase.receivedAt],
+    ["Pendiente", proposal.id, reason, null],
+  );
+  assert.deepEqual(
+    Object.fromEntries(purchase.items.map((item) => [item.ingredientId, item.quantity])),
+    suggested,
+  );
+  const recommendation = after.recommendations.find((item) => item.id === proposal.id);
+  assert.equal(recommendation?.status, "Aprobada");
+  const stocks = (snapshot) => snapshot.ingredients.map((item) => [item.id, item.stock]);
+  assert.deepEqual(stocks(after), stocks(before));
+  report.compraDesdePlan = {
+    propuesta: proposal.id,
+    orden: purchaseId,
+    estado: purchase.status,
+    confirmacion: "Orden de compra creada",
+    ruta: new URL(page.url()).hash,
+    insumos: suggested,
+  };
+}
+
+async function verifyRoutes(page) {
   await page.goto(origin + "/#demo");
   await expect(page).toHaveURL(origin + "/#panel");
   await expect(page.getByTestId("admin-sales")).toBeVisible();
@@ -374,6 +454,8 @@ try {
   const order = await manualOrder(admin, cash, cook, bar, api, before);
   progress("respuesta de Chefcito desde el dominio público");
   await askChefcito(admin, order);
+  progress("aprobación desde Plan y orden pendiente en Inventario");
+  await verifyPurchase(admin, api);
   progress("rutas directas y recarga de Caja sin conexión");
   await verifyRoutes(admin);
   await verifyOffline(cash);
