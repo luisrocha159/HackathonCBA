@@ -5,6 +5,7 @@ import type { Lang, State } from "../types";
 import { consultCopilot, type CopilotReply } from "../data/copilot";
 import {
   factsFor,
+  isRestaurantQuestion,
   localPlan,
   renderFacts,
   type Headlines,
@@ -45,6 +46,7 @@ export function Copilot({
   const t = copy[lang];
   const [turn, setTurn] = useState<Turn | null>(null);
   const [question, setQuestion] = useState("");
+  const [outOfScope, setOutOfScope] = useState(false);
   const [helpMode, setHelpMode] = useState<"auto" | "pinned" | "dismissed">(
     "auto",
   );
@@ -99,6 +101,12 @@ export function Copilot({
   async function ask(value = question) {
     if (current.pending) return;
     const submitted = value.trim();
+    if (!isRestaurantQuestion(submitted)) {
+      setOutOfScope(true);
+      setTurn(null);
+      return;
+    }
+    setOutOfScope(false);
     const connected = !offline && navigator.onLine;
     const preview = localTurn(submitted, connected ? "" : "offline", connected);
     setTurn(preview);
@@ -112,6 +120,11 @@ export function Copilot({
         preview.facts,
       );
     } catch (error) {
+      if (error instanceof Error && error.message === "out_of_scope") {
+        setOutOfScope(true);
+        setTurn((active) => active === preview ? null : active);
+        return;
+      }
       result = {
         ...preview.result,
         reason: error instanceof Error ? error.message : "unavailable",
@@ -156,7 +169,7 @@ export function Copilot({
           </li>
         ))}
       </ul>
-      <div className="copilot-reply" hidden={!turn && !offline}>
+      <div className="copilot-reply" hidden={outOfScope || (!turn && !offline)}>
         <Chefcito lang={lang} expression={expression} size={32} />
         <div className="copilot-bubble">
           <div className="copilot-mode-row">
@@ -246,7 +259,13 @@ export function Copilot({
             placeholder={t.example}
             maxLength={800}
             value={question}
-            onChange={(e) => setQuestion(e.target.value)}
+            required
+            aria-describedby={outOfScope ? "copilot-scope" : undefined}
+            aria-invalid={outOfScope || undefined}
+            onChange={(e) => {
+              setQuestion(e.target.value);
+              setOutOfScope(false);
+            }}
           />
         </label>
         <button
@@ -259,6 +278,7 @@ export function Copilot({
           {current.pending ? t.wait : t.send}
         </button>
       </form>
+      {outOfScope && <p id="copilot-scope" role="alert">{t.reasons.out_of_scope}</p>}
       <div className="copilot-questions">
         <strong>{t.suggested}</strong>
         <ul>

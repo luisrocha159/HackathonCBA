@@ -37,7 +37,10 @@ export async function consultCopilot(
     window.clearTimeout(timer),
   );
   if (error) {
-    const status = error.context instanceof Response ? error.context.status : 0;
+    const response = error.context instanceof Response ? error.context : null;
+    const status = response?.status ?? 0;
+    if (status === 422 && (await response?.json().catch(() => null))?.error === "out_of_scope")
+      throw Error("out_of_scope");
     throw Error(
       status === 409
         ? "stale"

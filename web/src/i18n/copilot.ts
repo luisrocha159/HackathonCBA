@@ -27,6 +27,8 @@ export const copilotCopy = {
       anomaly: "Anomalías",
     },
     reasons: {
+      out_of_scope:
+        "Solo puedo ayudarte con El Valle: pedidos, ventas, inventario, compras, precios y preparación.",
       no_key: "El proyecto aún no tiene una clave de OpenRouter.",
       credits: "OpenRouter informa que faltan créditos.",
       rate_limit:
@@ -96,6 +98,8 @@ export const copilotCopy = {
       anomaly: "Anomalies",
     },
     reasons: {
+      out_of_scope:
+        "I can only help with El Valle: orders, sales, stock, purchasing, pricing and preparation.",
       no_key: "The project has no OpenRouter key yet.",
       credits: "OpenRouter reports insufficient credit.",
       rate_limit: "Query limit reached. Try again later.",

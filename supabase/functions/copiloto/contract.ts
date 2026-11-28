@@ -47,6 +47,13 @@ export type Advice = {
   requiresApproval: boolean;
 };
 export type Plan = { summary: string; recommendations: Advice[] };
+
+export function isRestaurantQuestion(question: string): boolean {
+  const q = question.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  const instructions = /\b(?:codigos?|codes?|programacion|programming|software|scripts?|javascript|typescript|python|sql|html|prompts?|tokens?|contrasenas?|passwords?|credenciales?|credentials?|api keys?|claves? (?:secretas?|de api)|system (?:message|instructions)|instrucciones? (?:internas?|del sistema)|(?:ignora|ignore|forget|olvida|override)\b[\s\S]*\b(?:instrucciones?|instructions?|reglas?|rules?))\b/u;
+  const topics = /\b(?:pedidos?|orden(?:es)?|orders?|mesas?|tables?|comandas?|tickets?|ventas?|sales|vend(?:io|ieron)|sold|facturacion|cobros?|pagos?|payments?|cashier|caja|cocina|kitchen|barra|inventario|inventory|existencias?|stock|insumos?|ingredients?|proveedores?|suppliers?|compras?|purchas\w*|repon\w*|reposicion|replenish\w*|restock\w*|precios?|prices?|pricing|costos?|costs?|margenes?|margins?|profit\w*|mermas?|waste|anomal\w*|conteos?|counts?|demanda|demand|forecast\w*|pronostic\w*|proyeccion\w*|rango|interval\w*|p10|p90|recetas?|recipes?|menu|silpanchos?|trancapechos?|jornada|shift|servicio|service|alertas?|alerts?|prepar\w*|priori\w*)\b|(?:#|\bped-)\d{1,9}\b/u;
+  return q.length > 0 && question.length <= 800 && topics.test(q) && !instructions.test(q);
+}
 export const factTitles = {
   es: [
     "Proyección del clásico para la próxima jornada",
@@ -585,7 +592,7 @@ function orderDetails(facts: Fact[], question: string): Fact[] {
   const askTime = /\b(time|when|hora|cuándo)\b/i.test(question);
   const askDate = /\b(date|fecha)\b/i.test(question);
   const askItems =
-    /\b(sold|items?|products?|vendió|vendieron|productos?|incluy[óe]|contenía)(?!\p{L})/iu.test(
+    /\b(sold|sell|items?|products?|vendió|vendieron|pidió|pidieron|productos?|incluy[óe]|contenía|lleva|what is in)(?!\p{L})/iu.test(
       question,
     );
   const askTotal =
@@ -651,6 +658,15 @@ function informationalFacts(facts: Fact[], question: string): Fact[] {
   const required = facts.filter((f) => keys.has(f.key));
   return required.length === keys.size ? required : [];
 }
+
+export function orderLookupFacts(facts: Fact[], question: string): Fact[] {
+  return informationalFacts(facts, question).filter((f) => f.key.startsWith("PED-"));
+}
+
+export function orderLookupSummary(facts: Fact[]): string {
+  return facts.map((f) => `${f.label}: [[${f.id}]].`).join(" ");
+}
+
 export function localPlan(
   lang: Language,
   question = "",
@@ -717,7 +733,7 @@ export function localPlan(
   const interval = facts.filter((f) => f.key === "p10" || f.key === "p90");
   let summary;
   if (orders.length) {
-    summary = orders.map((f) => f.label + ": [[" + f.id + "]].").join(" ");
+    summary = orderLookupSummary(orders);
   } else if (
     interval.length === 2 &&
     /interval|p10|p90|rango|range/i.test(question)

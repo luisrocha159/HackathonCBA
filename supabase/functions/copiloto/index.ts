@@ -1,4 +1,4 @@
-import { localPlan, verifyFacts } from "./contract.ts";
+import { isRestaurantQuestion, localPlan, verifyFacts } from "./contract.ts";
 import {
   allowedModel,
   askProvider,
@@ -100,6 +100,8 @@ Deno.serve(async (req) => {
       input.question.length > 800
     )
       return reply({ error: "request" }, 400);
+    if (!isRestaurantQuestion(input.question))
+      return reply({ error: "out_of_scope" }, 422);
     if (state.version !== input.version) return reply({ error: "stale" }, 409);
     const facts = verifyFacts(state, input.facts, input.lang);
     if (!facts) return reply({ error: "facts" }, 422);

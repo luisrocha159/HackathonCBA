@@ -7,6 +7,8 @@ import {
   type Normalization,
   identifiersFor,
   ordersForQuestion,
+  orderLookupFacts,
+  orderLookupSummary,
   formatFact,
 } from "./contract.ts";
 import { systemPrompt } from "./prompt.ts";
@@ -119,14 +121,31 @@ export async function askProvider(
     ? matching
     : facts.filter((f) => f.key.startsWith("PED-") && f.key.endsWith(".total"));
   const selected = new Set(orders.slice(0, 3).map((o) => o.key.split(".")[0]));
+  const lookup = orderLookupFacts(facts, question);
   const supplied = facts.filter(
-    (f) => !f.key.startsWith("PED-") || selected.has(f.key.split(".")[0]),
+    (f) => f.key.startsWith("PED-") ? selected.has(f.key.split(".")[0]) : !lookup.length,
   );
-  const context = {
-    language: lang,
-    question,
-    allowedIdentifiers: identifiersFor(supplied),
+  const allowedIdentifiers = identifiersFor(supplied);
+  const referenceIds = lookup.map(({ id }) => id);
+  const context = lookup.length ? {
+    allowedIdentifiers,
+    requestedFacts: lookup.map((f) => [f.id, f.label, formatFact(f, lang), f.source]),
+  } : {
+    language: lang, question, allowedIdentifiers,
     facts: supplied.map((f) => [f.id, f.label, formatFact(f, lang), f.source]),
+  };
+  const lookupSchema = {
+    type: "object",
+    additionalProperties: false,
+    required: ["references"],
+    properties: {
+      references: {
+        type: "array",
+        minItems: lookup.length,
+        maxItems: lookup.length,
+        items: { type: "string", enum: referenceIds },
+      },
+    },
   };
   let correction: { reason: string; rejectedLiteral?: string; validReferences: string[] } | undefined;
   for (const requestedModel of models) {
@@ -158,14 +177,16 @@ export async function askProvider(
         response_format: {
           type: "json_schema",
           json_schema: {
-            name: "el_valle_plan",
+            name: lookup.length ? "el_valle_order_lookup" : "el_valle_plan",
             strict: true,
-            schema: planSchema,
+            schema: lookup.length ? lookupSchema : planSchema,
           },
         },
-        max_tokens: 1200,
+        max_tokens: lookup.length ? 256 : 1200,
         messages: [
-          { role: "system", content: systemPrompt },
+          { role: "system", content: lookup.length
+              ? "Select the registered order facts. Each requestedFacts row starts with a reference ID. Return the ID from every row once, without brackets, as the references array. Return only the JSON object."
+              : systemPrompt },
           { role: "user", content: JSON.stringify({ ...context, correction }) },
         ],
       });
@@ -238,16 +259,36 @@ export async function askProvider(
             attempt.reason = "provider_error";
           else {
             try {
-              const candidate = JSON.parse(choice?.message?.content);
-              const result = normalizePlan(candidate, supplied, question);
-              if ("failure" in result) {
-                attempt.reason = result.failure;
-                rejectedLiteral = result.literal;
-              } else {
-                attempt.reason = "verified";
-                plan = result.plan;
-                if (result.normalizations.length)
-                  attempt.normalizations = result.normalizations;
+              let candidate = JSON.parse(choice?.message?.content);
+              if (lookup.length) {
+                const refs = candidate?.references;
+                if (
+                  !candidate || Object.keys(candidate).length !== 1 ||
+                  !Array.isArray(refs)
+                ) {
+                  attempt.reason = "schema_campos_plan";
+                  candidate = null;
+                } else if (refs.some((id) => !referenceIds.includes(id))) {
+                  attempt.reason = "unknown_reference";
+                  candidate = null;
+                } else if (refs.length !== referenceIds.length || !referenceIds.every((id) => refs.includes(id))) {
+                  attempt.reason = "missing_relevant_reference";
+                  candidate = null;
+                } else {
+                  candidate = { summary: orderLookupSummary(lookup), recommendations: [] };
+                }
+              }
+              if (candidate !== null || !lookup.length) {
+                const result = normalizePlan(candidate, supplied, question);
+                if ("failure" in result) {
+                  attempt.reason = result.failure;
+                  rejectedLiteral = result.literal;
+                } else {
+                  attempt.reason = "verified";
+                  plan = result.plan;
+                  if (result.normalizations.length)
+                    attempt.normalizations = result.normalizations;
+                }
               }
             } catch {
               attempt.reason = "invalid_json";
@@ -276,7 +317,7 @@ export async function askProvider(
       correction = {
         reason: attempt.reason,
         rejectedLiteral,
-        validReferences: supplied.map((f) => f.id),
+        validReferences: lookup.length ? referenceIds : supplied.map((f) => f.id),
       };
     }
   }
