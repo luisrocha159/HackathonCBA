@@ -6,7 +6,6 @@ export interface RecipeLine {
   name: string;
   unit: string;
   quantity: number;
-  costUnits: number;
   baseCost: number;
   unitCost: number;
   subtotal: number;
@@ -18,8 +17,10 @@ export interface Product {
   area: Area;
   price: number;
   art: string;
-  costUnits: number;
-  baseCostUnits: number;
+  exactCost: number;
+  exactBaseCost: number;
+  marginDelta: number;
+  unitsSold: number;
   cost: number;
   baseCost: number;
   margin: number;
@@ -34,6 +35,10 @@ export interface Ingredient {
   supplier: string;
   unitCost: number;
   baseUnitCost: number;
+  belowMinimum: boolean;
+  stockPercent: number;
+  minimumPercent: number;
+  purchaseUnitCost: number;
   stock: number;
   initialStock: number;
   minStock: number;
@@ -104,12 +109,15 @@ export interface RecommendationLine {
   explanation: string;
 }
 export interface Recommendation {
+  type: "compras" | "demanda" | "anomalías" | "precios";
   id: number;
   businessDay: string;
   status: string;
   createdAt: string;
   reviewNote: string | null;
   data: {
+    snapshot: [string, number, number][];
+    purchaseSnapshot: number[];
     takeawayShare: number;
     businessDay: string;
     model: string;
@@ -147,6 +155,7 @@ export interface State {
     date: string;
     unitCost: number;
     referenceOnly: number;
+    origin: "paquete" | "registrado";
     note: string;
   }[];
   wastes: {
@@ -172,6 +181,7 @@ export interface State {
   }[];
   purchases: {
     id: number;
+    total: number;
     items: PurchaseLine[];
     reason: string;
     status: string;
