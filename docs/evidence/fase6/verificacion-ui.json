@@ -1,0 +1,52 @@
+{
+  "plan": {
+    "vista_previa_copiloto": {
+      "consultas_interceptadas": 6,
+      "previa_local_max_ms": 34,
+      "llamadas_al_proveedor": 0,
+      "espera_navegador_ms": 22485
+    },
+    "precio_aprobado": 30,
+    "precio_historico": 28,
+    "conteo_fisico": 300,
+    "ajuste_aprobado": -140,
+    "filas_evaluacion": 14,
+    "idiomas": [
+      "es",
+      "en"
+    ]
+  },
+  "latencies": [
+    {
+      "pedido": 101,
+      "entrada_ms": 1632
+    },
+    {
+      "pedido": 102,
+      "entrada_ms": 1564
+    },
+    {
+      "pedido": 103,
+      "entrada_ms": 1457
+    }
+  ],
+  "confirmacion_en_ingles": true,
+  "propuesta_generada_sin_red": true,
+  "puestos_con_cache": [
+    "admin",
+    "caja",
+    "cocina",
+    "barra"
+  ],
+  "ventas": 504,
+  "cobros": 504,
+  "realtime": {
+    "cocina": 31,
+    "barra": 30
+  },
+  "recarga_offline": true,
+  "cola_persistente": true,
+  "pedidos_sincronizados": 1,
+  "errores": 0,
+  "navegador": "158.0.8127.88"
+}

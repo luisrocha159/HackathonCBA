@@ -1,5 +1,6 @@
 // Uso en la ventana exclusiva de la demo compartida:
-// node scripts/verify-production.mjs https://el-valle-cba.vercel.app
+// node scripts/verify-production.mjs https://el-valle-cba.vercel.app --pitch-en-vivo
+// Sin la opción se reproduce la grabación histórica de la fase 5.
 // Requiere Chrome, ffmpeg, ffprobe, los PIN públicos y un turno real del copiloto.
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
@@ -9,6 +10,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, expect } from "playwright/test";
 import { reset, state, station } from "./test-client.mjs";
+import { verifyDeliverables } from "./verify-deliverables.mjs";
 import { pitchRecorder } from "./pitch-video.mjs";
 
 const origin = process.argv[2];
@@ -17,7 +19,11 @@ assert.equal(
   "https://el-valle-cba.vercel.app",
   "Especifica el origen de producción confirmado.",
 );
-const evidence = new URL("../docs/evidence/produccion/", import.meta.url);
+const live = process.argv.includes("--pitch-en-vivo");
+const evidence = new URL(
+  live ? "../docs/evidence/fase6/produccion/" : "../docs/evidence/produccion/",
+  import.meta.url,
+);
 await mkdir(evidence, { recursive: true });
 const evidencePath = (name) => fileURLToPath(new URL(name, evidence));
 const report = {
@@ -45,7 +51,7 @@ async function centered(locator) {
 }
 
 const browser = await chromium.launch({ channel: "chrome" });
-const recorder = await pitchRecorder();
+const recorder = live ? null : await pitchRecorder();
 let api,
   restoreNeeded = false,
   pitchFinished = false;
@@ -53,7 +59,12 @@ report.navegador = "Google Chrome " + browser.version();
 
 async function openRole(role) {
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
+    viewport:
+      live && role === "caja"
+        ? { width: 390, height: 844 }
+        : { width: 1440, height: 900 },
+    isMobile: live && role === "caja",
+    hasTouch: live && role === "caja",
     timezoneId: "America/La_Paz",
     locale: "es-BO",
     reducedMotion: "reduce",
@@ -206,6 +217,88 @@ async function manualOrder(cash, cook, bar) {
     carneConsumidaG: 140,
     sodasConsumidas: 1,
     areas: ["Cocina", "Barra"],
+  };
+}
+
+async function liveOrder(admin, cash, cook, bar) {
+  await nav(admin, "demo");
+  await admin.getByTestId("demo-price").click();
+  await expect(admin.getByTestId("demo-price")).toBeDisabled();
+  await admin.getByTestId("demo-first-two").click();
+  await expect(admin.getByTestId("demo-check-sales")).toContainText(
+    "Bs 424,00",
+  );
+  const prepared = (await state(api)).orders
+    .filter((o) => !o.historical)
+    .sort((a, b) => a.id - b.id);
+  assert.deepEqual(
+    prepared.map((o) => [o.id, o.total]),
+    [
+      [101, 208],
+      [102, 216],
+    ],
+  );
+  await nav(admin, "command");
+  await expect(admin.getByTestId("ticket-Cocina-103")).toHaveCount(0);
+  await expect(admin.getByTestId("ticket-Barra-103")).toHaveCount(0);
+  await cash.getByTestId("table-1").click();
+  for (const id of ["PROD-03", "PROD-04", "PROD-05"]) {
+    const add = cash.getByTestId("add-" + id);
+    await add.tap();
+    await add.tap();
+  }
+  await expect(cash.getByTestId("cart-total")).toHaveText("Bs 80,00");
+  await capture(cash, "02-caja-movil");
+  await cash.getByTestId("confirm-order").tap();
+  for (const [area, page] of [
+    ["Cocina", cook],
+    ["Barra", bar],
+  ]) {
+    await expect(page.getByTestId("ticket-" + area + "-103")).toBeVisible();
+    await expect(admin.getByTestId("ticket-" + area + "-103")).toBeVisible();
+  }
+  await expect(admin.getByTestId("admin-sales")).toHaveText("Bs 504,00");
+  await capture(admin, "03-centro-de-mando");
+  const current = await state(api);
+  const order = current.orders.find((o) => o.id === 103);
+  assert.deepEqual(
+    [order.mode, order.table, order.total, order.officialDemo],
+    ["mesa", 1, 80, false],
+  );
+  assert.deepEqual(order.items.map((i) => [i.productId, i.quantity]).sort(), [
+    ["PROD-03", 2],
+    ["PROD-04", 2],
+    ["PROD-05", 2],
+  ]);
+  await official(current);
+  await nav(admin, "inventory");
+  for (const [i, value] of ["440 g", "500 g", "44 unid", "92 unid"].entries())
+    await expect(
+      admin
+        .getByTestId("stock-" + supplies[i])
+        .locator("td")
+        .first(),
+    ).toContainText(value);
+  await nav(admin, "costs");
+  for (const [id, value] of [
+    ["PROD-01", "55,3%"],
+    ["PROD-02", "51,4%"],
+    ["PROD-03", "52,6%"],
+  ])
+    await expect(admin.getByTestId("cost-" + id)).toContainText(value);
+  await capture(admin, "04-margenes");
+  report.pedidoEnVivo = {
+    caja: cash.viewportSize(),
+    pedidosPrecargados: prepared.map((o) => o.id),
+    mesa: order.table,
+    numero: order.id,
+    importeBs: order.total,
+    registradoEn: order.createdAt,
+    productos: order.items.map(({ productId, quantity }) => ({
+      productId,
+      quantity,
+    })),
+    comandaVisibleEn: ["cocina", "barra", "Centro de mando"],
   };
 }
 
@@ -530,11 +623,19 @@ try {
   const cash = await openRole("caja");
   const cook = await openRole("cocina");
   const bar = await openRole("barra");
-  await manualOrder(cash, cook, bar);
-  await reset(api);
-  await expect(cash.locator(".ops-order-row")).toHaveCount(0);
-  await pitch(admin, cash, cook, bar);
-  pitchFinished = true;
+  if (live) {
+    report.entregables = await verifyDeliverables(browser, origin);
+    await liveOrder(admin, cash, cook, bar);
+    await nav(admin, "intelligence");
+    await waitForQuota();
+    await ask(admin);
+  } else {
+    await manualOrder(cash, cook, bar);
+    await reset(api);
+    await expect(cash.locator(".ops-order-row")).toHaveCount(0);
+    await pitch(admin, cash, cook, bar);
+    pitchFinished = true;
+  }
   await nav(admin, "costs");
   const cdp = await admin.context().newCDPSession(admin);
   // Forzar la petición al servidor para distinguir el fallback SPA de la caché.

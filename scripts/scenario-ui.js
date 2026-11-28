@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../docs/evidence/fase5/", import.meta.url);
+const evidence = new URL("../docs/evidence/fase6/", import.meta.url);
 const api = await apiStation("admin");
 const app = await preview({
   configFile: "web/vite.config.ts",
