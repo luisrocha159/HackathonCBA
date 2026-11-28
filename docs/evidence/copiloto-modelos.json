@@ -1,0 +1,135 @@
+{
+  "source": "Consultas reales a la Edge Function publicada. Escenario oficial inicial; tres preguntas fijas por modelo. Costos incluyen reintentos con uso reportado. Tasas posteriores a la validación y su posible reintento.",
+  "asOf": "2026-11-28T12:25:00-04:00",
+  "models": [
+    {
+      "model": "anthropic/claude-opus-5.5",
+      "cases": 3,
+      "verified": 3,
+      "verifiedRate": 1,
+      "medianMs": 10404,
+      "meanUsd": 0.03204666666666667,
+      "runs": [
+        {
+          "case": "prioridades",
+          "requested": "anthropic/claude-opus-5.5",
+          "responded": "anthropic/claude-opus-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 10404,
+          "usd": 0.031168,
+          "inputTokens": 3372,
+          "outputTokens": 884
+        },
+        {
+          "case": "compras",
+          "requested": "anthropic/claude-opus-5.5",
+          "responded": "anthropic/claude-opus-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 11198,
+          "usd": 0.033952,
+          "inputTokens": 3393,
+          "outputTokens": 1019
+        },
+        {
+          "case": "uncertainty",
+          "requested": "anthropic/claude-opus-5.5",
+          "responded": "anthropic/claude-opus-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 10302,
+          "usd": 0.03102,
+          "inputTokens": 3360,
+          "outputTokens": 879
+        }
+      ]
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "cases": 3,
+      "verified": 3,
+      "verifiedRate": 1,
+      "medianMs": 7584,
+      "meanUsd": 0.014983333333333335,
+      "runs": [
+        {
+          "case": "prioridades",
+          "requested": "anthropic/claude-sonnet-5.5",
+          "responded": "anthropic/claude-sonnet-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 6764,
+          "usd": 0.015464,
+          "inputTokens": 3372,
+          "outputTokens": 872
+        },
+        {
+          "case": "compras",
+          "requested": "anthropic/claude-sonnet-5.5",
+          "responded": "anthropic/claude-sonnet-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 7584,
+          "usd": 0.014946,
+          "inputTokens": 3393,
+          "outputTokens": 816
+        },
+        {
+          "case": "uncertainty",
+          "requested": "anthropic/claude-sonnet-5.5",
+          "responded": "anthropic/claude-sonnet-5.5",
+          "verified": true,
+          "result": "verified",
+          "ms": 7601,
+          "usd": 0.01454,
+          "inputTokens": 3360,
+          "outputTokens": 782
+        }
+      ]
+    },
+    {
+      "model": "google/gemini-3.8-flash",
+      "cases": 3,
+      "verified": 3,
+      "verifiedRate": 1,
+      "medianMs": 4817,
+      "meanUsd": 0.003419,
+      "runs": [
+        {
+          "case": "prioridades",
+          "requested": "google/gemini-3.8-flash",
+          "responded": "google/gemini-3.8-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 4538,
+          "usd": 0.00319875,
+          "inputTokens": 2275,
+          "outputTokens": 398
+        },
+        {
+          "case": "compras",
+          "requested": "google/gemini-3.8-flash",
+          "responded": "google/gemini-3.8-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 5508,
+          "usd": 0.00360075,
+          "inputTokens": 2286,
+          "outputTokens": 503
+        },
+        {
+          "case": "uncertainty",
+          "requested": "google/gemini-3.8-flash",
+          "responded": "google/gemini-3.8-flash",
+          "verified": true,
+          "result": "verified",
+          "ms": 4817,
+          "usd": 0.0034575,
+          "inputTokens": 2235,
+          "outputTokens": 475
+        }
+      ]
+    }
+  ]
+}

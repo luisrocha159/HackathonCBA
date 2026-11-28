@@ -1,0 +1,17 @@
+[
+  {
+    "id": "prioridades",
+    "lang": "es",
+    "question": "¿Qué debo priorizar durante el servicio?"
+  },
+  {
+    "id": "compras",
+    "lang": "es",
+    "question": "¿Cómo interpretas la sugerencia de compra de carne y qué debería revisar antes de aprobarla?"
+  },
+  {
+    "id": "uncertainty",
+    "lang": "en",
+    "question": "Explain the uncertainty in the classic silpancho forecast and the suggested menu price."
+  }
+]

@@ -19,7 +19,8 @@
     "prebuild": "node scripts/prepare-web.mjs",
     "test:db": "node scripts/test-db.mjs",
     "usuarios": "node scripts/supabase-usuarios.mjs",
-    "evaluate": "node scripts/evaluate.js"
+    "evaluate": "node scripts/evaluate.js",
+    "evaluate:copiloto": "node scripts/evaluate-copilot.mjs"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.0",
