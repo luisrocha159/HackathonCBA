@@ -19,10 +19,13 @@ export async function consultCopilot(
   question: string,
   facts: Fact[],
 ): Promise<CopilotReply> {
+  // Incluye el viaje de red y un margen breve para registrar el último intento.
+  const deadline = AbortSignal.timeout(22000);
   const { data, error } = await supabase.functions.invoke("copiloto", {
     body: { version, lang, question, facts },
-    signal: AbortSignal.timeout(42000),
+    signal: deadline,
   });
+  if (deadline.aborted) throw Error("timeout");
   if (error) {
     const status = error.context instanceof Response ? error.context.status : 0;
     throw Error(
