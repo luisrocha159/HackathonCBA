@@ -1,0 +1,657 @@
+{
+  "navegador": "Chrome 158.0.8127.88",
+  "errores": [],
+  "medidas": [
+    {
+      "role": "admin",
+      "view": "panel",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "cash",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "kitchen",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "bar",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "inventory",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "costs",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "intelligence",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "command",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 55,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 55,
+        "width": 1370
+      },
+      "pantallaCompleta": true
+    },
+    {
+      "role": "admin",
+      "view": "demo",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "admin",
+      "view": "panel",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "cash",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "kitchen",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "bar",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "inventory",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "costs",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "intelligence",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "command",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 55,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 55,
+        "width": 954
+      },
+      "pantallaCompleta": true
+    },
+    {
+      "role": "admin",
+      "view": "demo",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "admin",
+      "view": "panel",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "cash",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "kitchen",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "bar",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "inventory",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "costs",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "intelligence",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "admin",
+      "view": "command",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "pantallaCompleta": true
+    },
+    {
+      "role": "admin",
+      "view": "demo",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "caja",
+      "view": "cash",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "caja",
+      "view": "cash",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "caja",
+      "view": "cash",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "cocina",
+      "view": "kitchen",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "cocina",
+      "view": "kitchen",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "cocina",
+      "view": "kitchen",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    },
+    {
+      "role": "barra",
+      "view": "bar",
+      "viewport": [
+        1440,
+        900
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 1370
+      }
+    },
+    {
+      "role": "barra",
+      "view": "bar",
+      "viewport": [
+        1024,
+        768
+      ],
+      "before": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      },
+      "after": {
+        "x": 70,
+        "y": 66,
+        "width": 954
+      }
+    },
+    {
+      "role": "barra",
+      "view": "bar",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      },
+      "after": {
+        "x": 0,
+        "y": 60,
+        "width": 390
+      }
+    }
+  ]
+}
