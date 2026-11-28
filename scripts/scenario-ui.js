@@ -1,12 +1,13 @@
 // Playwright usa el build de producción y sesiones Supabase independientes por puesto.
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
-import { chromium, expect } from "playwright/test";
+import { chromium, expect as playwrightExpect } from "playwright/test";
 import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../docs/evidence/fase6/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-final-local/", import.meta.url);
+const expect = playwrightExpect.configure({ timeout: 18_000 });
 const api = await apiStation("admin");
 const app = await preview({
   configFile: "web/vite.config.ts",
@@ -18,6 +19,7 @@ const errors = [],
   latencies = [],
   signals = new Map();
 const supabaseHost = new URL(process.env.VITE_SUPABASE_URL).host;
+const orderIds = [101, 102, 103];
 let browser, disconnected;
 async function capture(page, name, target) {
   const path = new URL(name + ".png", evidence).pathname;
@@ -81,8 +83,29 @@ async function station(role, pin) {
   for (const digit of pin)
     await dialog.getByRole("button", { name: digit, exact: true }).click();
   await dialog.locator("[type=submit]").click();
-  await page.locator("#work h1").first().waitFor();
+  if (role === "caja") await expect(page.getByTestId("cash")).toBeVisible();
+  else await expect(page.locator("#work h1").first()).toBeVisible();
   return page;
+}
+async function switchLanguage(page, from, to) {
+  const label = { ES: "Idioma", EN: "Language" };
+  const group = page.getByRole("group", { name: label[from], exact: true });
+  await expect(group.getByRole("button", { name: from, pressed: true })).toBeVisible();
+  await group.getByRole("button", { name: to, pressed: false }).click();
+  const updated = page.getByRole("group", { name: label[to], exact: true });
+  await expect(updated.getByRole("button", { name: to, pressed: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", to.toLowerCase());
+}
+async function updateBeefPrice(admin) {
+  await admin.goto(origin + "/#costs");
+  const name = "Actualizar precio de insumo";
+  await admin.getByRole("button", { name, exact: true }).click();
+  const dialog = admin.getByRole("dialog", { name, exact: true });
+  await dialog.locator('[name="ingredientId"]').selectOption("INS-01");
+  await dialog.locator('[name="price"]').fill("56");
+  await dialog.getByRole("button", { name: "Guardar precio", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(admin.getByTestId("cost-change-INS-01")).toContainText("Bs 56,00");
 }
 async function place(cash, cook, bar, id, table, items, total) {
   const start = performance.now();
@@ -101,8 +124,9 @@ async function place(cash, cook, bar, id, table, items, total) {
   assert.equal(saved.ok(), true);
   assert.equal((await saved.json()).id, id);
   await Promise.all([
-    cook.getByTestId("advance-Cocina-" + id).waitFor(),
-    bar.getByTestId("advance-Barra-" + id).waitFor(),
+    expect(cash.getByText("Pedido confirmado #" + id, { exact: true })).toBeVisible(),
+    expect(cook.getByTestId("ticket-Cocina-" + id)).toContainText("Pedido #" + id),
+    expect(bar.getByTestId("ticket-Barra-" + id)).toContainText("Pedido #" + id),
   ]);
   latencies.push({
     pedido: id,
@@ -112,9 +136,8 @@ async function place(cash, cook, bar, id, table, items, total) {
 }
 async function online() {
   const admin = await station("admin", "1234");
+  await updateBeefPrice(admin);
   await admin.goto(origin + "/#command");
-  await admin.getByTestId("command-price").click();
-  await expect(admin.getByTestId("command-price")).toBeDisabled();
   const [cash, cook, bar] = await Promise.all([
     station("caja", "1111"),
     station("cocina", "2222"),
@@ -158,15 +181,30 @@ async function online() {
     ],
     "80,00",
   );
-  await cash.getByRole("button", { name: "EN", exact: true }).click();
+  await switchLanguage(cash, "ES", "EN");
   await expect(
     cash.getByText("Order confirmed #103", { exact: true }),
   ).toBeVisible();
-  await cash.getByRole("button", { name: "ES", exact: true }).click();
-  await expect(admin.locator(".scenario-strip [data-met=true]")).toHaveCount(4);
+  await switchLanguage(cash, "EN", "ES");
+  for (const [page, es, en] of [
+    [admin, "Centro de mando", "Command center"],
+    [cook, "Cocina", "Kitchen"],
+    [bar, "Barra", "Bar"],
+  ]) {
+    await expect(page.getByRole("heading", { level: 1, name: es, exact: true })).toBeVisible();
+    await switchLanguage(page, "ES", "EN");
+    await expect(page.getByRole("heading", { level: 1, name: en, exact: true })).toBeVisible();
+    await switchLanguage(page, "EN", "ES");
+  }
+  const cashOrders = cash.getByRole("dialog", { name: "Pedidos activos", exact: true });
+  await cash.getByTestId("cash-active").click();
+  for (const id of orderIds) {
+    await expect(cashOrders.getByRole("heading", { name: "#" + id, exact: true })).toBeVisible();
+    await expect(admin.getByRole("heading", { name: new RegExp(`^#${id}\\b`) })).toBeVisible();
+  }
   await expect(admin.getByTestId("admin-sales")).toHaveText("Bs 504,00");
-  await expect(admin.locator(".cmd-grid")).toContainText("−4,6 pp");
   await expect(admin.getByTestId("ai-command-strip")).toBeVisible();
+  await capture(admin, "recorrido-centro-de-mando");
   await admin.goto(origin + "/#inventory");
   for (const [id, balance] of [
     ["01", "440 g"],
@@ -181,15 +219,18 @@ async function online() {
         .first(),
     ).toContainText(balance);
   await admin.goto(origin + "/#costs");
-  for (const [id, cost, margin] of [
-    ["01", "12,52", "55,3"],
-    ["02", "17,00", "51,4"],
-    ["03", "10,43", "52,6"],
+  for (const [id, cost, margin, delta] of [
+    ["01", "12,52", "55,3", "−4,0 pp"],
+    ["02", "17,00", "51,4", "−4,6 pp"],
+    ["03", "10,43", "52,6", "−4,0 pp"],
   ]) {
     const row = admin.getByTestId("cost-PROD-" + id);
-    await expect(row).toContainText("Bs " + cost);
-    await expect(row).toContainText(margin);
+    const current = row.locator(".costs-compare > strong");
+    await expect(current.nth(0)).toContainText("Bs " + cost);
+    await expect(current.nth(1)).toContainText(margin + "%");
+    await expect(row.getByTestId("delta-PROD-" + id)).toHaveText(delta);
   }
+  await capture(admin, "recorrido-costos");
   for (const [page, area] of [
     [cook, "Cocina"],
     [bar, "Barra"],
@@ -206,32 +247,36 @@ async function online() {
     }
     await expect(page.getByTestId("offline-notice")).toHaveCount(0);
     disconnected = null;
-    for (const id of [101, 102, 103]) {
+    for (const id of orderIds) {
       const advance = page.getByTestId("advance-" + area + "-" + id);
+      await expect(advance).toHaveText("Comenzar");
       await advance.click();
       await advance.filter({ hasText: "Marcar listo" }).click();
       await expect(advance).toHaveCount(0);
+      await expect(page.getByTestId("ticket-" + area + "-" + id)).toContainText("Por entregar");
     }
   }
-  await cash.getByTestId("cash-active").click();
-  for (const id of [101, 102, 103]) {
-    const row = cash.locator(".ops-order-row").filter({
+  for (const id of orderIds) {
+    const row = cashOrders.locator(".ops-order-row").filter({
       has: cash.getByRole("heading", { name: "#" + id, exact: true }),
     });
     await row.getByRole("button", { name: "Cobrar" }).click();
-    const payment = cash.getByRole("dialog");
+    const payment = cash.getByRole("dialog", { name: "Cobrar #" + id, exact: true });
     await payment.locator("select").selectOption("qr");
     await payment.locator("[type=submit]").click();
+    await expect(payment).toHaveCount(0);
     await row.getByRole("button", { name: "Entregar" }).click();
     await expect(row).toHaveCount(0);
   }
+  await cashOrders.getByRole("button", { name: "Volver", exact: true }).click();
+  await expect(cashOrders).toHaveCount(0);
   await admin.goto(origin + "/#intelligence");
   await admin.waitForFunction(() => !!navigator.serviceWorker.controller);
   await expect
     .poll(
       async () =>
         (await state(api)).orders.filter(
-          (o) => [101, 102, 103].includes(o.id) && o.status === "Entregado",
+          (o) => orderIds.includes(o.id) && o.status === "Entregado",
         ).length,
     )
     .toBe(3);
@@ -305,7 +350,7 @@ async function online() {
   const approval = admin.getByRole("dialog");
   await approval
     .locator("[name=reason]")
-    .fill("Cantidades revisadas para la demo");
+    .fill("Cantidades revisadas para el servicio");
   await approval.locator("[type=submit]").click();
   await expect(approval).toHaveCount(0);
   const result = await state(api);
@@ -323,7 +368,8 @@ async function online() {
       capture,
     }),
     latencies,
-    confirmacion_en_ingles: true,
+    idiomas_por_puesto: ["admin", "caja", "cocina", "barra"],
+    pedidos_verificados: orderIds,
     propuesta_generada_sin_red: true,
     puestos_con_cache: ["admin", "caja", "cocina", "barra"],
     ventas: result.summary.sales,
@@ -335,13 +381,13 @@ async function offline() {
   const cash = await station("caja", "1111");
   const before = await state(api);
   await cash.waitForFunction(() => !!navigator.serviceWorker.controller);
-  await cash.getByTestId("cash-new").waitFor();
+  await expect(cash.getByTestId("cash")).toBeVisible();
   disconnected = cash;
   await cash.context().setOffline(true);
   try {
     await cash.getByTestId("offline-notice").waitFor();
     await cash.reload({ waitUntil: "domcontentloaded" });
-    await cash.getByTestId("cash-new").waitFor();
+    await expect(cash.getByTestId("cash")).toBeVisible();
     await expect(cash.getByTestId("offline-notice")).toContainText(
       /\d{2}:\d{2}/,
     );
@@ -363,7 +409,7 @@ async function offline() {
     .poll(async () => (await state(api)).summary.orders, { timeout: 30000 })
     .toBe(before.summary.orders + 1);
   await cash.reload();
-  await cash.getByTestId("cash-new").waitFor();
+  await expect(cash.getByTestId("cash")).toBeVisible();
   const after = await state(api);
   assert.equal(after.summary.sales - before.summary.sales, 8);
   assert.equal(after.summary.orders - before.summary.orders, 1);

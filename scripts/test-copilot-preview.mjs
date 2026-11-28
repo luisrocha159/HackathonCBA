@@ -4,8 +4,8 @@ import {
   renderFacts,
 } from "../supabase/functions/copiloto/contract.ts";
 
-// Ejecutar en el Plan en español con los pedidos oficiales 101 y 102 cargados.
-export async function verifyCopilotPreview(page) {
+// Ejecutar en el Plan en español después de registrar los pedidos desde Caja.
+export async function verifyCopilotPreview(page, capture) {
   const panel = page.getByTestId("copilot");
   const mode = panel.getByTestId("copilot-mode");
   const summary = panel.getByTestId("copilot-summary");
@@ -41,24 +41,37 @@ export async function verifyCopilotPreview(page) {
     );
     return { expected, facts };
   }
-  const verified = (fact) => ({
+  const verified = (summary) => ({
     mode: "llm",
     reason: "verified",
     model: "z-ai/glm-5.3-flash",
     plan: {
-      summary: "El total confirmado del pedido es [[" + fact + "]].",
+      summary,
       recommendations: [],
     },
   });
-  const first = "¿Cuánto sumó el pedido #101 de la mesa 3?";
+  const first = "¿Cuál fue el total de los pedidos #101, #102 y #103?";
   const second = "¿Cuánto sumó el pedido #102?";
   try {
     const { facts } = await submit(first);
-    const good = verified(facts.find((f) => f.key === "PED-101.total").id);
+    const totals = [
+      [101, "208,00"],
+      [102, "216,00"],
+      [103, "80,00"],
+    ];
+    for (const [id] of totals) await expect(summary).toContainText(`#${id}`);
+    const good = verified(totals.map(([id]) => {
+      const fact = facts.find((item) => item.key === `PED-${id}.total`);
+      expect(fact, `Total de #${id} en los hechos del copiloto`).toBeDefined();
+      return `El total confirmado del pedido #${id} es [[${fact.id}]].`;
+    }).join(" "));
     await route.fulfill({ json: good });
     await expect(mode).toContainText("Cifras verificadas");
-    await expect(summary).toContainText("El total confirmado");
+    for (const [id, total] of totals) {
+      await expect(summary).toContainText(`El total confirmado del pedido #${id} es Bs ${total}.`);
+    }
     await expect(panel.locator("details")).toHaveCount(0);
+    await capture();
 
     const { expected } = await submit(second);
     await expect(summary).toContainText("216,00");
@@ -69,7 +82,7 @@ export async function verifyCopilotPreview(page) {
     await expect(summary).toHaveText(expected);
 
     await submit(second);
-    await route.fulfill({ json: verified("H99999") });
+    await route.fulfill({ json: verified("El total confirmado es [[H99999]].") });
     await expect(panel.getByRole("status")).toContainText(
       "referencia inexistente",
     );

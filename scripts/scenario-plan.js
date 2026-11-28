@@ -53,7 +53,9 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(simulation.getByRole("table")).toBeVisible();
   await admin.keyboard.press("Escape");
   await admin.getByTestId("ai-tab-plan").click();
-  const preview = await verifyCopilotPreview(admin);
+  const preview = await verifyCopilotPreview(admin, () =>
+    capture(admin, "recorrido-chefcito", admin.getByTestId("copilot")),
+  );
   const before = await readState();
   assert.equal(before.summary.sales, 504);
   const priceText = await admin.getByTestId("ai-headline-prices").innerText();
@@ -63,6 +65,7 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(cap).toContainText("Bs 48,00");
   await admin.getByTestId("ai-tab-impact").click();
   await expect(admin.getByTestId("ai-impact-total")).toBeVisible();
+  await admin.getByText("Ver cómo se estima el impacto", { exact: true }).click();
   await expect(admin.getByTestId("ai-impact-inventory")).toContainText("7,84");
   await expect(admin.getByTestId("ai-impact-pilot")).toBeVisible();
   const sensitivity = admin.getByRole("region", {
@@ -86,8 +89,8 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await capture(admin, "sensibilidad", sensitivity.locator(".."));
   await admin.getByTestId("ai-tab-usage").click();
   const cost = admin.getByTestId("operating-cost");
+  await cost.locator(":scope > details > summary").click();
   await expect(cost.getByRole("table").locator("tbody tr")).toHaveCount(2);
-  await cost.locator("summary").click();
   await admin.getByTestId("ai-tab-plan").click();
   await admin.getByTestId("ai-approve-prices").click();
   async function confirm(reason) {
@@ -134,7 +137,7 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(admin.getByTestId("copilot-summary")).toContainText(
     "La jornada",
   );
-  await cash.getByTestId("cash-new").click();
+  await expect(cash.getByTestId("cash")).toBeVisible();
   await cash.getByTestId("add-PROD-01").click();
   await expect(cash.getByTestId("cart-total")).toContainText(
     "Bs " + newPrice + ",00",
