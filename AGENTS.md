@@ -34,3 +34,10 @@
 Usar Node 24+. Instalar con `npm install`, desarrollar con `npm run dev`, compilar con `npm run build` y servir el build localmente con `npm start`. Para un Preview autorizado, usar la cuenta de Vercel acordada y las instrucciones del README.
 
 Ejecutar `npm test` para IA y formatos. **`npm run test:db`, `npm run test:ui` y `npm run test:offline` restauran los datos de la demo remota compartida.** Coordinar la ventana y ejecutar esos comandos en serie. Cada fase termina con compilación y verificación real en navegador. Comprobar los cuatro roles, la consola, la CSP y la recarga offline. Guardar en `docs/evidence/` las capturas y resultados de la versión probada.
+
+## Recomendaciones y evaluación de IA
+
+- Guardar los parámetros de negocio ajenos al paquete oficial como supuestos editables por administración, con unidad, origen y justificación. Mostrar la sensibilidad de la decisión ante sus cambios.
+- Calcular demanda, compras, precios y anomalías en el dispositivo. Acompañar cada recomendación con el cálculo, la regla tradicional sobre el mismo caso y la diferencia. Toda acción sobre el negocio requiere la aprobación humana y una transacción autorizada en Postgres.
+- Evaluar con el historial disponible en el instante de predicción. Versionar las semillas y los casos, identificar los sintéticos y publicar los resultados de ambos métodos, incluidas las pérdidas.
+- El copiloto solo redacta a partir de hechos identificados. La función verifica el JWT, el rol y los datos del negocio. Validar las referencias antes de mostrar texto generado y registrar el uso real del proveedor.
