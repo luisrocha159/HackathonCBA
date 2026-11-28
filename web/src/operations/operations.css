@@ -13,6 +13,31 @@
     400 15px/1.4 var(--type-body);
   font-variant-numeric: var(--figures-body);
 }
+/* Panel, Caja, Cocina y Barra comparten el lateral de operaciones. */
+:is(.dark-station .rail, .rail:has(nav > :is([data-nav="panel"], [data-nav="cash"])[aria-current="page"])) {
+  & nav {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-color: transparent transparent;
+  }
+  &:not(.opened) nav {
+    padding-inline: 2px;
+    margin-inline-end: -4px;
+  }
+  &:is(:hover, :focus-within) nav {
+    scrollbar-color: var(--station-control) transparent;
+  }
+  @media (hover: none) {
+    & nav {
+      scrollbar-color: var(--station-control) transparent;
+    }
+  }
+  @media (forced-colors: active) {
+    & nav {
+      scrollbar-color: auto;
+    }
+  }
+}
 .ops-root *,
 .ops-dialog * {
   box-sizing: border-box;
@@ -352,6 +377,40 @@
 .ops-feedback:empty,
 .ops-k-notice:empty {
   display: none;
+}
+.ops-ready-alert {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: 16px;
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(400px, calc(100% - 32px));
+  padding: 12px;
+  color: var(--success-feedback);
+  background: var(--success-soft-feedback);
+  border: 1px solid var(--success-feedback-rule);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-order);
+}
+.ops-ready-alert > div {
+  flex: 1;
+  min-width: 0;
+}
+.ops-ready-alert strong {
+  display: block;
+  font: 750 19px/1.2 var(--ops-display);
+}
+.ops-ready-alert p {
+  margin-top: 3px;
+  font-size: 14px;
+}
+.ops-compact .ops-ready-alert {
+  position: static;
+  width: 100%;
+  margin-bottom: 8px;
 }
 .ops-feedback {
   background: var(--success-soft-feedback);

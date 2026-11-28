@@ -10,6 +10,7 @@ import {
 import {
   boliviaDate,
   boliviaTime,
+  cashCopy,
   copy,
   destination,
   money,
@@ -142,8 +143,10 @@ export function Orders({
   actions,
   offline,
   notify,
+  acknowledgedReady,
 }: Pick<OperationProps, "state" | "lang" | "actions" | "offline"> & {
   notify: (msg: Notice) => void;
+  acknowledgedReady: ReadonlySet<number>;
 }) {
   const t = copy[lang];
   const canCancel = state.role === "admin";
@@ -156,7 +159,7 @@ export function Orders({
     [sending, setSending] = useState<number | null>(null);
   const busy = sending !== null;
   const isActive = (o: Order) =>
-    !o.historical && !["Entregado", "Cancelado"].includes(o.status);
+    !o.historical && o.status !== "Cancelado" && (o.status !== "Entregado" || !o.paid);
   const active = state.orders.filter(isActive);
   const groups = {
     active,
@@ -255,6 +258,12 @@ export function Orders({
                     {t.deliveredState}
                   </span>
                 )}
+                {acknowledgedReady.has(o.id) && (
+                  <span>
+                    <Check size={14} />
+                    {cashCopy[lang].readyAcknowledged}
+                  </span>
+                )}
               </div>
             </div>
             <div className="ops-order-cost">
@@ -280,7 +289,7 @@ export function Orders({
                   {t.pay}
                 </button>
               )}
-              {o.status === "Listo" && o.paid && (
+              {o.status === "Listo" && (
                 <button
                   className="ui-button ui-primary"
                   disabled={busy || offline}

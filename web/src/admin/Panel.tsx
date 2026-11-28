@@ -32,6 +32,7 @@ import {
 } from "./localize";
 import { DataTable, Empty, Heading, Modal, Section } from "./ui";
 import { MarketArt } from "./MarketArt";
+import "../operations/operations.css";
 
 type DataProps = { state: State; lang: Language };
 export function Audit({

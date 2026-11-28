@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ClipboardList, ShoppingBasket, X } from "lucide-react";
-import { boliviaDate, boliviaTime, cashCopy, copy, money, quantityText, type Labels } from "./copy";
+import { BellRing, ClipboardList, ShoppingBasket, X } from "lucide-react";
+import { boliviaDate, boliviaTime, cashCopy, copy, destination, money, quantityText, type Labels } from "./copy";
 import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
 import { Menu, MenuFilters, type MenuArea } from "./Menu";
 import { Cart } from "./Cart";
@@ -10,6 +10,16 @@ import type { OperationProps } from "./shared";
 import type { Quote } from "../data/api";
 import { apiMessage } from "../errors";
 export type Notice = { key: keyof Labels; id?: number } | { error: string };
+
+function readAcknowledgments(key: string, value?: string | null): string[] {
+  try {
+    const saved: unknown = JSON.parse((value === undefined ? localStorage.getItem(key) : value) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((entry) => typeof entry === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 export function Cash({
   state,
   lang,
@@ -35,6 +45,40 @@ export function Cash({
   const shiftOrders = state.orders.filter(
     (order) => !order.historical && order.businessDay === state.businessDay,
   );
+  const acknowledgmentKey = "valle-ready:" + state.role + ":" + state.businessDay;
+  const [received, setReceived] = useState(() => ({
+    key: acknowledgmentKey,
+    ids: readAcknowledgments(acknowledgmentKey),
+  }));
+  useEffect(() => {
+    setReceived({ key: acknowledgmentKey, ids: readAcknowledgments(acknowledgmentKey) });
+    function sync(event: StorageEvent) {
+      if (event.key === acknowledgmentKey) {
+        setReceived({ key: acknowledgmentKey, ids: readAcknowledgments(acknowledgmentKey, event.newValue) });
+      }
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [acknowledgmentKey]);
+  const readyOrders = shiftOrders.filter((order) => order.status === "Listo").sort((a, b) => a.id - b.id);
+  const readyKey = (order: (typeof readyOrders)[number]) => {
+    const receivedAt = state.tickets.find((ticket) => ticket.orderId === order.id)?.receivedAt;
+    return order.id + "@" + (receivedAt ?? order.createdAt);
+  };
+  const receivedIds = new Set(
+    received.key === acknowledgmentKey ? received.ids : readAcknowledgments(acknowledgmentKey),
+  );
+  const readyAlert = readyOrders.find((order) => !receivedIds.has(readyKey(order)));
+  function acknowledgeReady() {
+    if (!readyAlert) return;
+    const ids = [...new Set([...readAcknowledgments(acknowledgmentKey), ...receivedIds, readyKey(readyAlert)])];
+    setReceived({ key: acknowledgmentKey, ids });
+    try {
+      localStorage.setItem(acknowledgmentKey, JSON.stringify(ids));
+    } catch {
+      // El aviso queda aceptado en esta vista si el almacenamiento está bloqueado.
+    }
+  }
   const items = useMemo(
     () =>
       Object.entries(draft.cart).map(([productId, quantity]) => ({
@@ -205,6 +249,18 @@ export function Cash({
           </button>
         </div>
       </header>
+      {readyAlert && (
+        <div className="ops-ready-alert" data-testid="cash-ready-alert">
+          <BellRing size={22} aria-hidden="true" />
+          <div role="alert" aria-atomic="true">
+            <strong>{labels.readyForDelivery}</strong>
+            <p>{t.order} #{readyAlert.shiftNumber ?? readyAlert.id} · {destination(t, readyAlert)}</p>
+          </div>
+          <button type="button" className="ui-button ui-primary" onClick={acknowledgeReady}>
+            {labels.acknowledgeReady}
+          </button>
+        </div>
+      )}
       <div className="ops-feedback" role="status">
         {message &&
           ("error" in message
@@ -225,6 +281,7 @@ export function Cash({
           actions={actions}
           offline={offline}
           notify={notify}
+          acknowledgedReady={new Set(readyOrders.filter((order) => receivedIds.has(readyKey(order))).map((order) => order.id))}
         />
       </dialog>
         <div className="ops-pos">
