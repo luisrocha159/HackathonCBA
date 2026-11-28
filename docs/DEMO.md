@@ -21,7 +21,8 @@ En la laptop de Caja, las teclas **1**, **2**, **3**, **4** y **5** añaden, res
 | 1:20–1:40 | Carla · Cocina y Barra · celulares o perfiles separados | Inicia las dos comandas del #102 y deja así el pedido. Inicia las dos del #103 y márcalas listas. Luis muestra **Caja ✓ → Cocina → Barra → Entrega** en el proyector. |
 | 1:40–2:00 | Luis · proyector · **Centro de mando** y **Costos y márgenes** | Sal de pantalla completa para volver a navegar. «Son Bs 504 de ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El margen del clásico bajó a 55,3 %.» |
 | 2:00–2:30 | Luis · proyector · **Inteligencia → Plan del día** | Pregunta a Chefcito qué se vendió en el #103. Muestra la respuesta con el número de pedido y los productos. |
-| 2:30–3:00 | Luis · proyector · **IA vs tradicional** e **Impacto** | Muestra la sugerencia de compras, la revisión humana y la pérdida de Bs 6,67 de la propuesta de precios en el escenario central. |
+| 2:30–2:45 | Luis · proyector · **diapositiva 3** | Compara el modelo con la regla tradicional. Señala los tres módulos que mejoran y la pérdida de **Bs 6,67** en precios en el escenario central. |
+| 2:45–3:00 | Luis · proyector · **diapositiva 4** | Distingue las ventas observadas de las proyecciones y cierra con el presupuesto de **USD 45,20 al mes** para un local. |
 
 Después del pitch, reconecta los puestos, deja que se envíen sus colas y vuelve a ejecutar `npm run restaurar`. Comprueba Bs 0 en ventas y los saldos iniciales que enumera el comando.
 
@@ -53,7 +54,7 @@ La fase 5 validó 10/10 consultas en total, nueve con DeepSeek y una con GLM. Hu
 
 **¿Qué datos son sintéticos?** Las jornadas para probar demanda y compras y los 20 casos de anomalías. Menú, recetas, costos, existencias e historial de muestra proceden del paquete oficial. La elasticidad y las jornadas mensuales son supuestos editables. El ahorro de tiempo requiere cronometrar a personas. [Casos y protocolo](../tests/fixtures/casos-ia/) · [Impacto](IMPACTO.md)
 
-**¿Por qué aparecen dos clásicos en la regla de demanda?** El 27/11 la fuente solo recoge tres pedidos entre las 13:10 y las 13:40. Dos clásicos figuran en el #98. Para comparar métodos en una serie completa, abre **IA vs tradicional**. [Registro oficial](sources/datos-oficiales.txt)
+**¿Por qué aparecen dos clásicos en la regla de demanda?** El 27/11 la fuente solo recoge tres pedidos entre las 13:10 y las 13:40. Dos clásicos figuran en el #98. La diapositiva 3 compara los métodos sobre las series de evaluación. [Registro oficial](sources/datos-oficiales.txt)
 
 **¿Cómo pruebo un pedido manual?** Comienza en la jornada inicial. En caja selecciona mesa o retiro, añade platos y bebidas y confirma. Cocina y barra reciben solo sus líneas. Si repites el caso oficial por caja, usa la tabla siguiente. Los pedidos ingresados durante la presentación usan su hora efectiva de registro.
 
