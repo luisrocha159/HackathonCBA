@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Check, Plus, X } from "lucide-react";
+import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { buildPlan } from "../ai/plan";
 import { Copilot } from "../copilot/Copilot";
 import type { PlanRecommendation } from "../data/api";
@@ -28,7 +28,7 @@ import {
   headlineDisplay,
   headlineValues,
   icons,
-  labels,
+  modules,
   type Module,
 } from "./PlanHeadlines";
 import { PurchaseReview, type Decision } from "./PurchaseReview";
@@ -178,12 +178,65 @@ function goToPlanCard(module: Module) {
   card?.scrollIntoView({ block: "start" });
 }
 
+const questions = {
+  demand: "demandQuestion",
+  purchases: "purchaseQuestion",
+  prices: "priceQuestion",
+  anomalies: "anomalyQuestion",
+} as const;
+const signals = {
+  demand: "prepareSignal",
+  purchases: "purchaseSignal",
+  prices: "priceSignal",
+  anomalies: "reviewSignal",
+} as const;
+type Signal = "needsDecision" | "informational" | "allClear";
+
+function PlanOverview({
+  lang,
+  values,
+  states,
+}: {
+  lang: PageProps["lang"];
+  values: Record<Module, string>;
+  states: Record<Module, Signal>;
+}) {
+  const t = planText(lang);
+  return (
+    <Section title={t("todayQuestion")} className="plan-quick">
+      <ul className="plan-quick-grid">
+        {modules.map((module) => {
+          const Icon = icons[module];
+          const status = states[module];
+          return (
+            <li key={module}>
+              <button
+                type="button"
+                className="ui-button plan-quick-button"
+                onClick={() => goToPlanCard(module)}
+              >
+                <Icon aria-hidden="true" />
+                <span>{t(signals[module])}</span>
+                <ArrowRight aria-hidden="true" />
+                <strong>{values[module]}</strong>
+                <small data-signal={status}>{t(status)}</small>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
+
 function ModuleCard({
   module,
   lang,
   headline,
-  caption,
-  rule,
+  why,
+  comparison,
+  note,
+  status,
   detail,
   onAssumptions,
   children,
@@ -191,14 +244,22 @@ function ModuleCard({
   module: Module;
   lang: PageProps["lang"];
   headline: string;
-  caption: string;
-  rule: ReactNode;
+  why: string;
+  comparison: string;
+  note?: ReactNode;
+  status: string;
   detail: ReactNode;
   onAssumptions: () => void;
   children: ReactNode;
 }) {
   const t = planText(lang),
     Icon = icons[module];
+  const tone =
+    status === "Aprobada"
+      ? " is-green"
+      : status === "Pendiente" || status === "Rechazada"
+        ? " is-amber"
+        : "";
   return (
     <article
       className="plan-card"
@@ -210,20 +271,37 @@ function ModuleCard({
         <span className="plan-icon">
           <Icon size={22} aria-hidden="true" />
         </span>
-        <h2>{t(module)}</h2>
+        <h2>{t(questions[module])}</h2>
       </header>
-      <div className="plan-result">
-        <strong data-testid={"ai-headline-" + module}>{headline}</strong>
-        <span>{caption}</span>
+      <dl className="plan-choice">
+        <div>
+          <dt>{t("planAdvice")}</dt>
+          <dd>
+            <strong data-testid={"ai-headline-" + module}>{headline}</strong>
+          </dd>
+        </div>
+        <div>
+          <dt>{t("usualRule")}</dt>
+          <dd>
+            <strong>{comparison}</strong>
+          </dd>
+        </div>
+      </dl>
+      <p className="plan-why">{why}</p>
+      {note}
+      <div className="plan-actions">
+        <span className={"status-chip plan-decision-state" + tone}>
+          {status ? term(lang, status) : t("allClear")}
+        </span>
+        {children}
       </div>
-      <p className="plan-rule">
-        <b>{t("traditional")}</b> {t(traditional[module])} {rule}
-      </p>
-      {children}
       <details className="plan-detail" data-testid={"ai-detail-" + module}>
-        <summary>{t("calculations")}</summary>
+        <summary>{t("showMath")}</summary>
         <div className="plan-detail-body">
           {detail}
+          <p>
+            <b>{t("usualRule")}</b> {t(traditional[module])}
+          </p>
           <p>
             <b>{t("assumptions")}</b> · {t(assumptions[module])}
           </p>
@@ -299,6 +377,53 @@ export function Intelligence(props: PageProps) {
   const records = state.recommendations.filter(
     (r) => r.businessDay === state.businessDay,
   );
+  const latest = [...records].sort((a, b) => b.id - a.id);
+  const purchaseRecord =
+    latest.find((r) => r.type === "compras" && r.status === "Pendiente") ??
+    latest.find((r) => r.type === "compras");
+  const priceRecord = latest.find(
+    (r) =>
+      r.type === "precios" && r.data.productId === (price?.id ?? productId),
+  );
+  const demandRecord = latest.find((r) => r.type === "demanda");
+  const anomalyRecord =
+    anomaly &&
+    latest.find(
+      (r) =>
+        r.type === "anomalías" &&
+        (anomaly.countId
+          ? r.data.countId === anomaly.countId
+          : Boolean(waste) && r.data.wasteId === waste),
+    );
+  const buyNeeded = plan.purchases.items.some((row) => row.recommended > 0);
+  const reviewNeeded = plan.anomalies.some(
+    (row) =>
+      row.flagged && row.status !== "Aprobada" && row.status !== "Rechazada",
+  );
+  const planSignals: Record<Module, Signal> = {
+    demand:
+      demandRecord?.status === "Pendiente" ? "needsDecision" : "informational",
+    purchases:
+      buyNeeded || purchaseRecord?.status === "Pendiente"
+        ? "needsDecision"
+        : "allClear",
+    prices:
+      price &&
+      price.recommended.price !== price.currentPrice &&
+      priceRecord?.status !== "Rechazada"
+        ? "needsDecision"
+        : "allClear",
+    anomalies: reviewNeeded ? "needsDecision" : "allClear",
+  };
+  const decisionStatus = {
+    demand: demandRecord?.status ?? "Pendiente",
+    purchases: purchaseRecord?.status ?? (buyNeeded ? "Pendiente" : ""),
+    prices: priceRecord?.status ?? (price ? "Pendiente" : ""),
+    anomalies:
+      anomalyRecord?.status ??
+      (anomaly?.status || (anomaly?.flagged ? "Pendiente" : "")),
+  };
+
   const labelAnomaly = (a: (typeof plan.anomalies)[number]) => {
     const i = state.ingredients.find((i) => i.id === a.ingredientId)!;
     return (
@@ -382,41 +507,42 @@ export function Intelligence(props: PageProps) {
       )}
       {tab === "plan" && (
         <div className="plan-day" data-testid="plan-day">
-          <Copilot
-            state={state}
-            lang={lang}
-            offline={offline}
-            headlines={values}
-            onJump={goToPlanCard}
-          />
+          <div className="plan-overview">
+            <Copilot
+              state={state}
+              lang={lang}
+              offline={offline}
+              headlines={values}
+              onJump={goToPlanCard}
+            />
+            <PlanOverview lang={lang} values={display} states={planSignals} />
+          </div>
           <p className="plan-cutoff">
-            {t("asOf")} · {dateLabel(lang, plan.asOf)} ·{" "}
-            {dateLabel(lang, plan.asOf, true)} ({t("cutoffHelp")})
+            {t("latestData")}{" "}
+            <time dateTime={plan.asOf}>{dateLabel(lang, plan.asOf, true)}</time>{" "}
+            {t("latestDataHelp")}
           </p>
           <div className="plan-cards">
             <ModuleCard
               module="demand"
               lang={lang}
               headline={display.demand}
-              caption={t(labels.demand)}
-              rule={
-                <>
-                  {classic &&
-                    number(lang, classic.baselineNext) + " " + t("units") + "."}
-                  {partialBaseline && (
-                    <>
-                      {" "}
-                      {t("partialOfficialDay")}{" "}
-                      <button
-                        type="button"
-                        className="ui-button ui-text"
-                        onClick={() => setTab("comparison")}
-                      >
-                        {t("comparison")}
-                      </button>
-                    </>
-                  )}
-                </>
+              why={t("whyDemand")}
+              comparison={classic ? number(lang, classic.baselineNext) : "—"}
+              status={decisionStatus.demand}
+              note={
+                partialBaseline && (
+                  <div className="plan-partial">
+                    <p>{t("partialOfficialDay")}</p>
+                    <button
+                      type="button"
+                      className="ui-button ui-text"
+                      onClick={() => setTab("comparison")}
+                    >
+                      {t("comparison")}
+                    </button>
+                  </div>
+                )
               }
               detail={<DemandDetails plan={plan} lang={lang} />}
               onAssumptions={edit}
@@ -432,10 +558,11 @@ export function Intelligence(props: PageProps) {
               module="purchases"
               lang={lang}
               headline={display.purchases}
-              caption={t(labels.purchases)}
-              rule={
-                beef ? quantity(lang, beef.traditional, beef.unit) + "." : ""
+              why={t("whyPurchase")}
+              comparison={
+                beef ? quantity(lang, beef.traditional, beef.unit) : "—"
               }
+              status={decisionStatus.purchases}
               detail={<PurchaseDetails data={plan.purchases} lang={lang} />}
               onAssumptions={edit}
             >
@@ -461,67 +588,75 @@ export function Intelligence(props: PageProps) {
               headline={
                 price ? cash(lang, price.recommended.price) : display.prices
               }
-              caption={
+              why={
                 price
-                  ? itemName(lang, price.id, price.name)
+                  ? itemName(lang, price.id, price.name) + " · " + t("whyPrice")
                   : t("priceUnchanged")
               }
-              rule={price ? cash(lang, price.traditional.price) + "." : ""}
-              detail={<PriceDetails row={price} lang={lang} />}
+              comparison={
+                price ? cash(lang, price.traditional.price) : display.prices
+              }
+              status={decisionStatus.prices}
+              detail={
+                <>
+                  <PriceDetails row={price} lang={lang} />
+                  {price && (
+                    <>
+                      {price.capBinding && (
+                        <aside
+                          className="plan-hypotheses"
+                          data-testid="ai-price-cap"
+                        >
+                          <b>{t("capDefines")}</b>{" "}
+                          {price.uncappedPrice === null
+                            ? t("unbounded")
+                            : t("withoutCap") +
+                              " " +
+                              cash(lang, price.uncappedPrice) +
+                              "."}
+                        </aside>
+                      )}
+                      <dl className="plan-measures">
+                        <div>
+                          <dt>{t("recommendedMargin")}</dt>
+                          <dd>{pct(lang, price.recommended.margin)}</dd>
+                        </div>
+                        <div>
+                          <dt>{t("previousMargin")}</dt>
+                          <dd>
+                            {pct(lang, price.baseMargin)}{" "}
+                            <small>
+                              (
+                              {percentagePoints(
+                                lang,
+                                price.recommended.margin - price.baseMargin,
+                              )}
+                              )
+                            </small>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>{t("traditionalMargin")}</dt>
+                          <dd>
+                            {pct(lang, price.traditional.margin)}{" "}
+                            <small>
+                              (
+                              {percentagePoints(
+                                lang,
+                                price.recommended.margin -
+                                  price.traditional.margin,
+                              )}
+                              )
+                            </small>
+                          </dd>
+                        </div>
+                      </dl>
+                    </>
+                  )}
+                </>
+              }
               onAssumptions={edit}
             >
-              {price && (
-                <>
-                  {price.capBinding && (
-                    <aside
-                      className="plan-hypotheses"
-                      data-testid="ai-price-cap"
-                    >
-                      <b>{t("capDefines")}</b>{" "}
-                      {price.uncappedPrice === null
-                        ? t("unbounded")
-                        : t("withoutCap") +
-                          " " +
-                          cash(lang, price.uncappedPrice) +
-                          "."}
-                    </aside>
-                  )}
-                  <dl className="plan-measures">
-                    <div>
-                      <dt>{t("recommendedMargin")}</dt>
-                      <dd>{pct(lang, price.recommended.margin)}</dd>
-                    </div>
-                    <div>
-                      <dt>{t("previousMargin")}</dt>
-                      <dd>
-                        {pct(lang, price.baseMargin)}{" "}
-                        <small>
-                          (
-                          {percentagePoints(
-                            lang,
-                            price.recommended.margin - price.baseMargin,
-                          )}
-                          )
-                        </small>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{t("traditionalMargin")}</dt>
-                      <dd>
-                        {pct(lang, price.traditional.margin)}{" "}
-                        <small>
-                          (
-                          {percentagePoints(
-                            lang,
-                            price.recommended.margin - price.traditional.margin,
-                          )}
-                          )
-                        </small>
-                      </dd>
-                    </div>
-                  </dl>
-                </>
-              )}
               {price && (
                 <label className="plan-select">
                   {t("productReview")}
@@ -549,15 +684,12 @@ export function Intelligence(props: PageProps) {
               module="anomalies"
               lang={lang}
               headline={display.anomalies}
-              caption={t(labels.anomalies)}
-              rule={
-                anomaly
-                  ? t("ruleAlert") +
-                    " · " +
-                    t(anomaly.traditional ? "yes" : "no") +
-                    "."
-                  : ""
-              }
+              why={t("whyAnomaly")}
+              comparison={number(
+                lang,
+                plan.anomalies.filter((row) => row.traditional).length,
+              )}
+              status={decisionStatus.anomalies}
               detail={
                 <AnomalyDetails row={anomaly} lang={lang} state={state} />
               }
@@ -607,72 +739,83 @@ export function Intelligence(props: PageProps) {
               />
             </ModuleCard>
           </div>
-          {records.length > 0 && (
-            <Section title={t("log")}>
-              <DataTable
-                label={t("log")}
-                columns={[t("model"), t("status"), legacy("reason"), t("date")]}
-              >
-                {records.map((r) => (
-                  <tr key={r.id}>
-                    <th scope="row">
-                      {t(moduleName[r.type])} #{r.id}
-                    </th>
-                    <td>
-                      {term(lang, r.status)}
-                      {r.status === "Pendiente" && (
-                        <button
-                          className="ui-button ui-reject"
-                          aria-label={legacy("reject") + " #" + r.id}
-                          disabled={offline}
-                          onClick={() =>
-                            setReview({
-                              id: r.id,
-                              module: moduleName[r.type],
-                              decision: "Rechazada",
-                              detail: legacy("proposal") + " #" + r.id,
-                              help: legacy("rejectInfo"),
-                            })
-                          }
-                        >
-                          {legacy("reject")}
-                        </button>
-                      )}
-                    </td>
-                    <td className="plan-prose">{r.reviewNote ?? "—"}</td>
-                    <td>{dateLabel(lang, r.createdAt, true)}</td>
-                  </tr>
-                ))}
-              </DataTable>
-            </Section>
-          )}
-          {Boolean(state.salePrices?.length) && (
-            <Section title={t("saleLog")}>
-              <DataTable
-                label={t("saleLog")}
-                columns={[t("product"), t("before"), t("next"), t("date")]}
-              >
-                {state.salePrices.map((p) => (
-                  <tr key={p.id}>
-                    <th scope="row">
-                      {itemName(
-                        lang,
-                        p.productId,
-                        state.products.find((x) => x.id === p.productId)
-                          ?.name ?? p.productId,
-                      )}
-                    </th>
-                    <td>{cash(lang, p.oldPrice)}</td>
-                    <td>{cash(lang, p.newPrice)}</td>
-                    <td>
-                      {dateLabel(lang, p.createdAt)} ·{" "}
-                      {dateLabel(lang, p.createdAt, true)}
-                    </td>
-                  </tr>
-                ))}
-              </DataTable>
-            </Section>
-          )}
+          <details className="adm-section plan-history">
+            <summary>{t("decisionHistory")}</summary>
+            {!records.length && !state.salePrices?.length && (
+              <p>{t("noHistory")}</p>
+            )}
+            {records.length > 0 && (
+              <Section title={t("log")}>
+                <DataTable
+                  label={t("log")}
+                  columns={[
+                    t("model"),
+                    t("status"),
+                    legacy("reason"),
+                    t("date"),
+                  ]}
+                >
+                  {records.map((r) => (
+                    <tr key={r.id}>
+                      <th scope="row">
+                        {t(moduleName[r.type])} #{r.id}
+                      </th>
+                      <td>
+                        {term(lang, r.status)}
+                        {r.status === "Pendiente" && (
+                          <button
+                            className="ui-button ui-reject"
+                            aria-label={legacy("reject") + " #" + r.id}
+                            disabled={offline}
+                            onClick={() =>
+                              setReview({
+                                id: r.id,
+                                module: moduleName[r.type],
+                                decision: "Rechazada",
+                                detail: legacy("proposal") + " #" + r.id,
+                                help: legacy("rejectInfo"),
+                              })
+                            }
+                          >
+                            {legacy("reject")}
+                          </button>
+                        )}
+                      </td>
+                      <td className="plan-prose">{r.reviewNote ?? "—"}</td>
+                      <td>{dateLabel(lang, r.createdAt, true)}</td>
+                    </tr>
+                  ))}
+                </DataTable>
+              </Section>
+            )}
+            {Boolean(state.salePrices?.length) && (
+              <Section title={t("saleLog")}>
+                <DataTable
+                  label={t("saleLog")}
+                  columns={[t("product"), t("before"), t("next"), t("date")]}
+                >
+                  {state.salePrices.map((p) => (
+                    <tr key={p.id}>
+                      <th scope="row">
+                        {itemName(
+                          lang,
+                          p.productId,
+                          state.products.find((x) => x.id === p.productId)
+                            ?.name ?? p.productId,
+                        )}
+                      </th>
+                      <td>{cash(lang, p.oldPrice)}</td>
+                      <td>{cash(lang, p.newPrice)}</td>
+                      <td>
+                        {dateLabel(lang, p.createdAt)} ·{" "}
+                        {dateLabel(lang, p.createdAt, true)}
+                      </td>
+                    </tr>
+                  ))}
+                </DataTable>
+              </Section>
+            )}
+          </details>
         </div>
       )}
       {review && (

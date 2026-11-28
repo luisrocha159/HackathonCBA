@@ -2,6 +2,56 @@ import type { Lang } from "../types";
 
 const copy = {
   plan: ["Plan del día", "Daily plan"],
+  todayQuestion: ["¿Qué hago hoy?", "What should I do today?"],
+  prepareSignal: ["Preparar", "Prepare"],
+  purchaseSignal: ["Comprar", "Buy"],
+  priceSignal: ["Precio", "Price"],
+  reviewSignal: ["Revisar", "Check"],
+  needsDecision: ["Requiere tu decisión", "Needs your decision"],
+  informational: ["Informativo", "For information"],
+  allClear: ["Todo en orden", "All clear"],
+  demandQuestion: [
+    "¿Cuántos clásicos preparar?",
+    "How many Classic Silpanchos should I prepare?",
+  ],
+  purchaseQuestion: ["¿Cuánta carne comprar?", "How much beef should I buy?"],
+  priceQuestion: ["¿Subo el precio?", "Should I raise the price?"],
+  anomalyQuestion: [
+    "¿Hay diferencias de inventario?",
+    "Are there any stock discrepancies?",
+  ],
+  whyDemand: [
+    "Usa las ventas y cuánto ha transcurrido de la jornada.",
+    "It uses sales and how far along the shift is.",
+  ],
+  whyPurchase: [
+    "Descuenta el stock y las entregas pendientes.",
+    "It subtracts stock and incoming deliveries.",
+  ],
+  whyPrice: [
+    "Compara el margen con el riesgo de vender menos.",
+    "It weighs the margin against the risk of selling less.",
+  ],
+  whyAnomaly: [
+    "Contrasta conteos y mermas con el saldo de inventario.",
+    "It checks counts and waste against the stock balance.",
+  ],
+  planAdvice: ["Chefcito", "Chefcito"],
+  usualRule: ["Regla de siempre", "Usual rule"],
+  showMath: ["Ver cálculo", "See calculation"],
+  latestData: ["Datos hasta las", "Data through"],
+  latestDataHelp: [
+    "(hora de Bolivia) · se recalcula con la hora y cada venta",
+    "(Bolivia time) · recalculates with the time and each sale",
+  ],
+  decisionHistory: ["Historial de decisiones", "Decision history"],
+  noHistory: [
+    "Aún no hay decisiones ni cambios de precio registrados.",
+    "There are no recorded decisions or price changes yet.",
+  ],
+  likelyFrom: ["Rango probable entre", "Likely range from"],
+  likelyTo: ["y", "to"],
+
   intro: [
     "Decide qué preparar, qué comprar y qué revisar en esta jornada.",
     "Decide what to prepare, what to buy and what to check this shift.",
