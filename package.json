@@ -19,6 +19,7 @@
     "predev": "node scripts/prepare-web.mjs",
     "prebuild": "node scripts/prepare-web.mjs",
     "test:db": "node scripts/test-db.mjs",
+    "restaurar": "node scripts/restaurar.mjs",
     "usuarios": "node scripts/supabase-usuarios.mjs",
     "evaluate": "node scripts/evaluate.js",
     "evaluate:copiloto": "node scripts/evaluate-copilot.mjs"

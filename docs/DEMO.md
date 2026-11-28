@@ -2,26 +2,28 @@
 
 ## Preparación
 
-Ten a mano la [aplicación](https://el-valle-cba.vercel.app), el video de respaldo en [MP4 H.264](evidence/El-Valle-demo.mp4) o [WebM](evidence/El-Valle-demo.webm) y la [presentación en PDF](../output/pdf/El-Valle-presentacion.pdf). Descarga el video y el PDF antes del pitch. La versión HTML se abre desde **Demo del jurado → Presentación**.
+Ten a mano la [aplicación](https://el-valle-cba.vercel.app), la [presentación PDF](../output/pdf/El-Valle-presentacion.pdf) y el video local en [MP4 H.264](evidence/El-Valle-demo.mp4) o [WebM](evidence/El-Valle-demo.webm). Guárdalos antes de presentar.
 
-Ingresa con conexión en cada puesto. Administración usa `1234`, caja `1111`, cocina `2222` y barra `3333`. Una persona toma el **celular en caja**, otra maneja la **laptop en Administración** y proyecta el Centro de mando. Abre la demo en ambos dispositivos antes del pitch. Prepara el hotspot del teléfono y comprueba que el build cargó en el dispositivo que usarás sin conexión.
+Luis maneja **Administración en la laptop del proyector**. Carla toma los pedidos en **Caja desde una segunda laptop** y tiene listos **Cocina y Barra** en dos celulares o en perfiles de navegador separados. Mantén un perfil por puesto para conservar la sesión. Los PIN públicos son Administración `1234`, Caja `1111`, Cocina `2222` y Barra `3333`.
 
-El recorrido parte de la jornada inicial del 28/11/2026. Con los demás puestos libres y sus colas sincronizadas, abre **Demo del jurado → Restaurar escenario** y confirma con `RESTAURAR`. Esto restablece los datos de la demo compartida. En el ensayo final comprueba también proyector, audio, idioma y tiempo con un cronómetro.
+Justo antes de presentar, confirma que las colas estén sincronizadas, ejecuta `npm run restaurar` en la terminal y escribe `RESTAURAR`. Comprueba la jornada del 28/11/2026, ventas de Bs 0 y carne de res a Bs 48/kg. Los pedidos se registran durante el pitch y usan la hora real de la venta.
+
+En la laptop de Caja, las teclas **1**, **2**, **3**, **4** y **5** añaden, respectivamente, clásico, especial, trancapecho, jugo y soda. Pulsa cada tecla las veces indicadas. Selecciona primero la modalidad y mesa, y confirma cada pedido una sola vez.
 
 ## Pitch cronometrado
 
-| Tiempo | En pantalla | Qué decir |
+| Tiempo | Quién y dónde | Qué mostrar o decir |
 | --- | --- | --- |
-| 0:00–0:20 | Administración, **Demo del jurado → Aplicar alza de la carne** | «En El Valle, caja vende mientras cocina y barra preparan. Hoy la carne pasó de Bs 48 a Bs 56 el kilo. ¿Qué podemos servir y a qué margen?» |
-| 0:20–0:40 | Laptop · **Cargar solo #101 y #102**. Abrir **Centro de mando → Pantalla completa** y dejarlo proyectado. | «Ya están la mesa 3 y el retiro. Ahora atenderemos una mesa desde caja.» |
-| 0:40–1:05 | Celular · elegir mesa 1, añadir dos trancapechos, dos jugos y dos sodas. Mostrar Bs 80 y confirmar una vez. | «Estoy registrando el #103. Cocina y barra recibirán sus líneas a la hora real de esta venta.» |
-| 1:05–1:15 | Laptop · señalar el **#103** en **Pedidos en curso** y seguir su recorrido **Caja ✓ → Cocina → Barra → Entrega**. Mostrar las líneas de ese pedido en **Últimos movimientos**. | «Cocina ve sus platos, barra sus bebidas y caja sigue el estado. El descuento de ingredientes ya se confirmó junto con el pedido.» |
-| 1:15–1:35 | Mostrar **Ventas de la jornada** e **Inventario en vivo**. Si hace falta, cotejar los saldos con **Metas del caso oficial**. | «Son Bs 504,00 en ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El costo del clásico subió a Bs 12,52 y su margen bajó a 55,3 %.» |
-| 1:35–2:05 | **Inteligencia → Plan del día**. Enviar la pregunta en inglés del #103 indicada abajo. | «El plan local aparece de inmediato. El copiloto solo puede reemplazarlo si pasa la validación. En la mesa 1 pidieron dos trancapechos, dos jugos y dos sodas.» |
-| 2:05–2:35 | **IA vs tradicional**. Señalar la fila de compras y la de precios. | «En 28 jornadas sintéticas quedaron 219 platos sin servir con la propuesta de compras, frente a 638 con reposición al mínimo. En precios gana la regla tradicional por Bs 6,67 en el escenario central.» |
-| 2:35–3:00 | **Impacto** y **Uso del copiloto → Costo de operar**. Mostrar la revisión humana. | «La proyección de precios recuperaría Bs 336,96 al mes con nuestros supuestos. Falta validarla con ventas reales. Un local se presupuesta en USD 45,20 mensuales. El dueño revisa y decide antes de que cambien los precios o el stock.» |
+| 0:00–0:20 | Luis · laptop del proyector · **Costos y márgenes → Actualizar precio de insumo** | Selecciona carne de res y guarda Bs 56/kg. Muestra el costo y el margen del clásico antes y después. |
+| 0:20–0:40 | Carla · laptop de Caja | Registra **#101, mesa 3**, con 6 clásicos y 4 jugos. Confirma **Bs 208**. Luis abre **Centro de mando → Pantalla completa**. |
+| 0:40–1:00 | Carla · laptop de Caja | Registra **#102, para llevar**, con 4 clásicos, 4 trancapechos y 2 sodas. Confirma **Bs 216**. |
+| 1:00–1:20 | Carla · laptop de Caja | Registra **#103, mesa 1**, con 2 trancapechos, 2 jugos y 2 sodas. Confirma **Bs 80**. Luis señala cómo aparece el pedido y sus descuentos en **Últimos movimientos**. |
+| 1:20–1:40 | Carla · Cocina y Barra · celulares o perfiles separados | Inicia las dos comandas del #102 y deja así el pedido. Inicia las dos del #103 y márcalas listas. Luis muestra **Caja ✓ → Cocina → Barra → Entrega** en el proyector. |
+| 1:40–2:00 | Luis · proyector · **Centro de mando** y **Costos y márgenes** | «Son Bs 504 de ventas. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. El margen del clásico bajó a 55,3 %.» |
+| 2:00–2:30 | Luis · proyector · **Inteligencia → Plan del día** | Pregunta a Chefcito qué se vendió en el #103. Muestra la respuesta y el enlace al pedido. |
+| 2:30–3:00 | Luis · proyector · **IA vs tradicional** e **Impacto** | Muestra la sugerencia de compras, la revisión humana y la pérdida de Bs 6,67 de la propuesta de precios en el escenario central. |
 
-Al terminar, reconecta los puestos, espera que se envíen sus colas y restaura la demo compartida. Comprueba la jornada del 28/11, carne a Bs 48/kg y ausencia de los pedidos 101–103.
+Después del pitch, reconecta los puestos, deja que se envíen sus colas y vuelve a ejecutar `npm run restaurar`. Comprueba Bs 0 en ventas y los saldos iniciales que enumera el comando.
 
 ## Preguntas del copiloto para la demostración
 
@@ -35,10 +37,9 @@ La fase 5 validó 10/10 consultas en total, nueve con DeepSeek y una con GLM. Hu
 
 ## Plan B
 
-1. **Video.** Si falla el acceso al servicio o se agota el tiempo de preparación, abre la copia local del video y continúa con la explicación. El video muestra la grabación de fase 5 con los tres pedidos precargados. En la defensa en vivo, caja ingresa el tercero. El PDF permite detenerse en los resultados y sus supuestos.
-2. **Modo sin conexión.** En la sesión de caja previamente sincronizada, corta la red y recarga. Muestra la hora de la última copia. Si el celular pierde la red, encola el mismo pedido de mesa 1 y muestra su estado pendiente. Mantén esa sesión abierta. Administración puede consultar la última vista y calcular propuestas locales.
-3. **Un solo equipo.** Si el celular no está disponible desde el inicio, abre **Nuevo pedido** en Centro de mando, toma el pedido en el panel de Caja y ciérralo para mostrar su recorrido.
-4. **Hotspot.** Conecta el celular a un hotspot con salida a internet. Espera a que se vacíe la cola y aparezca el #103 en la laptop. Si la red sigue caída, reproduce el video local y deja el pedido en cola. Evita volver a ingresarlo en otro puesto. Si Postgres rechaza el pedido, enseña el motivo que ve caja antes de reintentar o descartar.
+1. **Un solo equipo.** Abre Caja desde el menú de Administración para usar las teclas 1–5 o usa **Nuevo pedido** desde Centro de mando con el panel lateral. Abre Cocina y Barra desde el mismo menú para actualizar las comandas.
+2. **Sin red.** Si la sesión de Caja ya se sincronizó, confirma el pedido una vez y enseña la cola local. Usa el hotspot, espera que se vacíe la cola y comprueba que el pedido aparezca en el proyector. Si el servidor lo rechaza, muestra el motivo antes de reintentar.
+3. **Video y PDF locales.** Si la conexión sigue caída, conserva el pedido en cola y muestra el recorrido en el video de respaldo. Para las cifras y los supuestos, usa el PDF descargado.
 
 ## Preguntas probables del jurado
 
@@ -54,7 +55,7 @@ La fase 5 validó 10/10 consultas en total, nueve con DeepSeek y una con GLM. Hu
 
 **¿Por qué aparecen dos clásicos en la regla de demanda?** El 27/11 la fuente solo recoge tres pedidos entre las 13:10 y las 13:40. Dos clásicos figuran en el #98. Para comparar métodos en una serie completa, abre **IA vs tradicional**. [Registro oficial](sources/datos-oficiales.txt)
 
-**¿Cómo pruebo un pedido manual?** Comienza en la jornada inicial. En caja selecciona mesa o retiro, añade platos y bebidas y confirma. Cocina y barra reciben solo sus líneas. Si repites el caso oficial por caja, usa la tabla siguiente. El atajo de la demo conserva los horarios del paquete y los pedidos ingresados manualmente usan su hora efectiva.
+**¿Cómo pruebo un pedido manual?** Comienza en la jornada inicial. En caja selecciona mesa o retiro, añade platos y bebidas y confirma. Cocina y barra reciben solo sus líneas. Si repites el caso oficial por caja, usa la tabla siguiente. Los pedidos ingresados durante la presentación usan su hora efectiva de registro.
 
 | Pedido | Modalidad | Productos | Importe |
 | --- | --- | --- | ---: |

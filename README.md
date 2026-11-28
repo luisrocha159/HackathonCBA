@@ -36,10 +36,22 @@ Ejecuta `npm run dev` y abre la dirección que muestra Vite. Para probar la PWA 
 
 ## Cómo probar la demo
 
-1. Entra en **Administración → Demo del jurado** con el PIN `1234`. Empieza en la jornada restaurada del 28/11/2026.
-2. Pulsa **Aplicar alza de la carne** y luego **Cargar solo #101 y #102**. Abre **Centro de mando** en la laptop. Desde caja en el celular, confirma el #103 para mesa 1 con dos trancapechos, dos jugos y dos sodas por Bs 80. Sigue las comandas en la laptop.
-3. Comprueba **Bs 504,00 en ventas, 440 g de carne, 500 g de naranja, 44 sodas y 92 envases**. En **Costos y márgenes**, el clásico cuesta Bs 12,52 y rinde 55,3 %.
-4. Abre **Inteligencia → Plan del día**. Pregunta por un pedido, compara una sugerencia con la regla tradicional y revisa qué tendría que aprobar el dueño. Al terminar y con las cajas sincronizadas, restaura el escenario compartido desde **Demo del jurado**. [Guion de tres minutos y plan de respaldo](docs/DEMO.md)
+1. Justo antes de presentar, sincroniza las cajas, ejecuta `npm run restaurar` y confirma con `RESTAURAR`. Comprueba que la jornada del 28/11/2026 muestre Bs 0 en ventas.
+2. En Administración abre **Costos y márgenes → Actualizar precio de insumo**. Selecciona carne de res y registra **Bs 56 por kg**. Abre **Centro de mando** en la laptop del proyector.
+3. En otra laptop, inicia **Caja** y toma los tres pedidos. Usa las teclas **1–5** para añadir Silpancho Clásico, Silpancho Especial, Trancapecho, jugo y soda, respectivamente.
+
+   | Pedido | Modalidad | Productos | Total |
+   | --- | --- | --- | ---: |
+   | #101 | Mesa 3 | 6 clásicos y 4 jugos | Bs 208 |
+   | #102 | Para llevar | 4 clásicos, 4 trancapechos y 2 sodas | Bs 216 |
+   | #103 | Mesa 1 | 2 trancapechos, 2 jugos y 2 sodas | Bs 80 |
+
+4. En **Cocina** y **Barra**, inicia las comandas del #102 y marca listas las del #103 tras iniciarlas. Deja el #101 pendiente. En **Centro de mando**, señala el recorrido del #103 y su descuento de stock.
+5. Coteja **Bs 504 en ventas, 440 g de carne, 500 g de naranja, 44 sodas y 92 envases**. En **Costos y márgenes**, comprueba Bs 12,52 / 17,00 / 10,43 de costo y 55,3 / 51,4 / 52,6 % de margen para clásico, especial y trancapecho. Abre **Inteligencia → Plan del día** y pregunta a Chefcito por el #103. [Guion de tres minutos y plan de respaldo](docs/DEMO.md)
+
+## Mantenimiento
+
+Ejecuta `npm run restaurar` desde la raíz cuando los puestos estén libres y sus colas estén sincronizadas. El comando verifica que `.env.local` apunte a **llajta-pass** (`mwubilvziwyuvlnpvred`) y pide escribir `RESTAURAR` antes de reiniciar la jornada compartida. Al terminar comprueba Bs 0 en ventas, el precio inicial de la carne y los 13 saldos del paquete. El mismo comando se usa después del ensayo.
 
 ## IA y evaluación
 
