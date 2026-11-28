@@ -13,6 +13,7 @@
     "test": "node --test tests/*.test.ts",
     "check": "node scripts/check.js",
     "build": "tsc -p web/tsconfig.json && vite build --config web/vite.config.ts",
+    "postbuild": "node scripts/copiar-entregables.mjs",
     "test:ui": "node scripts/scenario-ui.js",
     "test:offline": "node scripts/scenario-ui.js --offline",
     "predev": "node scripts/prepare-web.mjs",
