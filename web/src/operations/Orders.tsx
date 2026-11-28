@@ -10,6 +10,7 @@ import {
 import {
   boliviaDate,
   boliviaTime,
+  cashCopy,
   copy,
   destination,
   money,
@@ -142,8 +143,10 @@ export function Orders({
   actions,
   offline,
   notify,
+  acknowledgedReady,
 }: Pick<OperationProps, "state" | "lang" | "actions" | "offline"> & {
   notify: (msg: Notice) => void;
+  acknowledgedReady: ReadonlySet<number>;
 }) {
   const t = copy[lang];
   const canCancel = state.role === "admin";
@@ -253,6 +256,12 @@ export function Orders({
                   <span>
                     <Check size={14} />
                     {t.deliveredState}
+                  </span>
+                )}
+                {acknowledgedReady.has(o.id) && (
+                  <span>
+                    <Check size={14} />
+                    {cashCopy[lang].readyAcknowledged}
                   </span>
                 )}
               </div>

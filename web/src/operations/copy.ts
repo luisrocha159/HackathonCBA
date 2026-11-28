@@ -9,6 +9,9 @@ export const cashCopy = {
     clearItems: "Quitar todo",
     draftActions: "Opciones del pedido",
     removeItem: "Quitar",
+    readyForDelivery: "Listo para entregar",
+    acknowledgeReady: "Aceptar",
+    readyAcknowledged: "Aviso recibido",
   },
   en: {
     shiftOrders: "Shift tickets",
@@ -16,6 +19,9 @@ export const cashCopy = {
     clearItems: "Remove all",
     draftActions: "Order options",
     removeItem: "Remove",
+    readyForDelivery: "Ready for handoff",
+    acknowledgeReady: "Acknowledge",
+    readyAcknowledged: "Alert acknowledged",
   },
 };
 export const stationStates = ["Pendiente", "En preparación", "Listo"] as const;
