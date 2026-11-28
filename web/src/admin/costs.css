@@ -23,7 +23,7 @@
 }
 
 .costs-status-stable {
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr);
   background: var(--surface-tint);
 }
 
@@ -416,14 +416,8 @@
   .costs-status-change {
     grid-template-columns: auto minmax(0, 1fr);
   }
-  .costs-status-stable a,
   .costs-change-values {
     grid-column: 2;
-  }
-  .costs-status-stable a {
-    justify-self: start;
-  }
-  .costs-change-values {
     justify-items: start;
     text-align: start;
   }

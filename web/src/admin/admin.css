@@ -49,7 +49,6 @@
 .adm-section-head,
 .adm-buttons,
 .adm-tools,
-.adm-resources,
 .adm-dialog-head,
 .adm-dialog-actions,
 .adm-purchase header,
@@ -80,7 +79,6 @@
 }
 .adm-buttons,
 .adm-tools,
-.adm-resources,
 .adm-dialog-actions,
 .adm-forecast-meta {
   flex-wrap: wrap;
@@ -166,7 +164,6 @@
   gap: var(--space-summary-gap);
 }
 .adm-sales-total,
-.adm-demo-banner,
 .adm-model-intro {
   background: var(--brand-panel-sales);
   color: var(--on-brand);
@@ -531,14 +528,12 @@
   gap: 20px;
   padding: 24px;
 }
-.adm-model-intro p,
-.adm-demo-banner p {
+.adm-model-intro p {
   color: var(--on-brand-intro);
   font-size: 14px;
   margin-top: 7px;
 }
-.adm-model-intro h2,
-.adm-demo-banner h2 {
+.adm-model-intro h2 {
   font-size: clamp(30px, 3vw, 45px);
 }
 .adm-model-icon {
@@ -656,91 +651,6 @@
 .adm-lab-stats b {
   font:
     700 26px/1.2 var(--type-display);
-}
-.adm-demo-banner {
-  padding: 26px;
-  min-height: 116px;
-  display: flex;
-  align-items: center;
-}
-.adm-demo-banner > div {
-  max-width: 70%;
-}
-.adm-demo-banner .adm-market-art {
-  max-width: 190px;
-  right: 3%;
-  bottom: -2px;
-}
-.adm-demo-price {
-  margin: 13px 0 15px;
-}
-.adm-demo-price > small,
-.adm-checks small {
-  display: block;
-}
-.adm-demo-price strong {
-  font:
-    700 32px/1.15 var(--type-display);
-}
-.adm-demo-price strong small {
-  font:
-    400 15px var(--type-body);
-}
-.adm-scenario-orders {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 14px;
-  display: grid;
-  gap: 8px;
-  font-size: 14px;
-}
-.adm-scenario-orders li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.adm-scenario-orders b {
-  color: var(--ad-forest);
-}
-.adm-scenario-orders small {
-  display: block;
-}
-.adm-checks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.adm-checks > div {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 0 6px 0 10px;
-  border-left: 1px solid var(--ad-line);
-}
-.adm-checks > div:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-.adm-checks strong {
-  font:
-    700 clamp(18px, 2vw, 29px)/1.35 var(--type-display);
-  letter-spacing: -0.035em;
-}
-.adm-check-mark {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--control-check);
-  background: var(--surface-tint-check);
-  color: var(--muted-check);
-  border-radius: var(--radius-circle);
-  flex-shrink: 0;
-}
-.adm-check-mark.is-done {
-  background: var(--success-soft-check);
-  border-color: var(--control-check-done);
-  color: var(--ad-forest);
 }
 .adm-dialog {
   margin: auto;
@@ -893,14 +803,6 @@
   .adm-sales-total .adm-market-art {
     width: 30%;
   }
-  .adm-checks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 14px;
-  }
-  .adm-checks > div:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
 }
 @media (max-width: 700px) {
   .adm {
@@ -958,16 +860,6 @@
     min-width: 0;
     flex-direction: row;
     flex-wrap: wrap;
-  }
-  .adm-demo-banner {
-    padding: 18px;
-  }
-  .adm-demo-banner > div {
-    max-width: 69%;
-  }
-  .adm-demo-banner .adm-market-art {
-    right: -6px;
-    width: 34%;
   }
   .adm-table {
     font-size: 13px;

@@ -245,9 +245,6 @@ export function useRestaurant() {
       cambiarPrecioVenta: bind(onlineWrites.cambiarPrecioVenta),
       revisarRecomendacion: bind(onlineWrites.revisarRecomendacion),
       cerrarJornada: bind(onlineWrites.cerrarJornada),
-      aplicarAlzaDemo: bind(onlineWrites.aplicarAlzaDemo),
-      cargarPedidosDemo: bind(onlineWrites.cargarPedidosDemo),
-      restaurarEscenario: bind(onlineWrites.restaurarEscenario),
       cotizarPedido,
       async crearPedido(body: OrderInput): Promise<OrderReceipt> {
         if (!owner || !sameSession())

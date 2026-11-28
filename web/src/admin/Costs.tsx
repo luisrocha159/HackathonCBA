@@ -168,10 +168,10 @@ function CostImpact({
         data-testid="costs-stable"
       >
         <CheckCircle2 size={23} aria-hidden="true" />
-        <h2>{labels("stable")}</h2>
-        <a href="#demo" className="ui-button">
-          {labels("goToDemo")} <ArrowRight aria-hidden="true" />
-        </a>
+        <div>
+          <h2>{labels("stable")}</h2>
+          <p>{labels("editPriceHint")}</p>
+        </div>
       </section>
     );
   }

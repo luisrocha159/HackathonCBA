@@ -20,8 +20,7 @@
   gap: 16px;
 }
 .cmd-title,
-.cmd-actions,
-.cmd-demo {
+.cmd-actions {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -40,14 +39,6 @@
 }
 .cmd-actions {
   flex-wrap: wrap;
-}
-.cmd-demo {
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid var(--line-command);
-}
-.cmd-demo small {
-  color: var(--muted);
-  font-weight: 650;
 }
 .cmd-indicators {
   display: grid;

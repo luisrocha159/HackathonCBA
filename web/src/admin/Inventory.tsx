@@ -68,14 +68,6 @@ function supplierName(state: State, id: string) {
   return state.suppliers.find((supplier) => supplier.id === id)?.name ?? id;
 }
 
-function DemoLink({ lang }: { lang: Language }) {
-  return (
-    <a className="ui-button" href="#demo">
-      {translator(lang)("demo")} <ArrowRight aria-hidden="true" />
-    </a>
-  );
-}
-
 function Example({
   lang,
   text,
@@ -85,7 +77,7 @@ function Example({
   lang: Language;
   text: string;
   sample: string;
-  action: ReactNode;
+  action?: ReactNode;
 }) {
   return (
     <div className="inventory-example">
@@ -94,7 +86,7 @@ function Example({
         <small>{inventoryText(lang)("example")}</small>
         <span>{sample}</span>
       </div>
-      <div>{action}</div>
+      {action && <div>{action}</div>}
     </div>
   );
 }
@@ -279,7 +271,6 @@ function StockTable({
           lang={lang}
           text={labels("stockEmpty")}
           sample={labels("stockExample")}
-          action={<DemoLink lang={lang} />}
         />
       )}
     </Section>
@@ -403,7 +394,11 @@ function MovementTimeline({
           lang={lang}
           text={labels("moveEmpty")}
           sample={labels("moveExample")}
-          action={<DemoLink lang={lang} />}
+          action={
+            <a className="ui-button" href="#cash">
+              {labels("goToCash")} <ArrowRight aria-hidden="true" />
+            </a>
+          }
         />
       )}
       {!groups.size && state.movements.length > 0 && (

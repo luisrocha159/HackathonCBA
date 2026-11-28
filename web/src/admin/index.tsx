@@ -3,7 +3,6 @@ import { Panel } from "./Panel";
 import { Inventory } from "./Inventory";
 import { Costs } from "./Costs";
 import { Intelligence } from "./Intelligence";
-import { Demo } from "./Demo";
 import { translator } from "./messages";
 import { Notice } from "./ui";
 import { AdminStatus, type AdminProps } from "./settings";
@@ -14,7 +13,6 @@ const pages = {
   inventory: Inventory,
   costs: Costs,
   intelligence: Intelligence,
-  demo: Demo,
 };
 
 export function Admin({

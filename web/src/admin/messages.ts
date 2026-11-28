@@ -6,7 +6,10 @@ const costs = {
     "Sin cambios de costo desde la base",
     "Costs unchanged from baseline",
   ],
-  goToDemo: ["Ver alza en Demo del jurado", "View price increase in Jury demo"],
+  editPriceHint: [
+    "Usa «Actualizar precio de insumo» para registrar un cambio del proveedor.",
+    "Use “Update ingredient price” to record a supplier price change.",
+  ],
   increase: ["Alza de precio", "Price increase"],
   decrease: ["Baja de precio", "Price decrease"],
   per: ["por", "per"],
@@ -96,6 +99,7 @@ const inventory = {
     "Consumo por pedido · −140 g de carne · Pedido de ejemplo",
     "Order consumption · −140 g of beef · Sample order",
   ],
+  goToCash: ["Ir a Caja", "Go to Cashier"],
   wasteEmpty: [
     "El motivo, la cantidad y el costo de cada merma de la jornada aparecerán aquí.",
     "Each waste entry for this shift will appear here with its reason, quantity and cost.",

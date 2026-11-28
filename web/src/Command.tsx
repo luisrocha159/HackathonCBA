@@ -11,7 +11,6 @@ import {
   Minimize2,
   PackageCheck,
   Plus,
-  TrendingUp,
   X,
 } from "lucide-react";
 import { CommandPlan } from "./admin/PlanHeadlines";
@@ -322,11 +321,10 @@ function CashDrawer({
 }
 
 export function Command(props: OperationProps) {
-  const { state, lang, actions, offline } = props;
+  const { state, lang } = props;
   const m = messages[lang];
   const [full, setFull] = useState(false);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
   const [cashOpen, setCashOpen] = useState(false);
   useEffect(() => {
     const change = () => setFull(!!document.fullscreenElement);
@@ -354,8 +352,6 @@ export function Command(props: OperationProps) {
     if (ticket.status === "Pendiente") pending[ticket.area]++;
   }
   const classic = state.products.find((product) => product.id === "PROD-01");
-  const raised =
-    state.ingredients.find((i) => i.id === "INS-01")?.unitCost === 0.056;
 
   return (
     <section className="command">
@@ -391,28 +387,6 @@ export function Command(props: OperationProps) {
             )}
             {full ? m.exitFull : m.full}
           </button>
-          <div className="cmd-demo" role="group" aria-label={m.commandDemo}>
-            <small>{m.commandDemo}</small>
-            <button
-              className="ui-button"
-              data-testid="command-price"
-              aria-busy={busy}
-              disabled={raised || busy || offline}
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  await actions.aplicarAlzaDemo();
-                } catch (e) {
-                  setError(e instanceof Error ? e.message : m.failed);
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              <TrendingUp aria-hidden="true" />
-              {raised ? m.applied : m.price}
-            </button>
-          </div>
         </div>
       </header>
       {error && <p role="alert">{error}</p>}

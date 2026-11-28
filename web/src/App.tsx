@@ -15,7 +15,6 @@ import {
   ChartNoAxesCombined,
   Sprout,
   PanelsTopLeft,
-  Presentation,
   LogOut,
   Menu,
   ChevronRight,
@@ -51,7 +50,6 @@ const icons = {
   costs: ChartNoAxesCombined,
   intelligence: Sprout,
   command: PanelsTopLeft,
-  demo: Presentation,
 };
 type View = keyof typeof icons;
 const pages: Record<Role, View[]> = {
@@ -98,10 +96,14 @@ export default function App() {
     view = allowed.includes(hash as View) ? (hash as View) : allowed[0];
   useEffect(() => {
     const route = () => {
+      if (location.hash === "#demo") {
+        history.replaceState(history.state, "", "#panel");
+      }
       setHash(location.hash.slice(1));
       setMenu(false);
       window.scrollTo(0, 0);
     };
+    if (location.hash === "#demo") route();
     window.addEventListener("hashchange", route);
     return () => window.removeEventListener("hashchange", route);
   }, []);

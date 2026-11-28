@@ -15,7 +15,8 @@ export type Quote = {
   lines: (OrderLine & { subtotal: number })[];
 };
 export type OrderReceipt =
-  { kind: "confirmed"; id: number; shiftNumber?: number } | { kind: "queued" | "rejected" };
+  | { kind: "confirmed"; id: number }
+  | { kind: "queued" | "rejected" };
 type AdminReceipt = { id?: number; [key: string]: unknown };
 export class DataError extends Error {
   constructor(
@@ -65,7 +66,7 @@ export const obtenerEstado = () =>
 export const cotizarPedido = (payload: { items: OrderLine[] }) =>
   rpc<Quote>("cotizar_pedido", payload);
 export const crearPedido = (payload: OrderInput) =>
-  rpc<{ id: number; shiftNumber?: number }>("crear_pedido", payload);
+  rpc<{ id: number }>("crear_pedido", payload);
 export const avanzarComanda = (payload: { id: number; status: string }) =>
   rpc<AdminReceipt>("avanzar_comanda", payload);
 export const cobrarPedido = (payload: { id: number; method: string }) =>
@@ -129,12 +130,6 @@ export const revisarRecomendacion = (payload: {
   reason: string;
 }) => rpc<AdminReceipt>("revisar_recomendacion", payload);
 export const cerrarJornada = () => rpc<AdminReceipt>("cerrar_jornada", {});
-export const aplicarAlzaDemo = () => rpc<AdminReceipt>("aplicar_alza_demo", {});
-export const cargarPedidosDemo = (
-  payload: { referenceStates?: boolean; firstTwoOnly?: boolean } = {},
-) => rpc<AdminReceipt>("cargar_pedidos_demo", payload);
-export const restaurarEscenario = (payload: { confirm: string }) =>
-  rpc<AdminReceipt>("restaurar_escenario", payload);
 export const onlineWrites = {
   avanzarComanda,
   cobrarPedido,
@@ -152,9 +147,6 @@ export const onlineWrites = {
   cambiarPrecioVenta,
   revisarRecomendacion,
   cerrarJornada,
-  aplicarAlzaDemo,
-  cargarPedidosDemo,
-  restaurarEscenario,
 };
 export type RestaurantActions = typeof onlineWrites & {
   crearPedido: (payload: OrderInput) => Promise<OrderReceipt>;

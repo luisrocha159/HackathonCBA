@@ -63,8 +63,6 @@ const english: Record<string, string> = {
     "The supplier does not provide this ingredient.",
   "Precio inválido. Debe ser positivo con hasta 4 decimales.":
     "Enter a positive price with up to four decimal places.",
-  "El escenario ya fue ejecutado o existen pedidos nuevos. Restaura la demo antes de repetir.":
-    "Orders already exist. Restore the scenario before running it again.",
   "Transición de estado no permitida.":
     "The ticket cannot move to this status.",
   "El pedido ya fue cobrado.": "Payment has already been recorded.",
@@ -83,7 +81,6 @@ const english: Record<string, string> = {
   "Existen pedidos activos. Cobra y entrega o cancela antes de cerrar la jornada.":
     "Deliver and collect payment for active orders, or cancel them, before closing the shift.",
   "Inicia sesión para continuar.": "Sign in to continue.",
-  "Confirmación requerida: RESTAURAR.": "Type RESTAURAR to confirm.",
   "Demasiados intentos. Vuelve a intentar en 15 minutos.":
     "Too many attempts. Try again in 15 minutes.",
   "Perfil o PIN incorrectos.": "Incorrect station or PIN.",

@@ -2,8 +2,7 @@ import { createContext, useContext } from "react";
 import type { RestaurantActions } from "../data/api";
 import type { State } from "../types";
 import type { Language } from "./messages";
-export type AdminView =
-  "panel" | "inventory" | "costs" | "intelligence" | "demo";
+export type AdminView = "panel" | "inventory" | "costs" | "intelligence";
 export interface AdminProps {
   view: AdminView;
   state: State;
