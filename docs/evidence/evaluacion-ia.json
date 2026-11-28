@@ -1,0 +1,1055 @@
+{
+  "source": "sintético",
+  "seed": 20261128,
+  "trainDays": 56,
+  "testDays": 28,
+  "products": 5,
+  "points": [
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 56,
+      "actual": 24,
+      "predicted": 24.47151234152391,
+      "baseline": 27.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 57,
+      "actual": 27,
+      "predicted": 26.679865391905565,
+      "baseline": 27.571428571428573
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 58,
+      "actual": 28,
+      "predicted": 27.355637841008033,
+      "baseline": 27.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 59,
+      "actual": 26,
+      "predicted": 26.014126240254807,
+      "baseline": 27.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 60,
+      "actual": 26,
+      "predicted": 23.67327586497689,
+      "baseline": 27.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 61,
+      "actual": 36,
+      "predicted": 33.39256827702602,
+      "baseline": 28.285714285714285
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 62,
+      "actual": 34,
+      "predicted": 34.218264237318486,
+      "baseline": 28.571428571428573
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 63,
+      "actual": 26,
+      "predicted": 25.418644708158407,
+      "baseline": 28.714285714285715
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 64,
+      "actual": 27,
+      "predicted": 27.696962943925026,
+      "baseline": 29
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 65,
+      "actual": 25,
+      "predicted": 28.314663920560236,
+      "baseline": 29
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 66,
+      "actual": 25,
+      "predicted": 26.788234406373018,
+      "baseline": 28.571428571428573
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 67,
+      "actual": 24,
+      "predicted": 24.615410851846622,
+      "baseline": 28.428571428571427
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 68,
+      "actual": 33,
+      "predicted": 34.127948772999694,
+      "baseline": 28.142857142857142
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 69,
+      "actual": 37,
+      "predicted": 34.63196110563269,
+      "baseline": 27.714285714285715
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 70,
+      "actual": 27,
+      "predicted": 26.066689571262938,
+      "baseline": 28.142857142857142
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 71,
+      "actual": 27,
+      "predicted": 28.15670281938421,
+      "baseline": 28.285714285714285
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 72,
+      "actual": 28,
+      "predicted": 28.565542559705364,
+      "baseline": 28.285714285714285
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 73,
+      "actual": 25,
+      "predicted": 27.259814112422177,
+      "baseline": 28.714285714285715
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 74,
+      "actual": 28,
+      "predicted": 25.1245234877615,
+      "baseline": 28.714285714285715
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 75,
+      "actual": 37,
+      "predicted": 34.930556257879836,
+      "baseline": 29.285714285714285
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 76,
+      "actual": 35,
+      "predicted": 35.71473835236618,
+      "baseline": 29.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 77,
+      "actual": 29,
+      "predicted": 26.91900668702009,
+      "baseline": 29.571428571428573
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 78,
+      "actual": 31,
+      "predicted": 28.877875066816323,
+      "baseline": 29.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 79,
+      "actual": 31,
+      "predicted": 29.429364234342973,
+      "baseline": 30.428571428571427
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 80,
+      "actual": 29,
+      "predicted": 28.323503823076607,
+      "baseline": 30.857142857142858
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 81,
+      "actual": 29,
+      "predicted": 26.491086064269016,
+      "baseline": 31.428571428571427
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 82,
+      "actual": 37,
+      "predicted": 36.1149150125457,
+      "baseline": 31.571428571428573
+    },
+    {
+      "product": "Silpancho Clásico",
+      "dayIndex": 83,
+      "actual": 37,
+      "predicted": 36.803622453886504,
+      "baseline": 31.571428571428573
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 56,
+      "actual": 16,
+      "predicted": 13.507405603602274,
+      "baseline": 14.714285714285714
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 57,
+      "actual": 15,
+      "predicted": 15.34548538869208,
+      "baseline": 15.285714285714286
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 58,
+      "actual": 14,
+      "predicted": 15.872257827572247,
+      "baseline": 15
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 59,
+      "actual": 17,
+      "predicted": 14.995770963896039,
+      "baseline": 14.857142857142858
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 60,
+      "actual": 13,
+      "predicted": 13.88481510831909,
+      "baseline": 15
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 61,
+      "actual": 18,
+      "predicted": 16.614212434294792,
+      "baseline": 15
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 62,
+      "actual": 17,
+      "predicted": 17.054038970985605,
+      "baseline": 15.285714285714286
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 63,
+      "actual": 17,
+      "predicted": 14.601653728821553,
+      "baseline": 15.714285714285714
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 64,
+      "actual": 14,
+      "predicted": 16.27693406863227,
+      "baseline": 15.857142857142858
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 65,
+      "actual": 17,
+      "predicted": 16.58055710095912,
+      "baseline": 15.714285714285714
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 66,
+      "actual": 13,
+      "predicted": 15.986092145267904,
+      "baseline": 16.142857142857142
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 67,
+      "actual": 14,
+      "predicted": 14.54385750600891,
+      "baseline": 15.571428571428571
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 68,
+      "actual": 16,
+      "predicted": 17.402369269594168,
+      "baseline": 15.714285714285714
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 69,
+      "actual": 17,
+      "predicted": 17.662927349073914,
+      "baseline": 15.428571428571429
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 70,
+      "actual": 16,
+      "predicted": 15.342722322476863,
+      "baseline": 15.428571428571429
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 71,
+      "actual": 17,
+      "predicted": 16.708926257944444,
+      "baseline": 15.285714285714286
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 72,
+      "actual": 18,
+      "predicted": 17.13874726426223,
+      "baseline": 15.714285714285714
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 73,
+      "actual": 15,
+      "predicted": 16.491801095058143,
+      "baseline": 15.857142857142858
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 74,
+      "actual": 16,
+      "predicted": 15.151752517977252,
+      "baseline": 16.142857142857142
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 75,
+      "actual": 20,
+      "predicted": 18.03070342128349,
+      "baseline": 16.428571428571427
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 76,
+      "actual": 20,
+      "predicted": 18.597473070817617,
+      "baseline": 17
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 77,
+      "actual": 14,
+      "predicted": 16.377624621960287,
+      "baseline": 17.428571428571427
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 78,
+      "actual": 16,
+      "predicted": 17.50665864199399,
+      "baseline": 17.142857142857142
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 79,
+      "actual": 18,
+      "predicted": 17.87366836939495,
+      "baseline": 17
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 80,
+      "actual": 16,
+      "predicted": 17.218349696310987,
+      "baseline": 17
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 81,
+      "actual": 15,
+      "predicted": 15.915439053284604,
+      "baseline": 17.142857142857142
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 82,
+      "actual": 20,
+      "predicted": 18.898180848678827,
+      "baseline": 17
+    },
+    {
+      "product": "Silpancho Especial",
+      "dayIndex": 83,
+      "actual": 18,
+      "predicted": 19.351194155089335,
+      "baseline": 17
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 56,
+      "actual": 20,
+      "predicted": 18.771705657838872,
+      "baseline": 19
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 57,
+      "actual": 19,
+      "predicted": 20.55791790207214,
+      "baseline": 19.571428571428573
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 58,
+      "actual": 21,
+      "predicted": 20.86161869218188,
+      "baseline": 19.714285714285715
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 59,
+      "actual": 20,
+      "predicted": 19.94798908721368,
+      "baseline": 20.142857142857142
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 60,
+      "actual": 19,
+      "predicted": 18.42900253173319,
+      "baseline": 20
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 61,
+      "actual": 24,
+      "predicted": 24.24745379396433,
+      "baseline": 20.571428571428573
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 62,
+      "actual": 23,
+      "predicted": 24.734931738255312,
+      "baseline": 21
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 63,
+      "actual": 21,
+      "predicted": 19.629527994255604,
+      "baseline": 20.857142857142858
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 64,
+      "actual": 23,
+      "predicted": 21.318238166933064,
+      "baseline": 21
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 65,
+      "actual": 19,
+      "predicted": 21.88693134926257,
+      "baseline": 21.571428571428573
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 66,
+      "actual": 21,
+      "predicted": 20.72410520186536,
+      "baseline": 21.285714285714285
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 67,
+      "actual": 21,
+      "predicted": 19.37526238348331,
+      "baseline": 21.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 68,
+      "actual": 25,
+      "predicted": 25.028405202388598,
+      "baseline": 21.714285714285715
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 69,
+      "actual": 26,
+      "predicted": 25.542557429354154,
+      "baseline": 21.857142857142858
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 70,
+      "actual": 19,
+      "predicted": 20.83721534589891,
+      "baseline": 22.285714285714285
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 71,
+      "actual": 21,
+      "predicted": 22.08652109748553,
+      "baseline": 22
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 72,
+      "actual": 25,
+      "predicted": 22.436780174440656,
+      "baseline": 21.714285714285715
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 73,
+      "actual": 20,
+      "predicted": 21.82830285820245,
+      "baseline": 22.571428571428573
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 74,
+      "actual": 20,
+      "predicted": 20.274288711408605,
+      "baseline": 22.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 75,
+      "actual": 27,
+      "predicted": 25.860795255533873,
+      "baseline": 22.285714285714285
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 76,
+      "actual": 25,
+      "predicted": 26.445911547788604,
+      "baseline": 22.571428571428573
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 77,
+      "actual": 19,
+      "predicted": 21.4158199510124,
+      "baseline": 22.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 78,
+      "actual": 21,
+      "predicted": 22.774462464669554,
+      "baseline": 22.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 79,
+      "actual": 23,
+      "predicted": 23.195989531732792,
+      "baseline": 22.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 80,
+      "actual": 22,
+      "predicted": 22.389616863896116,
+      "baseline": 22.142857142857142
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 81,
+      "actual": 22,
+      "predicted": 20.92023415625689,
+      "baseline": 22.428571428571427
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 82,
+      "actual": 28,
+      "predicted": 26.622856303139073,
+      "baseline": 22.714285714285715
+    },
+    {
+      "product": "Trancapecho",
+      "dayIndex": 83,
+      "actual": 28,
+      "predicted": 27.096100767962216,
+      "baseline": 22.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 56,
+      "actual": 24,
+      "predicted": 22.116966718548706,
+      "baseline": 24.285714285714285
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 57,
+      "actual": 25,
+      "predicted": 24.103983098659644,
+      "baseline": 24.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 58,
+      "actual": 21,
+      "predicted": 24.63988995004371,
+      "baseline": 25.142857142857142
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 59,
+      "actual": 23,
+      "predicted": 23.23266262024547,
+      "baseline": 24.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 60,
+      "actual": 22,
+      "predicted": 21.679793580252632,
+      "baseline": 24.428571428571427
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 61,
+      "actual": 31,
+      "predicted": 30.209306663631605,
+      "baseline": 24.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 62,
+      "actual": 32,
+      "predicted": 30.93692383761704,
+      "baseline": 25.285714285714285
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 63,
+      "actual": 20,
+      "predicted": 23.38088815546936,
+      "baseline": 25.428571428571427
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 64,
+      "actual": 26,
+      "predicted": 24.676759903256293,
+      "baseline": 24.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 65,
+      "actual": 27,
+      "predicted": 25.26633909476086,
+      "baseline": 25
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 66,
+      "actual": 22,
+      "predicted": 24.368973665364344,
+      "baseline": 25.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 67,
+      "actual": 24,
+      "predicted": 22.46146448122035,
+      "baseline": 25.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 68,
+      "actual": 28,
+      "predicted": 31.31730813155477,
+      "baseline": 26
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 69,
+      "actual": 29,
+      "predicted": 31.643421472872742,
+      "baseline": 25.571428571428573
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 70,
+      "actual": 24,
+      "predicted": 23.857815431893044,
+      "baseline": 25.142857142857142
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 71,
+      "actual": 26,
+      "predicted": 25.56859592906254,
+      "baseline": 25.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 72,
+      "actual": 28,
+      "predicted": 26.04900278919023,
+      "baseline": 25.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 73,
+      "actual": 27,
+      "predicted": 25.140777530642055,
+      "baseline": 25.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 74,
+      "actual": 25,
+      "predicted": 23.540643282707975,
+      "baseline": 26.571428571428573
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 75,
+      "actual": 33,
+      "predicted": 31.976880632709527,
+      "baseline": 26.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 76,
+      "actual": 32,
+      "predicted": 32.609186770422156,
+      "baseline": 27.428571428571427
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 77,
+      "actual": 23,
+      "predicted": 25.033275318926826,
+      "baseline": 27.857142857142858
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 78,
+      "actual": 28,
+      "predicted": 26.67841163028606,
+      "baseline": 27.714285714285715
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 79,
+      "actual": 25,
+      "predicted": 27.3791881849119,
+      "baseline": 28
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 80,
+      "actual": 25,
+      "predicted": 26.210188218502946,
+      "baseline": 27.571428571428573
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 81,
+      "actual": 25,
+      "predicted": 24.454714696899664,
+      "baseline": 27.285714285714285
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 82,
+      "actual": 31,
+      "predicted": 32.84388623457217,
+      "baseline": 27.285714285714285
+    },
+    {
+      "product": "Jugo de Naranja",
+      "dayIndex": 83,
+      "actual": 32,
+      "predicted": 33.23491839932199,
+      "baseline": 27
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 56,
+      "actual": 18,
+      "predicted": 17.210256789236187,
+      "baseline": 17.142857142857142
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 57,
+      "actual": 17,
+      "predicted": 18.474736989995243,
+      "baseline": 17.714285714285715
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 58,
+      "actual": 17,
+      "predicted": 18.46125540205911,
+      "baseline": 17.857142857142858
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 59,
+      "actual": 19,
+      "predicted": 17.45821421184028,
+      "baseline": 17.428571428571427
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 60,
+      "actual": 16,
+      "predicted": 16.517413150634372,
+      "baseline": 18
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 61,
+      "actual": 23,
+      "predicted": 21.05890599205724,
+      "baseline": 18.285714285714285
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 62,
+      "actual": 22,
+      "predicted": 21.883449867448835,
+      "baseline": 18.571428571428573
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 63,
+      "actual": 16,
+      "predicted": 18.05704294788719,
+      "baseline": 18.857142857142858
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 64,
+      "actual": 20,
+      "predicted": 19.012184357716777,
+      "baseline": 18.571428571428573
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 65,
+      "actual": 20,
+      "predicted": 19.327514240208558,
+      "baseline": 19
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 66,
+      "actual": 17,
+      "predicted": 18.53344373043287,
+      "baseline": 19.428571428571427
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 67,
+      "actual": 20,
+      "predicted": 17.195917935307556,
+      "baseline": 19.142857142857142
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 68,
+      "actual": 22,
+      "predicted": 22.1642565671741,
+      "baseline": 19.714285714285715
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 69,
+      "actual": 22,
+      "predicted": 22.710955755716427,
+      "baseline": 19.571428571428573
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 70,
+      "actual": 20,
+      "predicted": 18.81545663319112,
+      "baseline": 19.571428571428573
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 71,
+      "actual": 19,
+      "predicted": 20.026767970169615,
+      "baseline": 20.142857142857142
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 72,
+      "actual": 23,
+      "predicted": 20.12946656227149,
+      "baseline": 20
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 73,
+      "actual": 20,
+      "predicted": 19.59081531505545,
+      "baseline": 20.428571428571427
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 74,
+      "actual": 17,
+      "predicted": 18.486287779599138,
+      "baseline": 20.857142857142858
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 75,
+      "actual": 21,
+      "predicted": 22.997307817382534,
+      "baseline": 20.428571428571427
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 76,
+      "actual": 22,
+      "predicted": 23.426397800831083,
+      "baseline": 20.285714285714285
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 77,
+      "actual": 17,
+      "predicted": 19.61168425500163,
+      "baseline": 20.285714285714285
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 78,
+      "actual": 22,
+      "predicted": 20.675283198723836,
+      "baseline": 19.857142857142858
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 79,
+      "actual": 19,
+      "predicted": 21.09095093178472,
+      "baseline": 20.285714285714285
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 80,
+      "actual": 22,
+      "predicted": 20.094016575987563,
+      "baseline": 19.714285714285715
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 81,
+      "actual": 18,
+      "predicted": 18.984835386938332,
+      "baseline": 20
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 82,
+      "actual": 24,
+      "predicted": 23.47830629911282,
+      "baseline": 20.142857142857142
+    },
+    {
+      "product": "Soda Personal",
+      "dayIndex": 83,
+      "actual": 25,
+      "predicted": 24.051673009385457,
+      "baseline": 20.571428571428573
+    }
+  ],
+  "coefficients": [
+    {
+      "product": "Silpancho Clásico",
+      "weights": [
+        18.630538806081145,
+        9.510608537249626,
+        10.422837851967115,
+        2.185833295315578,
+        0.0991388701374938
+      ]
+    },
+    {
+      "product": "Silpancho Especial",
+      "weights": [
+        7.539636010845488,
+        9.29660534747314,
+        3.8838603051638816,
+        1.5654936637136814,
+        -0.0549831019067231
+      ]
+    },
+    {
+      "product": "Trancapecho",
+      "weights": [
+        11.847472317856832,
+        10.255711912617766,
+        6.554015903931289,
+        1.7508852704472149,
+        -0.11244824073455299
+      ]
+    },
+    {
+      "product": "Jugo de Naranja",
+      "weights": [
+        14.603668346826531,
+        11.123565838904417,
+        9.245783122973336,
+        2.059242371287137,
+        0.006904698927508115
+      ]
+    },
+    {
+      "product": "Soda Personal",
+      "weights": [
+        10.292015925243447,
+        9.781021243804169,
+        5.275414736294294,
+        1.6089305248991348,
+        0.12441963024117528
+      ]
+    }
+  ],
+  "modelMae": 1.3318798184237441,
+  "baselineMae": 2.3826530612244885,
+  "improvement": 44.100975500844974,
+  "model": "Regresión ridge local",
+  "baseline": "Promedio móvil de 7 jornadas",
+  "features": [
+    "Intercepto",
+    "Tendencia",
+    "Fin de semana",
+    "Seno semanal",
+    "Coseno semanal"
+  ],
+  "protocol": "Origen móvil: para cada día se entrena exclusivamente con días anteriores. 56 días iniciales y 28 días de evaluación por producto.",
+  "warning": "Datos generados artificialmente para verificar la técnica. Estas métricas no demuestran una mejora en ventas reales ni validan el pronóstico oficial."
+}

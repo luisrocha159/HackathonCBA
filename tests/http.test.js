@@ -44,6 +44,10 @@ test("sesión, PIN y permisos se aplican en servidor", async (t) => {
     (await request("/api/login", { role: "admin", pin: "incorrecto" })).status,
     401,
   );
+  assert.equal(
+    (await request("/api/login", { role: "__proto__", pin: "1234" })).status,
+    401,
+  );
   const caja = await login("caja", "1111");
   assert.ok(caja);
   assert.equal((await request("/api/demo/price", {}, caja)).status, 403);
@@ -117,4 +121,35 @@ test("sirve interfaz y módulos estáticos sin exponer archivos del servidor", a
     assert.equal(r.status, 200, file);
     assert.ok((await r.text()).length > 100);
   }
+});
+test("mutaciones respetan confidencialidad de costos y área de preparación", async (t) => {
+  const { request, login } = await setup(t),
+    cash = await login("caja", "1111");
+  const created = await request(
+    "/api/orders",
+    {
+      key: "private-mutation",
+      mode: "mesa",
+      table: 1,
+      items: [
+        { productId: "PROD-01", quantity: 1 },
+        { productId: "PROD-04", quantity: 1 },
+      ],
+    },
+    cash,
+  );
+  assert.equal(created.status, 200);
+  assert.equal(created.data.cost, undefined);
+  assert.equal(created.data.consumption, undefined);
+  assert.equal(created.data.items[0].costUnits, undefined);
+  const cook = await login("cocina", "2222"),
+    state = (await request("/api/state", undefined, cook, "GET")).data;
+  const advanced = await request(
+    `/api/tickets/${state.tickets[0].id}`,
+    { status: "En preparación" },
+    cook,
+  );
+  assert.equal(advanced.status, 200);
+  assert.equal(advanced.data.cost, undefined);
+  assert.ok(advanced.data.items.every((i) => i.area === "Cocina"));
 });

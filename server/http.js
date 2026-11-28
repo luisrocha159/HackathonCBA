@@ -23,6 +23,17 @@ const roleNames = {
   cocina: "Cocina",
   barra: "Barra",
 };
+function projectOrder(order, role) {
+  if (role === "admin") return order;
+  const { cost, consumption, ...rest } = order;
+  const area = role === "cocina" ? "Cocina" : role === "barra" ? "Barra" : null;
+  return {
+    ...rest,
+    items: order.items
+      .filter((i) => !area || i.area === area)
+      .map(({ cost, costUnits, ...item }) => item),
+  };
+}
 function redact(state, role) {
   if (role === "admin") return state;
   const area = role === "cocina" ? "Cocina" : role === "barra" ? "Barra" : null;
@@ -32,10 +43,7 @@ function redact(state, role) {
   const orderIds = new Set(tickets.map((t) => t.orderId));
   const orders = state.orders
     .filter((o) => !area || orderIds.has(o.id))
-    .map((o) => {
-      const { cost, consumption, ...rest } = o;
-      return { ...rest, items: o.items.map(({ cost, costUnits, ...i }) => i) };
-    });
+    .map((o) => projectOrder(o, role));
   return {
     ...state,
     products: state.products.map(
@@ -161,7 +169,11 @@ export function createApp({ store, pins = {} }) {
             return send(res, 429, {
               error: "Demasiados intentos. Vuelve a intentar en 15 minutos.",
             });
-          const cred = credentials[body.role];
+          const cred =
+            typeof body.role === "string" &&
+            Object.hasOwn(credentials, body.role)
+              ? credentials[body.role]
+              : null;
           if (
             typeof body.pin !== "string" ||
             body.pin.length > 100 ||
@@ -230,7 +242,11 @@ export function createApp({ store, pins = {} }) {
         }
         if (pathname === "/api/orders" && req.method === "POST") {
           if (!cash) return deny();
-          return send(res, 200, store.createOrder(body, body.key));
+          return send(
+            res,
+            200,
+            projectOrder(store.createOrder(body, body.key), role),
+          );
         }
         const ticketMatch = pathname.match(/^\/api\/tickets\/(\d+)$/);
         if (ticketMatch && req.method === "POST") {
@@ -242,7 +258,11 @@ export function createApp({ store, pins = {} }) {
             !(role === "barra" && ticket?.area === "Barra")
           )
             return deny();
-          return send(res, 200, store.advanceTicket(id, body.status));
+          return send(
+            res,
+            200,
+            projectOrder(store.advanceTicket(id, body.status), role),
+          );
         }
         const action = pathname.match(
           /^\/api\/orders\/(\d+)\/(pay|deliver|cancel)$/,
@@ -253,11 +273,14 @@ export function createApp({ store, pins = {} }) {
           return send(
             res,
             200,
-            action[2] === "pay"
-              ? store.pay(id, body.method)
-              : action[2] === "deliver"
-                ? store.deliver(id)
-                : store.cancel(id, body.reason),
+            projectOrder(
+              action[2] === "pay"
+                ? store.pay(id, body.method)
+                : action[2] === "deliver"
+                  ? store.deliver(id)
+                  : store.cancel(id, body.reason),
+              role,
+            ),
           );
         }
         // Todas las siguientes operaciones son exclusivas del administrador.

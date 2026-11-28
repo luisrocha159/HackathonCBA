@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createStore } from "../server/store.js";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { existsSync, unlinkSync } from "node:fs";
 
 const open = (t) => {
   const s = createStore();
@@ -142,4 +145,28 @@ test("cerrar jornada exige terminar pedidos y permite aprender de la nueva jorna
     s.state().orders.find((x) => x.id === o.id).businessDay,
     "2026-11-28",
   );
+});
+test("persistencia: reiniciar base conserva pedidos, precios e idempotencia", (t) => {
+  const filename = join(
+    tmpdir(),
+    `el-valle-test-${crypto.randomUUID()}.sqlite`,
+  );
+  t.after(() => {
+    for (const suffix of ["", "-wal", "-shm"])
+      if (existsSync(filename + suffix)) unlinkSync(filename + suffix);
+  });
+  const first = createStore(filename);
+  const o = first.createOrder(classic(), "persistent-key");
+  first.changePrice("INS-01", 0.056, "PROV-01");
+  first.close();
+  const second = createStore(filename);
+  try {
+    assert.equal(second.state().ingredients[0].stock, 2360);
+    assert.equal(second.state().ingredients[0].unitCost, 0.056);
+    assert.equal(second.order(o.id).cost, 11.4);
+    assert.equal(second.createOrder(classic(), "persistent-key").id, o.id);
+    assert.equal(second.state().ingredients[0].stock, 2360);
+  } finally {
+    second.close();
+  }
 });

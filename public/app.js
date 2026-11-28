@@ -1,5 +1,6 @@
 import { esc, bs, icon, ingredientOptions } from "./ui.js";
 import * as views from "./views.js";
+import { commitAndSync, operationKey } from "./operations.js";
 
 const root = document.querySelector("#app"),
   dialog = document.querySelector("#dialog");
@@ -13,7 +14,7 @@ const defaults = {
   cart: {},
   mode: "mesa",
   table: 3,
-  orderKey: crypto.randomUUID(),
+  orderKey: operationKey(),
 };
 let draft;
 try {
@@ -107,14 +108,15 @@ async function refresh(force = false) {
     online = true;
     const changed = json !== lastJSON;
     state = next;
-    lastJSON = json;
     if (force || changed) {
       if (
         force ||
         (!dialog.open &&
           !document.activeElement?.matches("input,select,textarea"))
-      )
+      ) {
+        lastJSON = json;
         render();
+      }
     }
     document
       .querySelector(".connection-status")
@@ -130,11 +132,22 @@ async function mutate(path, body, message) {
   ui.busy = true;
   document.body.classList.add("busy");
   try {
-    const result = await api(path, body);
-    dialog.close();
-    await refresh(true);
-    if (message) toast(message);
-    return result;
+    const outcome = await commitAndSync(
+      () => api(path, body),
+      async () => {
+        dialog.close();
+        await refresh(true);
+      },
+    );
+    ui.syncFailed = !outcome.synchronized;
+    if (ui.syncFailed) {
+      render();
+      toast(
+        "Operación guardada. No se pudo actualizar la pantalla; reconecta para ver los cambios.",
+        true,
+      );
+    } else if (message) toast(message);
+    return outcome.result;
   } catch (error) {
     toast(error.message, true);
     throw error;
@@ -253,7 +266,7 @@ document.addEventListener("click", async (e) => {
       ui.forecast = null;
       ui.lab = null;
       ui.cart = {};
-      ui.orderKey = crypto.randomUUID();
+      ui.orderKey = operationKey();
       saveDraft();
       location.hash = "";
       render();
@@ -286,11 +299,14 @@ document.addEventListener("click", async (e) => {
       const result = await mutate("/orders", payload);
       if (!result) return;
       ui.cart = {};
-      ui.orderKey = crypto.randomUUID();
+      ui.orderKey = operationKey();
       saveDraft();
       go("pedidos");
       toast(
-        `Pedido #${result.id} confirmado. Comandas enviadas e inventario actualizado.`,
+        ui.syncFailed
+          ? `Pedido #${result.id} guardado. Reconecta para actualizar la pantalla.`
+          : `Pedido #${result.id} confirmado. Comandas enviadas e inventario actualizado.`,
+        ui.syncFailed,
       );
     } else if (a === "close-dialog") dialog.close();
     else if (a === "ticket-next")
@@ -490,7 +506,7 @@ document.addEventListener("submit", async (e) => {
       ui.forecast = null;
       ui.lab = null;
       ui.cart = {};
-      ui.orderKey = crypto.randomUUID();
+      ui.orderKey = operationKey();
       saveDraft();
       await mutate(
         "/demo/reset",

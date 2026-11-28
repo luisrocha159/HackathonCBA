@@ -2616,6 +2616,12 @@ dialog::backdrop {
 .toast span {
   max-width: 100%;
 }
+.lab-chart { display:block; height:220px; padding:0; border:0; }
+.lab-chart svg { display:block; width:100%; min-width:560px; height:210px; }
+.lab-chart text { fill:#788c6b; font:10px "Segoe UI",sans-serif; }
+.chart-grid { stroke:#e6edde; stroke-width:1; }
+.chart-actual { fill:none; stroke:#78965d; stroke-width:2.5; stroke-linejoin:round; }
+.chart-predicted { fill:none; stroke:#bc9e4f; stroke-width:2.5; stroke-dasharray:5 4; stroke-linejoin:round; }
 /* Responsive */
 @media (min-width: 1550px) {
   .main-content {

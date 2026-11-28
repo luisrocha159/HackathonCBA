@@ -171,6 +171,14 @@ export function costs(s) {
     .join("")}</tbody></table></div></section>`;
 }
 
+function evaluationChart(lab) {
+  const points=lab.points.filter(p=>p.product==='Silpancho Clásico');
+  const maximum=Math.ceil(Math.max(...points.flatMap(p=>[p.actual,p.predicted]))/10)*10;
+  const x=i=>40+i*720/(points.length-1),y=value=>165-value/maximum*140;
+  const line=key=>points.map((p,i)=>`${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 800 200" role="img" aria-label="Silpancho Clásico: demanda sintética observada y predicción del modelo en los días 57 a 84"><title>Demanda y predicción, en unidades por jornada</title>${[0,maximum/2,maximum].map(v=>`<line x1="40" x2="760" y1="${y(v)}" y2="${y(v)}" class="chart-grid"/><text x="5" y="${y(v)+4}">${v}</text>`).join('')}<polyline class="chart-actual" points="${line('actual')}"/><polyline class="chart-predicted" points="${line('predicted')}"/>${points.filter((_,i)=>i%7===0||i===points.length-1).map(p=>`<text x="${x(points.indexOf(p))-16}" y="190">Día ${p.dayIndex+1}</text>`).join('')}</svg>`;
+}
+
 export function intelligence(s, ui) {
   const r = s.recommendations[0],
     f = ui.forecast,
@@ -192,15 +200,7 @@ export function intelligence(s, ui) {
   }
   <section class="panel lab-panel"><div class="panel-heading"><div><h2>Laboratorio de evaluación</h2><p>Regresión ridge entrenada localmente, comparada con promedio móvil</p></div>${badge("Datos sintéticos", "amber")}</div>${
     lab
-      ? `<div class="lab-metrics"><div><span>Error absoluto medio · modelo</span><strong>${lab.modelMae.toFixed(2)} <small>unid.</small></strong></div><div><span>Error absoluto medio · regla base</span><strong>${lab.baselineMae.toFixed(2)} <small>unid.</small></strong></div><div><span>Reducción del error en este ensayo</span><strong>${lab.improvement.toFixed(1)}<small>%</small></strong></div></div><p class="lab-protocol">${esc(lab.protocol)} ${lab.points.length} casos de prueba; semilla ${lab.seed}.</p><div class="lab-chart" aria-label="Demanda real sintética versus modelo">${lab.points
-          .filter((p) => p.product === "Silpancho Clásico")
-          .map(
-            (p) =>
-              `<div class="lab-chart-pair"><span>día ${p.dayIndex + 1}</span><meter min="0" max="65" value="${p.actual}" aria-label="Observado ${p.actual}"></meter><meter class="predicted" min="0" max="65" value="${p.predicted}" aria-label="Modelo ${p.predicted.toFixed(1)}"></meter></div>`,
-          )
-          .join(
-            "",
-          )}</div><p class="lab-legend"><i></i> Observado sintético <i></i> Modelo entrenado</p><p class="inline-warning">${icon("info")} ${esc(lab.warning)}</p>`
+      ? `<div class="lab-metrics"><div><span>Error absoluto medio · modelo</span><strong>${lab.modelMae.toFixed(2)} <small>unid.</small></strong></div><div><span>Error absoluto medio · regla base</span><strong>${lab.baselineMae.toFixed(2)} <small>unid.</small></strong></div><div><span>Reducción del error en este ensayo</span><strong>${lab.improvement.toFixed(1)}<small>%</small></strong></div></div><p class="lab-protocol">${esc(lab.protocol)} ${lab.points.length} casos de prueba; semilla ${lab.seed}.</p><div class="lab-chart" aria-label="Demanda sintética y predicción">${evaluationChart(lab)}</div><p class="lab-legend"><i></i> Observado sintético <i></i> Modelo entrenado</p><p class="inline-warning">${icon("info")} ${esc(lab.warning)}</p>`
       : `<div class="lab-empty"><p>56 días iniciales para entrenar y 28 para evaluar; cinco productos, sin usar datos futuros.</p>${btn("Ejecutar evaluación", "lab", "secondary")}</div>`
   }</section>${
     s.recommendations.length > 1
