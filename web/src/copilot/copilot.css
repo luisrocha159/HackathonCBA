@@ -1,5 +1,5 @@
 .copilot {
-  border-inline-start: 4px solid var(--green, #265f47);
+  border-inline-start: 4px solid var(--primary-copilot-rule);
 }
 .copilot h2 {
   display: flex;
@@ -12,7 +12,7 @@
 }
 .copilot > small,
 .copilot li small {
-  color: #52675b;
+  color: var(--muted-copilot);
 }
 .copilot details {
   margin: 0.6rem 0;
@@ -42,9 +42,9 @@
 .copilot input {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #aab8ac;
-  border-radius: 6px;
-  background: white;
+  border: 1px solid var(--control-question);
+  border-radius: var(--radius-chip);
+  background: var(--surface-skip);
   padding: 0.5rem 0.75rem;
   font: inherit;
 }

@@ -65,20 +65,20 @@ function MarginChart({ state, lang }: { state: State; lang: Language }) {
             accessibilityLayer
           >
             <CartesianGrid
-              stroke="#e6e6db"
+              stroke="var(--line-chart)"
               vertical={false}
               strokeDasharray="3 4"
             />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 12, fill: "#465448" }}
+              tick={{ fontSize: 12, fill: "var(--muted-chart)" }}
               axisLine={false}
               tickLine={false}
               interval={0}
             />
             <YAxis
               tickFormatter={(value) => value + "%"}
-              tick={{ fontSize: 11, fill: "#465448" }}
+              tick={{ fontSize: 11, fill: "var(--muted-chart)" }}
               width={47}
               tickLine={false}
               axisLine={false}
@@ -89,12 +89,12 @@ function MarginChart({ state, lang }: { state: State; lang: Language }) {
             />
             <Tooltip
               formatter={(v) => pct(lang, Number(v))}
-              cursor={{ fill: "#efefe5" }}
+              cursor={{ fill: "var(--surface-tint-chart-cursor)" }}
             />
             <Bar
               name={t("baseMargin")}
               dataKey="base"
-              fill="#dbb365"
+              fill="var(--accent-chart-base)"
               maxBarSize={35}
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
@@ -102,7 +102,7 @@ function MarginChart({ state, lang }: { state: State; lang: Language }) {
             <Bar
               name={t("currentMargin")}
               dataKey="current"
-              fill="#236045"
+              fill="var(--primary-chart-current)"
               maxBarSize={35}
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
