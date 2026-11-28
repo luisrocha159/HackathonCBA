@@ -129,6 +129,50 @@ export type Database = {
         }
         Relationships: []
       }
+      conteos: {
+        Row: {
+          costo_unitario: number
+          creado_en: string
+          diferencia: number | null
+          estado: string
+          fisico: number
+          id: number
+          insumo_id: string
+          jornada: string
+          teorico: number
+        }
+        Insert: {
+          costo_unitario: number
+          creado_en?: string
+          diferencia?: number | null
+          estado?: string
+          fisico: number
+          id?: never
+          insumo_id: string
+          jornada: string
+          teorico: number
+        }
+        Update: {
+          costo_unitario?: number
+          creado_en?: string
+          diferencia?: number | null
+          estado?: string
+          fisico?: number
+          id?: never
+          insumo_id?: string
+          jornada?: string
+          teorico?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conteos_insumo_id_fkey"
+            columns: ["insumo_id"]
+            isOneToOne: false
+            referencedRelation: "insumos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       historial_precios: {
         Row: {
           costo_unitario: number
@@ -173,6 +217,51 @@ export type Database = {
             columns: ["proveedor_id"]
             isOneToOne: false
             referencedRelation: "proveedores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      historial_precios_venta: {
+        Row: {
+          anterior: number
+          costo_exacto: number | null
+          creado_en: string
+          id: number
+          nuevo: number
+          producto_id: string
+          recomendacion_id: number
+        }
+        Insert: {
+          anterior: number
+          costo_exacto?: number | null
+          creado_en?: string
+          id?: never
+          nuevo: number
+          producto_id: string
+          recomendacion_id: number
+        }
+        Update: {
+          anterior?: number
+          costo_exacto?: number | null
+          creado_en?: string
+          id?: never
+          nuevo?: number
+          producto_id?: string
+          recomendacion_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "historial_precios_venta_producto_id_fkey"
+            columns: ["producto_id"]
+            isOneToOne: false
+            referencedRelation: "productos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "historial_precios_venta_recomendacion_id_fkey"
+            columns: ["recomendacion_id"]
+            isOneToOne: true
+            referencedRelation: "recomendaciones"
             referencedColumns: ["id"]
           },
         ]
@@ -561,6 +650,81 @@ export type Database = {
         }
         Relationships: []
       }
+      supuestos: {
+        Row: {
+          cambiado_en: string
+          clave: string
+          justificacion: string
+          maximo: number
+          minimo: number
+          origen: string
+          unidad: string
+          valor: number
+          valor_inicial: number
+        }
+        Insert: {
+          cambiado_en?: string
+          clave: string
+          justificacion: string
+          maximo: number
+          minimo: number
+          origen: string
+          unidad: string
+          valor: number
+          valor_inicial: number
+        }
+        Update: {
+          cambiado_en?: string
+          clave?: string
+          justificacion?: string
+          maximo?: number
+          minimo?: number
+          origen?: string
+          unidad?: string
+          valor?: number
+          valor_inicial?: number
+        }
+        Relationships: []
+      }
+      uso_copiloto: {
+        Row: {
+          costo_usd: number | null
+          creado_en: string
+          finalizado_en: string | null
+          id: string
+          latencia_ms: number | null
+          modelo: string | null
+          tokens_entrada: number | null
+          tokens_salida: number | null
+          usuario: string
+          validacion: string
+        }
+        Insert: {
+          costo_usd?: number | null
+          creado_en?: string
+          finalizado_en?: string | null
+          id?: string
+          latencia_ms?: number | null
+          modelo?: string | null
+          tokens_entrada?: number | null
+          tokens_salida?: number | null
+          usuario: string
+          validacion?: string
+        }
+        Update: {
+          costo_usd?: number | null
+          creado_en?: string
+          finalizado_en?: string | null
+          id?: string
+          latencia_ms?: number | null
+          modelo?: string | null
+          tokens_entrada?: number | null
+          tokens_salida?: number | null
+          usuario?: string
+          validacion?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -569,6 +733,7 @@ export type Database = {
       aplicar_alza_demo: { Args: { payload: Json }; Returns: Json }
       avanzar_comanda: { Args: { payload: Json }; Returns: Json }
       cambiar_precio: { Args: { payload: Json }; Returns: Json }
+      cambiar_precio_venta: { Args: { payload: Json }; Returns: Json }
       cancelar: { Args: { payload: Json }; Returns: Json }
       cargar_pedidos_demo: { Args: { payload: Json }; Returns: Json }
       cerrar_jornada: { Args: { payload: Json }; Returns: Json }
@@ -576,11 +741,15 @@ export type Database = {
       cotizar_pedido: { Args: { payload: Json }; Returns: Json }
       crear_compra: { Args: { payload: Json }; Returns: Json }
       crear_pedido: { Args: { payload: Json }; Returns: Json }
+      editar_supuesto: { Args: { payload: Json }; Returns: Json }
       entregar: { Args: { payload: Json }; Returns: Json }
+      finalizar_consulta_copiloto: { Args: { payload: Json }; Returns: Json }
       guardar_recomendacion: { Args: { payload: Json }; Returns: Json }
       obtener_estado: { Args: never; Returns: Json }
       recibir_compra: { Args: { payload: Json }; Returns: Json }
+      registrar_conteo: { Args: { payload: Json }; Returns: Json }
       registrar_merma: { Args: { payload: Json }; Returns: Json }
+      reservar_consulta_copiloto: { Args: never; Returns: Json }
       restaurar_escenario: { Args: { payload: Json }; Returns: Json }
       revisar_recomendacion: { Args: { payload: Json }; Returns: Json }
     }
