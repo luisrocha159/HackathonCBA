@@ -1,16 +1,17 @@
 import benchmark from "../../../docs/evidence/copiloto-modelos.json";
 import { parameters } from "../ai/model-state";
-import { number } from "../i18n";
+import { number, reportedUsd } from "../i18n";
 import { operatingText } from "../i18n/operatingCost";
 import type { Lang, State } from "../types";
 import { DataTable, Section } from "./ui";
 
-const glm = benchmark.models.find(
-  (group) => group.model === "z-ai/glm-5.3-flash",
+const deepseek = benchmark.models.find(
+  (group) => group.model === "deepseek/deepseek-v4.1-flash",
 );
 const costs =
-  glm?.runs.flatMap((run) => (typeof run.usd === "number" ? [run.usd] : [])) ??
-  [];
+  deepseek?.runs.flatMap((run) =>
+    typeof run.usd === "number" ? [run.usd] : [],
+  ) ?? [];
 const meanUsd = costs.length
   ? costs.reduce((sum, usd) => sum + usd, 0) / costs.length
   : null;
@@ -20,8 +21,8 @@ const vercelMonthly = 20;
 export function OperatingCost({ state, lang }: { state: State; lang: Lang }) {
   const t = operatingText(lang);
   const daily = parameters(state)("queriesPerDay");
-  const usd = (value: number | null, digits = 2) =>
-    value === null ? "—" : "USD " + number(lang, value, digits);
+  const usd = (value: number | null, precision = 2) =>
+    value === null ? "—" : "USD " + number(lang, value, 0, precision);
 
   return (
     <Section title={t("title")} subtitle={t("monthly")}>
@@ -29,16 +30,18 @@ export function OperatingCost({ state, lang }: { state: State; lang: Lang }) {
         <dl className="plan-measures">
           <div>
             <dt>{t("measured")}</dt>
-            <dd>{usd(meanUsd, 8)}</dd>
+            <dd>
+              {meanUsd === null ? "—" : "USD " + reportedUsd(lang, meanUsd)}
+            </dd>
             <dd>
               <small>
-                {costs.length}/{glm?.cases ?? 0} {t("sample")}
+                {costs.length}/{deepseek?.cases ?? 0} {t("sample")}
               </small>
             </dd>
           </div>
           <div>
             <dt>{t("daily")}</dt>
-            <dd>{number(lang, daily)}</dd>
+            <dd>{number(lang, daily, 0, 1)}</dd>
             <dd>
               <small>{t("assumption")}</small>
             </dd>
@@ -65,7 +68,7 @@ export function OperatingCost({ state, lang }: { state: State; lang: Lang }) {
             return (
               <tr key={locations}>
                 <th scope="row">{locations}</th>
-                <td>{number(lang, queries)}</td>
+                <td>{number(lang, queries, 0, 1)}</td>
                 <td>{usd(modelCost, 4)}</td>
                 <td>{usd(supabaseMonthly)}</td>
                 <td>{usd(vercelMonthly)}</td>
@@ -82,10 +85,7 @@ export function OperatingCost({ state, lang }: { state: State; lang: Lang }) {
             );
           })}
         </DataTable>
-        <p>
-          {(glm?.cases ?? 0) < 10 && t("samplePrior") + " "}
-          {t("basis")}
-        </p>
+        <p>{t("basis")}</p>
         <p>{t("shared")}</p>
         <details className="plan-detail">
           <summary>{t("plans")}</summary>

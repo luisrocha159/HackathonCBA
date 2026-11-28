@@ -89,8 +89,8 @@ const words = {
   save: ["Guardar medición", "Save measurement"],
   sensitivity: ["Sensibilidad del total", "Sensitivity of the total"],
   vary: [
-    "Cada fila cambia un solo supuesto. Se conservan los demás valores y la misma hora de corte. Los porcentajes varían la magnitud del valor. Los límites de edición y los saltos de Bs 1 siguen vigentes.",
-    "Each row changes one assumption at the same cutoff, holding the others fixed. Percentages vary the magnitude of the value. Edit limits and whole-Bs price steps still apply.",
+    "Cada fila varía un solo supuesto en la misma hora de corte. Se respetan sus límites y los saltos de Bs 1. Las cifras se redondean al mostrarlas. El total se calcula con los valores originales.",
+    "Each row varies one assumption at the same cutoff. Its limits and whole-Bs price steps still apply. Figures are rounded for display. The total uses the original values.",
   ],
   additional: ["Explorar otro supuesto", "Explore another assumption"],
   adjust: ["Editar supuestos", "Edit assumptions"],

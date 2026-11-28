@@ -12,6 +12,8 @@ export const translator = (lang: Lang) => (key: Message) =>
 export {
   cash,
   number,
+  measure,
+  reportedUsd,
   quantity,
   pct,
   dateLabel,

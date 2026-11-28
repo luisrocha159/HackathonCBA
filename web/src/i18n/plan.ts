@@ -90,8 +90,8 @@ const copy = {
     "Recommendation sensitivity",
   ],
   sensitivityHelp: [
-    "Cambia un valor para recalcular los cuatro módulos con el mismo inventario y hora de corte.",
-    "Change a value to recalculate all four modules with the same stock and cutoff time.",
+    "Cambia un valor para recalcular los cuatro módulos con el mismo inventario y hora de corte. Las cifras se redondean al mostrarlas.",
+    "Change a value to recalculate all four modules with the same stock and cutoff time. Figures are rounded for display.",
   ],
   original: ["Valor vigente", "Current value"],
   trial: ["Valor simulado", "Simulated value"],
@@ -252,8 +252,8 @@ const copy = {
     "Postgres validates the role and each order transition.",
   ],
   compareIntro: [
-    "Ambos métodos resuelven los mismos casos. La diferencia se calcula como IA menos tradicional.",
-    "Both methods run on the same cases. The difference is AI minus traditional.",
+    "Ambos métodos resuelven los mismos casos. La diferencia se calcula como IA menos tradicional antes de redondear. El informe JSON conserva la precisión de la evaluación.",
+    "Both methods run on the same cases. The difference is AI minus traditional before rounding. The JSON report preserves the evaluation precision.",
   ],
   cases: ["Casos", "Cases"],
   metric: ["Métrica", "Metric"],

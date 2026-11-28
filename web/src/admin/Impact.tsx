@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { impactSensitivity, monthlyImpact } from "../ai/impact";
 import seed from "../ai/assumptions.json";
-import { cash, dateLabel, itemName, number, quantity } from "../i18n";
+import { cash, dateLabel, itemName, measure, number, quantity } from "../i18n";
 import { assumptionCopy } from "../i18n/assumptions";
 import { impactText } from "../i18n/impact";
 import type { PageProps } from "./settings";
@@ -35,8 +35,7 @@ export function Impact({
     [state, asOf, m, key],
   );
   const format = (v: number) => cash(lang, v);
-  const num = (v: number, digits = 2) =>
-    number(lang, v, Number.isInteger(v) ? 0 : digits);
+  const num = (v: number) => number(lang, v, 0, 1);
   const tag = (label: string) => (
     <span className="adm-chip is-amber">{label}</span>
   );
@@ -44,11 +43,12 @@ export function Impact({
     const row =
       state.assumptions?.find((a) => a.key === key) ??
       seed.find((a) => a.key === key)!;
-    return assumptionCopy(
+    const copy = assumptionCopy(
       lang,
       { ...row, origin: "supuesto", changedAt: "" },
       state,
     );
+    return { ...copy, sourceUnit: row.unit };
   };
   const stock = state.ingredients.find((i) => i.id === m.count.ingredient)!;
   const pilot = state.orderTimePilot;
@@ -221,29 +221,33 @@ export function Impact({
           label={t("sensitivity")}
           columns={[t("assumption"), "−25 %", "+25 %"]}
         >
-          {sensitivity.map((row) => (
-            <tr key={row.key}>
-              <th scope="row">{assumption(row.key).title}</th>
-              {row.results.map((r, i) => (
-                <td key={i}>
-                  <strong>{format(r.total)}</strong>
-                  <small>
-                    {t("trial")} · {num(r.trial, 4)} {assumption(row.key).unit}
-                  </small>
-                  {row.key === "inventoryEventsPerMonth" && (
+          {sensitivity.map((row) => {
+            const info = assumption(row.key);
+            return (
+              <tr key={row.key}>
+                <th scope="row">{info.title}</th>
+                {row.results.map((r, i) => (
+                  <td key={i}>
+                    <strong>{format(r.total)}</strong>
                     <small>
-                      {t("exposure")} · {format(r.inventory)}
+                      {t("trial")} ·{" "}
+                      {measure(lang, r.trial, info.sourceUnit, info.unit)}
                     </small>
-                  )}
-                  {row.key === "orderTimeTargetSeconds" && (
-                    <small>
-                      {num(r.time)} {t("interval")}
-                    </small>
-                  )}
-                </td>
-              ))}
-            </tr>
-          ))}
+                    {row.key === "inventoryEventsPerMonth" && (
+                      <small>
+                        {t("exposure")} · {format(r.inventory)}
+                      </small>
+                    )}
+                    {row.key === "orderTimeTargetSeconds" && (
+                      <small>
+                        {num(r.time)} {t("interval")}
+                      </small>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </DataTable>
       </Section>
       {recording && (

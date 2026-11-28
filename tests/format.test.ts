@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   cash,
+  measure,
   number,
+  reportedUsd,
   pct,
   percentagePoints,
   quantity,
@@ -25,6 +27,27 @@ test("se redondea solo al presentar el costo exacto y la caída en puntos", () =
   assert.equal(pct("es", 55.2857), "55,3%");
   assert.equal(percentagePoints("es", -4), "−4,0 pp");
   assert.equal(percentagePoints("en", -4.6), "−4.6 pp");
+});
+test("las proyecciones redondean según la unidad y conservan la precisión del insumo", () => {
+  const raw = -1.0125000000000002;
+  assert.equal(measure("es", raw, "elasticidad"), "-1,01 elasticidad");
+  assert.equal(
+    measure("en", -2.4, "elasticidad", "elasticity"),
+    "-2.40 elasticity",
+  );
+  assert.equal(measure("es", 1.5, "Bs"), "Bs 1,50");
+  assert.equal(measure("en", 11829.715, "Bs"), "Bs 11,829.72");
+  assert.equal(measure("es", 76.6667, "%"), "76,7 %");
+  assert.equal(measure("en", 8.3333, "pp"), "8.3 pp");
+  assert.equal(measure("es", 3.0282, "unid", "unidades"), "3 unidades");
+  assert.equal(measure("es", 10.56, "unid/jornada"), "10,6 unid/jornada");
+  assert.equal(measure("es", 0.01, "fracción"), "0,01 fracción");
+});
+test("los USD por consulta conservan costos pequeños y distinguen el cero del costo desconocido", () => {
+  assert.equal(reportedUsd("es", 0.0013177307999999999), "0,0013177308");
+  assert.equal(reportedUsd("en", 0.00041054), "0.00041054");
+  assert.equal(reportedUsd("es", 0), "0");
+  assert.equal(reportedUsd("en", null), "—");
 });
 test("fechas civiles e instantes usan la zona horaria de Bolivia", () => {
   assert.equal(

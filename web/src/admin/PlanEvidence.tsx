@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { obtenerEstado } from "../data/api";
 import evidence from "../../../docs/evidence/evaluacion-ia.json";
-import { dateLabel, number } from "../i18n";
+import { dateLabel, measure, number, reportedUsd } from "../i18n";
 import { evaluationSource, metricName } from "../i18n/evaluation";
-import { operatingText } from "../i18n/operatingCost";
+import {
+  normalizationLabel,
+  operatingText,
+  validationLabel,
+} from "../i18n/operatingCost";
 import { OperatingCost } from "./OperatingCost";
 import { planText, type PlanWord } from "../i18n/plan";
 import type { Lang, State } from "../types";
@@ -42,12 +46,7 @@ export function PlanEvidence({ lang }: { lang: Lang }) {
       count: "",
       pp: "pp",
     };
-    const formatted = new Intl.NumberFormat(lang === "es" ? "es-BO" : "en-US", {
-      maximumFractionDigits: 15,
-    }).format(v);
-    return unit === "Bs"
-      ? "Bs " + formatted
-      : formatted + " " + (units[unit] ?? unit);
+    return measure(lang, v, unit, units[unit] ?? unit);
   };
   return (
     <>
@@ -109,27 +108,6 @@ export function PlanEvidence({ lang }: { lang: Lang }) {
     </>
   );
 }
-const validationTranslations: Record<string, [string, string]> = {
-  verified: ["Verificado", "Verified"],
-  ok: ["Verificado", "Verified"],
-  pendiente: ["Pendiente", "Pending"],
-  invalid_output: ["Respuesta rechazada", "Response rejected"],
-  invalid_json: ["JSON inválido", "Invalid JSON"],
-  truncated: ["Respuesta truncada", "Truncated response"],
-  inverted_interval: ["Intervalo invertido", "Reversed interval"],
-  unknown_reference: ["Referencia inexistente", "Unknown reference"],
-  missing_reference: ["Falta una referencia", "Missing reference"],
-  disallowed_number: ["Cifra no permitida", "Disallowed number"],
-  schema: ["Esquema inválido", "Invalid schema"],
-  no_key: ["Sin clave", "Missing key"],
-  credits: ["Sin créditos", "Insufficient credit"],
-  provider_error: ["Error del proveedor", "Provider error"],
-  rate_limit: ["Límite de consultas", "Rate limit"],
-  timeout: ["Tiempo agotado", "Timeout"],
-  unavailable: ["Proveedor no disponible", "Provider unavailable"],
-};
-const validationLabel = (lang: Lang, code: string) =>
-  validationTranslations[code]?.[lang === "es" ? 0 : 1] ?? code;
 export function UsageLog({
   state,
   lang,
@@ -141,12 +119,6 @@ export function UsageLog({
 }) {
   const t = planText(lang);
   const text = operatingText(lang);
-  const costLabel = (cost: number | null) =>
-    cost === null
-      ? "—"
-      : new Intl.NumberFormat(lang === "es" ? "es-BO" : "en-US", {
-          maximumFractionDigits: 12,
-        }).format(cost);
   const [rows, setRows] = useState(state.copilotUsage ?? []);
   useEffect(() => {
     let mounted = true;
@@ -192,7 +164,7 @@ export function UsageLog({
                 <td>
                   {r.outputTokens === null ? "—" : number(lang, r.outputTokens)}
                 </td>
-                <td>{costLabel(r.cost)}</td>
+                <td>{reportedUsd(lang, r.cost)}</td>
                 <td>
                   {r.latencyMs === null ? "—" : number(lang, r.latencyMs)}
                 </td>
@@ -214,11 +186,29 @@ export function UsageLog({
                               {text("reported")} · {attempt.model ?? "—"}
                             </small>
                             <small>
-                              {t("cost")} · {costLabel(attempt.cost)}
+                              {t("cost")} · {reportedUsd(lang, attempt.cost)}
                             </small>
                             <small>
                               {t("latency")} · {number(lang, attempt.latencyMs)}
                             </small>
+                            <small>
+                              {t("tokensIn")} ·{" "}
+                              {attempt.inputTokens == null
+                                ? "—"
+                                : number(lang, attempt.inputTokens)}
+                            </small>
+                            <small>
+                              {t("tokensOut")} ·{" "}
+                              {attempt.outputTokens == null
+                                ? "—"
+                                : number(lang, attempt.outputTokens)}
+                            </small>
+                            {attempt.normalizations?.map((code) => (
+                              <small key={code}>
+                                {text("normalized")} ·{" "}
+                                {normalizationLabel(lang, code)}
+                              </small>
+                            ))}
                             {attempt.finishReason && (
                               <small>
                                 {text("finish")} · {attempt.finishReason}

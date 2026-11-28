@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Pencil } from "lucide-react";
 import { buildPlan } from "../ai/plan";
-import { dateLabel, itemName, number } from "../i18n";
+import { dateLabel, itemName, measure } from "../i18n";
 import { planText } from "../i18n/plan";
 import { assumptionCopy } from "../i18n/assumptions";
 import type { Assumption, Lang, State } from "../types";
@@ -160,8 +160,9 @@ function Simulator({
         />
       </label>
       <small>
-        {t("original")} · {number(lang, row.value, 2)}　{t("rangeAllowed")} ·{" "}
-        {number(lang, row.min, 2)} – {number(lang, row.max, 2)}
+        {t("original")} · {measure(lang, row.value, row.unit, info.unit)}　
+        {t("rangeAllowed")} · {measure(lang, row.min, row.unit, info.unit)} –{" "}
+        {measure(lang, row.max, row.unit, info.unit)}
       </small>
       <h3>{t("sensitivity")}</h3>
       {!valid ? (
@@ -175,12 +176,8 @@ function Simulator({
             <tr key={i.key}>
               <th scope="row">{i.subject}</th>
               <td>{i.measure}</td>
-              <td>
-                {number(lang, i.previous, 2)} {i.unit}
-              </td>
-              <td>
-                {number(lang, i.value, 2)} {i.unit}
-              </td>
+              <td>{measure(lang, i.previous, i.unit)}</td>
+              <td>{measure(lang, i.value, i.unit)}</td>
             </tr>
           ))}
         </DataTable>
@@ -221,10 +218,7 @@ export function Assumptions(props: PageProps & { plan: Plan }) {
                       {t(a.origin === "supuesto" ? "assumption" : "official")}
                     </span>
                   </th>
-                  <td>
-                    {number(lang, a.value, Number.isInteger(a.value) ? 0 : 2)}{" "}
-                    {info.unit}
-                  </td>
+                  <td>{measure(lang, a.value, a.unit, info.unit)}</td>
                   <td className="plan-prose">{info.reason}</td>
                   <td>
                     {dateLabel(lang, a.changedAt)}

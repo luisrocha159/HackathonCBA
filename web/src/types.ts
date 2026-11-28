@@ -177,6 +177,9 @@ export interface CopilotUsage {
   validation: string;
   attempts?: {
     requestedModel: string;
+    normalizations?: (
+      "schema_aprobacion_incorrecta" | "schema_modulo_repetido"
+    )[];
     model: string | null;
     reason: string;
     finishReason: string | null;
