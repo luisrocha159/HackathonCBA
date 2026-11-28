@@ -4,6 +4,7 @@ import { copy, money, productName, quantityText, type Language } from "./copy";
 import type { Product } from "./shared";
 import { FoodArt } from "./FoodArt";
 import { MAX_ORDER_QUANTITY } from "./draft";
+import { menuPhotos } from "./photos/menuPhotos";
 
 export function QuantityInput({
   value,
@@ -76,6 +77,49 @@ export function MenuFilters({ area, select, lang }: {
   );
 }
 
+function ProductArt({ id }: { id: string }) {
+  const photo = menuPhotos[id];
+  const [failed, setFailed] = useState(false);
+
+  return photo && !failed ? (
+    <img className="ops-product-photo" src={photo.src} alt="" decoding="async"
+      onError={() => setFailed(true)} />
+  ) : (
+    <FoodArt id={id} />
+  );
+}
+
+function PhotoCredits({ products, lang }: { products: Product[]; lang: Language }) {
+  const t = copy[lang];
+  const creditedProducts = products.flatMap((product) => {
+    const photo = menuPhotos[product.id];
+    return photo ? [{ product, photo }] : [];
+  });
+  if (!creditedProducts.length) return null;
+
+  return (
+    <details className="ops-photo-credits">
+      <summary>{t.photoCredits}</summary>
+      <p>{t.photoEdits}</p>
+      <ul>
+        {creditedProducts.map(({ product, photo }) => {
+          const sourceUrl = "https://commons.wikimedia.org/wiki/File:" +
+            encodeURIComponent(photo.title.replaceAll(" ", "_"));
+          return (
+            <li key={product.id} data-photo-credit={product.id}>
+              <strong>{productName(t, product)}</strong>
+              <span>{photo.author}</span>
+              <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{photo.title}</a>
+              <a href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}
+                target="_blank" rel="noopener noreferrer">CC BY-SA {photo.license}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
 export function Menu({
   products,
   lang,
@@ -109,7 +153,7 @@ export function Menu({
                 disabled={busy}
                 onClick={() => add(p.id)}
               >
-                <FoodArt id={p.id} />
+                <ProductArt id={p.id} />
               </button>
             </div>
             <div className="ops-product-body">
@@ -132,6 +176,7 @@ export function Menu({
         ))}
       </div>
       {!visible.length && <p className="ops-empty">{t.noResults}</p>}
+      <PhotoCredits products={products} lang={lang} />
     </section>
   );
 }

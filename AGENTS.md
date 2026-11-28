@@ -16,7 +16,8 @@
 - Registrar y mostrar la hora de Bolivia (`America/La_Paz`). La jornada inicial es el 28/11/2026. Las comandas conservan la llegada efectiva a cocina o barra. Los pedidos y mermas del historial oficial ya están reflejados en los saldos iniciales.
 - Tras el alza de carne a Bs 56,00/kg y los pedidos 101–103 deben quedar **440 g de carne, 500 g de naranja, 44 sodas, 92 envases y Bs 504,00 en ventas**. Clásico, especial y trancapecho deben costar **Bs 12,52 / 17,00 / 10,43** y rendir **55,3 % / 51,4 % / 52,6 %**. Sus caídas son **−4,0 / −4,6 / −4,0 pp**. El costo exacto de trancapecho pasa de 9,545 a 10,425.
 - Mantener los PIN públicos de la demo. Administración usa `1234`, caja `1111`, cocina `2222` y barra `3333`. Cada rol ve solo los datos que necesita.
-- Mantener textos ES/EN en el sistema i18n, cantidades agrupadas en es-BO/en-US, foco visible, contraste y objetivos táctiles de 44 px. Empaquetar las fuentes y los iconos, y usar ilustraciones propias.
+- Mantener textos ES/EN en el sistema i18n, cantidades agrupadas en es-BO/en-US, foco visible, contraste y objetivos táctiles de 44 px. Empaquetar las fuentes y los iconos, y usar ilustraciones propias o fotos con licencia libre acreditada.
+- Para usar fotos en la carta, verificar que representen el producto oficial, que estén libres de logotipos y marcas de agua y que su fuente identifique autor y licencia. Empaquetarlas como WebP de menos de 80 KB, mantener los créditos en la app y en `docs/CREDITOS_IMAGENES.md` y conservar la ilustración propia como respaldo.
 - La PWA conserva por cuenta y dispositivo el último estado recibido y la cola de caja en IndexedDB. Conservar el orden y las claves al reenviar. Comunicar rechazos al operador. Permitir propuestas locales offline y exigir conexión para guardar o aprobar. Ofrecer la actualización del service worker a petición del operador.
 
 ## Estructura y comprobaciones

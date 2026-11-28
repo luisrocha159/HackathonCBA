@@ -103,6 +103,8 @@ export default {
     "dishes": "Platos",
     "drinks": "Bebidas",
     "menu": "Carta",
+    "photoCredits": "Créditos de las fotos",
+    "photoEdits": "Fotos de Wikimedia Commons recortadas, redimensionadas y convertidas a WebP. Cada versión conserva la licencia indicada.",
     "search": "Buscar producto",
     "noResults": "Prueba otro nombre o cambia de categoría.",
     "table": "Mesa",

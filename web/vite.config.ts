@@ -60,7 +60,7 @@ export default defineConfig({
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         globPatterns: [
-          "**/*.{js,css,html,svg,woff,woff2,png,json,webmanifest}",
+          "**/*.{js,css,html,svg,woff,woff2,png,webp,json,webmanifest}",
         ],
         navigateFallback: "/index.html",
         // Las vistas de la app usan fragmentos. Solo su documento necesita el fallback.

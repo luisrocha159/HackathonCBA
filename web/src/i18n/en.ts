@@ -103,6 +103,8 @@ export default {
     "dishes": "Dishes",
     "drinks": "Drinks",
     "menu": "Menu",
+    "photoCredits": "Photo credits",
+    "photoEdits": "Photos from Wikimedia Commons, cropped, resized and converted to WebP. Each version retains the listed license.",
     "search": "Find a product",
     "noResults": "Try another name or choose a different category.",
     "table": "Table",

@@ -2,6 +2,8 @@
 
 [Abrir la aplicación](https://el-valle-cba.vercel.app) · [Código de la aplicación](web/)
 
+[Créditos de las fotos de la carta](docs/CREDITOS_IMAGENES.md)
+
 | Entregable | Ver en el dominio de la demo | Copia en el repositorio |
 | --- | --- | --- |
 | Presentación | [Abrir PDF](https://el-valle-cba.vercel.app/entregables/El-Valle-presentacion.pdf) | [PDF](output/pdf/El-Valle-presentacion.pdf) |
