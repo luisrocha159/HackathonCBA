@@ -15,8 +15,9 @@
 | 0:25–1:15 | Registrar desde Caja los tres pedidos de la tabla siguiente | Se ve la llegada de una comanda por área mientras el inventario baja según las recetas. En #102 salen ocho envases. |
 | 1:15–1:40 | En Cocina y Barra, comenzar una comanda y marcarla lista. Mostrar el estado en Caja | Ambos puestos trabajan sobre el mismo pedido. El contador parte de su llegada real. El descuento de ingredientes ya se confirmó con el pedido. |
 | 1:40–2:05 | Mostrar la lista de comprobación del centro y abrir **Costos y márgenes** | Ventas Bs 504,00. Quedan 440 g de carne, 500 g de naranja, 44 sodas y 92 envases. Carne y naranja están bajo el mínimo. |
-| 2:05–2:40 | En **Inteligencia**, generar una propuesta de una jornada | Para la carne, la regla al mínimo pide 1.060 g y el modelo sugiere 2.970 g. Mostrar el cálculo, la confianza baja y el motivo requerido al revisar. Una aprobación crea una compra pendiente. |
-| 2:40–3:00 | Mostrar la captura de la cola offline o demostrársela al jurado en preguntas | Durante un corte, caja conserva el pedido. Cuando vuelve la red, el mismo identificador protege la venta frente a reintentos. |
+| 2:05–2:25 | Abrir **Plan del día**. Desplegar Precios, comparar el clásico con el traslado del alza y aprobar con motivo | El precio cambia para los pedidos futuros. El pedido #101 conserva Bs 28,00 por clásico. |
+| 2:25–2:45 | Generar la propuesta de Compras y comparar la carne con la reposición al mínimo. Aprobar con un motivo | Se crea una compra pendiente. El stock cambia al recibirla. |
+| 2:45–3:00 | Registrar un conteo de carne de 300 g frente a 440 g teóricos. Abrir la anomalía y sus hipótesis | Faltan 140 g, el gramaje de un clásico, equivalentes a Bs 7,84 al costo vigente. El conteo queda documentado y el ajuste espera revisión humana. |
 
 | Pedido | Modalidad | Productos | Importe |
 | --- | --- | --- | ---: |
@@ -39,9 +40,17 @@ Los ensayos automatizados remotos restauran el escenario compartido. Para repeti
 
 ## Preguntas del jurado
 
-**¿Qué se calcula en el navegador?** El modelo Gamma-Poisson estima la demanda de la próxima jornada con las ventas anteriores y deriva una sugerencia de compra con las recetas. La regresión ridge corre allí mismo en un ensayo sintético. Postgres se encarga de los saldos, las ventas, los costos y las autorizaciones.
+**¿Qué aprende Demanda?** El dueño estima ventas por producto y expresa su confianza en jornadas equivalentes. Gamma–Poisson actualiza la estimación con cierres observados. El ritmo de hoy entra con la fracción del día transcurrida. A las 12:25, los diez clásicos vendidos cuentan como ventas de una jornada parcial. P10 y P90 delimitan un intervalo predictivo cuya cobertura se mide sobre casos posteriores.
 
-**¿Qué evidencia respalda la IA?** El paquete solo aporta una jornada anterior. La propuesta muestra su incertidumbre y requiere revisión humana. El laboratorio evalúa 140 predicciones sobre datos sintéticos mediante corte temporal. El error medio es de 1,33 unidades para ridge y 2,38 para el promedio móvil. Para medir un efecto comercial hacen falta jornadas reales adicionales.
+**¿Cómo decide Compras?** Convierte demanda incierta en consumo mediante recetas. El cuantil objetivo depende del margen que se pierde al quedarse corto y del costo esperado de caducidad. Vida útil, plazo, existencias y compras en camino limitan la cantidad. La pantalla muestra junto a cada insumo la reposición tradicional hasta su mínimo.
+
+**¿Por qué evaluar más de un precio?** El precio más alto también puede reducir las unidades vendidas. Cada escenario combina costo exacto de Postgres y elasticidad supuesta. El rango permite comprobar cuánto depende la ganancia de ese supuesto.
+
+**¿Un desvío prueba una causa?** Mediana y MAD ayudan a priorizar revisiones frente a una regla fija del 10 %. La balanza, la porción, la recepción o una merma pendiente son hipótesis. Hace falta contrastarlas con los movimientos antes de aprobar un ajuste.
+
+**¿Quién produce las cifras del copiloto?** Los módulos locales producen estimaciones. Postgres calcula los importes y saldos vigentes. La Edge Function vuelve a consultarlos con el JWT del admin. El modelo cita referencias y el navegador inserta los valores. El sello confirma la validación de referencias y cifras. El responsable evalúa si la explicación encaja con el caso.
+
+**¿Qué se puede defender ante el jurado?** En **IA vs tradicional**, ambos métodos se enfrentan a los mismos datos y cortes temporales. Leer las filas oficiales y sintéticas por separado. En **Supuestos**, variar un parámetro y revisar cómo cambia la propuesta antes de guardarlo. El registro de uso documenta el costo y la latencia del copiloto. [Evaluación local](evidence/evaluacion-ia.json) · [Comparación real de modelos](evidence/copiloto-modelos.json)
 
 **¿Qué pasa si llegan dos pedidos a la vez o se pierde la respuesta?** La transacción bloquea las filas de insumos en orden, comprueba disponibilidad y confirma la venta junto con el consumo. Una clave única identifica cada intento. Un reenvío idéntico obtiene el mismo pedido y el servidor rechaza reutilizar la clave con otros productos.
 

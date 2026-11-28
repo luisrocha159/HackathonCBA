@@ -705,3 +705,21 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 }
+@media screen and (min-width: 801px) and (max-height: 800px) {
+  #slide-4,
+  #slide-5 {
+    padding-top: 80px;
+    padding-bottom: 65px;
+  }
+  #slide-4 .subtitle,
+  #slide-5 .subtitle {
+    margin-bottom: 20px;
+  }
+  #slide-4 td,
+  #slide-5 td {
+    padding-block: 12px;
+  }
+}
+#slide-5 .closing {
+  margin-top: 16px;
+}

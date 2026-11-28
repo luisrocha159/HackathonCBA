@@ -8,7 +8,7 @@
 
 Se utilizó **OpenAI Codex** como asistente para leer y analizar el PDF, consultar fuentes oficiales enlazadas, proponer arquitectura, generar y revisar código, desarrollar pruebas, crear ilustraciones SVG mediante código, elaborar documentación y apoyar la preparación del pitch. Se utilizó una segunda instancia de revisión de código como parte del proceso de verificación. Las capturas proceden de la aplicación ejecutada en el navegador.
 
-El software incorpora dos modelos estadísticos locales: Gamma-Poisson para aprendizaje de demanda y propuestas de compras, y regresión ridge para un laboratorio de evaluación. No se utiliza una API de modelos generativos en el funcionamiento del restaurante. No hay prompts de generación en producción ni consumo de tokens.
+El Plan del día combina Gamma–Poisson, compras newsvendor, escenarios con elasticidad y un detector robusto de discrepancias. Los cuatro módulos se ejecutan en TypeScript en el dispositivo. El copiloto usa OpenRouter desde una Edge Function de Supabase y se limita a redactar recomendaciones con referencias verificadas. El prompt que utiliza, las pruebas de rechazo y el uso real del proveedor están versionados. [Prompt](../supabase/functions/copiloto/prompt.ts) · [Pruebas del validador](../tests/copiloto.test.ts) · [Costos observados](evidence/copiloto-modelos.json)
 
 ## Aportaciones del equipo
 
@@ -38,7 +38,7 @@ Registrar aquí, de forma veraz, nombres, pruebas realizadas personalmente, deci
 | Compras innecesarias o caducidad | Aprobación humana con motivo; reserva y plazos declarados como supuestos |
 | Propuesta antigua después de nuevos movimientos | Validación de stock, precio, compras pendientes y jornada antes de aprobar |
 | Doble descuento o cobro | Idempotencia, transacciones y validación de estados |
-| Uso indebido de perfiles | Permisos en servidor, sesión HttpOnly y PIN configurables |
+| Uso indebido de perfiles | Supabase Auth, rol de personal verificado en Postgres, RLS y PIN de demo |
 
 ## Supervisión humana y límites
 

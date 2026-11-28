@@ -2,16 +2,16 @@
 
 ## Recursos y costo
 
-La instancia se ejecuta en una computadora del restaurante con Node.js 24. El prototipo no tiene dependencias de ejecución adicionales ni consume APIs pagadas o tokens. SQLite guarda datos en disco. Esto evita un cargo externo por transacción o inferencia, pero no elimina el costo del equipo, electricidad, conexión local, respaldos y mantenimiento.
+La PWA ejecuta los cuatro modelos locales en el navegador. Postgres y Auth se ejecutan en Supabase. El copiloto consume tokens únicamente cuando el administrador hace una consulta remota. Cada registro conserva modelo, tokens, latencia, resultado del validador y costo declarado por OpenRouter en USD.
 
-Un equipo existente y la red local permiten el piloto sin contratar infraestructura en nube. No se asigna una cifra de hosting como si fuera una cotización. Si se publica, habrá que presupuestar servidor con disco persistente, dominio, HTTPS y respaldo según proveedor y carga real.
+Sobre tres preguntas iguales por modelo, Opus promedió USD 0,032047 por consulta, Sonnet USD 0,014983 y Flash USD 0,003419. Son observaciones de esta demo; el costo de otra jornada depende del proveedor, del contexto y de los reintentos. El modo local funciona con la última lectura guardada. [Mediciones por caso](evidence/copiloto-modelos.json)
 
 ## Modelo de adopción
 
 1. El administrador verifica recetas, proveedores, precios y existencias iniciales.
 2. Caja aprende a registrar, cobrar y entregar; cocina y barra avanzan sus comandas.
 3. Al finalizar el día, se revisan mermas, compras recibidas y pedidos cerrados. Se cierra la jornada para alimentar el historial.
-4. El administrador realiza un respaldo diario con el servidor detenido y prueba su recuperación semanal.
+4. El administrador prueba la exportación del estado y acuerda una política de copias y recuperación para la base en Supabase.
 5. Durante cuatro semanas se compara la propuesta de IA con la regla al mínimo sin automatizar compras.
 
 Responsable operativo: administrador del restaurante. Responsable técnico inicial: equipo participante, que debe comprender y poder mantener código y pruebas. La asignación de personas y compromisos posevento debe acordarse con ellas; esta propuesta no inventa disponibilidad de integrantes.
@@ -34,8 +34,8 @@ Para evaluar demanda se necesita un registro de días abiertos y cerrados, inclu
 
 ## Escalabilidad
 
-El servidor único y SQLite son adecuados para una demostración y un pequeño restaurante con pocos puestos en red local. Las escrituras son serializadas y transaccionales. Al crecer a varias sucursales o a alta concurrencia habría que migrar a un servidor de base de datos, autenticación individual y sincronización formal. El módulo de dominio está separado de las rutas y los modelos para facilitar esa evolución.
+La confirmación de ventas, ajustes y aprobaciones se serializa en Postgres. Antes de ampliar el piloto, medir tiempos de espera, concurrencia y crecimiento del registro de movimientos. Para varias sucursales hacen falta aislamiento por local y cuentas individuales.
 
 ## Privacidad y continuidad
 
-No se requieren nombres de clientes ni datos bancarios. La caja sólo registra método y monto cobrado. Los PIN del prototipo son de perfiles compartidos; la trazabilidad por persona requiere cuentas individuales. Los archivos de datos no se suben a Git. Una copia íntegra de SQLite y un ensayo de recuperación son parte del mantenimiento. El anfitrión encendido es un requisito de disponibilidad; no hay cola de pedidos que pueda prometer stock mientras el servidor está caído.
+La consulta al proveedor contiene la pregunta del administrador y un conjunto acotado de hechos operativos. Mantener libres de datos personales las preguntas. El puesto conserva localmente la última vista autorizada y la cola de caja. Solo Postgres puede confirmar disponibilidad cuando vuelve la conexión. Para el piloto, sustituir los PIN compartidos por cuentas individuales y restringir el acceso físico a los dispositivos.

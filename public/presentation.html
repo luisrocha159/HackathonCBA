@@ -20,8 +20,7 @@
           <p class="event">Hackathon Cochabamba 2026</p>
           <h1>Gestión inteligente<br />para El Valle</h1>
           <p class="lead">
-            Pedidos conectados.<br />Costos visibles.<br />Compras con
-            evidencia.
+            Diez clásicos vendidos a las 12:25.<br />¿Cuánta carne hará falta para el resto del día?
           </p>
           <p class="cover-context">
             Una silpanchería necesita saber qué preparar, cuánto queda y cómo
@@ -36,7 +35,7 @@
         <footer>El Valle · Prototipo funcional <span>1 / 5</span></footer>
       </section>
       <section class="slide" id="slide-2" aria-label="Diapositiva 2 de 5">
-        <h2>Un flujo completo para tres perfiles</h2>
+        <h2>Un pedido conecta cuatro puestos</h2>
         <p class="subtitle">
           La misma operación conecta al salón, las áreas de preparación y la
           administración.
@@ -62,8 +61,7 @@
             <span>Administrador</span>
             <h3>Decidir</h3>
             <p>
-              Stock, mermas y costos.<br />Alertas y márgenes.<br />Compras
-              revisables.
+              Ve costos y márgenes.<br />Revisa el Plan del día.<br />Aprueba compras, precios y ajustes.
             </p>
           </article>
         </div>
@@ -71,7 +69,7 @@
           <strong>Puestos → Supabase → PostgreSQL</strong>
           <p>
             Transacciones e idempotencia evitan descuentos dobles y stock
-            negativo.<br />Realtime actualiza los puestos. La IA se ejecuta en cada navegador.
+            negativo.<br />Realtime actualiza los puestos. Cuatro modelos trabajan en el navegador y el copiloto explica sus resultados.
           </p>
         </div>
         <footer>
@@ -82,7 +80,7 @@
       <section class="slide" id="slide-3" aria-label="Diapositiva 3 de 5">
         <h2>El escenario del jurado, comprobable</h2>
         <p class="subtitle">
-          Carne de 48 a 56 Bs/kg; tres pedidos y 26 productos vendidos.
+          La carne subió de 48 a 56 Bs/kg. Los pedidos 101 a 103 sumaron 26 unidades.
         </p>
         <div class="demo-values">
           <div>
@@ -130,99 +128,56 @@
           exactos. Envases únicamente por platos para llevar.
         </p>
         <footer>
-          Fuente: paquete de datos oficial de Silpanchería El Valle
+          Paquete de datos oficial de Silpanchería El Valle
           <span>3 / 5</span>
         </footer>
       </section>
       <section class="slide" id="slide-4" aria-label="Diapositiva 4 de 5">
-        <h2>IA con comparación y supervisión</h2>
-        <div class="ai-comparison">
-          <article>
-            <h3>Dentro de la operación</h3>
-            <p>
-              <strong>Modelo Gamma-Poisson</strong><br />Aprende demanda de
-              jornadas anteriores y propone compras usando recetas y
-              existencias.
-            </p>
-            <p>
-              <strong>Comparación tradicional</strong><br />Reponer únicamente
-              hasta stock mínimo.
-            </p>
-            <p class="caution">
-              El historial oficial contiene una jornada: confianza baja y sin
-              mejora real validada.
-            </p>
-          </article>
-          <article>
-            <h3>Laboratorio reproducible</h3>
-            <p>
-              Regresión ridge local frente a promedio móvil de 7 días. Datos
-              sintéticos, con 56 días iniciales y 28 días de prueba por
-              producto.
-            </p>
-            <div class="evaluation">
-              <div><strong>1,33</strong><span>MAE del modelo</span></div>
-              <div><strong>2,38</strong><span>MAE de referencia</span></div>
-            </div>
-            <p class="small-note">
-              140 casos, origen móvil y semilla 20261128. El resultado sintético
-              no demuestra impacto en ventas reales.
-            </p>
-          </article>
-        </div>
-        <div class="human-loop">
-          Propuesta → Revisión humana → Orden pendiente → Recepción → Stock
-          actualizado
-        </div>
-        <footer>
-          Recetas, descuento de stock y costos son reglas deterministas; no se
-          presentan como IA <span>4 / 5</span>
-        </footer>
+        <h2>¿Qué cambia frente a la regla habitual?</h2>
+        <p class="subtitle">Comparamos cada modelo y su regla con los mismos casos. El administrador revisa cada propuesta.</p>
+        <table aria-label="Evaluación del Plan del día">
+          <thead><tr><th>Módulo y medida</th><th>Modelo local</th><th>Regla tradicional</th></tr></thead>
+          <tbody>
+            <tr><td>Demanda · error medio absoluto<br /><small>280 pronósticos sintéticos</small></td>
+              <td>3,03 unidades<br /><small>Gamma-Poisson</small></td>
+              <td>4,94 unidades<br /><small>Repetir el día anterior</small></td></tr>
+            <tr><td>Compras · platos perdidos por faltantes<br /><small>28 jornadas sintéticas</small></td>
+              <td>219 platos<br /><small>Balance entre faltante y caducidad</small></td>
+              <td>638 platos<br /><small>Reponer hasta el mínimo</small></td></tr>
+            <tr><td>Precios · ganancia bruta esperada<br /><small>3 platos oficiales, elasticidad central supuesta</small></td>
+              <td>450,48 Bs<br /><small>Comparar escenarios</small></td>
+              <td>446,45 Bs<br /><small>Conservar el margen base</small></td></tr>
+            <tr><td>Anomalías · detecciones correctas<br /><small>20 casos sintéticos, 9 anomalías</small></td>
+              <td>6 de 9<br /><small>Tolerancia, mediana y MAD</small></td>
+              <td>4 de 9<br /><small>Umbral del 10 %</small></td></tr>
+          </tbody>
+        </table>
+        <p class="small-note">Ambos detectores dieron dos falsas alarmas. En el extremo de mayor sensibilidad al precio,
+          la regla tradicional rindió 7,93 Bs más por jornada en la simulación.</p>
+        <footer>Evaluación reproducible · Semilla 20261128 <span>4 / 5</span></footer>
       </section>
       <section
         class="slide final-slide"
         id="slide-5"
         aria-label="Diapositiva 5 de 5"
       >
-        <h2>Viable para una cocina local</h2>
-        <div class="viability">
-          <article>
-            <h3>Operación sin internet</h3>
-            <p>
-              La PWA conserva la última lectura. Caja guarda pedidos sin red
-              y los sincroniza al reconectar. Compras puede preparar una
-              propuesta con los datos guardados.
-            </p>
-          </article>
-          <article>
-            <h3>Control y trazabilidad</h3>
-            <p>
-              Perfiles con permisos, bitácora, costos históricos y trazabilidad. Las
-              compras siempre requieren decisión del administrador.
-            </p>
-          </article>
-          <article>
-            <h3>Un piloto medible</h3>
-            <p>
-              Medir tiempo de toma de pedido, quiebres de stock, merma y error
-              del pronóstico durante cuatro semanas antes de afirmar ahorros.
-            </p>
-          </article>
-        </div>
-        <p class="assumption">
-          <strong>Hipótesis de impacto:</strong> ahorrar 30 segundos en 30
-          pedidos equivale a 15 minutos por jornada. Es una estimación para
-          validar, no un resultado observado.
-        </p>
+        <h2>¿Cuánto cuesta consultar al copiloto?</h2>
+        <p class="subtitle">Tres preguntas idénticas por modelo. Las nueve respuestas pasaron el validador de cifras.</p>
+        <table aria-label="Consultas reales a OpenRouter">
+          <thead><tr><th>Modelo</th><th>Latencia mediana</th><th>Costo medio por consulta</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Opus 5.5</td><td>10,40 s</td><td>0,03205 USD</td></tr>
+            <tr><td>Claude Sonnet 5.5</td><td>7,58 s</td><td>0,01498 USD</td></tr>
+            <tr><td>Gemini 3.8 Flash</td><td>4,82 s</td><td>0,00342 USD</td></tr>
+          </tbody>
+        </table>
+        <p class="small-note">Cada cifra del resumen remite a un hecho del plan. Si falla la verificación tras el reintento
+          o se pierde la conexión, la aplicación explica los mismos hechos en modo local.</p>
         <div class="closing">
-          <span
-            >La tradición se mantiene.<br />La operación se puede medir.</span
-          ><a href="/#demo">Abrir demostración →</a>
+          <span>El administrador decide qué comprar,<br />qué precio cambiar y qué conteo ajustar.</span>
+          <a href="/#demo">Abrir demostración →</a>
         </div>
-        <footer>
-          Uso de Codex declarado · Datos oficiales identificados · Mantenimiento
-          a cargo del administrador <span>5 / 5</span>
-        </footer>
+        <footer>Consultas reales al escenario inicial · Costos reportados por OpenRouter <span>5 / 5</span></footer>
       </section>
     </main>
     <nav class="deck-controls" aria-label="Diapositivas">
