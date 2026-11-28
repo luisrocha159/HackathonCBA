@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { MessageSquareText } from "lucide-react";
 import type { Lang, State } from "../types";
 import { consultCopilot, type CopilotReply } from "../data/copilot";
@@ -34,7 +34,10 @@ export function Copilot({
   const t = copy[lang];
   const [turn, setTurn] = useState<Turn | null>(null);
   const [question, setQuestion] = useState("");
-  const facts = factsFor(state, headlines, lang);
+  const facts = useMemo(
+    () => factsFor(state, headlines, lang),
+    [state, headlines, lang],
+  );
   function localTurn(submitted: string, reason: string, pending = false): Turn {
     return {
       version: state.version,

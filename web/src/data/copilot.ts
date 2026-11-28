@@ -1,4 +1,5 @@
 import { supabase } from "./client";
+import { allowedModel } from "../../../supabase/functions/copiloto/provider";
 import {
   planFailure,
   type Fact,
@@ -55,8 +56,7 @@ export async function consultCopilot(
   if (
     data?.mode !== "llm" ||
     data.reason !== "verified" ||
-    !data.model ||
-    typeof data.model !== "string"
+    !allowedModel(data.model)
   )
     throw Error("invalid_output");
   const failure = planFailure(data.plan, facts, question);
