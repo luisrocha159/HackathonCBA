@@ -1,0 +1,55 @@
+{
+  "metodo": "Diferencia exacta RGBA por píxel, sin máscaras ni tolerancia por canal. Chrome local, reloj de la vista y escenario oficial fijos.",
+  "umbralPorcentaje": 0.5,
+  "resultados": [
+    {
+      "vista": "barra",
+      "ancho": 1024,
+      "alto": 768,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "caja",
+      "ancho": 390,
+      "alto": 844,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "cocina",
+      "ancho": 1024,
+      "alto": 768,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "inteligencia",
+      "ancho": 1440,
+      "alto": 900,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "inventario",
+      "ancho": 1440,
+      "alto": 900,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "mando",
+      "ancho": 1440,
+      "alto": 900,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    },
+    {
+      "vista": "panel",
+      "ancho": 1440,
+      "alto": 900,
+      "pixelesDistintos": 0,
+      "porcentaje": 0
+    }
+  ]
+}
