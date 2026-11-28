@@ -34,7 +34,7 @@ export async function flushQueue(
         break;
       }
       await removeQueued(row.sequence!);
-      receipts.set(row.key, { kind: "confirmed", id: result.id });
+      receipts.set(row.key, { kind: "confirmed", id: result.id, shiftNumber: result.shiftNumber });
     }
     return receipts;
   }

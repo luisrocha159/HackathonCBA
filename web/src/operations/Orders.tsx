@@ -8,6 +8,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  boliviaDate,
   boliviaTime,
   copy,
   destination,
@@ -66,7 +67,7 @@ function OrderDialog({
       >
         <div className="ops-dialog-head">
           <h2 id={heading}>
-            {pay ? t.pay : t.cancel} #{action.order.id}
+            {pay ? t.pay : t.cancel} #{action.order.shiftNumber ?? action.order.id}
           </h2>
           <button
             type="button"
@@ -145,6 +146,7 @@ export function Orders({
   notify: (msg: Notice) => void;
 }) {
   const t = copy[lang];
+  const canCancel = state.role === "admin";
   const [filter, setFilter] = useState<"active" | "unpaid" | "closed">(
     "active",
   );
@@ -166,7 +168,7 @@ export function Orders({
     kind: "pay" | "deliver" | "cancel",
     body: { method?: string; reason?: string } = {},
   ) {
-    if (lock.current) return;
+    if (lock.current || (kind === "cancel" && !canCancel)) return;
     lock.current = true;
     setSending(order.id);
     setDialogError("");
@@ -185,7 +187,7 @@ export function Orders({
             : kind === "pay"
               ? "paymentSaved"
               : "cancelled",
-        id: order.id,
+        id: order.shiftNumber ?? order.id,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : t.loadingError;
@@ -218,9 +220,12 @@ export function Orders({
       {groups[filter].map((o) => (
         <article key={o.id} className="ops-order-row">
           <header>
-            <h3>#{o.id}</h3>
+            <h3>#{o.shiftNumber ?? o.id}</h3>
             <strong>{destination(t, o)}</strong>
-            <time dateTime={o.createdAt}>{boliviaTime(o.createdAt, lang)}</time>
+            <time dateTime={o.createdAt}>
+              {o.businessDay !== state.businessDay && boliviaDate(o.businessDay, lang) + " · "}
+              {boliviaTime(o.createdAt, lang)}
+            </time>
             {o.historical && <small>{t.historical}</small>}
           </header>
           <div className="ops-order-info">
@@ -286,7 +291,7 @@ export function Orders({
                   {t.deliver}
                 </button>
               )}
-              {o.status === "Pendiente" && !o.paid && (
+              {canCancel && o.status === "Pendiente" && !o.paid && (
                 <button
                   className="ui-button ui-danger"
                   disabled={busy || offline}

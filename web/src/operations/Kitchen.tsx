@@ -53,7 +53,7 @@ function announceTicket(
       `${productName(t, item)}, ${quantity} ${quantity === 1 ? words.unit : words.units}`,
     );
     const utterance = new SpeechSynthesisUtterance(
-      [`${words.order} ${ticket.orderId}`, station, destination(t, ticket), ...items].join(". ") + ".",
+      [`${words.order} ${ticket.shiftNumber ?? ticket.orderId}`, station, destination(t, ticket), ...items].join(". ") + ".",
     );
     utterance.voice = voice;
     utterance.lang = voice.lang;
@@ -247,7 +247,7 @@ function KitchenTicket({
     >
       <div className="ops-k-meta">
         <span>
-          {t.order} <b>#{ticket.orderId}</b>
+          {t.order} <b>#{ticket.shiftNumber ?? ticket.orderId}</b>
         </span>
         <TimerBadge ticket={ticket} now={now} label={t.elapsed} />
       </div>
@@ -350,7 +350,7 @@ export function Kitchen({
         id: ticket.id,
         status: ticket.status === "Pendiente" ? "En preparación" : "Listo",
       });
-      if (result) setMessage(t.readyAlert + " #" + ticket.orderId);
+      if (result) setMessage(t.readyAlert + " #" + (ticket.shiftNumber ?? ticket.orderId));
     } catch (error) {
       setMessage(error instanceof Error ? error.message : t.loadingError);
     } finally {

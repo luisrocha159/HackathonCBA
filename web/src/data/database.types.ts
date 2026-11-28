@@ -483,6 +483,7 @@ export type Database = {
           metodo: string | null
           modalidad: string
           motivo_cancelacion: string | null
+          numero_jornada: number
           total: number
         }
         Insert: {
@@ -500,6 +501,7 @@ export type Database = {
           metodo?: string | null
           modalidad: string
           motivo_cancelacion?: string | null
+          numero_jornada?: number
           total: number
         }
         Update: {
@@ -517,6 +519,7 @@ export type Database = {
           metodo?: string | null
           modalidad?: string
           motivo_cancelacion?: string | null
+          numero_jornada?: number
           total?: number
         }
         Relationships: []

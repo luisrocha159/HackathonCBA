@@ -52,6 +52,7 @@ export interface Item {
 }
 export interface Order {
   id: number;
+  shiftNumber?: number;
   mode: "mesa" | "llevar";
   table: number | null;
   status: string;
@@ -69,6 +70,7 @@ export interface Order {
 export interface Ticket {
   id: number;
   orderId: number;
+  shiftNumber?: number;
   area: Area;
   status: string;
   updatedAt: string;

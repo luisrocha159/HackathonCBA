@@ -253,6 +253,8 @@ async function retryAndCancel() {
     rpc(cash, "crear_pedido", payload),
   ]);
   assert.equal(a.id, b.id);
+  assert.equal(a.shiftNumber, 1);
+  assert.equal(a.shiftNumber, b.shiftNumber);
   assert.equal(stock(await state(admin)), 2360);
   await assert.rejects(rpc(cash, "crear_pedido", classic(payload.key, 2)));
   await rpc(admin, "aplicar_alza_demo", {});
@@ -260,9 +262,14 @@ async function retryAndCancel() {
     (await state(admin)).orders.find((o) => o.id === a.id).cost,
     11.4,
   );
-  await rpc(cash, "cancelar", { id: a.id, reason: "Cambio de mesa" });
   await assert.rejects(
-    rpc(cash, "cancelar", { id: a.id, reason: "Segundo intento" }),
+    rpc(cash, "cancelar", { id: a.id, reason: "Cambio de mesa" }),
+    /Tu perfil no tiene permiso/,
+  );
+  assert.equal(stock(await state(admin)), 2360);
+  await rpc(admin, "cancelar", { id: a.id, reason: "Cambio de mesa" });
+  await assert.rejects(
+    rpc(admin, "cancelar", { id: a.id, reason: "Segundo intento" }),
   );
   assert.equal(stock(await state(admin)), 2500);
 }

@@ -1,9 +1,9 @@
 import type { State } from "../types";
 import type { Language } from "./copy";
 
-import type { RestaurantActions } from "../data/api";
+import type { RestaurantActions, StationState } from "../data/api";
 export interface OperationProps {
-  state: State;
+  state: StationState;
   lang: Language;
   compact?: boolean;
   actions: RestaurantActions;

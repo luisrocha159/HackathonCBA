@@ -125,7 +125,7 @@ export function Cash({
       setDraft(next);
       notify(
         result.kind === "confirmed"
-          ? { key: "confirmed", id: result.id }
+          ? { key: "confirmed", id: result.shiftNumber ?? result.id }
           : { key: result.kind === "rejected" ? "queueRejected" : "queued" },
       );
     } catch (err) {
