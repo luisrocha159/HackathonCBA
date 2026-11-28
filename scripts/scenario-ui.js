@@ -6,7 +6,7 @@ import { preview } from "vite";
 import { station as apiStation, reset, state } from "./test-client.mjs";
 
 import { verifyPlan } from "./scenario-plan.js";
-const evidence = new URL("../docs/evidence/fase4/", import.meta.url);
+const evidence = new URL("../docs/evidence/fase4b/", import.meta.url);
 const api = await apiStation("admin");
 const app = await preview({
   configFile: "web/vite.config.ts",
@@ -227,6 +227,14 @@ async function online() {
   }
   await admin.goto(origin + "/#intelligence");
   await admin.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await expect
+    .poll(
+      async () =>
+        (await state(api)).orders.filter(
+          (o) => [101, 102, 103].includes(o.id) && o.status === "Entregado",
+        ).length,
+    )
+    .toBe(3);
   const snapshotVersion = (await state(api)).version;
   // El corte representa un puesto al día. La última entrega de caja puede seguir en tránsito.
   await admin.waitForFunction(
@@ -270,6 +278,26 @@ async function online() {
     assert.equal((await state(api)).recommendations.length, 0);
   } finally {
     await admin.context().setOffline(false);
+  }
+  await expect(admin.getByTestId("offline-notice")).toHaveCount(0, {
+    timeout: 35000,
+  });
+  const draftVersion = await admin.evaluate(
+    () => JSON.parse(sessionStorage.getItem("valle-purchase-preview")).version,
+  );
+  const connectedVersion = (await state(api)).version;
+  if (draftVersion !== connectedVersion) {
+    // Si el estado avanzó durante el corte, la aplicación exige recalcular el borrador.
+    await expect(admin.getByTestId("ai-save-purchases")).toBeDisabled();
+    await expect(
+      admin
+        .getByRole("status")
+        .filter({
+          hasText:
+            /regenera|genera de nuevo|vuelve a generar|desactualiz|cambi/i,
+        }),
+    ).toBeVisible();
+    await admin.getByTestId("ai-generate-purchases").click();
   }
   await admin.getByRole("button", { name: "Guardar propuesta" }).click();
   disconnected = null;

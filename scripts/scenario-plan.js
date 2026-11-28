@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { expect } from "playwright/test";
+import { verifyCopilotPreview } from "./test-copilot-preview.mjs";
 export async function verifyPlan({ admin, cash, readState, capture }) {
   const heading = admin.getByTestId("plan-day");
   await expect(heading).toBeVisible();
@@ -17,15 +18,29 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
     .getByRole("region", { name: "IA vs tradicional", exact: true })
     .getByRole("table");
   await expect(report.locator("tbody tr")).toHaveCount(evidence.rows.length);
-  const numbers = new Intl.NumberFormat("es-BO", { maximumFractionDigits: 15 });
+  const displayed = (value, unit) => {
+    if (value === null) return "—";
+    const decimal = new Intl.NumberFormat("es-BO", {
+      useGrouping: true,
+      minimumFractionDigits: unit === "Bs" ? 2 : 0,
+      maximumFractionDigits: unit === "Bs" ? 2 : 1,
+    }).format(value);
+    if (unit === "Bs") return "Bs " + decimal;
+    const suffix = { unid: "unidades", count: "" }[unit] ?? unit;
+    return suffix ? decimal + " " + suffix : decimal;
+  };
   for (const [i, row] of evidence.rows.entries()) {
     const entries = report.locator("tbody tr").nth(i).locator("td");
-    await expect(entries.nth(2)).toContainText(numbers.format(row.cases));
-    await expect(entries.nth(3)).toContainText(numbers.format(row.model));
-    if (row.traditional !== null)
-      await expect(entries.nth(4)).toContainText(
-        numbers.format(row.traditional),
-      );
+    await expect(entries.nth(2)).toHaveText(displayed(row.cases, "count"));
+    await expect(entries.nth(3)).toHaveText(displayed(row.model, row.unit));
+    await expect(entries.nth(4)).toHaveText(
+      row.traditional === null
+        ? "Sin intervalo"
+        : displayed(row.traditional, row.unit),
+    );
+    await expect(entries.nth(5)).toHaveText(
+      displayed(row.difference, row.unit === "%" ? "pp" : row.unit),
+    );
   }
   await admin.getByTestId("ai-tab-assumptions").click();
   await admin.getByTestId("ai-assumption-base.PROD-01").click();
@@ -34,6 +49,7 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(simulation.getByRole("table")).toBeVisible();
   await admin.keyboard.press("Escape");
   await admin.getByTestId("ai-tab-plan").click();
+  const preview = await verifyCopilotPreview(admin);
   const before = await readState();
   assert.equal(before.summary.sales, 504);
   const priceText = await admin.getByTestId("ai-headline-prices").innerText();
@@ -41,17 +57,33 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   assert.equal(newPrice, 30);
   const cap = admin.getByTestId("ai-price-cap");
   await expect(cap).toContainText("Bs 48,00");
-  await capture(admin, "precios", admin.getByTestId("ai-card-prices"));
   await admin.getByTestId("ai-tab-impact").click();
   await expect(admin.getByTestId("ai-impact-total")).toBeVisible();
   await expect(admin.getByTestId("ai-impact-inventory")).toContainText("7,84");
   await expect(admin.getByTestId("ai-impact-pilot")).toBeVisible();
-  await capture(admin, "impacto");
+  const sensitivity = admin.getByRole("region", {
+    name: "Sensibilidad del total",
+    exact: true,
+  });
+  const capTrial = sensitivity.getByRole("row", {
+    name: /Alza máxima por decisión/,
+  });
+  await expect(capTrial.locator("small")).toHaveText([
+    "Valor · Bs 1,50",
+    "Valor · Bs 2,50",
+  ]);
+  const elasticity = sensitivity.getByRole("row", {
+    name: /Elasticidad central/,
+  });
+  await expect(elasticity.locator("small")).toHaveText([
+    "Valor · -1,01 elasticidad",
+    "Valor · -1,69 elasticidad",
+  ]);
+  await capture(admin, "sensibilidad", sensitivity.locator(".."));
   await admin.getByTestId("ai-tab-usage").click();
   const cost = admin.getByTestId("operating-cost");
   await expect(cost.getByRole("table").locator("tbody tr")).toHaveCount(2);
   await cost.locator("summary").click();
-  await capture(admin, "costo-de-operar", cost.locator(".."));
   await admin.getByTestId("ai-tab-plan").click();
   await admin.getByTestId("ai-approve-prices").click();
   async function confirm(reason) {
@@ -96,20 +128,6 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
   await expect(admin.getByTestId("copilot-summary")).toContainText(
     "La jornada",
   );
-  if (process.env.TEST_COPILOT_LIVE === "1") {
-    await admin
-      .getByTestId("copilot-question")
-      .fill(
-        "¿Cuánto suman las ventas de la jornada y cuánta carne de res queda?",
-      );
-    await admin.getByTestId("copilot-ask").click();
-    await expect(admin.getByTestId("copilot-mode")).toContainText(
-      "Cifras verificadas",
-      { timeout: 45000 },
-    );
-    await expect(admin.getByTestId("copilot-summary")).toContainText("504");
-    await capture(admin, "plan-del-dia");
-  }
   await cash.getByTestId("cash-new").click();
   await cash.getByTestId("add-PROD-01").click();
   await expect(cash.getByTestId("cart-total")).toContainText(
@@ -128,6 +146,7 @@ export async function verifyPlan({ admin, cash, readState, capture }) {
     28,
   );
   return {
+    vista_previa_copiloto: preview,
     precio_aprobado: newPrice,
     precio_historico: 28,
     conteo_fisico: 300,
