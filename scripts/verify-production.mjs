@@ -2,7 +2,7 @@
 // node scripts/verify-production.mjs https://el-valle-cba.vercel.app
 // El pedido corto queda registrado. Al terminar, ejecutar npm run restaurar.
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium, expect as playwrightExpect } from "playwright/test";
 import sharp from "sharp";
@@ -23,7 +23,15 @@ assert.equal(
 );
 assert.equal(process.argv.length, 3, "La verificación admite únicamente el origen.");
 const project = "https://mwubilvziwyuvlnpvred.supabase.co";
-const evidence = new URL("../tmp/verificacion-integracion-produccion/", import.meta.url);
+const evidence = new URL("../tmp/verificacion-cierre-produccion/", import.meta.url);
+const photoDirectory = new URL("../web/src/operations/photos/", import.meta.url);
+const catalogPhotos = {
+  "PROD-01": "silpancho-clasico",
+  "PROD-02": "silpancho-especial",
+  "PROD-03": "trancapecho",
+  "PROD-04": "jugo-naranja",
+  "PROD-05": "soda-personal",
+};
 const expect = playwrightExpect.configure({ timeout: 14_000 });
 const pins = { admin: "1234", caja: "1111", cocina: "2222", barra: "3333" };
 const roles = Object.keys(pins);
@@ -138,15 +146,49 @@ async function openRole(role) {
   return page;
 }
 
-async function verifyCashArt(page, viewport, name) {
+async function verifyCashMedia(page, viewport, name) {
   await page.setViewportSize(viewport);
   await page.mouse.move(0, 0);
   await page.evaluate(() => window.scrollTo(0, 0));
   const menu = page.getByRole("region", { name: "Carta", exact: true });
   const cards = menu.locator(".ops-product-image");
-  await expect(cards).toHaveCount(5);
-  await expect(cards.locator(".ops-food-art")).toHaveCount(5);
-  await expect(menu.locator("img, picture, video, canvas, svg image")).toHaveCount(0);
+  const files = (await readdir(photoDirectory)).filter((file) => file.endsWith(".webp"));
+  const expectedPhotos = Object.entries(catalogPhotos)
+    .filter(([, file]) => files.includes(`${file}.webp`));
+  assert.equal(files.length, expectedPhotos.length, "Hay archivos WebP sin producto en la prueba.");
+  await expect(cards).toHaveCount(Object.keys(catalogPhotos).length);
+  await expect(cards.locator("img.ops-product-photo")).toHaveCount(expectedPhotos.length);
+  await expect(cards.locator(".ops-food-art")).toHaveCount(Object.keys(catalogPhotos).length - expectedPhotos.length);
+  await expect(menu.locator("img:not(.ops-product-photo), picture, video, canvas, svg image")).toHaveCount(0);
+  const photos = [];
+  for (const [producto, basename] of expectedPhotos) {
+    const button = menu.getByTestId(`add-${producto}`);
+    const img = button.locator("img.ops-product-photo");
+    await expect(img).toBeVisible();
+    const dimensions = await img.evaluate(async (image) => {
+      await image.decode();
+      const media = image.getBoundingClientRect();
+      const button = image.closest("button").getBoundingClientRect();
+      return {
+        archivo: new URL(image.currentSrc).pathname,
+        anchoNatural: image.naturalWidth,
+        altoNatural: image.naturalHeight,
+        anchoPx: media.width,
+        altoPx: media.height,
+        anchoMarcoPx: button.width,
+        altoMarcoPx: button.height,
+        ajuste: getComputedStyle(image).objectFit,
+      };
+    });
+    assert.ok(dimensions.archivo.split("/").at(-1).startsWith(basename), producto);
+    assert.ok(dimensions.anchoNatural && dimensions.altoNatural, producto);
+    assert.ok(Math.abs(dimensions.anchoMarcoPx - dimensions.anchoPx) <= 2, producto);
+    assert.ok(Math.abs(dimensions.altoMarcoPx - dimensions.altoPx) <= 2, producto);
+    assert.equal(dimensions.ajuste, "cover");
+    const { size: bytes } = await stat(new URL(`${basename}.webp`, photoDirectory));
+    assert.ok(bytes < 80_000, `${producto} pesa ${bytes} bytes.`);
+    photos.push({ producto, bytes, ...dimensions });
+  }
   const artwork = await cards.evaluateAll((media) => media.map((card) => ({
     producto: card.querySelector("[data-testid]").getAttribute("data-testid").replace("add-", ""),
     imagenDeFondo: [card, ...card.querySelectorAll("*")].some((element) =>
@@ -160,6 +202,8 @@ async function verifyCashArt(page, viewport, name) {
 
   const measurements = [];
   for (const [index, item] of artwork.entries()) {
+    assert.equal(item.imagenDeFondo, false, `${item.producto} tiene una imagen de fondo en ${name}`);
+    if (photos.some(({ producto }) => producto === item.producto)) continue;
     const frame = await cards.nth(index).screenshot({ animations: "disabled", scale: "css", timeout: 12_000 });
     const { data, info: { width, height, channels } } = await sharp(frame)
       .removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -193,17 +237,35 @@ async function verifyCashArt(page, viewport, name) {
       tocaElBorde: rows[0] === 3 || bottom === height - 4,
     });
   }
-  report.ilustracionesCaja ??= {};
-  report.ilustracionesCaja[`${viewport.width}x${viewport.height}`] = measurements;
-  assert.deepEqual(measurements.map(({ producto }) => producto), [
-    "PROD-01", "PROD-02", "PROD-03", "PROD-04", "PROD-05",
-  ]);
-  for (const { producto, alturaOcupadaPct, tocaElBorde, imagenDeFondo } of measurements) {
-    assert.equal(imagenDeFondo, false, `${producto} tiene una imagen de fondo en ${name}`);
+  assert.deepEqual(artwork.map(({ producto }) => producto), Object.keys(catalogPhotos));
+  for (const { producto, alturaOcupadaPct, tocaElBorde } of measurements) {
+    await expect(menu.getByTestId(`add-${producto}`).locator("svg.ops-food-art")).toBeVisible();
     assert.equal(tocaElBorde, false, `${producto} toca el borde del marco en ${name}`);
     assert.ok(alturaOcupadaPct >= 70 && alturaOcupadaPct <= 80,
       `${producto} ocupa ${alturaOcupadaPct}% de la altura del marco en ${name}.`);
   }
+  const credits = menu.locator("details.ops-photo-credits");
+  const summary = credits.locator("summary");
+  await summary.focus();
+  await summary.press("Enter");
+  await expect(credits.locator("[data-photo-credit]")).toHaveCount(photos.length);
+  for (const photo of photos) {
+    const row = credits.locator(`[data-photo-credit="${photo.producto}"]`);
+    await expect(row).toBeVisible();
+    await expect(row.getByRole("link")).toHaveCount(2);
+    photo.creditos = await row.getByRole("link").evaluateAll((links) => links.map((link) => ({
+      texto: link.textContent.trim(),
+      url: link.href,
+    })));
+    const [original, license] = photo.creditos;
+    assert.match(original.url, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(license.url, /^https:\/\/creativecommons\.org\/licenses\/by-sa\/(?:3\.0|4\.0)\/$/);
+    assert.match(license.texto, /^CC BY-SA /);
+  }
+  await capture(page, `${name}-creditos`, true);
+  await summary.press("Enter");
+  report.catalogoCaja ??= {};
+  report.catalogoCaja[`${viewport.width}x${viewport.height}`] = { fotos: photos, ilustraciones: measurements };
 }
 
 async function verifyPwa() {
@@ -473,7 +535,13 @@ async function verifyOffline(cash) {
     await expect(cash.getByTestId("offline-notice")).toContainText(/\d{2}:\d{2}/);
     await expect(cash.getByTestId("add-PROD-01")).toBeVisible();
     await expect(cash.locator(".user-badge")).toHaveText("CA");
-    report.recargaSinConexion = { cacheServiceWorker: true, http: response.status(), puesto: "caja" };
+    const expectedPhotos = report.catalogoCaja["1440x900"].fotos.length;
+    const photos = cash.locator("img.ops-product-photo");
+    await expect(photos).toHaveCount(expectedPhotos);
+    await photos.evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
+    report.recargaSinConexion = {
+      cacheServiceWorker: true, http: response.status(), puesto: "caja", fotosDecodificadas: expectedPhotos,
+    };
     await capture(cash, "07-recarga-sin-conexion");
   } finally {
     await cash.context().setOffline(false);
@@ -488,8 +556,8 @@ try {
   progress("acceso, permisos e idiomas de los cuatro puestos");
   const [admin, cash, cook, bar] = await Promise.all(roles.map(openRole));
   progress("Carta privada de Caja a 1440×900 y 390×844");
-  await verifyCashArt(cash, desktop, "10-caja-escritorio");
-  await verifyCashArt(cash, mobile, "11-caja-movil");
+  await verifyCashMedia(cash, desktop, "10-caja-escritorio");
+  await verifyCashMedia(cash, mobile, "11-caja-movil");
   await cash.setViewportSize(desktop);
   await cash.evaluate(() => window.scrollTo(0, 0));
   progress("instalabilidad y entregables con service worker activo");
