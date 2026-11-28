@@ -1,0 +1,46 @@
+{
+  "plan": {
+    "precio_aprobado": 30,
+    "precio_historico": 28,
+    "conteo_fisico": 300,
+    "ajuste_aprobado": -140,
+    "filas_evaluacion": 14,
+    "idiomas": [
+      "es",
+      "en"
+    ]
+  },
+  "latencies": [
+    {
+      "pedido": 101,
+      "entrada_ms": 1650
+    },
+    {
+      "pedido": 102,
+      "entrada_ms": 1582
+    },
+    {
+      "pedido": 103,
+      "entrada_ms": 1473
+    }
+  ],
+  "confirmacion_en_ingles": true,
+  "propuesta_generada_sin_red": true,
+  "puestos_con_cache": [
+    "admin",
+    "caja",
+    "cocina",
+    "barra"
+  ],
+  "ventas": 504,
+  "cobros": 504,
+  "realtime": {
+    "cocina": 31,
+    "barra": 30
+  },
+  "recarga_offline": true,
+  "cola_persistente": true,
+  "pedidos_sincronizados": 1,
+  "errores": 0,
+  "navegador": "158.0.8127.88"
+}

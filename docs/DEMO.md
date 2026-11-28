@@ -44,7 +44,7 @@ En Caja, las teclas 1–5 añaden productos y Ctrl+Enter confirma. Para comproba
 3. Restablece la conexión y espera el envío. La cola debe quedar vacía y la venta debe aumentar **una vez** en Bs 8,00. Si un pedido perdió su stock, la cola muestra por qué se rechazó y permite que caja decida cómo continuar.
 4. Para mostrar la IA offline, usa la sesión de administración ya sincronizada, corta la red y genera una propuesta. El cálculo local muestra cantidades y costo estimado. Restablece la conexión para guardarla y revisarla.
 
-Los ensayos automatizados remotos restauran el escenario compartido. Para repetirlos, consulta las condiciones y los comandos de verificación en el [README](../README.md). Las capturas y el informe del guion se guardan en [evidencias de fase 3](evidence/fase3/).
+Los ensayos automatizados remotos restauran el escenario compartido. Para repetirlos, consulta las condiciones y los comandos de verificación en el [README](../README.md). Las cuatro capturas y el informe del guion están en [evidencias de fase 4](evidence/fase4/). El escenario de Impacto a las 12:25 usa los tres pedidos con las horas del paquete. La prueba por clics registra la hora efectiva del navegador.
 
 ## Preguntas del jurado
 
