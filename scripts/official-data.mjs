@@ -40,8 +40,6 @@ for (let i = 0; i < recipeCells.length; i++) {
   const subtotal = recipeCells[i + (beverage ? 4 : 5)];
   recipeRows.push([product, id, name, quantity, unit, cost, subtotal]);
 }
-export const priceNotes = new Map(priceRows.map(([id, , , , , , note]) => [id, note]));
-export const wasteReasons = new Map(wasteRows.map(([id, , , , , , reason]) => [id, reason]));
 
 export const tables = [
   { title: "01 · Menú", columns: ["Producto", "Nombre oficial", "Categoría", "Área", "Venta (Bs)", "Costo base (Bs)", "Margen bruto"], rows: menuRows },

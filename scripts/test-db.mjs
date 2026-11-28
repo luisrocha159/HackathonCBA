@@ -3,6 +3,76 @@ import assert from "node:assert/strict";
 import { publicClient, station, rpc, reset, state } from "./test-client.mjs";
 import { recommend } from "../web/src/ai/purchases.ts";
 
+import {
+  menuRows,
+  stockRows,
+  recipeRows,
+  priceRows,
+  saleRows,
+  wasteRows,
+} from "./official-data.mjs";
+
+function compareSeed(initial) {
+  const amount = (cell) => Number(cell.split(" ")[0].replaceAll(",", ""));
+  for (const [id, , , area, price, cost, margin] of menuRows) {
+    const p = initial.products.find((p) => p.id === id);
+    assert.deepEqual(
+      [p.area, p.price, p.cost, p.margin.toFixed(1) + "%"],
+      [area, Number(price), Number(cost), margin],
+      id,
+    );
+  }
+  for (const [product, ingredient, , qty, unit, price, total] of recipeRows) {
+    const r = initial.products
+      .find((p) => p.id === product)
+      .recipe.find((r) => r.ingredientId === ingredient);
+    assert.deepEqual(
+      [r.quantity, r.unit, r.unitCost, r.subtotal],
+      [Number(qty), unit, Number(price), Number(total)],
+      product + "/" + ingredient,
+    );
+  }
+  for (const [id, , unit, supplier, cost, balance, min] of stockRows) {
+    const i = initial.ingredients.find((i) => i.id === id);
+    assert.deepEqual(
+      [
+        i.unit,
+        i.supplier + " (" + i.supplierId + ")",
+        i.unitCost,
+        i.stock,
+        i.initialStock,
+        i.minStock,
+      ],
+      [
+        unit,
+        supplier,
+        amount(cost),
+        amount(balance),
+        amount(balance),
+        amount(min),
+      ],
+      id,
+    );
+  }
+  for (const [id, ingredient, supplier, day, cost, , note] of priceRows) {
+    const p = initial.prices.find((p) => p.id === id);
+    assert.deepEqual(
+      [p.ingredientId, p.supplierId, p.date, p.unitCost, p.note],
+      [ingredient, supplier, day, Number(cost), note],
+      id,
+    );
+  }
+  for (const [id, day, ingredient, , qty, unit, reason] of wasteRows) {
+    const w = initial.wastes.find((w) => w.id === id);
+    assert.deepEqual(
+      [w.date, w.ingredientId, w.quantity, w.unit, w.reason, !!w.historical],
+      [day, ingredient, Number(qty), unit, reason, true],
+      id,
+    );
+  }
+  assert.deepEqual(initial.movements, []);
+}
+
 const [admin, cash, cook, bar] = await Promise.all(
   ["admin", "caja", "cocina", "barra"].map(station),
 );
@@ -29,12 +99,45 @@ async function official() {
     ],
     [5, 13, 8, 10, 3, 6],
   );
+  compareSeed(initial);
   const meals = initial.products.slice(0, 3);
   assert.equal(meals[2].exactBaseCost, 9.545);
   assert.equal(initial.products.flatMap((p) => p.recipe).length, 30);
   await rpc(admin, "aplicar_alza_demo", {});
-  await rpc(admin, "cargar_pedidos_demo", {});
+  await rpc(admin, "cargar_pedidos_demo", { referenceStates: true });
   const s = await state(admin);
+  for (const [
+    id,
+    localTime,
+    mode,
+    product,
+    qty,
+    price,
+    subtotal,
+    status,
+  ] of saleRows) {
+    const order = s.orders.find((o) => o.id === Number(id.slice(4)));
+    const item = order.items.find((i) => i.productId === product);
+    assert.deepEqual(
+      [
+        Date.parse(order.createdAt),
+        order.mode === "mesa" ? "Mesa " + order.table : "Para llevar",
+        order.status,
+        item.quantity,
+        item.price,
+        item.quantity * item.price,
+      ],
+      [
+        Date.parse(localTime.replace(" ", "T") + ":00-04:00"),
+        mode,
+        status,
+        Number(qty),
+        Number(price),
+        Number(subtotal),
+      ],
+      id,
+    );
+  }
   assert.equal(s.summary.sales, 504);
   assert.deepEqual(
     ["INS-01", "INS-11", "INS-12", "INS-13"].map((id) => stock(s, id)),
