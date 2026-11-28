@@ -1,41 +1,53 @@
 # Viabilidad y sostenibilidad
 
-## Recursos y costo
+## Costo de operar
 
-La PWA ejecuta los cuatro modelos locales en el navegador. Postgres y Auth se ejecutan en Supabase. El copiloto consume tokens únicamente cuando el administrador hace una consulta remota. Cada registro conserva modelo, tokens, latencia, resultado del validador y costo declarado por OpenRouter en USD.
+La PWA calcula demanda, compras, precios y anomalías en el dispositivo. Postgres confirma las operaciones del negocio. La consulta remota del administrador es la operación que consume tokens en OpenRouter. El plan redactado enteramente en el dispositivo consume cero tokens del proveedor.
 
-En las mismas tres preguntas, DeepSeek V4.1 Flash validó 1/3 respuestas, con 12,748 s de latencia mediana y USD 0,008037 por consulta. GLM 5.3 Flash validó 2/3, tardó 4,576 s y costó USD 0,000948 por consulta. Los costos medios incluyen intentos rechazados y reintentos facturados. El modo local validó 3/3 por USD 0, con menos de 1 ms de generación y validación de plantillas en Node. La muestra favorece usar GLM como principal por su tasa de validación, latencia y costo. La configuración acordada sigue dando prioridad a DeepSeek. [Mediciones por caso](evidence/copiloto-modelos.json)
+**Medición.** Para presupuestar una consulta se suman los `usage.cost` de sus intentos, incluso cuando la respuesta se rechaza. La media divide el total conocido por el número de consultas con costo completo. Una consulta que carece del importe de algún intento facturable queda fuera de la media. En **Inteligencia → Uso del copiloto**, el numerador y el denominador muestran cuántas consultas de la muestra aportan costo. El presupuesto toma GLM como único modelo para que se pueda reproducir el cálculo. Cuando el servicio recurre a DeepSeek, se añade el costo de ese intento y el importe final puede cambiar. [Mediciones por modelo y consulta](evidence/copiloto-modelos.json)
 
-## Modelo de adopción
+**Escenarios comerciales.** El supuesto inicial es de **5 consultas remotas por día y local**, editable por administración en **Supuestos**. El mes presupuestado tiene 30 días. Se comparte un proyecto Supabase con una instancia Micro y un despliegue Vercel Pro con un asiento para quien despliega. Los empleados del restaurante son usuarios de la PWA. La proyección de cinco locales requiere desarrollar el aislamiento por sucursal y comprobar la capacidad con carga representativa.
 
-1. El administrador verifica recetas, proveedores, precios y existencias iniciales.
-2. Caja aprende a registrar, cobrar y entregar; cocina y barra avanzan sus comandas.
-3. Al finalizar el día, se revisan mermas, compras recibidas y pedidos cerrados. Se cierra la jornada para alimentar el historial.
-4. El administrador prueba la exportación del estado y acuerda una política de copias y recuperación para la base en Supabase.
-5. Durante cuatro semanas se compara la propuesta de IA con la regla al mínimo sin automatizar compras.
+En el ensayo fijo, GLM validó 4/10 respuestas. OpenRouter informó el costo completo en 10/10, con una media de USD 0,00063161 por consulta. La latencia mediana fue 2,832 s. DeepSeek validó 8/10, con mediana de 1,692 s y costo medio de USD 0,00131773. Las plantillas locales pasaron 10/10. Las veinte consultas remotas costaron **USD 0,019493418** en total, incluidos los reintentos.
 
-Responsable operativo: administrador del restaurante. Responsable técnico inicial: equipo participante, que debe comprender y poder mantener código y pruebas. La asignación de personas y compromisos posevento debe acordarse con ellas; esta propuesta no inventa disponibilidad de integrantes.
+GLM quedó por debajo del objetivo del 90 %. Tras el reintento persistieron dos rechazos de esquema y cuatro por cifras no permitidas. En DeepSeek persistieron un rechazo de esquema y una justificación o resumen sin referencia. Ninguno de los dos modelos tuvo una respuesta truncada en este ensayo. El registro conserva la clasificación de cada intento; la categoría de esquema agrupa varias comprobaciones estructurales. La prueba fija cada modelo para atribuirle el resultado y la factura. La tasa de aceptación del flujo combinado de respaldo requiere una medición propia.
 
-## Medición de impacto
+| Locales | Consultas (5 × 30 × locales) | OpenRouter (media × consultas) | Supabase Pro | Vercel Pro | Total mensual USD |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 150 | 0,0947 | 25,00 | 20,00 | **45,09** |
+| 5 | 750 | 0,4737 | 25,00 | 20,00 | **45,47** |
 
-Hipótesis para validar: si registrar un pedido ahorra 30 segundos en 30 pedidos por jornada, se recuperan **15 minutos diarios**. No se ha medido ese ahorro en un restaurante real.
+Los totales usan la media sin redondear. Los USD 45 de infraestructura son una base compartida dentro de las cuotas. Impuestos, comisiones de compra de créditos, equipos, internet y horas del personal quedan fuera de la estimación. El presupuesto del piloto debe registrar esos importes y el volumen real de consultas. Las cifras de impacto del restaurante se expresan por separado en bolivianos. [Cálculos y supuestos de impacto](IMPACTO.md)
 
-Métricas del piloto:
+### Planes y límites consultados el 28/11/2026
 
-- Mediana y percentil 90 del tiempo de toma de pedido.
-- Errores de entrega y diferencias entre caja y comandas.
-- Veces y duración de quiebres de stock por insumo.
-- Merma por unidad vendida y valor de desperdicio.
-- Error absoluto medio del pronóstico por producto y jornada.
-- Costo y volumen de compras, con registro de caducidad.
-- Diferencia de ambas estrategias sobre las mismas jornadas, sin excluir días desfavorables.
+| Servicio | Precio mensual USD | Capacidad relevante para el piloto |
+| --- | ---: | --- |
+| Supabase Free | 0 | Hasta dos proyectos activos, base de 500 MB y 5 GB de egreso. Los proyectos pueden pausarse tras una semana de inactividad. [Precios de Supabase](https://supabase.com/pricing) |
+| Supabase Pro | Desde 25 | El crédito mensual de cómputo de USD 10 cubre una instancia Micro. Incluye 8 GB de disco por proyecto, 250 GB de egreso y copias diarias durante siete días. Un proyecto Micro adicional parte de USD 10/mes. [Precios y cómputo](https://supabase.com/pricing) |
+| Vercel Hobby | 0 | Reservado para uso personal o no comercial. La guía mensual incluye los primeros 100 GB de transferencia. [Condiciones, sección 4](https://vercel.com/legal/terms) · [Límites de uso](https://vercel.com/docs/limits/fair-use-guidelines) |
+| Vercel Pro | Desde 20 | Incluye un asiento de despliegue, USD 20 de crédito de infraestructura y el nivel CDN de 1 millón de solicitudes y 1 TB de transferencia al mes. Los asientos de despliegue adicionales cuestan USD 20/mes cada uno. [Plan Pro](https://vercel.com/docs/plans/pro-plan) |
 
-Para evaluar demanda se necesita un registro de días abiertos y cerrados, incluso jornadas sin ventas; el paquete actual sólo muestra jornadas con pedidos. No es válido llenar días ausentes con ceros y llamarlos observaciones reales.
+Los créditos de Vercel y Supabase se aplican dentro de cada plataforma. El gasto de OpenRouter se paga aparte. El precio máximo por millón de tokens y el crédito asignado a la clave limitan el uso del copiloto. Ante falta de saldo, administración recibe el plan local. El responsable técnico revisará las facturas y alertas de consumo de cada proveedor antes de ampliar el piloto.
 
-## Escalabilidad
+## Escalabilidad a varias sucursales
 
-La confirmación de ventas, ajustes y aprobaciones se serializa en Postgres. Antes de ampliar el piloto, medir tiempos de espera, concurrencia y crecimiento del registro de movimientos. Para varias sucursales hacen falta aislamiento por local y cuentas individuales.
+El prototipo opera una silpanchería. Para compartir proyecto entre sucursales, se propone añadir `restaurante_id` a existencias, pedidos, comandas, movimientos, recomendaciones y auditoría. Una tabla de pertenencia vincularía cada cuenta con sus locales y roles. RLS y cada RPC comprobarían esa pertenencia en Postgres. Las claves de idempotencia, el cierre de jornada, las notificaciones de versión y la caché y cola offline tendrían ámbito por sucursal. El copiloto recibiría solo hechos del local seleccionado.
 
-## Privacidad y continuidad
+Antes de incorporar otro local, ensayar dos cajas concurrentes por sucursal, reconexiones con pedidos pendientes y cambios de cuenta o local en el mismo dispositivo. Comprobar que cada caja recibe sus propias comandas y que una cuenta sin pertenencia carece de acceso incluso si conoce el identificador. Medir esperas de bloqueo al descontar stock, latencia de las RPC, conexiones pico, disco, egreso y consumo de la Edge. Si una Micro resulta insuficiente, actualizar el presupuesto con el tamaño probado.
 
-La consulta al proveedor contiene la pregunta del administrador y un conjunto acotado de hechos operativos. Mantener libres de datos personales las preguntas. El puesto conserva localmente la última vista autorizada y la cola de caja. Solo Postgres puede confirmar disponibilidad cuando vuelve la conexión. Para el piloto, sustituir los PIN compartidos por cuentas individuales y restringir el acceso físico a los dispositivos.
+## Adopción y mantenimiento después del evento
+
+| Responsable por completar | Práctica mínima antes del piloto | Tarea durante la operación |
+| --- | --- | --- |
+| Caja · [nombre] | Registrar un pedido en mesa y uno para llevar. Confirmar uno en la cola offline y comprobar su sincronización. | Cobrar, entregar y revisar rechazos de la cola. |
+| Cocina y barra · [nombres] | Identificar la comanda del puesto, iniciarla y marcarla lista. | Mantener estados al ritmo del servicio y comunicar faltantes a caja. |
+| Administración · [nombre] | Revisar recetas, stock inicial y proveedores. Comparar ambas propuestas, aprobar una compra y registrar su recepción. | Conciliar movimientos, cerrar la jornada, revisar supuestos y registrar mediciones reales del piloto. |
+| Soporte técnico y suplencia · [nombres y contacto] | Reproducir la instalación, validar los cuatro roles y recuperar una copia en un entorno aislado. | Mantener dependencias y migraciones, custodiar accesos, atender fallas y revisar respaldo y facturación. |
+| Titular del presupuesto · [nombre] | Aceptar alcance, base mensual y disparadores de revisión. | Revisar facturas, aprobar cambios de capacidad y asignar tiempo de soporte. |
+
+**Respaldo y recuperación.** En la demo Free, el responsable técnico debe obtener copias lógicas periódicas y guardarlas cifradas fuera del proyecto. Para el piloto Pro, revisará las copias automáticas diarias y ensayará la recuperación en un proyecto aislado antes de abrir y tras cada cambio de esquema. Administración elegirá un cierre conocido para cotejar ventas, movimientos y existencias recuperados. Registrar fecha de la copia, fecha recuperada y tiempo hasta restablecer el servicio. Un respaldo diario puede dejar hasta una jornada por reconstruir. [Copias y restauración en Supabase](https://supabase.com/docs/guides/platform/backups)
+
+**Piloto de adopción.** Propuesta de cuatro semanas. El primer día se mide con una persona cuánto lleva registrar un pedido. Cada cierre registra quiebres, desperdicio, aprobaciones y fallas. Al final se comparan ambas estrategias en las mismas jornadas, incluidas las de peor desempeño. El dueño decide si el beneficio medido justifica los costos del servicio y del soporte. Los días ausentes del paquete oficial requieren confirmar si el restaurante abrió antes de incorporarlos como observaciones.
+
+**Privacidad y continuidad.** La pregunta del administrador y los hechos operativos seleccionados llegan al proveedor. Mantener las preguntas libres de datos personales. La PWA conserva la última vista autorizada y la cola de caja por cuenta y dispositivo. Postgres confirma disponibilidad al recuperar conexión. Para el piloto, asignar cuentas individuales y restringir el acceso físico a los dispositivos.
