@@ -9,7 +9,6 @@ const security = JSON.parse(readFileSync(resolve("../vercel.json"), "utf8"))
   .headers[0].headers;
 export default defineConfig({
   root: resolve("."),
-  define: { "import.meta.env.LOCAL_DESIGN_PREVIEW": !process.env.VERCEL },
   envDir: resolve(".."),
   publicDir: resolve("../public"),
   build: {
@@ -36,8 +35,8 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        background_color: "#faf7ef",
-        theme_color: "#174b39",
+        background_color: "#f2f2e8",
+        theme_color: "#21563d",
         icons: [
           {
             src: "/generated/icon-192.png",

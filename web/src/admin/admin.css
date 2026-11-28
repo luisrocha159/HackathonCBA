@@ -1152,3 +1152,12 @@
   color: var(--warning-margin);
   font-size: 12px;
 }
+
+.adm-section,
+.adm-ledger {
+  box-shadow: var(--shadow-card);
+}
+.adm-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}

@@ -209,3 +209,7 @@
 @media (max-width: 600px) {
   .impact-summary { grid-template-columns: 1fr; }
 }
+
+.plan-card {
+  box-shadow: var(--shadow-card);
+}

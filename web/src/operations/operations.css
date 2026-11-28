@@ -1374,3 +1374,8 @@
     font-size: 18px;
   }
 }
+
+.ops-product,
+.ops-cart {
+  box-shadow: var(--shadow-card);
+}
