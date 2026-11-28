@@ -9,6 +9,22 @@ const copy = {
   assumptions: ["Supuestos", "Assumptions"],
   assumption: ["Supuesto", "Assumption"],
   comparison: ["IA vs tradicional", "AI vs traditional"],
+  impact: ["Impacto", "Impact"],
+  capDefines: [
+    "El tope comercial (supuesto) define esta recomendación.",
+    "The commercial cap (assumption) determines this recommendation.",
+  ],
+  withoutCap: [
+    "Sin tope, el modelo sugeriría",
+    "Without the cap, the model would suggest",
+  ],
+  unbounded: [
+    "Con esta elasticidad, la ganancia modelada crece con el precio y no tiene un máximo finito.",
+    "At this elasticity, modeled profit increases with price and has no finite maximum.",
+  ],
+  recommendedMargin: ["Margen recomendado", "Recommended margin"],
+  previousMargin: ["Margen base", "Base margin"],
+  traditionalMargin: ["Margen tradicional", "Traditional margin"],
   usage: ["Uso del copiloto", "Copilot usage"],
   demand: ["Demanda", "Demand"],
   purchases: ["Compras", "Purchasing"],

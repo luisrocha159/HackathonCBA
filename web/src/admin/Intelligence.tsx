@@ -8,11 +8,14 @@ import {
   dateLabel,
   itemName,
   number,
+  pct,
+  percentagePoints,
   quantity,
   term,
   translator,
 } from "../i18n";
 import { planText, type PlanWord } from "../i18n/plan";
+import { Impact } from "./Impact";
 import { Assumptions } from "./Assumptions";
 import {
   AnomalyDetails,
@@ -33,7 +36,7 @@ import type { PageProps } from "./settings";
 import { DataTable, Heading, Modal, ReasonField, Section } from "./ui";
 import "./plan.css";
 
-type Tab = "plan" | "assumptions" | "comparison" | "usage";
+type Tab = "plan" | "assumptions" | "comparison" | "impact" | "usage";
 type Review = {
   id?: number;
   module: Module;
@@ -60,7 +63,7 @@ const moduleName = {
   precios: "prices",
   anomalías: "anomalies",
 } as const;
-const tabs: Tab[] = ["plan", "assumptions", "comparison", "usage"];
+const tabs: Tab[] = ["plan", "assumptions", "comparison", "impact", "usage"];
 
 function DecisionForm({
   review,
@@ -353,6 +356,9 @@ export function Intelligence(props: PageProps) {
         ))}
       </nav>
       {tab === "assumptions" && <Assumptions {...props} plan={plan} />}
+      {tab === "impact" && (
+        <Impact {...props} asOf={plan.asOf} onAssumptions={edit} />
+      )}
       {tab === "comparison" && <PlanEvidence lang={lang} />}
       {tab === "usage" && (
         <UsageLog state={state} lang={lang} offline={offline} />
@@ -432,6 +438,58 @@ export function Intelligence(props: PageProps) {
               detail={<PriceDetails row={price} lang={lang} />}
               onAssumptions={edit}
             >
+              {price && (
+                <>
+                  {price.capBinding && (
+                    <aside
+                      className="plan-hypotheses"
+                      data-testid="ai-price-cap"
+                    >
+                      <b>{t("capDefines")}</b>{" "}
+                      {price.uncappedPrice === null
+                        ? t("unbounded")
+                        : t("withoutCap") +
+                          " " +
+                          cash(lang, price.uncappedPrice) +
+                          "."}
+                    </aside>
+                  )}
+                  <dl className="plan-measures">
+                    <div>
+                      <dt>{t("recommendedMargin")}</dt>
+                      <dd>{pct(lang, price.recommended.margin)}</dd>
+                    </div>
+                    <div>
+                      <dt>{t("previousMargin")}</dt>
+                      <dd>
+                        {pct(lang, price.baseMargin)}{" "}
+                        <small>
+                          (
+                          {percentagePoints(
+                            lang,
+                            price.recommended.margin - price.baseMargin,
+                          )}
+                          )
+                        </small>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{t("traditionalMargin")}</dt>
+                      <dd>
+                        {pct(lang, price.traditional.margin)}{" "}
+                        <small>
+                          (
+                          {percentagePoints(
+                            lang,
+                            price.recommended.margin - price.traditional.margin,
+                          )}
+                          )
+                        </small>
+                      </dd>
+                    </div>
+                  </dl>
+                </>
+              )}
               {price && (
                 <label className="plan-select">
                   {t("productReview")}

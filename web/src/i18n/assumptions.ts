@@ -50,7 +50,27 @@ const groups: Record<string, [string, string, string]> = {
   maxIncrease: [
     "Alza máxima por decisión",
     "Maximum price increase",
-    "Commercial limit on a single price increase, subject to owner approval.",
+    "Gradual increases to retain customer loyalty. The owner can edit this limit.",
+  ],
+  operatingDaysPerMonth: [
+    "Jornadas por mes",
+    "Shifts per month",
+    "Four weeks of six shifts. Check the estimate against the owner’s actual calendar.",
+  ],
+  inventoryEventsPerMonth: [
+    "Diferencias similares al mes",
+    "Similar discrepancies per month",
+    "Assumed frequency of discrepancies like the displayed count. Calibrate with recorded stock counts.",
+  ],
+  orderTimeTargetSeconds: [
+    "Tiempo de registro por pedido",
+    "Order entry time",
+    "Target duration from starting order entry at the till to receiving confirmation. Validate with a person at the till.",
+  ],
+  queriesPerDay: [
+    "Consultas diarias por local",
+    "Daily queries per location",
+    "Initial budget assumption for copilot usage per site. Calibrate using the usage log.",
   ],
   tolerance: [
     "Tolerancia de conteo",
@@ -71,6 +91,10 @@ const groups: Record<string, [string, string, string]> = {
 const englishUnits: Record<string, string> = {
   "unid/jornada": "units/shift",
   jornadas: "shifts",
+  "jornadas/mes": "shifts/month",
+  "casos/mes": "cases/month",
+  "s/pedido": "s/order",
+  "consultas/día/local": "queries/day/location",
   fracción: "fraction",
   elasticidad: "elasticity",
   unid: "units",
