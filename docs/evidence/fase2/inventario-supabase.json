@@ -1,0 +1,1557 @@
+{
+  "fecha": "2026-11-28",
+  "proyecto": {
+    "nombre": "llajta-pass",
+    "ref": "mwubilvziwyuvlnpvred",
+    "estado": "ACTIVE_HEALTHY",
+    "region": "sa-east-1"
+  },
+  "alcance": "Catálogos de los esquemas no internos de PostgreSQL, incluidos los de Supabase. Los tipos de fila y arreglos implícitos y los triggers internos de constraints se representan mediante sus objetos de origen. Solo metadatos y conteos.",
+  "schemas": [
+    "auth",
+    "extensions",
+    "graphql",
+    "graphql_public",
+    "passport_private",
+    "pgbouncer",
+    "public",
+    "realtime",
+    "storage",
+    "supabase_migrations",
+    "vault"
+  ],
+  "extensions": [
+    {
+      "name": "pg_stat_statements",
+      "schema": "extensions",
+      "version": "1.11"
+    },
+    {
+      "name": "pgcrypto",
+      "schema": "extensions",
+      "version": "1.3"
+    },
+    {
+      "name": "plpgsql",
+      "schema": "pg_catalog",
+      "version": "1.0"
+    },
+    {
+      "name": "supabase_vault",
+      "schema": "vault",
+      "version": "0.3.2"
+    },
+    {
+      "name": "uuid-ossp",
+      "schema": "extensions",
+      "version": "1.1"
+    }
+  ],
+  "publications": [
+    {
+      "name": "supabase_realtime",
+      "tables": [],
+      "all_tables": false
+    }
+  ],
+  "auth": {
+    "accounts": 0,
+    "anonymous": 0,
+    "soft_deleted": 0
+  },
+  "buckets": [],
+  "analytics_buckets": 0,
+  "vector_buckets": 0,
+  "storage_objects": 0,
+  "filas_aplicacion": {
+    "places": 6,
+    "profiles": 0,
+    "stamps": 0,
+    "tags": 6
+  },
+  "migraciones": [
+    {
+      "version": "20261127182651",
+      "name": "passport_schema",
+      "statement_count": 1,
+      "extension_mentions": []
+    },
+    {
+      "version": "20261127182700",
+      "name": "seed_passport_tags",
+      "statement_count": 1,
+      "extension_mentions": []
+    }
+  ],
+  "edge_functions": [],
+  "relaciones": [
+    {
+      "schema": "auth",
+      "name": "audit_log_entries",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "custom_oauth_providers",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "flow_state",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "identities",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "instances",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "mfa_amr_claims",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "mfa_challenges",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "mfa_factors",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "mfa_recovery_code_sets",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "mfa_recovery_codes",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_authorizations",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_client_states",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_clients",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_consents",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "one_time_tokens",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "refresh_tokens",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "refresh_tokens_id_seq",
+      "kind": "sequence",
+      "rls": null
+    },
+    {
+      "schema": "auth",
+      "name": "saml_providers",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "saml_relay_states",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "schema_migrations",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "scim_tokens",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "scim_users",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "sessions",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "sso_domains",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "sso_providers",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "users",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "auth",
+      "name": "webauthn_challenges",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "auth",
+      "name": "webauthn_credentials",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pg_stat_statements",
+      "kind": "view",
+      "rls": null
+    },
+    {
+      "schema": "extensions",
+      "name": "pg_stat_statements_info",
+      "kind": "view",
+      "rls": null
+    },
+    {
+      "schema": "public",
+      "name": "places",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "profiles",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "stamps",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "tags",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "realtime",
+      "name": "messages",
+      "kind": "partitioned table",
+      "rls": true
+    },
+    {
+      "schema": "realtime",
+      "name": "schema_migrations",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "realtime",
+      "name": "subscription",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "realtime",
+      "name": "subscription_id_seq",
+      "kind": "sequence",
+      "rls": null
+    },
+    {
+      "schema": "storage",
+      "name": "bucket_lifecycle_states",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "buckets",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "buckets_analytics",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "buckets_vectors",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "lifecycle_abandoned_artifacts",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "migrations",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "objects",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "s3_multipart_uploads",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "s3_multipart_uploads_parts",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "storage",
+      "name": "vector_indexes",
+      "kind": "table",
+      "rls": true
+    },
+    {
+      "schema": "supabase_migrations",
+      "name": "schema_migrations",
+      "kind": "table",
+      "rls": false
+    },
+    {
+      "schema": "vault",
+      "name": "decrypted_secrets",
+      "kind": "view",
+      "rls": null
+    },
+    {
+      "schema": "vault",
+      "name": "secrets",
+      "kind": "table",
+      "rls": false
+    }
+  ],
+  "funciones": [
+    {
+      "schema": "auth",
+      "name": "email",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "auth",
+      "name": "jwt",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "auth",
+      "name": "role",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "auth",
+      "name": "uid",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "armor",
+      "arguments": "bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "armor",
+      "arguments": "bytea, text[], text[]",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "crypt",
+      "arguments": "text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "dearmor",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "decrypt",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "decrypt_iv",
+      "arguments": "bytea, bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "digest",
+      "arguments": "bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "digest",
+      "arguments": "text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "encrypt",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "encrypt_iv",
+      "arguments": "bytea, bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "gen_random_bytes",
+      "arguments": "integer",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "gen_random_uuid",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "gen_salt",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "gen_salt",
+      "arguments": "text, integer",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "grant_pg_cron_access",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "grant_pg_graphql_access",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "grant_pg_net_access",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "hmac",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "hmac",
+      "arguments": "text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pg_stat_statements",
+      "arguments": "boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pg_stat_statements_info",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pg_stat_statements_reset",
+      "arguments": "oid, oid, bigint, boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_armor_headers",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_key_id",
+      "arguments": "bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt",
+      "arguments": "bytea, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt",
+      "arguments": "bytea, bytea, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt_bytea",
+      "arguments": "bytea, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt_bytea",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_decrypt_bytea",
+      "arguments": "bytea, bytea, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_encrypt",
+      "arguments": "text, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_encrypt",
+      "arguments": "text, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_encrypt_bytea",
+      "arguments": "bytea, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_pub_encrypt_bytea",
+      "arguments": "bytea, bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_decrypt",
+      "arguments": "bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_decrypt",
+      "arguments": "bytea, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_decrypt_bytea",
+      "arguments": "bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_decrypt_bytea",
+      "arguments": "bytea, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_encrypt",
+      "arguments": "text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_encrypt",
+      "arguments": "text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_encrypt_bytea",
+      "arguments": "bytea, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgp_sym_encrypt_bytea",
+      "arguments": "bytea, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgrst_ddl_watch",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "pgrst_drop_watch",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "set_graphql_placeholder",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_generate_v1",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_generate_v1mc",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_generate_v3",
+      "arguments": "uuid, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_generate_v4",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_generate_v5",
+      "arguments": "uuid, text",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_nil",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_ns_dns",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_ns_oid",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_ns_url",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "extensions",
+      "name": "uuid_ns_x500",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "graphql_public",
+      "name": "graphql",
+      "arguments": "text, text, jsonb, jsonb",
+      "security_definer": false
+    },
+    {
+      "schema": "passport_private",
+      "name": "claim_stamp",
+      "arguments": "text, text",
+      "security_definer": true
+    },
+    {
+      "schema": "passport_private",
+      "name": "create_profile",
+      "arguments": "",
+      "security_definer": true
+    },
+    {
+      "schema": "passport_private",
+      "name": "preview_tag",
+      "arguments": "text",
+      "security_definer": true
+    },
+    {
+      "schema": "pgbouncer",
+      "name": "get_auth",
+      "arguments": "text",
+      "security_definer": true
+    },
+    {
+      "schema": "public",
+      "name": "claim_stamp",
+      "arguments": "text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "preview_tag",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "apply_rls",
+      "arguments": "jsonb, integer",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "authorize",
+      "arguments": "text, text, text, text, text, text[], text[]",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "broadcast_changes",
+      "arguments": "text, text, text, text, text, record, record, text",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "build_prepared_statement_sql",
+      "arguments": "text, regclass, realtime.wal_column[]",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "cast",
+      "arguments": "text, regtype",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "check_equality_op",
+      "arguments": "realtime.equality_op, regtype, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "check_equality_op",
+      "arguments": "realtime.equality_op, regtype, text, text, boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "filters_hash",
+      "arguments": "realtime.user_defined_filter[]",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "is_visible_through_filters",
+      "arguments": "realtime.wal_column[], realtime.user_defined_filter[]",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "list_changes",
+      "arguments": "name, name, integer, integer",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "list_changes_sync",
+      "arguments": "name, name, integer, integer",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "quote_wal2json",
+      "arguments": "regclass",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "send",
+      "arguments": "jsonb, text, text, boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "send_binary",
+      "arguments": "bytea, text, text, boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "settled_changes",
+      "arguments": "name, integer, text[]",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "subscription_check_filters",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "to_regrole",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "topic",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "realtime",
+      "name": "wal2json_escape_identifier",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "allow_any_operation",
+      "arguments": "text[]",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "allow_only_operation",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "can_insert_object",
+      "arguments": "text, text, uuid, jsonb",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "delete_lifecycle_objects",
+      "arguments": "uuid[]",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "enforce_bucket_lifecycle_service_role",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "enforce_bucket_name_length",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "enforce_versioning_status_transition",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "extension",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "filename",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "foldername",
+      "arguments": "text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "get_common_prefix",
+      "arguments": "text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "get_size_by_bucket",
+      "arguments": "text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "list_multipart_uploads_with_delimiter",
+      "arguments": "text, text, text, integer, text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "list_objects_with_delimiter",
+      "arguments": "text, text, text, integer, text, text, text, text, text, timestamp with time zone, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "operation",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "protect_active_lifecycle_states",
+      "arguments": "",
+      "security_definer": true
+    },
+    {
+      "schema": "storage",
+      "name": "protect_bucket_control_columns",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "protect_delete",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "reconcile_lifecycle_state",
+      "arguments": "text, boolean",
+      "security_definer": true
+    },
+    {
+      "schema": "storage",
+      "name": "search",
+      "arguments": "text, text, integer, integer, integer, text, text, text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "search_by_timestamp",
+      "arguments": "text, text, integer, integer, text, text, text, text, text, text, text",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "search_v2",
+      "arguments": "text, text, integer, integer, text, text, text, text, text, text, timestamp with time zone, text, boolean",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "update_updated_at_column",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "storage",
+      "name": "wake_lifecycle_state",
+      "arguments": "",
+      "security_definer": true
+    },
+    {
+      "schema": "vault",
+      "name": "_crypto_aead_det_decrypt",
+      "arguments": "bytea, bytea, bigint, bytea, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "vault",
+      "name": "_crypto_aead_det_encrypt",
+      "arguments": "bytea, bytea, bigint, bytea, bytea",
+      "security_definer": false
+    },
+    {
+      "schema": "vault",
+      "name": "_crypto_aead_det_noncegen",
+      "arguments": "",
+      "security_definer": false
+    },
+    {
+      "schema": "vault",
+      "name": "create_secret",
+      "arguments": "text, text, text, uuid",
+      "security_definer": true
+    },
+    {
+      "schema": "vault",
+      "name": "update_secret",
+      "arguments": "uuid, text, text, text, uuid",
+      "security_definer": true
+    }
+  ],
+  "triggers": [
+    {
+      "schema": "auth",
+      "relation": "users",
+      "name": "passport_signup",
+      "handler": "passport_private.create_profile()",
+      "enabled": "O"
+    },
+    {
+      "schema": "realtime",
+      "relation": "subscription",
+      "name": "tr_check_filters",
+      "handler": "realtime.subscription_check_filters()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "enforce_bucket_name_length_trigger",
+      "handler": "storage.enforce_bucket_name_length()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "enforce_versioning_status_transition",
+      "handler": "storage.enforce_versioning_status_transition()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "protect_active_lifecycle_states",
+      "handler": "storage.protect_active_lifecycle_states()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "protect_bucket_control_insert",
+      "handler": "storage.protect_bucket_control_columns()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "protect_bucket_control_update",
+      "handler": "storage.protect_bucket_control_columns()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "protect_bucket_control_update_role",
+      "handler": "storage.enforce_bucket_lifecycle_service_role()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "protect_buckets_delete",
+      "handler": "storage.protect_delete()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "wake_lifecycle_on_policy_write",
+      "handler": "storage.wake_lifecycle_state()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "buckets",
+      "name": "wake_lifecycle_on_versioning_enable",
+      "handler": "storage.wake_lifecycle_state()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "objects",
+      "name": "protect_objects_delete",
+      "handler": "storage.protect_delete()",
+      "enabled": "O"
+    },
+    {
+      "schema": "storage",
+      "relation": "objects",
+      "name": "update_objects_updated_at",
+      "handler": "storage.update_updated_at_column()",
+      "enabled": "O"
+    }
+  ],
+  "event_triggers": [
+    {
+      "name": "issue_graphql_placeholder",
+      "event": "sql_drop",
+      "handler": "set_graphql_placeholder()"
+    },
+    {
+      "name": "issue_pg_cron_access",
+      "event": "ddl_command_end",
+      "handler": "grant_pg_cron_access()"
+    },
+    {
+      "name": "issue_pg_graphql_access",
+      "event": "ddl_command_end",
+      "handler": "grant_pg_graphql_access()"
+    },
+    {
+      "name": "issue_pg_net_access",
+      "event": "ddl_command_end",
+      "handler": "grant_pg_net_access()"
+    },
+    {
+      "name": "pgrst_ddl_watch",
+      "event": "ddl_command_end",
+      "handler": "pgrst_ddl_watch()"
+    },
+    {
+      "name": "pgrst_drop_watch",
+      "event": "sql_drop",
+      "handler": "pgrst_drop_watch()"
+    }
+  ],
+  "politicas": [
+    {
+      "schema": "public",
+      "relation": "places",
+      "name": "places_read",
+      "cmd": "SELECT",
+      "permissive": "PERMISSIVE",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "using_expression": "true",
+      "check_expression": null
+    },
+    {
+      "schema": "public",
+      "relation": "profiles",
+      "name": "profiles_edit",
+      "cmd": "UPDATE",
+      "permissive": "PERMISSIVE",
+      "roles": [
+        "authenticated"
+      ],
+      "using_expression": "(id = ( SELECT auth.uid() AS uid))",
+      "check_expression": "(id = ( SELECT auth.uid() AS uid))"
+    },
+    {
+      "schema": "public",
+      "relation": "profiles",
+      "name": "profiles_read",
+      "cmd": "SELECT",
+      "permissive": "PERMISSIVE",
+      "roles": [
+        "authenticated"
+      ],
+      "using_expression": "(id = ( SELECT auth.uid() AS uid))",
+      "check_expression": null
+    },
+    {
+      "schema": "public",
+      "relation": "stamps",
+      "name": "stamps_read",
+      "cmd": "SELECT",
+      "permissive": "PERMISSIVE",
+      "roles": [
+        "authenticated"
+      ],
+      "using_expression": "(user_id = ( SELECT auth.uid() AS uid))",
+      "check_expression": null
+    },
+    {
+      "schema": "public",
+      "relation": "stamps",
+      "name": "stamps_remove",
+      "cmd": "DELETE",
+      "permissive": "PERMISSIVE",
+      "roles": [
+        "authenticated"
+      ],
+      "using_expression": "(user_id = ( SELECT auth.uid() AS uid))",
+      "check_expression": null
+    },
+    {
+      "schema": "public",
+      "relation": "tags",
+      "name": "tags_private",
+      "cmd": "ALL",
+      "permissive": "RESTRICTIVE",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "using_expression": "false",
+      "check_expression": "false"
+    }
+  ],
+  "tipos": [
+    {
+      "schema": "auth",
+      "name": "aal_level",
+      "kind": "e",
+      "labels": [
+        "aal1",
+        "aal2",
+        "aal3"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "code_challenge_method",
+      "kind": "e",
+      "labels": [
+        "s256",
+        "plain"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "factor_status",
+      "kind": "e",
+      "labels": [
+        "unverified",
+        "verified"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "factor_type",
+      "kind": "e",
+      "labels": [
+        "totp",
+        "webauthn",
+        "phone",
+        "recovery_code"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_authorization_status",
+      "kind": "e",
+      "labels": [
+        "pending",
+        "approved",
+        "denied",
+        "expired"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_client_type",
+      "kind": "e",
+      "labels": [
+        "public",
+        "confidential"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_registration_type",
+      "kind": "e",
+      "labels": [
+        "dynamic",
+        "manual"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "oauth_response_type",
+      "kind": "e",
+      "labels": [
+        "code"
+      ]
+    },
+    {
+      "schema": "auth",
+      "name": "one_time_token_type",
+      "kind": "e",
+      "labels": [
+        "confirmation_token",
+        "reauthentication_token",
+        "recovery_token",
+        "email_change_token_new",
+        "email_change_token_current",
+        "phone_change_token"
+      ]
+    },
+    {
+      "schema": "realtime",
+      "name": "action",
+      "kind": "e",
+      "labels": [
+        "INSERT",
+        "UPDATE",
+        "DELETE",
+        "TRUNCATE",
+        "ERROR"
+      ]
+    },
+    {
+      "schema": "realtime",
+      "name": "equality_op",
+      "kind": "e",
+      "labels": [
+        "eq",
+        "neq",
+        "lt",
+        "lte",
+        "gt",
+        "gte",
+        "in",
+        "like",
+        "ilike",
+        "is",
+        "match",
+        "imatch",
+        "isdistinct"
+      ]
+    },
+    {
+      "schema": "realtime",
+      "name": "user_defined_filter",
+      "kind": "c",
+      "labels": null
+    },
+    {
+      "schema": "realtime",
+      "name": "wal_column",
+      "kind": "c",
+      "labels": null
+    },
+    {
+      "schema": "realtime",
+      "name": "wal_rls",
+      "kind": "c",
+      "labels": null
+    },
+    {
+      "schema": "storage",
+      "name": "buckettype",
+      "kind": "e",
+      "labels": [
+        "STANDARD",
+        "ANALYTICS",
+        "VECTOR"
+      ]
+    }
+  ],
+  "indices_aplicacion": [
+    {
+      "schema": "public",
+      "relation": "places",
+      "name": "places_pkey"
+    },
+    {
+      "schema": "public",
+      "relation": "profiles",
+      "name": "profiles_pkey"
+    },
+    {
+      "schema": "public",
+      "relation": "stamps",
+      "name": "stamps_pkey"
+    },
+    {
+      "schema": "public",
+      "relation": "stamps",
+      "name": "stamps_place_id_idx"
+    },
+    {
+      "schema": "public",
+      "relation": "stamps",
+      "name": "stamps_user_id_place_id_key"
+    },
+    {
+      "schema": "public",
+      "relation": "tags",
+      "name": "tags_pkey"
+    },
+    {
+      "schema": "public",
+      "relation": "tags",
+      "name": "tags_place_id_idx"
+    }
+  ],
+  "constraints_aplicacion": [
+    {
+      "relation": "places",
+      "name": "places_category_check",
+      "kind": "c"
+    },
+    {
+      "relation": "places",
+      "name": "places_ink_color_check",
+      "kind": "c"
+    },
+    {
+      "relation": "places",
+      "name": "places_pkey",
+      "kind": "p"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_check",
+      "kind": "c"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_country_code_check",
+      "kind": "c"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_display_name_check",
+      "kind": "c"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_id_fkey",
+      "kind": "f"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_language_check",
+      "kind": "c"
+    },
+    {
+      "relation": "profiles",
+      "name": "profiles_pkey",
+      "kind": "p"
+    },
+    {
+      "relation": "stamps",
+      "name": "stamps_method_check",
+      "kind": "c"
+    },
+    {
+      "relation": "stamps",
+      "name": "stamps_pkey",
+      "kind": "p"
+    },
+    {
+      "relation": "stamps",
+      "name": "stamps_place_id_fkey",
+      "kind": "f"
+    },
+    {
+      "relation": "stamps",
+      "name": "stamps_user_id_fkey",
+      "kind": "f"
+    },
+    {
+      "relation": "stamps",
+      "name": "stamps_user_id_place_id_key",
+      "kind": "u"
+    },
+    {
+      "relation": "tags",
+      "name": "tags_code_check",
+      "kind": "c"
+    },
+    {
+      "relation": "tags",
+      "name": "tags_pkey",
+      "kind": "p"
+    },
+    {
+      "relation": "tags",
+      "name": "tags_place_id_fkey",
+      "kind": "f"
+    }
+  ]
+}
