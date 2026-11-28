@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClipboardList, ShoppingBasket, X } from "lucide-react";
-import { boliviaDate, boliviaTime, cashCopy, copy, money, type Labels } from "./copy";
+import { boliviaDate, boliviaTime, cashCopy, copy, money, quantityText, type Labels } from "./copy";
 import { isSelectableTable, MAX_ORDER_QUANTITY, newDraft, readDraft, saveDraft, type Draft } from "./draft";
-import { Menu } from "./Menu";
+import { Menu, MenuFilters, type MenuArea } from "./Menu";
 import { Cart } from "./Cart";
 import { Orders } from "./Orders";
 import type { OperationProps } from "./shared";
@@ -25,13 +25,16 @@ export function Cash({
   const [draft, setDraft] = useState(readDraft),
     [busy, setBusy] = useState(false);
   const [message, notify] = useState<Notice | null>(null);
-  const [lastOrder, setLastOrder] = useState<number | null>(null);
+  const [area, setArea] = useState<MenuArea>("all");
   const [now, setNow] = useState(() => new Date().toISOString());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date().toISOString()), 1000);
     return () => window.clearInterval(timer);
   }, []);
   const active = state.summary.active;
+  const shiftOrders = state.orders.filter(
+    (order) => !order.historical && order.businessDay === state.businessDay,
+  );
   const items = useMemo(
     () =>
       Object.entries(draft.cart).map(([productId, quantity]) => ({
@@ -120,7 +123,6 @@ export function Cash({
       const next = newDraft();
       saveDraft(next);
       setDraft(next);
-      if (result.kind === "confirmed") setLastOrder(result.id);
       notify(
         result.kind === "confirmed"
           ? { key: "confirmed", id: result.id }
@@ -179,10 +181,15 @@ export function Cash({
       data-testid="cash"
     >
       <header className="ops-cash-header">
+        {!compact && <MenuFilters area={area} select={setArea} lang={lang} />}
         <div className="ops-cash-meta">
           <time dateTime={now}>{boliviaDate(now, lang)} · {boliviaTime(now, lang)}</time>
-          <strong>{labels.ticketPending}</strong>
-          {lastOrder !== null && <span>{labels.latestTicket} #{lastOrder}</span>}
+          <div className="ops-shift-count">
+            <span>{labels.shiftOrders}</span>
+            <strong data-testid="shift-order-count" aria-live="polite">
+              {quantityText(shiftOrders.length, lang)}
+            </strong>
+          </div>
         </div>
         <div className="ops-cash-actions">
           <button
@@ -234,7 +241,7 @@ export function Cash({
             add={add}
             setQuantity={setQuantity}
             busy={busy}
-            compact={compact}
+            area={area}
           />
           <Cart
             quote={exact}

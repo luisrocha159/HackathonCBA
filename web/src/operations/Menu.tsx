@@ -50,6 +50,32 @@ export function QuantityInput({
     />
   );
 }
+const groups = [
+  { key: "all", label: "all", Icon: LayoutGrid },
+  { key: "Cocina", label: "dishes", Icon: Utensils },
+  { key: "Barra", label: "drinks", Icon: CupSoda },
+] as const;
+export type MenuArea = (typeof groups)[number]["key"];
+
+export function MenuFilters({ area, select, lang }: {
+  area: MenuArea;
+  select: (area: MenuArea) => void;
+  lang: Language;
+}) {
+  const t = copy[lang];
+  return (
+    <div className="ops-filters" role="group" aria-label={t.menu}>
+      {groups.map(({ key, label, Icon }) => (
+        <button className="ui-button ui-segment" type="button" key={key}
+          aria-pressed={area === key} onClick={() => select(key)}>
+          <Icon size={15} />
+          {t[label]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Menu({
   products,
   lang,
@@ -57,7 +83,7 @@ export function Menu({
   add,
   setQuantity,
   busy,
-  compact,
+  area,
 }: {
   products: Product[];
   lang: Language;
@@ -65,36 +91,12 @@ export function Menu({
   add: (id: string) => void;
   setQuantity: (id: string, amount: number) => void;
   busy: boolean;
-  compact: boolean;
+  area: MenuArea;
 }) {
   const t = copy[lang];
-  const [area, setArea] = useState("all");
-  const groups = [
-    { key: "all", title: t.all, Icon: LayoutGrid },
-    { key: "Cocina", title: t.dishes, Icon: Utensils },
-    { key: "Barra", title: t.drinks, Icon: CupSoda },
-  ];
   const visible = products.filter((p) => area === "all" || area === p.area);
   return (
     <section className="ops-menu" aria-label={t.menu}>
-      {!compact && (
-        <div className="ops-menu-tools">
-          <div className="ops-filters" role="group" aria-label={t.menu}>
-            {groups.map(({ key, title, Icon }) => (
-              <button
-                className="ui-button ui-segment"
-                type="button"
-                key={key}
-                aria-pressed={area === key}
-                onClick={() => setArea(key)}
-              >
-                <Icon size={15} />
-                {title}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       <div className="ops-product-grid">
         {visible.map((p) => (
           <article key={p.id} className={"ops-product ops-art-" + p.art}>

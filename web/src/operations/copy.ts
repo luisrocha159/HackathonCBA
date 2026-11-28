@@ -4,16 +4,14 @@ export const copy = { es: strings("es").ops, en: strings("en").ops };
 export type Labels = typeof copy.es;
 export const cashCopy = {
   es: {
-    ticketPending: "Comanda por asignar",
-    latestTicket: "Último pedido",
+    shiftOrders: "Comandas del turno",
     discardDraft: "Borrar pedido",
     clearItems: "Quitar todo",
     draftActions: "Opciones del pedido",
     removeItem: "Quitar",
   },
   en: {
-    ticketPending: "Ticket number pending",
-    latestTicket: "Last order",
+    shiftOrders: "Shift tickets",
     discardDraft: "Clear draft order",
     clearItems: "Remove all",
     draftActions: "Order options",
